@@ -83,7 +83,7 @@
 
      FF Dane niebędące obrazami, na przykład dźwięki. Zobacz NewGraphicsSpecs
 <!--:::-->              dla szczegółów. <br>
-     others Dane obrazu, zobacz sekcję "Normal sprites" <span<!--sup--> title="przewija na kolejne sekcje artykułu">[[database-formatGRF#normal-sprites|↓]]</<!--sup-->span> po szczegóły.
+     others Dane obrazu, zobacz sekcję "Normal sprites" <!--<sup title="przewija na kolejne sekcje artykułu">[[database-formatGRF#normal-sprites|↓]]</sup>--> po szczegóły.
 
    DANE 'data'
 ::          rozmiar-1 bajtów danych.
@@ -92,7 +92,7 @@
 :   rosnąco.
 
    Sekcja sprite'a jest zakończona znakiem DWORD o wartości 0, co oznacza
-   że 0 nigdy nie jest prawidłowym <span title=identyfikatorem>ID</span>.
+   że 0 nigdy nie jest prawidłowym <!--<span title=identyfikatorem>-->ID<!--</span>-->.
 <span id="normal-sprites"></span>
 ===<span id='Normal sprites'> Normalne sprite'y </span>===
 
@@ -183,8 +183,8 @@
 ::          po prostu przejrzysty. Niższe siedem / piętnaście bitów daje długość
 ::          ten fragment w pikselach.
 
-   BYTE <span title='kawy'><small>cofs</small></span> (format 1)
-   WORD <span title='Ks'><small>cofs</small></span> (format 2, jeśli szerokość> 256)
+   BYTE <!--<span title='kawy'><small>-->cofs<!--</small></span>--> (format 1)
+   WORD <!--<span title='Ks'><small>-->cofs<!--</small></span>--> (format 2, jeśli szerokość> 256)
 ::          x offset, od którego zaczyna się ten fragment. Piksele między tym
 ::          fragment, a ostatni będzie przezroczysty.
 
