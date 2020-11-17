@@ -1,16 +1,16 @@
-<!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database |en=ttdpatch.de/grfspecs/m4nfoManual/menu }}--><!-- http://%7B%7B%7Ben%7D%7D%7D/ --><!--
+<!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database |en=ttdpatch.de/grfspecs/m4nfoManual/menu }}--><!--
 --><!--{{other languages | pl = User:Extrazi/database  }}--><!--
---><!---->{{pl/-}}<!----><!--<H2>--><div style="text-align:center; font-size:1.5em; font-weight:bold; background-color: #E7EBFF"> <small>[http://docs.openttd.org/source/index.html docs.openttd.org/source]</small> </div><H2></H2>
+--><!----><!--{{-}}--><!----><!--<H2>--><div style="text-align:center; font-size:1.5em; font-weight:bold; background-color: #E7EBFF"> <small>[http://docs.openttd.org/source/index.html docs.openttd.org/source]</small> </div><!--<H2></H2>-->
 <!--== ==-->
 : <p></p>
 <!-- ---- -->
 <div style="text-align:<!--center-->; font-size:1.2em; background-color: #E7EBFF; border: 1px solid #c7c8fe">'''.GRF'''</div>
 <!--== .GRF ==-->
-** [[../formatGRF | Format pliku GRF ]]
-** [[../GRFcodec | GRFcodec ]] <!-- [http://dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt GRFcodec] -->
+** [[database/formatGRF | Format pliku GRF ]]
+** [[database/GRFcodec | GRFcodec ]] 
 ** <span title=R&D> [http://www.ttdpatch.de/grfspecs/ grfspecs ] </span>
 === .NFX - Kodowanie m4NFO <span title="przewinięcie na spód strony">[[#spod|<small><sub>▼</sub></small>]]</span> ===
-#     [[m4NFOmanual  | '''m4NFO Manual''' ]]
+#     [[database/m4NFOmanual  | '''m4NFO Manual''' ]]
 <!-- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . -->
 ##    [[database/installation |  '''Instalacja''' ]]
 ###   [[database/basic        | Basic software ]]
@@ -43,8 +43,8 @@
 <!-- . . . . . . . . . . . . . . . . . Ogólne  . . . . . . . . . . . . . . . . . -->
 ##    '''Ogólnie''' 
 ###   [[database/initialisation | newGRF initialisation ]] <!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html newGRF initialisation] --> 
-###   [[database/flowOfControl | <span title="Flow of control">Przepływ sterowania</span> & <br /> obsługa parametrów ]] <!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html Flow of control & <br /> parameter handling] --> 
-###   {{#ifexist: user:extrazi/database/errorHandling/Pl | [[pl/Extrazi/database/errorHandling | Error handling ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling] }}
+###   [[database/flowOfControl | <span title="Flow of control">Przepływ sterowania</span> & <br /> obsługa parametrów ]]  
+###   {{#ifexist: database/errorHandling | [[database/errorHandling | Error handling ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling] }}
 ###   [[database/handlingCallbacks | Obsługa callbacks ]] 
 ###   [[database/textHandling | Obsługa tekstu ]] 
 ###   [[database/soundHandling | Obsługa dźwięku ]] 
@@ -57,7 +57,7 @@
 ###   {{#ifexist: database/m4nfoInternalErrors | [[database/m4nfoInternalErrors | m4nfo internal error messages ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors.html m4nfo internal error messages] }} 
 <!-- . . . . . . . . . . . . . . . . . . Koleje . . . . . . . . . . . . . . . . -->
 ##    {{#ifexist: database/trains | [[database/trains | '''Trains''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html '''Trains''' ] }}
-###   {{#ifexist: database/trainProperties | [[pl/Extrazi/database/trainProperties | Train properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html Train properties ] }}
+###   {{#ifexist: database/trainProperties | [[database/trainProperties | Train properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html Train properties ] }}
 ####  {{#ifexist: database/priceCost | [[database/priceCost | New price and cost scheme ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/PriceCost.html New price and cost scheme ] }} 
 ###   {{#ifexist: database/trainFunctions | [[database/trainFunctions | Train functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html Train functions ] }}
 ###   {{#ifexist: database/trainCallbacks | [[database/trainCallbacks | Train callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html Train callbacks ] }} 
@@ -70,7 +70,7 @@
 ##    {{#ifexist: database/ships | [[database/ships | '''Ships''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html '''Ships''' ] }}
 ###   {{#ifexist: database/shipProperties | [[database/shipProperties | Ship properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipProperties.html Ship properties ] }} 
 ###   {{#ifexist: database/shipFunctions| [[database/shipFunctions | Ship functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions.html Ship functions ] }} 
-###   {{#ifexist: user:extrazi/database/shipCallbacks/Pl | [[database/shipCallbacks | Ship callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html Ship callbacks ] }} 
+###   {{#ifexist: database/shipCallbacks/Pl | [[database/shipCallbacks | Ship callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html Ship callbacks ] }} 
 <!-- . . . . . . . . . . . . . . . . . . Stacje  . . . . . . . . . . . . . . . . -->
 ##    [[database/stations | '''Stacje''' ]]
 ###   [[database/stationProperties | Właściwości stacji ]] 
@@ -95,7 +95,7 @@
 ###   {{#ifexist: database/idustrytileFunctions | [[database/idustrytileFunctions | Industry tile functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions.html Industry tile functions ] }}
 ###   {{#ifexist: database/industrytileCallbacks | [[database/industrytileCallbacks | Industry tile callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks.html Industry tile callbacks ] }} 
 <!-- . . . . . . . . . . . . . . . . . branże . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: user:extrazi/database/industries | [[database/industries | '''Industries''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html '''Industries''' ] }}
+##    {{#ifexist: database/industries | [[database/industries | '''Industries''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html '''Industries''' ] }}
 ###   {{#ifexist: database/industryProperties | [[database/industryProperties | Industry properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties.html Industry properties ] }}
 ###   {{#ifexist: database/industryFunctions | [[database/industryFunctions | Industry functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions.html Industry functions ] }}
 ###   {{#ifexist: database/industryCallbacks | [[database/industryCallbacks | Industry callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks.html Industry callbacks ] }}
@@ -124,7 +124,7 @@
 ###   [[database/indexGeneral | Ogólne ]] 
 ###   {{#ifexist: database/indexTrains | [[database/indexTrains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTrains.html Trains ] }}
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/Indexrvs.html Road vehicles ] 
-###   {{#ifexist: user:extrazi/database/indexShips | [[database/indexShips | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexShips.html Ships ] }}
+###   {{#ifexist: database/indexShips | [[database/indexShips | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexShips.html Ships ] }}
 ###   [[database/indexStations | Stacje ]] 
 ###   {{#ifexist: database/indexHouses | [[database/indexHouses | Houses ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexHouses.html Houses ] }}
 ###   {{#ifexist: database/indexCanals | [[database/indexCanals | Canals/rivers ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCanals.html Canals/rivers ] }}
@@ -149,7 +149,7 @@
 ###   [[database/callbacksTut |  Callback tutorial ]]
 ###   [[database/infoVersion32Tut | Kompilowanie newgrfs z 32 bpp i/lub dodatkowym zoomem ]] 
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/stackTut.html Composing vehicles from multiple sprites ] 
-###   [[database/animObjectsTut | Animacja obiektu ]]<!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html Object animation]-->
+###   [[database/animObjectsTut | Animacja obiektu ]]
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ParamTut.html Parameter usage ] 
 ###   [[database/stationsTut | Tutorial stacji ]]
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ASLTut.html Using advanced sprite layouts ] 
