@@ -83,7 +83,7 @@
 
      FF Dane niebędące obrazami, na przykład dźwięki. Zobacz NewGraphicsSpecs
 <!--:::-->              dla szczegółów. <br>
-     others Dane obrazu, zobacz sekcję "Normal sprites" <sup title="przewija na kolejne sekcje artykułu">[[#normal-sprites|↓]]</sup> po szczegóły.
+     others Dane obrazu, zobacz sekcję "Normal sprites" <span<!--sup--> title="przewija na kolejne sekcje artykułu">[[database-formatGRF#normal-sprites|↓]]</<!--sup-->span> po szczegóły.
 
    DANE 'data'
 ::          rozmiar-1 bajtów danych.
@@ -93,7 +93,7 @@
 
    Sekcja sprite'a jest zakończona znakiem DWORD o wartości 0, co oznacza
    że 0 nigdy nie jest prawidłowym <span title=identyfikatorem>ID</span>.
-<span id="Normal sprites"></span>
+<span id="normal-sprites"></span>
 ===<span id='Normal sprites'> Normalne sprite'y </span>===
 
 :   Zwykłe 'sprites' zawierają widoczną grafikę gry. Dokładny format
