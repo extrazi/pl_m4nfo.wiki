@@ -233,9 +233,9 @@ offset długi bez znaku = ((kod & 7) << 8) | 'lofów' <small>''(lofs)''</small> 
 
 ====   I to wszystko, co brakowało wiedzieć o pliku GRF! ====
 <!--<div style="display: none;">-->
- <h2 title="przewija na początek strony"> . [[#top-format-pliku-grf|<sub>↑</sub>]] -</h2>
+==<!--<h2--><span title="przewija na początek strony"> . [[#top-format-pliku-grf|<sub>↑</sub>]] -</span><!--</h2>-->==
 <div style="display: none;">
  <p> 
-   Copyright © 1999-2012 by Josef Drexler.
+   <font color=white>Copyright © 1999-2012 by Josef Drexler.</font>
  </p>
 </div> 
