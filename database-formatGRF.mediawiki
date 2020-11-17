@@ -202,7 +202,7 @@
 :   w danej lokalizacji lub zawiera długość i dosłowny fragment, którym jest
 :   skopiowane do strumienia wyjściowego.
 
-   BYTE kod <small>''(code)''</small>
+   BYTE kod <!--<small>-->''(code)''<!--</small>-->
 ::          Wysoki bit kodu pokazuje, czy jest to fragment dosłownie
 ::          nie ustawiono) lub powtórzenie wcześniejszych danych (set).
 
