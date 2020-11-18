@@ -83,7 +83,7 @@
 
      FF Dane niebędące obrazami, na przykład dźwięki. Zobacz NewGraphicsSpecs
 <!--:::-->              dla szczegółów. <br>
-     others Dane obrazu, zobacz sekcję "Normal sprites" <!--<sup title="przewija na kolejne sekcje artykułu">[[database-formatGRF#normal-sprites|↓]]</sup>--> po szczegóły.
+     others Dane obrazu, zobacz sekcję "Normal sprites" <!--<sup title="przewija na kolejne sekcje artykułu">[[formatGRF#normal-sprites|↓]]</sup>--> po szczegóły.
 
    DANE 'data'
 ::          rozmiar-1 bajtów danych.
@@ -233,7 +233,7 @@ offset długi bez znaku = ((kod & 7) << 8) | 'lofów' <small>''(lofs)''</small> 
 
 ====   I to wszystko, co brakowało wiedzieć o pliku GRF! ====
 <!--<div style="display: none;">-->
-==<!--<h2--><span title="przewija na początek strony"> . [[database-formatGRF#top|<sub>↑</sub>]] -</span><!--</h2>-->==
+==<!--<h2--><span title="przewija na początek strony"> . [[formatGRF#top|<sub>↑</sub>]] -</span><!--</h2>-->==
 <div style="display: none;">
  <p> 
    <!-- Copyright © 1999-2012 by Josef Drexler. -->
