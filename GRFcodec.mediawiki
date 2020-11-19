@@ -14,7 +14,7 @@
 :::     * Skopiuj go do katalogu TTD  <small>''(lub OTTD)''</small>
 :::     * aby zdekodować plik GRF:
 
-     grfcodec -d &LT;grf-file>
+     grfcodec -d <grf-file>
 :::       Spowoduje to umieszczenie pliku pcx <small>''(lub png)''</small> w podkatalogu o nazwie "sprites" . To
 :::       utworzy również plik .NFO, który jest potrzebny do rekonstrukcji GRF
 :::       pliku.
@@ -135,6 +135,6 @@
 
 :   Kroki 3 i 4 mają na celu zapewnienie odpowiednich odstępów w pliku <span title=PNG>PCX</span>.
 
-==<!--===--> <font size=1>'''Odsyłacze'''</font> ==<!--===-->
+==<!--===--> <font id="odsylacze" size=1>'''Odsyłacze'''</font> ==<!--===-->
 	
-#   <!--1.--> <font align:left><span title=1 style=margin-left:10px>[[GRFcodec#dokumentacja-grfcodec|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
+#   <!--1.--> <font align:left><span title=1 style=margin-left:10px>[[GRFcodec#Dokumentacja GRFCodec|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
