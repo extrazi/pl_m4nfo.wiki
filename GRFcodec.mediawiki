@@ -1,5 +1,5 @@
 <!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt|pl=pl/m4nfo/Extrazi/database/GRFcodec|sub=menu}}--> <!--{{-}}--><!--
---><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =-->
+--><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =--><span id="dokumentacja-GRFCodec"></span>
 = <font style=margin-left:100px> Dokumentacja GRFCodec =
 
 :   GRFCODEC: zestaw programów do dekodowania i kodowania Plików GRF 
@@ -14,7 +14,7 @@
 :::     * Skopiuj go do katalogu TTD  <small>''(lub OTTD)''</small>
 :::     * aby zdekodować plik GRF:
 
-     grfcodec -d <grf-file>
+     grfcodec -d &lt;grf-file>
 :::       Spowoduje to umieszczenie pliku pcx <small>''(lub png)''</small> w podkatalogu o nazwie "sprites" . To
 :::       utworzy również plik .NFO, który jest potrzebny do rekonstrukcji GRF
 :::       pliku.
@@ -135,6 +135,6 @@
 
 :   Kroki 3 i 4 mają na celu zapewnienie odpowiednich odstępów w pliku <span title=PNG>PCX</span>.
 
-==<!--===--> <font id="odsylacze" size=1>'''Odsyłacze'''</font> ==<!--===-->
+==<!--===--> <font size=1>'''Odsyłacze'''</font> ==<!--===-->
 	
-#   <!--1.--> <font align:left><span title=1 style=margin-left:10px>[[GRFcodec#Dokumentacja GRFCodec|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
+#   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#dokumentacja-GRFCodec|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
