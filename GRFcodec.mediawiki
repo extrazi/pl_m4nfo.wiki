@@ -28,10 +28,10 @@
 
 ====   Podczas dekodowania: ====
 
-        -w <szerokość>     <small>''(width)''</small> 
+        -w <szerokość>     <!--<small>''(width)''</small>--> 
 :::::                Aby ustawić szerokość pliku <span title=PNG>PCX</span>
 
-        -h <wysokość>      <small>''(height)''</small>
+        -h <wysokość>      <!--<small>''(height)''</small>-->
 :::::                Aby ustawić maksymalną wysokość pliku <span title=PNG>PCX</span>. Z tym
 :::::                opcja, każdy GRF zostanie podzielony na kilka plików <span title=PNG>PCX</span>.
 
@@ -39,12 +39,12 @@
 :::::                pomieścić największego 'sprite' w pliku GRF lub Ciebie
 :::::                otrzyma dziwne wyniki.
 
-        -b <rozmiar pudła> <small>''(boxsize)''</small>
+        -b <rozmiar pudła> <!--<small>''(boxsize)''</small>-->
 :::::                GRFCodec organizuje sprite'y w pudełkach w pliku <span title=PNG>PCX</span>.
 :::::                Użyj tej opcji, aby wybrać minimalny rozmiar tych
 :::::                pudeł.
 
-        -p <plik>          <small>''(palfile)''</small>
+        -p <plik>          <!--<small>''(palfile)''</small>-->
 :::::                Wybierz inną paletę kolorów dla pliku <span title=PNG>PCX</span> dla
 :::::                na przykład podczas dekodowania TT Original lub TT+World Builder
 :::::                grafiki. Zobacz -p ? aby uzyskać listę możliwych wartości.
@@ -86,7 +86,7 @@
 
 ====   Wykonując jedną z następujących czynności: ====
 
-        -M <mapowanie> 	 <small>''(mapping)''</small>
+        -M <mapowanie> 	 <!--<small>''(mapping)''</small>-->
 :::::                Na przykład mapuj paletę kolorów z jednego typu na inny
 :::::                konwertować pliki DOS GRF do wersji Windows lub vice
 :::::                versa. Zobacz -m ? aby uzyskać listę możliwych wartości.
@@ -135,6 +135,6 @@
 
 :   Kroki 3 i 4 mają na celu zapewnienie odpowiednich odstępów w pliku <span title=PNG>PCX</span>.
 
-==<!--===--><font size=1>'''linki'''<!--Odsyłacze--></font>==<!--===-->
+==<!--===--><font size=1>linki<!--Odsyłacze--></font>==<!--===-->
 	
 #   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#top|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
