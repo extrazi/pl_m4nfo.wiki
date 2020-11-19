@@ -1,9 +1,9 @@
 <!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt|pl=pl/m4nfo/Extrazi/database/GRFcodec|sub=menu}}--> <!--{{-}}--><!--
---><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =--><span id="dokumentacja-GRFCodec"></span>
+--><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =--><!--<span id="dokumentacja-GRFCodec"></span>-->
 = <font style=margin-left:100px> Dokumentacja GRFCodec =
 
 :   GRFCODEC: zestaw programów do dekodowania i kodowania Plików GRF 
-:   Transport Tycoon Deluxe . Copyright (C) 2000-2006	&nbsp;<sup title="zobacz przypis na dole">[[GRFcodec#Odsyłacze|[1]]]</sup>Josef Drexler.
+:   Transport Tycoon Deluxe . Copyright (C) 2000-2006	&nbsp;<sup title="zobacz przypis na dole">[[GRFcodec#linki|[1]]]</sup>Josef Drexler.
 
 :   Te programy są rozpowszechniane zgodnie z warunkami GNU
 :   General Public License, wersja 2. Aby uzyskać więcej informacji, przeczytaj plik
@@ -135,6 +135,6 @@
 
 :   Kroki 3 i 4 mają na celu zapewnienie odpowiednich odstępów w pliku <span title=PNG>PCX</span>.
 
-==<!--===--> <font size=1>'''Odsyłacze'''</font> ==<!--===-->
+==<!--===--><font size=1>'''linki'''<!--Odsyłacze</font>==<!--===-->
 	
 #   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#top|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
