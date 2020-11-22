@@ -16,13 +16,13 @@
 === .NFX - Kodowanie m4NFO <span title="przewinięcie na spód strony">[[database#spod|<small><sub>▼</sub></small>]]</span> ===
 #     [[database/m4NFOmanual  | '''m4NFO Manual''' ]]
 <!-- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . -->
-##    [[database/installation |  <span title='some of the included'>'''Instalacja'''</span> ]]
+##    [[database/installation | '''Instalacja''' ]]
 ###   [[database/basic        | Basic software ]]
 ###   [[database/download     |  Pobieranie ]]
 ###   [[database/instal |   Instalowanie ]] 
 ###   -
 <!-- . . . . . . . . . . . . . . . . . instruktaż . . . . . . . . . . . . . . . . . -->
-##    [[database/instrukcja | <>'''Instruktaż obsługi''' ]]  
+##    [[database/instrukcja |  <b><span title='some of the included'>'Instruktaż obsługi'</span></b> ]]  
 ###   [[database/basiConcepts | Koncepcje ]]  
 ####  [[database/basiConcepts#grf-files | Pliki GRF ]] 
 ####  [[database/basiConcepts#newgrf-files | pliki newGRF ]] 
