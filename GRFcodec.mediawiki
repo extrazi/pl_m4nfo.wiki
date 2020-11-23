@@ -14,7 +14,8 @@
 :::     * Skopiuj go do katalogu TTD  <small>''(lub OTTD)''</small>
 :::     * aby zdekodować plik GRF
 
-<!--     --><div style=color:silver> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; grfcodec -d <nowiki><grf-file></nowiki></div>
+<!--     --><span style=color:green> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; grfcodec -d <nowiki><grf-file></nowiki></span>
+<br><br>
 
 :::       Spowoduje to umieszczenie pliku pcx <small>''(lub png)''</small> w podkatalogu o nazwie "sprites" . To
 :::       utworzy również plik .NFO, który jest potrzebny do rekonstrukcji GRF
