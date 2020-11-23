@@ -22,7 +22,7 @@
 :::       pliku.
 :::     * aby zakodować plik GRF:
 
-     grfcodec -e <grf-file>
+<!--     -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;<code>grfcodec</code> -<code>e</code> <nowiki><grf-file></nowiki>
 :::       Będzie szukał w katalogu sprite'ów zarówno dla <span title=PNG>'PCX'</span>, jak i NFO
 :::       pliku i utwórz z tego plik GRF.
 
