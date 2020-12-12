@@ -3,7 +3,7 @@
 = <font style=margin-left:100px> Dokumentacja GRFCodec </font>=
 
 :   GRFCODEC: zestaw programów do dekodowania i kodowania Plików GRF 
-:   Transport Tycoon Deluxe . Copyright (C) 2000-2006	&nbsp;<sup title="zobacz przypis na dole">[[GRFcodec#bottom|[1]]]</sup>Josef Drexler.
+:   Transport Tycoon Deluxe . Copyright (C) 2000-2006	&nbsp;<sup title="zobacz przypis na dole">[https://github.com/extrazi/pl_m4nfo/wiki/GRFcodec#linki [1] ]</sup>Josef Drexler.
 
 :   Te programy są rozpowszechniane zgodnie z warunkami GNU
 :   General Public License, wersja 2. Aby uzyskać więcej informacji, przeczytaj plik
