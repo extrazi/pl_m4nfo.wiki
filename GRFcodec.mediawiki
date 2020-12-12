@@ -30,7 +30,7 @@
 
 ====   Podczas dekodowania: ====
 
-<!--        -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-w <nowiki><</nowiki>szerokość<nowiki>></nowiki>     <!--<small>''(width)''</small>--> 
+<!--        -->&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -w <nowiki><</nowiki>szerokość<nowiki>></nowiki>     <!--<small>''(width)''</small>--> 
 :::::                Aby ustawić szerokość pliku <span title=PNG>PCX</span>
 
 <!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -h <nowiki><</nowiki>wysokość<nowiki>></nowiki>      <!--<small>''(height)''</small>-->
@@ -41,12 +41,12 @@
 :::::                pomieścić największego 'sprite' w pliku GRF lub Ciebie
 :::::                otrzyma dziwne wyniki.
 
-<!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -b <nowiki><</nowiki>rozmiar pudła<nowiki>></nowiki> <!--<small>''(boxsize)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -b <nowiki><</nowiki>rozmiar pudła<nowiki>></nowiki> <!--<small>''(boxsize)''</small>-->
 :::::                GRFCodec organizuje sprite'y w pudełkach w pliku <span title=PNG>PCX</span>.
 :::::                Użyj tej opcji, aby wybrać minimalny rozmiar tych
 :::::                pudeł.
 
-<!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -p <nowiki><</nowiki>plik<nowiki>></nowiki>          <!--<small>''(palfile)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -p <nowiki><</nowiki>plik<nowiki>></nowiki>          <!--<small>''(palfile)''</small>-->
 :::::                Wybierz inną paletę kolorów dla pliku <span title=PNG>PCX</span> dla
 :::::                na przykład podczas dekodowania TT Original lub TT+World Builder
 :::::                grafiki. Zobacz -p ? aby uzyskać listę możliwych wartości.
