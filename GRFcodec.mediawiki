@@ -137,6 +137,6 @@
 
 :   Kroki 3 i 4 mają na celu zapewnienie odpowiednich odstępów w pliku <span title=PNG>PCX</span>.
 
-==<!--===--><font size=1>linki<!--Odsyłacze--></font>==<!--===-->
+==<!--===--><!--<font size=1>-->linki<!--Odsyłacze--><!--</font>-->==<!--===-->
 	
 #   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#top|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
