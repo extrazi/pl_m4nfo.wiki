@@ -92,7 +92,7 @@
 :::::                Na przykład mapuj paletę kolorów z jednego typu na inny
 :::::                konwertować pliki DOS GRF do wersji Windows lub vice
 :::::                versa. Zobacz -m ? aby uzyskać listę możliwych wartości.
-<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -m <nowiki><</nowiki>mapowanie<nowiki>></nowiki><br>
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -m <nowiki><</nowiki>mapowanie<nowiki>></nowiki><br><br>
 :::::                Jak wyżej, ale nie mapuj kolorów sprite'ów, które się pojawiają
 :::::                być glifami znaków. Takie 'sprites' używają tylko pierwszych trzech
 :::::                wpisy w palecie, niezależnie od tego, jakie mogą mieć kolory
