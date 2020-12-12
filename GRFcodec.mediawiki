@@ -30,7 +30,7 @@
 
 ====   Podczas dekodowania: ====
 
-<!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -w <nowiki><</nowiki>szerokość<nowiki>></nowiki>     <!--<small>''(width)''</small>--> 
+<!--        -->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-w <nowiki><</nowiki>szerokość<nowiki>></nowiki>     <!--<small>''(width)''</small>--> 
 :::::                Aby ustawić szerokość pliku <span title=PNG>PCX</span>
 
 <!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; -h <nowiki><</nowiki>wysokość<nowiki>></nowiki>      <!--<small>''(height)''</small>-->
