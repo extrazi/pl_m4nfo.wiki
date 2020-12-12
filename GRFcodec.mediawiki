@@ -33,7 +33,7 @@
 <!--        -->&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -w <nowiki><</nowiki>szerokość<nowiki>></nowiki>     <!--<small>''(width)''</small>--> 
 :::::                Aby ustawić szerokość pliku <span title=PNG>PCX</span>
 
-<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -h <nowiki><</nowiki>wysokość<nowiki>></nowiki>      <!--<small>''(height)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -h <nowiki><</nowiki>wysokość<nowiki>></nowiki>      <!--<small>''(height)''</small>--><br>
 :::::                Aby ustawić maksymalną wysokość pliku <span title=PNG>PCX</span>. Z tym
 :::::                opcja, każdy GRF zostanie podzielony na kilka plików <span title=PNG>PCX</span>.
 
@@ -41,12 +41,12 @@
 :::::                pomieścić największego 'sprite' w pliku GRF lub Ciebie
 :::::                otrzyma dziwne wyniki.
 
-<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -b <nowiki><</nowiki>rozmiar pudła<nowiki>></nowiki> <!--<small>''(boxsize)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -b <nowiki><</nowiki>rozmiar pudła<nowiki>></nowiki> <!--<small>''(boxsize)''</small>--><br>
 :::::                GRFCodec organizuje sprite'y w pudełkach w pliku <span title=PNG>PCX</span>.
 :::::                Użyj tej opcji, aby wybrać minimalny rozmiar tych
 :::::                pudeł.
 
-<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -p <nowiki><</nowiki>plik<nowiki>></nowiki>          <!--<small>''(palfile)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -p <nowiki><</nowiki>plik<nowiki>></nowiki>          <!--<small>''(palfile)''</small>--><br>
 :::::                Wybierz inną paletę kolorów dla pliku <span title=PNG>PCX</span> dla
 :::::                na przykład podczas dekodowania TT Original lub TT+World Builder
 :::::                grafiki. Zobacz -p ? aby uzyskać listę możliwych wartości.
@@ -92,7 +92,7 @@
 :::::                Na przykład mapuj paletę kolorów z jednego typu na inny
 :::::                konwertować pliki DOS GRF do wersji Windows lub vice
 :::::                versa. Zobacz -m ? aby uzyskać listę możliwych wartości.
-<!--        --> &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -m <nowiki><</nowiki>mapowanie<nowiki>></nowiki>
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -m <nowiki><</nowiki>mapowanie<nowiki>></nowiki>
 :::::                Jak wyżej, ale nie mapuj kolorów sprite'ów, które się pojawiają
 :::::                być glifami znaków. Takie 'sprites' używają tylko pierwszych trzech
 :::::                wpisy w palecie, niezależnie od tego, jakie mogą mieć kolory
@@ -114,7 +114,7 @@
 :   Musisz edytować plik .NFO - mimo że jest napisane "nie edytuj".
 :   Dla każdego 'sprite' jest linia w następującym formacie:
 
-<!--     -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <nowiki><nazwa pliku pcx> <x> <y> <typ> <y-size> <x-size> <x-ofs> <y-ofs></nowiki>
+<!--     -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; <nowiki><nazwa pliku pcx> <x> <y> <typ> <y-size> <x-size> <x-ofs> <y-ofs></nowiki><br>
 
 :   Jeśli coś zmienisz, są dwie rzeczy, które musisz musisz MUSISZ
 :   upewnij się, że:
