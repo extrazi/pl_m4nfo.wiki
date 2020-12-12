@@ -1,6 +1,6 @@
 <!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt|pl=pl/m4nfo/Extrazi/database/GRFcodec|sub=menu}}--> <!--{{-}}--><!--
 --><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =--><!--<span id="dokumentacja-GRFCodec">--><!--[http://wiki.openttd.org/upload/en/Archive/Community/Users/64px-pngcodec-userbox.png Π]--><!--</span>-->
-= <font style=margin-left:100px> Dokumentacja GRFCodec =
+= <font style=margin-left:100px> Dokumentacja GRFCodec </font>=
 
 :   GRFCODEC: zestaw programów do dekodowania i kodowania Plików GRF 
 :   Transport Tycoon Deluxe . Copyright (C) 2000-2006	&nbsp;<sup title="zobacz przypis na dole">[[GRFcodec#linki|[1]]]</sup>Josef Drexler.
@@ -140,4 +140,4 @@
 <!--==--><!--===--><!--<font size=1>--><!--linki--><!--Odsyłacze--><!--</font>--><!--==--><!--===-->
 ==linki==
 	
-#   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#top|↑]] </span>&nbsp; http://www.ttdpatch.net/email.php?GRFCodec%2CDocs 
+#   <!--1.--> <font align:left><span id="odsylacze" title=1 style=margin-left:10px>[[GRFcodec#top|↑]] </span>&nbsp; [http://www.ttdpatch.net/email.php?GRFCodec%2CDocs] </font>
