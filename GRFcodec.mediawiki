@@ -1,5 +1,8 @@
 <!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt|pl=pl/m4nfo/Extrazi/database/GRFcodec|sub=menu}}--> <!--{{-}}--><!--
 --><!--= &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dokumentacja GRFCodec =--><!--<span id="dokumentacja-GRFCodec">--><!--[http://wiki.openttd.org/upload/en/Archive/Community/Users/64px-pngcodec-userbox.png Π]--><!--</span>-->
+{| 
+|align=center|[https://wiki.openttd.org/uploads/en/Flag.png  v.]<br>[http://dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grfcodec.txt <span title=original>EN</span>]
+|}
 = <font style=margin-left:100px> Dokumentacja GRFCodec </font>=
 
 :   GRFCODEC: zestaw programów do dekodowania i kodowania Plików GRF 
