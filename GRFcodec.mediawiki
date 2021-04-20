@@ -88,7 +88,7 @@
 
 ====   Wykonując jedną z następujących czynności: ====
 
-<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -M <nowiki><</nowiki>mapowanie<nowiki>> </nowiki>	 <!--<small>''(mapping)''</small>-->
+<!--        -->&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<code>-M <nowiki><</nowiki>mapowanie<nowiki>> </nowiki></code>	 <!--<small>''(mapping)''</small>-->
 :::::                Na przykład mapuj paletę kolorów z jednego typu na inny
 :::::                konwertować pliki DOS GRF do wersji Windows lub vice
 :::::                versa. Zobacz -m ? aby uzyskać listę możliwych wartości.
