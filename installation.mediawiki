@@ -3,7 +3,7 @@
 |[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Installation.html EN]
-|[[https://github.com/extrazi/pl_m4nfo/wiki/installation|PL]]
+|[[installation|PL]]
 |}
 
  ∆
