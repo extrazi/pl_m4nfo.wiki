@@ -1,0 +1,15 @@
+<!--
+<div style=background-color:green>
+-->
+{| 
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]
+|[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]
+|- 
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Basic.html EN]
+|[[basic|PL]]
+|}
+<!--
+</div>
+-->
+
+ ∆
