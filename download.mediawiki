@@ -1,16 +1,17 @@
 <div align=right>
 {| 
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual <span title=english>EN </span>] &nbsp; &nbsp;  PL
-|}</div>
-<!--{{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}-->
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
+|}</div><!--
+{{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}--><!--
+=={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
+== Introduction ==
 Ta strona zawiera informacje o wstępnie skompilowanych modułach m4nfo, z których każdy składa się z jednego z modułów funkcji m4nfo, a także plików count.m4 i count32.m4. Obecnie dostępne są te moduły, których strony trzecie są aktualnie używane do tworzenia zestawów.
 
 Aby pobrać dodatkowe obce oprogramowanie potrzebne do uruchomienia modułów m4nfo (M4 i grfcodec, prawdopodobnie nforenum), zapoznaj się z rozdziałem o podstawowym oprogramowaniu.
 
 Łączenie <small>''(Linking)''</small> oddzielnie skompilowanych newGRF-ów wymaga programu linkgrf, patrz poniżej.
-
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Opis<!--}}--> ==
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
+== Opis ==
 === m4nfo modules ===
 Informacje na temat instalacji i użytkowania modułów m4nfo znajdują się na odpowiednich stronach.
 
