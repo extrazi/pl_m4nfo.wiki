@@ -20,7 +20,7 @@ Ponadto m4nfo nie generuje newGRFów, ani nie jest zaangażowany w produkcję gr
 * [[basic | Basic software ]] - czego potrzebujesz do tworzenia nowych GRFów za pomocą m4nfo
 * [[download | Download ]] - lista modułów m4nfo dostępnych do pobrania
 * [[instal | Installowanie ]] - jak zainstalować oprogramowanie
-* [[indexGeneral |Getting started]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GettingStarted.html Getting started]--> <span title='jak skonfigurować i używać swojego środowiska programistycznego'> &nbsp; - &nbsp; </span> 
+* [https://github.com/extrazi/pl_m4nfo/wiki/indexGeneral Getting started] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GettingStarted.html Getting started]--> <span title='jak skonfigurować i używać swojego środowiska programistycznego'> &nbsp; - &nbsp; </span> 
 
 
 
