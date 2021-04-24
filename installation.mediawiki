@@ -2,7 +2,7 @@
 |align=center;style=border-bottom:none; width=50%| &nbsp; [[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]  
 |width=50%| &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]
 |-
-|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Installation.html <tt>E N</tt>]&nbsp;
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Installation.html <tt title=english>E N</tt>]&nbsp;
 |<!--[[installation|PL]]-->  
 🇵🇱 
 |}
