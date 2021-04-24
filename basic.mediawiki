@@ -9,15 +9,16 @@
 <!--
  ∆--><!--
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Basic.html| pl = pl/m4nfo/Extrazi/database/basic |sub=menu}} --><!-- {{-}} --><!--
-{{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}-->
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}--><!--
+=={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
+== Introduction ==
 W zależności od Twoich potrzeb ilość i rodzaj dodatkowego podstawowego oprogramowania (z wyłączeniem modułów m4nfo) będzie się różnić. Ta strona przedstawia podstawowe oprogramowanie potrzebne do
 
 * podstawowa instalacja,
 * 'zaawansowana' instalacja do pracy z rozproszonymi plikami źródłowymi, przy użyciu narzędzia do budowania śledzenia zależności,
 * instalacja dla dużych projektów umożliwiająca oddzielną kompilację i łączenie plików newGRF.
-
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Opis<!--}}--> ==
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
+== Opis ==
 === Podstawowa instalacja ===
 Aby po prostu uruchomić m4nfo i wygenerować kod nfo, wszystko, czego potrzebujesz, to procesor makr GNU M4 i narzędzie kompilujące grf grfcodec, dostępne dla prawie wszystkich systemów operacyjnych.
 
