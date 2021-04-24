@@ -3,4 +3,4 @@
 |align=center;style=border-bottom:none;padding:10em;margin:10|   [[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]] &nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual <tt title=english>EN</tt>] &nbsp; &nbsp;PL
 |}</div>
 
-<div align=right style=margin-left:10;color:green>∆ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+<div align=right style=margin-left:10;color:green>∆ &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
