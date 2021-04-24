@@ -40,10 +40,10 @@ NewStations v0.6 to dość duży zestaw stacji, wykorzystujący skomplikowane fu
 <br/><br/><br/><br/><!--<br><br>-->
 
 == <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Content<!--}}--> ==
-Niniejsza dokumentacja składa się z trzech części. [[pl/m4nfo/Extrazi/database/instrukcja | Manual Użytkownika]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/UserManual.html Manual Użytkownika]--> skierowany jest do tych, którzy wcześniej zaznajomili się z programowaniem nfo i chcą uzyskać dostęp do bardziej przyjaznego dla użytkownika stylu tworzenia newGRF. Stąd też styl Manual`a jest mniej więcej podobny do tutorial`a , z wieloma przykładami pokazującymi różne funkcje m4nfo.
+Niniejsza dokumentacja składa się z trzech części. [[instrukcja | Manual Użytkownika]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/UserManual.html Manual Użytkownika]--> skierowany jest do tych, którzy wcześniej zaznajomili się z programowaniem nfo i chcą uzyskać dostęp do bardziej przyjaznego dla użytkownika stylu tworzenia newGRF. Stąd też styl Manual`a jest mniej więcej podobny do tutorial`a , z wieloma przykładami pokazującymi różne funkcje m4nfo.
 
 Ponadto manual zawiera <u>Index</u> zawierający listę wszystkich stałych i funkcji m4nfo.
 
-OTOH, [[pl/m4nfo/Extrazi/database/tR general | Raport]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html Raport]--> ma służyć jako zwięzłe odniesienie zarówno dla programistów newGRF, jak i re-implementatorów m4nfo. Definiuje standard jako wspólną podstawę dla różnych dodatkowych wdrożeń m4nfo (np. Dla przemysłu i budynków).
+OTOH, <!--[[pl/m4nfo/Extrazi/database/tR general | Raport]]-->[[tR general|Raport]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html Raport]--> ma służyć jako zwięzłe odniesienie zarówno dla programistów newGRF, jak i re-implementatorów m4nfo. Definiuje standard jako wspólną podstawę dla różnych dodatkowych wdrożeń m4nfo (np. Dla przemysłu i budynków).
 
-Na koniec jest <u>Tutorial</u> , który w tej chwili dotyczy tylko [[pl///callbacksTut|wywołań zwrotnych]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html wywołań zwrotnych]--> i [[pl/m4nfo/Extrazi/database/animObjectsTut | animacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html animacji]--> , ale w przyszłości będzie on rozszerzany.
+Na koniec jest <u>Tutorial</u> , który w tej chwili dotyczy tylko <!--[[pl///callbacksTut|wywołań zwrotnych]]-->[[callbacksTut|wywołań zwrotnych]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html wywołań zwrotnych]--> i <!--[[pl/m4nfo/Extrazi/database/animObjectsTut | animacji ]]-->[[animObjectsTut | animacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html animacji]--> , ale w przyszłości będzie on rozszerzany.
