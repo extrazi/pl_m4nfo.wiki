@@ -1,8 +1,8 @@
-<!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt|pl=pl/m4nfo/Extrazi/database/formatGRF|sub=menu}}--> <!--{{-}}--> <!--
---><!--= <font style=visibility:hidden> _ _ _ _ _ </font>Format pliku GRF =-->
+<!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt|pl=pl/m4nfo/Extrazi/database/formatGRF|sub=menu}} --><!--{{-}} --><!--
+--><!--= <font style=visibility:hidden> _ _ _ _ _ </font>Format pliku GRF =--><div align=right>
 {| 
 |align=center|[[https://wiki.openttd.org/uploads/en/Flag.png  |alt=english]]<br>[http://dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt <span title=original>EN</span>]
-|}
+|}</div>
 = <font style=margin:150px>Format pliku GRF</font> =
 
 :   Plik GRF to zbiór "sprite'ów" , definiujących prawie wszystko
