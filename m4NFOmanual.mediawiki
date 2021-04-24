@@ -1,9 +1,9 @@
-
+<div align=right>
 {| <!--cellpading="10px"--> <!-- style=padding:0 -->
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]<!---->&nbsp; &nbsp; <!----><!--||-->[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<!----><br><!--
 |- align=center
 | -->[http://www.ttdpatch.de/grfspecs/m4nfoManual <!--<tt>--><span title=english>EN </span><!--</tt>-->] <!---->&nbsp; &nbsp; <!----><!--||--><!--🇵🇱--> PL
-|}
+|}</div>
 <!--
 <font color=green> ∆</font>
 --><!--
