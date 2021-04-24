@@ -9,9 +9,9 @@
 --><!--
 <div style=color:green;margin-left:10> &nbsp;&nbsp;&nbsp; ∆ </div>-->
 
-<!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=m4NFO Manual<!--|link2=user:extrazi/database/installation/Pl|Instalacja|link1= user:extrazi/database/formatGRF/Pl|format pliku GRF-->}}--> <!--
+<!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=m4NFO Manual--><!--|link2=user:extrazi/database/installation/Pl|Instalacja|link1= user:extrazi/database/formatGRF/Pl|format pliku GRF-->}}--> <!--
 -->[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html Pokaż pełny zestaw ramek, aby ułatwić nawigację <small>''(en.)''</small> ] <!--
--->{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoIntro.html|pl=pl/m4nfo/Extrazi/database/m4NFOmanual|sub=menu}} <!--{{-}}--> __TOC__
+--><!--{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoIntro.html|pl=pl/m4nfo/Extrazi/database/m4NFOmanual|sub=menu}}--> <!--{{-}}--> __TOC__
 == <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--> ==
 '''m4nfo''', [http://www.tt-ms.de/forum/showthread.php?tid=4327 proponowany] i wdrażany <small>''( implemented)''</small> od 2009 roku, jest frontendem języka wysokiego poziomu do generowania niskopoziomowego kodu bajtowego nfo. [http://www.ttdpatch.de/grfspecs/nfogrfTechRef.html nfo byte-code] to zorientowany maszynowo język opracowany przez Josefa Drexlera w 2000 roku do programowania  'nowych' plików zasobów gry (newGRF) dla następców gry Transport Tycoon, a mianowicie TTDPatch i OpenTTD.
 
