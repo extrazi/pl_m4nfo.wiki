@@ -10,17 +10,17 @@
 <!-- ∆ -->
 <!--{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/Installation.html| pl = pl/m4nfo/Extrazi/database/installation | sub = menu }}  {{pl/-}}--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo & Introduction}}-->
 = m4nfo & Introduction =
-Jak już wspomniano w [[pl/m4nfo/Extrazi/database/m4NFOmanual | rozdziale wprowadzającym ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoIntro.html rozdziale wprowadzającym]-->, m4nfo składa się z zestawu modułów dla makroprocesora GNU M4: po jednym module dla każdej [[pl/m4nfo/Extrazi/database/basiConcepts#features | funkcji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features funkcji]--> TTD (pojazdy, stacje, domy, branże, ...). To znaczy, opracowując nowy GRF pociągu, będziesz potrzebować tylko modułu dla pociągów, ale nie modułów dla domów, stacji itp. Dzięki temu instalacja jest lekka i łatwa w obsłudze.
+Jak już wspomniano w [[m4NFOmanual | rozdziale wprowadzającym ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoIntro.html rozdziale wprowadzającym]-->, m4nfo składa się z zestawu modułów dla makroprocesora GNU M4: po jednym module dla każdej [[basiConcepts#features | funkcji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features funkcji]--> TTD (pojazdy, stacje, domy, branże, ...). To znaczy, opracowując nowy GRF pociągu, będziesz potrzebować tylko modułu dla pociągów, ale nie modułów dla domów, stacji itp. Dzięki temu instalacja jest lekka i łatwa w obsłudze.
 
 Co więcej, dystrybucja na moduły pozwala na użycie identycznych identyfikatorów i nazw dla tych samych metod w różnych funkcjach, zachowując niewielką przestrzeń nazw i unikając redundancji. To znacznie zmniejsza krzywą uczenia się.
 
 Ponadto m4nfo nie generuje newGRFów, ani nie jest zaangażowany w produkcję grafiki, zamiast tego tworzy kod nfo i robi to w szybki i wydajny sposób. Do tworzenia grafiki możesz użyć dowolnego programu graficznego, a do generowania newGRFów z kodu nfo i sprite'ów graficznych używany jest ''grfcodec'' . W zależności od sposobu, w jaki lubisz pracować, prawdopodobnie będziesz potrzebować dodatkowych programów (patrz poniżej), ale wszystkie są dostępne w Internecie.<!--
 {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
 == Opis ==
-* [[pl/m4nfo/Extrazi/database/basic | Basic software ]] - czego potrzebujesz do tworzenia nowych GRFów za pomocą m4nfo
-* [[pl/m4nfo/Extrazi/database/download | Download ]] - lista modułów m4nfo dostępnych do pobrania
-* [[pl/m4nfo/Extrazi/database/instal | Installowanie ]] - jak zainstalować oprogramowanie
-* [[pl/m4nfo/Extrazi/database/indexGeneral |Getting started]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GettingStarted.html Getting started]--> <span title='jak skonfigurować i używać swojego środowiska programistycznego'> &nbsp; - &nbsp; </span> 
+* [[basic | Basic software ]] - czego potrzebujesz do tworzenia nowych GRFów za pomocą m4nfo
+* [[download | Download ]] - lista modułów m4nfo dostępnych do pobrania
+* [[instal | Installowanie ]] - jak zainstalować oprogramowanie
+* [[indexGeneral |Getting started]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GettingStarted.html Getting started]--> <span title='jak skonfigurować i używać swojego środowiska programistycznego'> &nbsp; - &nbsp; </span> 
 
 
 
