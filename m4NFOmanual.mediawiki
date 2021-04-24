@@ -6,6 +6,44 @@
 |}
 <!--
 <font color=green> ∆</font>
--->
-<div style=color:green;margin-left:10> &nbsp;&nbsp;&nbsp; ∆ </div>
+--><!--
+<div style=color:green;margin-left:10> &nbsp;&nbsp;&nbsp; ∆ </div>-->
 
+<!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=m4NFO Manual<!--|link2=user:extrazi/database/installation/Pl|Instalacja|link1= user:extrazi/database/formatGRF/Pl|format pliku GRF-->}}--> <!--
+-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html Pokaż pełny zestaw ramek, aby ułatwić nawigację <small>''(en.)''</small> ] <!--
+-->{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoIntro.html|pl=pl/m4nfo/Extrazi/database/m4NFOmanual|sub=menu}} <!--{{-}}--> __TOC__
+== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--> ==
+'''m4nfo''', [http://www.tt-ms.de/forum/showthread.php?tid=4327 proponowany] i wdrażany <small>''( implemented)''</small> od 2009 roku, jest frontendem języka wysokiego poziomu do generowania niskopoziomowego kodu bajtowego nfo. [http://www.ttdpatch.de/grfspecs/nfogrfTechRef.html nfo byte-code] to zorientowany maszynowo język opracowany przez Josefa Drexlera w 2000 roku do programowania  'nowych' plików zasobów gry (newGRF) dla następców gry Transport Tycoon, a mianowicie TTDPatch i OpenTTD.
+
+Aby zapewnić programistom newGRF wysoki poziom kontroli, elastyczności i wsparcia, m4nfo stosuje dwojakie podejście: zachowując wydajność charakterystyczną dla zwykłego nfo, z priorytetowym celem generowania małego i szybkiego kodu, wprowadza wyższe poziomy abstrakcji gdzie ma to sens dla programisty, biorąc pod uwagę ustalone nawyki kodowania newGRF.
+
+Aby osiągnąć te cele, m4nfo został zaimplementowany jako zestaw małych modułów zamiast jako duża monolityczna aplikacja. Istnieją oddzielne moduły dla pociągów, stacji, obiektów ..., co odzwierciedla fakt, że przez większość czasu newGRF zajmuje się tylko jedną z  'cech' <small>''( features)''</small> TTD.
+
+Takie podejście nie tylko sprawia, że ​​m4nfo jest mały i lekki (M4: 143kB, moduł 'trains': 50kB), ale także pozwala na użycie identycznych identyfikatorów i nazw dla tych samych metod w różnych funkcjach, zachowując niewielką przestrzeń nazw i unikając zbędnych etykiet .
+
+Biorąc pod uwagę modułową strukturę m4nfo, bardzo łatwo jest dodać dodatkowe funkcje dostarczane przez użytkownika, a nawet całe moduły. Można to zrobić 'w locie' <small>''(on-the-fly)''</small> , umieszczając nowe funkcje bezpośrednio w plikach źródłowych użytkownika; lub można to zrobić dodając dodatkowe pliki nagłówkowe, zawierające większą liczbę nowych funkcji. Jest nawet możliwa wstępna kompilacja modułów dostarczonych przez użytkownika lub - raczej egzotycznie - włączenie sekcji zwykłego kodu nfo bezpośrednio do plików źródłowych m4nfo.
+
+Ponadto m4nfo natywnie zawiera potężny procesor makr odpowiedni do prywatnych aplikacji dostosowywania lub tworzenia szablonów (w rzeczywistości m4nfo jest napisany w M4, bardzo wydajnym procesorze makr), więc nie ma potrzeby stosowania żadnych zewnętrznych narzędzi, takich jak CPP do używania makr lub sztucznie stworzyłem dodatkowe warstwy Pythona, co skutkowało rozdętymi instalacjami.
+
+Istnieją wstępnie skompilowane moduły, które nie wymagają plików dołączanych do systemu m4nfo i działają nawet nieco szybciej, dla większości funkcji TTD, które można łatwo wykorzystać ręcznie lub ze skryptu makefile.
+
+Podsumowując, m4nfo najlepiej sprawdza się w dużych projektach ze względu na niezrównaną szybkość i wydajność kodu, przy czym ta ostatnia zależy tylko od doświadczenia programisty, ponieważ nie ma dodatkowego narzutu związanego z procesem kompilacji. Wreszcie, zdolność m4nfo do obsługi rozproszonych plików źródłowych, w tym  "łączenia" <small>''(linking)''</small> wstępnie skompilowanych plików części grf, najlepiej sprawdza się przy użyciu narzędzia do budowania śledzenia zależności, takiego jak [http://www.gnu.org/software/make/ 'Make'] , aby stworzyć wydajne środowisko programistyczne dla naprawdę duże projekty.
+== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=przypadki użycia}} ==
+...
+<span title="obraz pod linkiem">[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png |frame|left|bez [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png obrazu] ]]</span>
+[http://www.ttdpatch.de/download.html MariCo] (by mb) <br/>
+Kolejny duży zestaw, ale tym razem zajmujący się wyłącznie funkcją [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects] . Sam charakter tego zestawu wymagał sprytnej obsługi wszelkiego rodzaju stoków i fundamentów, a także zastosowania skomplikowanych animacji i zadań związanych z przemalowywaniem. Narzędzia m4nfo do modularyzacji były niezbędnymi warunkami wstępnymi prawidłowego wdrożenia. <br><br>
+
+[http://www.ttdpatch.de/download.html NewStations] (by mb) <br/>
+<span title="obraz pod linkiem">[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_icon.png |left|frame|linki [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png obrazu] ]]</span>
+NewStations v0.6 to dość duży zestaw stacji, wykorzystujący skomplikowane funkcje newGRF, takie jak zmiana koloru, animacja i niektóre z bardziej 'niezbadanych' funkcji stacji. Narzędzia m4nfo do obsługi układów stacji, a także możliwość ich szablonowania były tutaj podstawowymi wymaganiami. 
+<br/><br/><br/><br/><!--<br><br>-->
+
+== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}} ==
+Niniejsza dokumentacja składa się z trzech części. [[pl/m4nfo/Extrazi/database/instrukcja | Manual Użytkownika]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/UserManual.html Manual Użytkownika]--> skierowany jest do tych, którzy wcześniej zaznajomili się z programowaniem nfo i chcą uzyskać dostęp do bardziej przyjaznego dla użytkownika stylu tworzenia newGRF. Stąd też styl Manual`a jest mniej więcej podobny do tutorial`a , z wieloma przykładami pokazującymi różne funkcje m4nfo.
+
+Ponadto manual zawiera <u>Index</u> zawierający listę wszystkich stałych i funkcji m4nfo.
+
+OTOH, [[pl/m4nfo/Extrazi/database/tR general | Raport]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html Raport]--> ma służyć jako zwięzłe odniesienie zarówno dla programistów newGRF, jak i re-implementatorów m4nfo. Definiuje standard jako wspólną podstawę dla różnych dodatkowych wdrożeń m4nfo (np. Dla przemysłu i budynków).
+
+Na koniec jest <u>Tutorial</u> , który w tej chwili dotyczy tylko [[pl///callbacksTut|wywołań zwrotnych]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html wywołań zwrotnych]--> i [[pl/m4nfo/Extrazi/database/animObjectsTut | animacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html animacji]--> , ale w przyszłości będzie on rozszerzany.
