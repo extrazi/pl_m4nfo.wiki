@@ -1,7 +1,7 @@
 <!--{{pl/Development/NewGRF/inne strony|en=dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt|pl=pl/m4nfo/Extrazi/database/formatGRF|sub=menu}}--> <!--{{-}}--> <!--
 --><!--= <font style=visibility:hidden> _ _ _ _ _ </font>Format pliku GRF =-->
 {| 
-|align=center|[https://wiki.openttd.org/uploads/en/Flag.png  v.]<br>[http://dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt <span title=original>EN</span>]
+|align=center|[[https://wiki.openttd.org/uploads/en/Flag.png  |alt=english]]<br>[http://dev.openttdcoop.org/projects/grfcodec/repository/entry/docs/grf.txt <span title=original>EN</span>]
 |}
 = <font style=margin:150px>Format pliku GRF</font> =
 
