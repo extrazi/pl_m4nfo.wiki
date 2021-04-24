@@ -1,17 +1,12 @@
-<!--
-<div style=background-color:green>
--->
+<div align=right <!--style=background-color:green-->>
 {| 
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]
 |[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]
 |- 
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Basic.html EN]
 |[[basic|PL]]
-|}
+|}</div>
 <!--
-</div>
---><!--
-
  ∆--><!--
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Basic.html| pl = pl/m4nfo/Extrazi/database/basic |sub=menu}} --><!-- {{-}} --><!--
 {{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}-->
