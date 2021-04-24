@@ -2,3 +2,78 @@
 {| 
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual <span title=english>EN </span>] &nbsp; &nbsp;  PL
 |}</div>
+<!--{{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}-->
+== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
+Ta strona zawiera informacje o wstępnie skompilowanych modułach m4nfo, z których każdy składa się z jednego z modułów funkcji m4nfo, a także plików count.m4 i count32.m4. Obecnie dostępne są te moduły, których strony trzecie są aktualnie używane do tworzenia zestawów.
+
+Aby pobrać dodatkowe obce oprogramowanie potrzebne do uruchomienia modułów m4nfo (M4 i grfcodec, prawdopodobnie nforenum), zapoznaj się z rozdziałem o podstawowym oprogramowaniu.
+
+Łączenie <small>''(Linking)''</small> oddzielnie skompilowanych newGRF-ów wymaga programu linkgrf, patrz poniżej.
+
+== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Opis<!--}}--> ==
+=== m4nfo modules ===
+Informacje na temat instalacji i użytkowania modułów m4nfo znajdują się na odpowiednich stronach.
+
+{| class="wikitable" style="border: none; background: none;"
+|- 
+! style="border: 1px solid bronze; background: lightgreen;" | Module	
+! style="border: 1px solid bronze; background: lightgreen;" | Plik	
+! style="border: 1px solid bronze; background: lightgreen;" | Revision / Data	
+! style="border: 1px solid bronze; background: lightgreen;" | md5 sum
+|- 
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Trains.html trains]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_trains.zip m4nfo_trains]	||r102 05.07.2019	||62F4D423D947C8EE18571E30C04CD372
+|-
+| [[pl///stations | stacje ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_stations.zip m4nfo_stations]	||r28 05.07.2019	||B91306278DAF23D85DB38482BE7BC286
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_objects.zip m4nfo_objects]	||r26 05.07.2019	||77084D157365157F468255780D8AEFCD
+|-
+| [[pl///railTypes | railtypy ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_railtypes.zip m4nfo_railtypes]	||r13 05.07.2019	||238810309CF68AC8BD7027A0DE728B5B
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/rvs.html roadvehicles]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_roadvehs.zip m4nfo_roadvehs]	||r43 13.03.2019	||8B3DFC0C10562DDC51C9CF53F4FBD122
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Ships.html ships]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_ships.zip m4nfo_ships]	||r11 13.03.2019	||218D97DCDCC1D2E116C85FD57DEF1043
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Bridges.html bridges]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_bridges.zip m4nfo_bridges]	||r9 13.03.2019	||466155406069E9A097EAB715673A2CB2
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Canals.html canals&rivers]	
+|m4nfo_canals	
+|r10 01.01.2019 	
+|rowspan="3"| 
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Cargoes.html cargoes]	||m4nfo_cargos	||r3 12.05.2017 
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Houses.html houses]	||m4nfo_houses	|| 03.09.2011 
+|}
+
+==== pliki kompilatora ====
+Pliki ''count.m4'' i ''count32.m4'' muszą zostać zastosowane w [[pl/m4nfo/Extrazi/database/instal | drugim przebiegu ]] procesu kompilacji, aby wygenerować odpowiednie numery sprite dla kompilatora grfcodec nfo i lintera ''nforenum'' , z ''count.m4'' dla 'sprites' o standardowym rozmiarze 8 bpp lub ''count32.m4'' dla sprite'ów 32 bpp zoom, odpowiednio.
+
+=== m4nfo newGRF linker ===
+W chwili obecnej konsolidator m4nfo grf jest dostępny jako plik wykonywalny dla 32-bitowego systemu Windows i Apple OS X. Jest również dostępny w postaci źródłowej do kompilacji dla odpowiednich kompilatorów języka C (np. [http://gcc.gnu.org/ gcc] lub [http://www.mingw.org/%20target=_blank mingw]).
+
+Zauważ, że łączenie plików grf części zależy od "formatu kontenera" łączonego grfs. Łączenie grfs dla [[pl/m4nfo/Extrazi/database/realSprites#format-info-version32 | formatu kontenera 2 ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 formatu kontenera 2]--> OpenTTD , tj. Z sprite'ami 32 bpp i/lub zoomem wymaga programu linkgrf32. Zobacz poniżej.
+
+{| class="wikitable" style="border: none; background: none;" <!-- style="border-spacing: 2px; border: 1px solid darkgray;" -->
+|-
+! style="border: 1px solid bronze; background: lightgreen;" | Archive
+! style="border: 1px solid bronze; background: lightgreen;" | Wersja
+! style="border: 1px solid bronze; background: lightgreen;" | Data	
+! style="border: 1px solid bronze; background: lightgreen;" | md5 sum
+|- style="text-align: center;"
+| colspan="4"|container format 1
+<!-- ! !! !!container format 1 -->
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/linkgrf_w.zip linkgrf_w.zip]	||Windows (32 bit)	||13.03.2013	||46EE7BB989FC87FEFA08178D27AF490B
+|-
+| linkgrf_x.zip	||OS X 10	||13.03.2013	||CF6A704BB85602C68D466073386692F4
+|-
+| linkgrf_c.zip	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
+|- style="text-align: center;"
+| colspan="4"|container format 2
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/linkgrf_w.zip linkgrf32_w.zip]	||Windows (32 bit)	||13.03.2013	||46EE7BB989FC87FEFA08178D27AF490B
+|-
+| linkgrf32_x.zip	||OS X 10	||13.03.2013	||CF6A704BB85602C68D466073386692F4
+|-
+| linkgrf32_c.zip	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
+|}
