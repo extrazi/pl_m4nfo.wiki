@@ -5,11 +5,11 @@
 
 <div align=right style=margin-left:10;color:green>∆ &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>-->
 <!--{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/Install.html| pl = pl/m4nfo/Extrazi/database/instal |sub=menu}} --><!-- {{-}}-->
-
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+== Introduction ==
 m4nfo najlepiej nadaje się do dużych projektów programistycznych newGRF, które zwykle składają się z rozproszonych plików źródłowych i wymagają pewnego rodzaju zarządzania projektami. Wymaga to dodatkowego wsparcia oprogramowania, co skutkuje 'zaawansowaną instalacją'. Ale oczywiście możliwe jest również użycie m4nfo w bardzo prosty sposób z tylko jednym modułem m4nfo i grfcodec.
-
-== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Opis<!--}}--> ==
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
+== Opis ==
 === Podstawowa instalacja ===
 Po zainstalowaniu ''M4'' i ''grfcodec'' , może być konieczne ustawienie zmiennej $PATH / %PATH% w taki sposób, aby oba programy były dostępne z katalogu roboczego. Następnie rozkaz
 
