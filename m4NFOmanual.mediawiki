@@ -1,11 +1,11 @@
 
-{| 
-|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]
-|-
-|[http://www.ttdpatch.de/grfspecs/m4nfoManual EN]
+{| <!--cellpading="10px"--> <!-- style=padding:0 -->
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]<!---->&nbsp; &nbsp; <!----><!--||-->[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<!----><br><!--
+|- align=center
+| -->[http://www.ttdpatch.de/grfspecs/m4nfoManual <!--<tt>-->EN <!--</tt>-->] <!---->&nbsp; &nbsp; <!----><!--||--><!--🇵🇱--> PL
 |}
 <!--
-<font color=green>∆</font>
+<font color=green> ∆</font>
 -->
-<div style=color:green>∆</div>
+<div style=color:green;margin-left:10> &nbsp;&nbsp;&nbsp; ∆ </div>
 
