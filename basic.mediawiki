@@ -56,4 +56,4 @@ Dobry edytor kodu, np. '''PSPad''' dla Windows, lub '''BBEdit''' (lub '''TextWra
 * http://www.barebones.com/products/bbedit/
 
 === newGRF linking ===
-Aby to zadziałało, będziesz potrzebować nowego programu konsolidującego GRF '''linkgrf''' , patrz [[pl/m4nfo/Extrazi/database/download#linkgrf | strona pobierania]] .
+Aby to zadziałało, będziesz potrzebować nowego programu konsolidującego GRF '''linkgrf''' , patrz <!--[[pl/m4nfo/Extrazi/database/download#linkgrf | strona pobierania]]-->[[download#linkgrf | strona pobierania]] .
