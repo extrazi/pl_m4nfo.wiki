@@ -10,6 +10,54 @@
 |}
 <!--
 </div>
--->
+--><!--
 
- ∆
+ ∆--><!--
+{{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Basic.html| pl = pl/m4nfo/Extrazi/database/basic |sub=menu}} --><!-- {{-}} --><!--
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}-->
+== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
+W zależności od Twoich potrzeb ilość i rodzaj dodatkowego podstawowego oprogramowania (z wyłączeniem modułów m4nfo) będzie się różnić. Ta strona przedstawia podstawowe oprogramowanie potrzebne do
+
+* podstawowa instalacja,
+* 'zaawansowana' instalacja do pracy z rozproszonymi plikami źródłowymi, przy użyciu narzędzia do budowania śledzenia zależności,
+* instalacja dla dużych projektów umożliwiająca oddzielną kompilację i łączenie plików newGRF.
+
+== <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Opis<!--}}--> ==
+=== Podstawowa instalacja ===
+Aby po prostu uruchomić m4nfo i wygenerować kod nfo, wszystko, czego potrzebujesz, to procesor makr GNU M4 i narzędzie kompilujące grf grfcodec, dostępne dla prawie wszystkich systemów operacyjnych.
+
+'''M4''' można pobrać z
+
+* http://www.gnu.org/software/m4
+Wstępnie skompilowane wersje dla systemów Windows i Macintosh są dostępne pod adresem
+
+** http://gnuwin32.sourceforge.net/packages/m4.htm
+** http://mac.softpedia.com/get/Development/Compilers/GNU-M4.shtml
+Ponadto, aby skompilować wynikowy kod nfo do nowego GRF, potrzebujesz '''grfcodec''' , który można pobrać z
+
+* http://www.openttd.org/en/download-grfcodec
+Ten pakiet zawiera również '''renum''', narzędzie do sprawdzania składni dla kodu nfo, który nie jest potrzebny, ale może się przydać w przypadku wyszukiwania błędów.
+=== Zaawansowana instalacja ===
+W przypadku większych projektów bardzo pomocna byłaby zaawansowana instalacja zapewniająca zintegrowane środowisko programistyczne. Taka instalacja obejmowałaby przede wszystkim narzędzie GNU make do śledzenia plików użytkownika, a także narzędzie do konwersji grafiki, takie jak ''irfanview'', umożliwiające korzystanie z innych formatów plików graficznych niż PCX i PNG oraz dobry edytor obsługujący podświetlanie składni a także możliwość uruchamiania programów zewnętrznych i zarządzania ich wynikami.
+
+Tylko w ten sposób będziesz mógł opanować duże projekty newGRF. Ale będzie to bardzo łatwe, tworząc nowe GRF-y jednym kliknięciem myszy!
+
+Oprócz powyższego oprogramowania potrzebne byłyby następujące programy:
+
+Narzędzie do budowania śledzenia zależności '''make'''
+
+* [http://www.gnu.org/software/make/ www.gnu.org/software/make/]
+Wstępnie skompilowane wersje dla systemów Windows i Macintosh można pobrać z witryny
+
+** http://gnuwin32.sourceforge.net/packages/make.htm
+** http://mac.softpedia.com/get/Developer-Tools/GNU-Make.shtml
+Narzędzie do konwersji grafiki, np. '''irfanview'''
+
+* http://www.irfanview.com/
+Dobry edytor kodu, np. '''PSPad''' dla Windows, lub '''BBEdit''' (lub '''TextWrangler''') dla OS X:
+
+* http://www.pspad.com/en/
+* http://www.barebones.com/products/bbedit/
+
+=== newGRF linking ===
+Aby to zadziałało, będziesz potrzebować nowego programu konsolidującego GRF '''linkgrf''' , patrz [[pl/m4nfo/Extrazi/database/download#linkgrf | strona pobierania]] .
