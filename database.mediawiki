@@ -13,7 +13,7 @@
 ** [[formatGRF | Format pliku GRF ]]
 ** [[GRFcodec | GRFcodec ]] 
 ** <span title=R&D> [http://www.ttdpatch.de/grfspecs/ grfspecs ] </span>
-=== .NFX - Kodowanie m4NFO <span title="przewinięcie na spód strony">[[database#spod|<small><sub>▼</sub></small>]]</span> ===
+=== .NFX - Kodowanie m4NFO <span title="przewinięcie na spód strony"><small><sub>[[database#spod| ▼ ]]</sub></small></span> ===
 #     <!--[[database/m4NFOmanual  | '''m4NFO Manual''' ]]-->[[m4NFOmanual  | '''m4NFO Manual''' ]]
 <!-- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . -->
 ##    [[installation | '''Instalacja''' ]]
