@@ -16,10 +16,10 @@ Po zainstalowaniu ''M4'' i ''grfcodec'' , może być konieczne ustawienie zmienn
  M4 -R m4nfo_trains.m4 <test.nfx> test.nfo
 powinien wygenerować ''test.nfo'' z pliku test.nfx, biorąc pod uwagę, że test.nfx jest plikiem źródłowym m4nfo zawierającym prawidłowy kod m4nfo.
 
-Od nagłówka m4nfo r91, różne systemy operacyjne są obsługiwane przez funkcje m4nfo [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable() ] 	 i [[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#export | export() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#export export() ]-->, które wymagają, aby podstawowy system operacyjny obsługiwał pliki scratch podczas pracy z rozproszonymi plikami źródłowymi. Domyślnie jest to windows, aby uzyskać poprawne zachowanie dla systemu Unix/OSX , powyższe polecenie należy zmodyfikować na
+Od nagłówka m4nfo r91, różne systemy operacyjne są obsługiwane przez funkcje m4nfo [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable() ] 	 i [[m4nfoInternalFunctions#export | export() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#export export() ]-->, które wymagają, aby podstawowy system operacyjny obsługiwał pliki scratch podczas pracy z rozproszonymi plikami źródłowymi. Domyślnie jest to windows, aby uzyskać poprawne zachowanie dla systemu Unix/OSX , powyższe polecenie należy zmodyfikować na
 
  M4 -Dunix -R m4nfo_trains.m4 <test.nfx> test.nfo
-Należy pamiętać, że test.nfo nie zawiera obecnie odpowiednich numerów sprite. Ponieważ numery sprite są niezbędne do debugowania, muszą zostać wygenerowane przez drugie uruchomienie, w tym plik ''count.m4'' (lub [[pl/m4nfo/Extrazi/database/realSprites#format-info-version32 | ''count32.m4'' ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 ''count32.m4'' ]--> , oba zawarte w pakiecie do pobrania m4nfo):
+Należy pamiętać, że test.nfo nie zawiera obecnie odpowiednich numerów sprite. Ponieważ numery sprite są niezbędne do debugowania, muszą zostać wygenerowane przez drugie uruchomienie, w tym plik ''count.m4'' (lub [[realSprites#format-info-version32 | ''count32.m4'' ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 ''count32.m4'' ]--> , oba zawarte w pakiecie do pobrania m4nfo):
 
  copy count.m4 + test.nfo test.tt (Windows)
  lub
@@ -194,4 +194,4 @@ Nie ma tu ani czasu, ani miejsca na ogólne wyjaśnienie plików makefile, dlate
 
 Teraz najlepsze jest to, że ten plik makefile można aktywować uruchamiając 'make' z edytora, np. w PSPAD-u, klikając przycisk 'uruchom kompilator' !
 
-<span title="obraz podlinkowany">[[File:pl/Community/NewGRF/Romtrain/No Pic empty.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_small.png|framed|<!--thumb--><!--thumbnail-->|left<!--|128px--><!--|upright-->|PSPad - [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png Pełny rozmiar]]]</span>
+<span title="obraz podlinkowany"><!--[[File:pl/Community/NewGRF/Romtrain/No Pic empty.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_small.png|framed|--><!--thumb--><!--thumbnail--><!--|left--><!--|128px--><!--|upright--><!--|PSPad - [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png Pełny rozmiar]]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_small.png]] ]</span>
