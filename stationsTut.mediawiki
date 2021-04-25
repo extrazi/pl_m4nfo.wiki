@@ -26,8 +26,8 @@
 *** [[ stationsTut#providinggraphics3 |Dostarczenie grafiki ]] 
 *** [[ stationsTut#tilelayout3 |Ustawienie układu kafli ]] 
 *** [[ stationsTut#finishing3 |Kładąc wszystko razem ]] 
-<a name=introduction></a>
-<p>
+
+<p><a name=introduction></a>
 <span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->Introduction </span>
 </p>
 
@@ -39,7 +39,7 @@ Najważniejszą różnicą w porównaniu z kodowaniem pojazdów jest to, że sta
 Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych newGRFów, ale zamiast tego koncentrują się na najważniejszych cechach kodu, zamiast implementować go we wszystkich szczegółach.
 
 <p>
-<span id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}-->Przykład 1: Prosta stacja</span>
+<a name=example1></a><span id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}-->Przykład 1: Prosta stacja</span>
 </p>
 Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się tylko z jednego konkretnego kafla, ale z możliwością powielenia go w celu budowy większych sekcji stacji. Ten typ stacji bazuje na jednej ze stacji zajezdni w zestawie [http://www.tt-forums.net/viewtopic.php?f=67&t=63651 NewStations ] (patrz zdjęcie po lewej), a ponadto zademonstruje sposoby samoregulacji poprzez włączenie [http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html PBS ] i rozpoznawanie trasy. Ponadto pokaże, jak radzić sobie ze świadomością śniegu (a raczej terenu).
 <span id='defineobject1' title="Defining the station" style=color:gray>Definiowanie stacji</span><!--
