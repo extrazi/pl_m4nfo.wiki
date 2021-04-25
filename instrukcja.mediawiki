@@ -1,0 +1,6 @@
+<div align=right>
+{| 
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/UserManual <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|}</div><!--
+
+-->
