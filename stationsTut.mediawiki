@@ -1,15 +1,15 @@
 <div align=right>
 {| 
-|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[ttdpatch.de/grfspecs/m4nfoManual/StationsTut <span title=english>EN </span>] &nbsp; &nbsp;  PL
 |}</div><!--
 
 {{sztaluga|top|text=Tutorial m4nfo}}--><!--
---><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation">Pokaż pełny zestaw ramek, aby ułatwić nawigację<span> ] <small>''(en.)''</small>--><!--
---><!--{{inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/StationsTut.html | pl = pl/m4nfo/Extrazi/database/stationsTut |sub=menu}} --><!--
+-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation">Pokaż pełny zestaw ramek, aby ułatwić nawigację<span> ] <small>''(en.)''</small><!--
+--><!--{{inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/StationsTut.html | pl = \stationsTut |sub=menu}} --><!--
 -->__NOTOC__<!--
 --><h1 id='CallbackTutorial' title="Station coding tutorial" style=color:#437669>'''Tutorial kodowania stacji'''</h1>
 
-*   [[ stationsTut#Introduction |Introduction ]] 
+*   [[ databases\stationsTut#Introduction |Introduction ]] 
 *   Przykłady
 **  [[ stationsTut#example1 |Przykład 1]]: Prosta stacja
 *** [[ stationsTut#defineobject1 |Definiowanie stacji ]] 
@@ -43,7 +43,7 @@ Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych new
 </p>
 Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się tylko z jednego konkretnego kafla, ale z możliwością powielenia go w celu budowy większych sekcji stacji. Ten typ stacji bazuje na jednej ze stacji zajezdni w zestawie [http://www.tt-forums.net/viewtopic.php?f=67&t=63651 NewStations ] (patrz zdjęcie po lewej), a ponadto zademonstruje sposoby samoregulacji poprzez włączenie [http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html PBS ] i rozpoznawanie trasy. Ponadto pokaże, jak radzić sobie ze świadomością śniegu (a raczej terenu).
 <span id='defineobject1' title="Defining the station" style=color:gray>Definiowanie stacji</span><!--
---><div id=defineobject1></div>
+--><div id=defineobject1></div><a name=defineobject1></a>
 ===Definiowanie stacji===
 Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo odbywa się to za pomocą funkcji <!--[[pl///stations#definestation |definestation() ]]-->[[stations#definestation |definestation() ]] i oto ona:
 
@@ -95,7 +95,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
  	{H, UTF8 "Mozdonyszín"},
  	{RUS, UTF8 "Локомотивное депо"}
  )
-<span id='providinggraphics1' title"Providing the graphics" style=color:gray></span>
+<span id='providinggraphics1' title"Providing the graphics" style=color:gray></span><a name=providinggraphics1></a>
 ===Zapewnienie grafiki===
 Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się to w m4nfo w następujący sposób:
 
@@ -137,7 +137,7 @@ Sprite'y #0 i #1 to grafika platformy, #0 to tylna platforma, a #1 to przednia p
 Zwróć uwagę, że "nadmiernie niebieski" dla <span title=roof>'dachowych'</span> 'sprites' #2 i #3. Jest to potrzebne, aby móc ustawić drzwiczki podrzędne drzwi i ściany w taki sposób, aby całkowicie pasowały do ​​granic ich [[stationFunctions#xyoff |'nadrzędnego sprite']] (tego 'sprite' <span title=roof>'dachowego'</span>).
 
 Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] w def(1) zbiera wszystkie podane 'sprites' i udostępnia je w łańcuchu kontroli, który ma zostać ustawiony. Ponieważ nie ma stanów ładowania ładunku dla tego typu stacji, oba jej parametry są zerowane przez funkcje pomocnicze little() i lots().
-<span id='tilelayout1' title"Setting the tile layout" style=color:gray></span>
+<span id='tilelayout1' title"Setting the tile layout" style=color:gray></span><a name=tilelayout1></a>
 ===Ustawianie układu kafli===
 Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby [stationFunctions#examples | skomponować kafle stacji ]] z ich poszczególnych 'sprites'. Odbywa się to za pomocą funkcji [[stationFunctions#spritefunctions | layout() ]]. Jego pierwszym parametrem jest ID-stacji powiązany z tym konkretnym układem, po którym następuje blok definicji kafli:
 
@@ -253,8 +253,8 @@ Jak widać, są powiązane pary kafli, jedna w kierunku x, a druga w kierunku y.
 Każdy z tych 'sprites' jest opisany przez kolejny numer, powiązany z jego rangą w graficznym bloku sprite'ów, trójwymiarową współrzędną, wskazującą jego położenie w przestrzeni 3D oraz jego rozmiar w x, y i wysokość. Niektóre z tych 'sprites' to tak zwane 'sprites' <span title='child'>'potomne'</span>, które nie mają ani współrzędnych, ani rozmiarów, ale zamiast tego definiują dwuwymiarowe <span title='offset'>'przesunięcie'</span> względem lewego górnego rogu ich nadrzędnych 'sprites', dzieląc trójwymiarową ramkę <span title="parent's">'nadrzędną'. Oceniając te liczby, sortownik sprite'ów TTD narysuje sprite'y we właściwej kolejności, odcinając (które mają być) ukryte części.
 
 Teraz kafle #0 i #1 (etykieta "_open") reprezentują otwartą szopę (zarówno w kierunku x, jak i y), kafle #2 i #3 ("_closed") wyświetlają szopę bez wpisu, stosując tzw. nazywane [[stationFunctions#xyoff | <span title=child>'podrzędnym</span> sprite']] dla <span title=roof >'dachowego'</span> 'sprite', kafla #4 i #5 ("_door_closed") robią to samo, ale z grafiką zamkniętych drzwi zamiast ściany, kaflami #6/#7, #8/#9 i #10/#11 są takie same tylko ze śnieżnym <span title=roof>'dachem'</span>, a kafle #12/#13 ("_icon") stanowią ikony potrzebne w menu budynku.
-
-===<span id='finishing1' title="Putting it all together" style=color:gray>Kładąc wszystko razem</span>===
+<span id='finishing1' title="Putting it all together" style=color:gray></span><a name=finishing1></a>
+===Kładąc wszystko razem===
 Po przygotowaniu potrzebnych grafik i ich układu będziemy musieli zbudować 'łańcuch kontroli' , łącząc grafikę i układ z ID-stacji, a także zająć się funkcjonalnością szopy.
 
 Pierwszą rzeczą, którą chcemy osiągnąć, jest dostosowanie wyglądu szopy w przypadku podłączenia do niej toru. Jeśli przed szopą nie ma toru, powinien przedstawiać prostą ścianę bez drzwi. Drugą cechą, którą chcemy zakodować, jest to, że w przypadku, gdy do szopy prowadzi tor, drzwi szopy powinny otwierać się tylko wtedy, gdy pociąg wjeżdża do lub z szopy.
@@ -327,14 +327,14 @@ Funkcja pbsinfo() w def(6) kwestionuje stan PBS, a w przypadku PBSRESERVED (tj. 
 
 I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak wiele podobnych typów stacji może być obsługiwanych przy użyciu tej samej struktury, tylko przez wprowadzenie pewnych rozszerzeń w układzie kafli stacji. 
 
-<p>
+<p><a name=example2></a>
 <span id="example2" title="Example 2: Shared layouts and layout structures"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</span>
 </p>
 
  <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png</span>
 
 W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowanych w spriteblock() i dostępny za pomocą funkcji spriteset(). Otwiera to interesujące możliwości udostępniania układów v lub spriteów między stacjami. W tym drugim przykładzie chcemy rozszerzyć stację z przykładu 1 o inną podobną stację ("stary magazyn", patrz zdjęcie po lewej), w taki sposób, aby układy kafli dla obu różniły się tylko adresami sprite'ów. W ten sposób druga stacja nie potrzebuje własnego łańcucha sterowania, ale może używać tego z pierwszej stacji.
-<span id='defineobject2' title="Defining the stations" style=color:gray>Definiowanie stacji</span>
+<span id='defineobject2' title="Defining the stations" style=color:gray></span><a name=defineobject2></a>
 ===Definiowanie stacji===
 Pierwszą rzeczą do dodania byłaby definicja drugiej stacji, jak powyżej.
 
@@ -376,7 +376,7 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
  	{H, UTF8 "Régi raktár"},
  	{RUS, UTF8 "Старые склады"}
  )
-<span id='providinggraphics2' title"Providing the graphics" style=color:gray></span>
+<span id='providinggraphics2' title"Providing the graphics" style=color:gray></span><a name=providinggraphics2></a>
 ===Zapewnienie grafiki===
 Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stacji:
 
@@ -420,7 +420,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
  <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png</span>
 
 Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych 'sprites' magazynu.
-<span id='tilelayout2' title="Setting the tile layout" style=color:gray></span>
+<span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
 ===Ustawianie układu kafli===
 Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji "spriteblock", należy zdefiniować nowy układ dla drugiej stacji:
 
@@ -527,7 +527,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
  )
 
 Jak widać, struktura układu jest identyczna jak w ENGINESHED, tylko numery 'sprites' są różne.
-<span id='finishing2' title="Putting it all together" style=color:gray></span>
+<span id='finishing2' title="Putting it all together" style=color:gray></span><a name=finishing2></a>
 ===Kładąc wszystko razem===
 Teraz, gdy druga stacja używa tego samego układu kafli, co pierwsza stacja i oczywiście wymaga tego samego zachowania, co pierwsza, jeśli chodzi o połączenie torów, otwieranie drzwi i rozpoznawanie terenu, dodatkowy kod staje się dość mały:
 
@@ -589,9 +589,9 @@ To wszystko! Ponieważ nowa stacja używa dokładnie tego samego kodu i tych sam
 
 Jest więcej możliwości. Jednym z nich jest użycie tych samych układów zawierających nawet te same rzeczywiste liczby 'sprites', używając dwóch różnych bloków sprite'ów z prawdziwymi 'sprites'. W tym przypadku potrzebny jest tylko jeden układ kafli, który zostanie skopiowany przez funkcję [[stationFunctions#copylayout | copylayout() ]] dla innych ID-stacji. Zostanie to pokazane w następnym przykładzie. 
 
-<p>
+<p><a name=example3></a>
 <span id="example3" title="Example 3: Animation"><!--{{sztaluga|pas|text=Przykład 3: Animacja}}-->Przykład 3: Animacja</span>
-</p>
+</p><a name=defineobject3></a>
 <span id='defineobject3' title"Defining the station" style=color:gray></span>
 ===Definiowanie stacji===
 Po raz kolejny pierwszą rzeczą do zrobienia byłoby zdefiniowanie stacji, tym razem zawierającej specjalne definicje animacji:
@@ -613,7 +613,7 @@ Większość definicji powinna być już znana, z wyjątkiem tych specyficznych 
 * [[stationProperties#animationtriggers | anim_triggers({ARRIVE, LEAVE}) ]]  definiuje wyzwalacze do użycia w tej animacji. Tutaj definiujemy dwa wyzwalacze: jeden dla przyjeżdżających pociągów, a drugi dla wyjeżdżających pociągów,
 * [[stationProperties#animationspeed | anim_speed(2) ]] ustawia prędkość animacji, tj. umiarkowanie dużą.
 Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcargotriggers|setcargotriggers({PASS, MAIL}) ]] , która określa typy ładunków, dla których powinna nastąpić ponowna randomizacja.
-<span id='providinggraphics2' title="Providing the graphics" style=color:gray></span>
+<span id='providinggraphics2' title="Providing the graphics" style=color:gray></span><a name=providinggraphics2></a>
 ===Zapewnienie grafiki===
 Graficzne 'sprites' są definiowane w zwykły sposób:
 
@@ -631,7 +631,7 @@ Graficzne 'sprites' są definiowane w zwykły sposób:
  )
     
  def(1) spriteset(little(0),lots(0))
-<span id='tilelayout2' title="Setting the tile layout" style=color:gray></span>
+<span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
 ===Ustawianie układu kafli===
 W następnym kroku należy ustawić układ kafli przy użyciu 'sprites' zdefiniowanych powyżej:
 
@@ -709,7 +709,7 @@ W następnym kroku należy ustawić układ kafli przy użyciu 'sprites' zdefinio
       regular(7, xyz(0,0,0),dxdydz(16,16,1))
     )
  )
-<span id='finishing3' title="Putting it all together" style=color:gray></span>
+<span id='finishing3' title="Putting it all together" style=color:gray></span><a name=finishing3></a>
 ===Kładąc wszystko razem===
 Teraz, po skonfigurowaniu potrzebnej grafiki i ich układu kafli, będziemy musieli zbudować <span title='chain of control'>'łańcuch kontroli'</span>, łącząc grafikę i układ z ID-stacji, a także obsługiwać animację kafli.
 
