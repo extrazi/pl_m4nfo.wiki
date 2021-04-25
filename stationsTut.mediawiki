@@ -9,24 +9,24 @@
 -->__NOTOC__<!--
 --><h1 id='CallbackTutorial' title="Station coding tutorial" style=color:#437669>'''Tutorial kodowania stacji'''</h1>
 
-*   [[ stationsTut#introduction |Introduction ]] 
+*   [[ stationsTut#Introduction |Introduction ]] 
 *   Przykłady
-**  [[#example1 |Przykład 1]]: Prosta stacja
-*** [[ #defineobject1 |Definiowanie stacji ]] 
-*** [[ #providinggraphics1 |Dostarczenie grafiki ]] 
-*** [[ #tilelayout1 |Ustawienie układu kafli ]] 
-*** [[ #finishing1 |Kładąc wszystko razem ]]
-**  [[ #example2 |Przykład 2]]: Współdzielone układy i struktury układów
-*** [[ #defineobject2 |Definiowanie stacji ]] 
-*** [[ #providinggraphics2 |Dostarczenie grafiki ]] 
-*** [[ #tilelayout2 |Ustawienie układu kafli ]] 
-*** [[ #finishing2 |Kładąc wszystko razem ]] 
-**  [[ #example3 |Przykład 3]]: Animacja 
-*** [[ #defineobject3 |Definiowanie stacji ]] 
-*** [[ #providinggraphics3 |Dostarczenie grafiki ]] 
-*** [[ #tilelayout3 |Ustawienie układu kafli ]] 
-*** [[ #finishing3 |Kładąc wszystko razem ]] 
-
+**  [[ stationsTut#example1 |Przykład 1]]: Prosta stacja
+*** [[ stationsTut#defineobject1 |Definiowanie stacji ]] 
+*** [[ stationsTut#providinggraphics1 |Dostarczenie grafiki ]] 
+*** [[ stationsTut#tilelayout1 |Ustawienie układu kafli ]] 
+*** [[ stationsTut#finishing1 |Kładąc wszystko razem ]]
+**  [[ stationsTut#example2 |Przykład 2]]: Współdzielone układy i struktury układów
+*** [[ stationsTut#defineobject2 |Definiowanie stacji ]] 
+*** [[ stationsTut#providinggraphics2 |Dostarczenie grafiki ]] 
+*** [[ stationsTut#tilelayout2 |Ustawienie układu kafli ]] 
+*** [[ stationsTut#finishing2 |Kładąc wszystko razem ]] 
+**  [[ stationsTut#example3 |Przykład 3]]: Animacja 
+*** [[ stationsTut#defineobject3 |Definiowanie stacji ]] 
+*** [[ stationsTut#providinggraphics3 |Dostarczenie grafiki ]] 
+*** [[ stationsTut#tilelayout3 |Ustawienie układu kafli ]] 
+*** [[ stationsTut#finishing3 |Kładąc wszystko razem ]] 
+<a name=introduction></a>
 <p>
 <span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->Introduction </span>
 </p>
@@ -42,7 +42,8 @@ Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych new
 <span id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}-->Przykład 1: Prosta stacja</span>
 </p>
 Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się tylko z jednego konkretnego kafla, ale z możliwością powielenia go w celu budowy większych sekcji stacji. Ten typ stacji bazuje na jednej ze stacji zajezdni w zestawie [http://www.tt-forums.net/viewtopic.php?f=67&t=63651 NewStations ] (patrz zdjęcie po lewej), a ponadto zademonstruje sposoby samoregulacji poprzez włączenie [http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html PBS ] i rozpoznawanie trasy. Ponadto pokaże, jak radzić sobie ze świadomością śniegu (a raczej terenu).
-<span id='defineobject1' title="Defining the station" style=color:gray>Definiowanie stacji</span>
+<span id='defineobject1' title="Defining the station" style=color:gray>Definiowanie stacji</span><!--
+--><div id=defineobject1></div>
 ===Definiowanie stacji===
 Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo odbywa się to za pomocą funkcji <!--[[pl///stations#definestation |definestation() ]]-->[[stations#definestation |definestation() ]] i oto ona:
 
