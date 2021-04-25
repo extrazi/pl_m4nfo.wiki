@@ -9,9 +9,9 @@
 -->__NOTOC__<!--
 --><h1 id='CallbackTutorial' title="Station coding tutorial" style=color:#437669>'''Tutorial kodowania stacji'''</h1>
 
-*   [[ #introduction |Introduction ]] 
+*   [[ stationsTut#introduction |Introduction ]] 
 *   Przykłady
-**  [[ #example1 |Przykład 1]]: Prosta stacja
+**  [[#example1 |Przykład 1]]: Prosta stacja
 *** [[ #defineobject1 |Definiowanie stacji ]] 
 *** [[ #providinggraphics1 |Dostarczenie grafiki ]] 
 *** [[ #tilelayout1 |Ustawienie układu kafli ]] 
