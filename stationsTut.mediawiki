@@ -35,14 +35,17 @@ Stacje są istotną funkcją TTD, a od TTDPatch 2.0.1 a6 (10 listopada 2003) mo�
 
 Najważniejszą różnicą w porównaniu z kodowaniem pojazdów jest to, że stacje mają nie tylko grafikę i dostęp do szeregu zmiennych gry TTD w taki sam sposób, jak pojazdy, ale także wykorzystują sprite i układ kafli, wprowadzając w ten sposób informacje 3D. Daje to szereg możliwości 'recyklingu' układów sprite'ów lub kafli w kodzie, co może sprawić, że stacje kodujące będą całkiem wydajne.
 
-<span title="Examples"><!--{{sztaluga|pas|text=Przykłady}}-->Przykłady</span>
+<div title="Examples"><!--{{sztaluga|pas|text=Przykłady}}-->Przykłady</div>
+<p>
 Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych newGRFów, ale zamiast tego koncentrują się na najważniejszych cechach kodu, zamiast implementować go we wszystkich szczegółach.
 
 <p>
 <a name=example1></a><span id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}-->Przykład 1: Prosta stacja</span>
-</p>
+<p>
+<img align=left border=0 hspace=8 vspace=3 src="http://ttdpatch.de/grfspecs/m4nfoManual/img/shed1.png">
 Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się tylko z jednego konkretnego kafla, ale z możliwością powielenia go w celu budowy większych sekcji stacji. Ten typ stacji bazuje na jednej ze stacji zajezdni w zestawie [http://www.tt-forums.net/viewtopic.php?f=67&t=63651 NewStations ] (patrz zdjęcie po lewej), a ponadto zademonstruje sposoby samoregulacji poprzez włączenie [http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html PBS ] i rozpoznawanie trasy. Ponadto pokaże, jak radzić sobie ze świadomością śniegu (a raczej terenu).
-<span id='defineobject1' title="Defining the station" style=color:gray>Definiowanie stacji</span><!--
+<br clear="all">
+<span id='defineobject1' title="Defining the station" style=color:gray></span><!--
 --><div id=defineobject1></div><a name=defineobject1></a>
 ===Definiowanie stacji===
 Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo odbywa się to za pomocą funkcji <!--[[pl///stations#definestation |definestation() ]]-->[[stations#definestation |definestation() ]] i oto ona:
@@ -128,7 +131,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  
  def(1) spriteset(little(0),lots(0))
 
- <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png</span>
+<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>
 
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
 
@@ -331,7 +334,7 @@ I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak
 <span id="example2" title="Example 2: Shared layouts and layout structures"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</span>
 </p>
 
- <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png</span>
+<a title="obraz w linku" href=http://ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png]]</a>
 
 W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowanych w spriteblock() i dostępny za pomocą funkcji spriteset(). Otwiera to interesujące możliwości udostępniania układów v lub spriteów między stacjami. W tym drugim przykładzie chcemy rozszerzyć stację z przykładu 1 o inną podobną stację ("stary magazyn", patrz zdjęcie po lewej), w taki sposób, aby układy kafli dla obu różniły się tylko adresami sprite'ów. W ten sposób druga stacja nie potrzebuje własnego łańcucha sterowania, ale może używać tego z pierwszej stacji.
 <span id='defineobject2' title="Defining the stations" style=color:gray></span><a name=defineobject2></a>
@@ -417,7 +420,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
  
  def(1) spriteset(little(0),lots(0))
 
- <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png</span>
+<a title="obraz w linku" href=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png]]</a>
 
 Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych 'sprites' magazynu.
 <span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
