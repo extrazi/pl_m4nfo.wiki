@@ -1,3 +1,3 @@
 ----
-[<div align=center> m4nfo](https://extrazi.github.io/pl_m4nfo/ "menu") </div>
+&nbsp; <a title=top href=#top><small><sup>▲</sup></small></a><div  align=center><a title=menu  href=https://extrazi.github.io/pl_m4nfo>m4nfo</a>  
 ----
