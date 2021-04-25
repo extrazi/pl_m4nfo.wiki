@@ -121,6 +121,8 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 ===Zapewnienie grafiki===
 Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się to w m4nfo w następujący sposób:
 
+<p>
+<div
 <pre>
  spriteblock(
     set(
@@ -155,7 +157,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <!--<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>-->
-<a title="obraz w linku" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
+<img align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" title="obraz w linku">
 
 <p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
