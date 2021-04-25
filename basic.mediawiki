@@ -25,13 +25,13 @@ Aby po prostu uruchomić m4nfo i wygenerować kod nfo, wszystko, czego potrzebuj
 '''M4''' można pobrać z
 
 * http://www.gnu.org/software/m4
-Wstępnie skompilowane wersje dla systemów Windows i Macintosh są dostępne pod adresem
+Wstępnie skompilowane wersje dla systemów Windows i Macintosh są dostępne pod adresem  
 
-** http://gnuwin32.sourceforge.net/packages/m4.htm
-** http://mac.softpedia.com/get/Development/Compilers/GNU-M4.shtml
-Ponadto, aby skompilować wynikowy kod nfo do nowego GRF, potrzebujesz '''grfcodec''' , który można pobrać z
+**http://gnuwin32.sourceforge.net/packages/m4.htm
+**http://mac.softpedia.com/get/Development/Compilers/GNU-M4.shtml
+Ponadto, aby skompilować wynikowy kod nfo do nowego GRF, potrzebujesz '''grfcodec''' , który można pobrać z  
 
-* http://www.openttd.org/en/download-grfcodec
+*http://www.openttd.org/en/download-grfcodec
 Ten pakiet zawiera również '''renum''', narzędzie do sprawdzania składni dla kodu nfo, który nie jest potrzebny, ale może się przydać w przypadku wyszukiwania błędów.
 === Zaawansowana instalacja ===
 W przypadku większych projektów bardzo pomocna byłaby zaawansowana instalacja zapewniająca zintegrowane środowisko programistyczne. Taka instalacja obejmowałaby przede wszystkim narzędzie GNU make do śledzenia plików użytkownika, a także narzędzie do konwersji grafiki, takie jak ''irfanview'', umożliwiające korzystanie z innych formatów plików graficznych niż PCX i PNG oraz dobry edytor obsługujący podświetlanie składni a także możliwość uruchamiania programów zewnętrznych i zarządzania ich wynikami.
@@ -45,15 +45,15 @@ Narzędzie do budowania śledzenia zależności '''make'''
 * [http://www.gnu.org/software/make/ www.gnu.org/software/make/]
 Wstępnie skompilowane wersje dla systemów Windows i Macintosh można pobrać z witryny
 
-** http://gnuwin32.sourceforge.net/packages/make.htm
-** http://mac.softpedia.com/get/Developer-Tools/GNU-Make.shtml
+**http://gnuwin32.sourceforge.net/packages/make.htm
+**http://mac.softpedia.com/get/Developer-Tools/GNU-Make.shtml
 Narzędzie do konwersji grafiki, np. '''irfanview'''
 
 * http://www.irfanview.com/
 Dobry edytor kodu, np. '''PSPad''' dla Windows, lub '''BBEdit''' (lub '''TextWrangler''') dla OS X:
 
 * http://www.pspad.com/en/
-* http://www.barebones.com/products/bbedit/
+*http://www.barebones.com/products/bbedit/
 
 === newGRF linking ===
 Aby to zadziałało, będziesz potrzebować nowego programu konsolidującego GRF '''linkgrf''' , patrz <!--[[pl/m4nfo/Extrazi/database/download#linkgrf | strona pobierania]]-->[[download#linkgrf | strona pobierania]] .
