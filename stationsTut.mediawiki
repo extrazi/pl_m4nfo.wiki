@@ -354,20 +354,30 @@ Oto kod:
  )  
 </pre>
 </div>
+<br>
 
+<p>
 A teraz podsumujmy, co zrobiliśmy. Jak zwykle zacznijmy od końca, od funkcji makestation().  
 
+<p>
 Ta funkcja łączy się z dwoma łańcuchami, jednym łańcuchem do wpisu w menu budynku, a łańcuch główny stanowi opis stacji w grze. Teraz łańcuch dla pozycji menu jest prosty: w przypadku CB_LAYOUT, pokaże kafel (y) #12/#13 z układu (tj. Ikona), a w przeciwnym razie będzie odnosił się do def(0), który reprezentuje zarówno główny zestaw grafik, jak i niestandardowy podstawowy zestaw grafik. Ponieważ w menu nie ma potrzeby stosowania fundamentu, w menu zostaną wyświetlone grafiki kafli #12/13.  
 
+<p>
 Teraz spójrzmy teraz na główny ('domyślny') łańcuch. Najpierw (w def(10)) sprawdzamy również callback CB_LAYOUT. W przypadku braku wywołania zwrotnego, ponownie łączymy się z def(0) i pokazujemy odpowiednią grafikę, albo niestandardowe sprite'y fundacji (w przypadku, gdy spritetype() zwraca "2") lub po prostu budujemy sprite'y.  
 
+<p>
 W przypadku CB_LAYOUT sprawdzamy śnieżny teren (w def(9) ). W przypadku śniegu, przykuwamy do def(8), a jeśli nie ma śniegu, łańcuch przechodzi z def(7). Ponieważ oba łańcuchy zasadniczo robią to samo, dokładniej opisano tylko łańcuch bez śniegu.  
 
+<p>
 Po pierwsze, w def(7) sprawdzamy połączenie torów z drzwiami wejściowymi szopy. Odbywa się to poprzez wywołanie funkcji tinfo_trackconnect(). Aby sprawdzić tylko ścieżkę prowadzącą do (widocznych) drzwi wejściowych, będziemy musieli [[stationFunctions#tinfo-trackconnect | sprawdzić bit0 ]] zwracany przez tę funkcję. Odbywa się to poprzez sprawdzenie wyniku funkcji tylko dla tego bitu, co można zrobić za pomocą funkcji pomocniczej [[auxFunctions#shiftmask |shiftmask() ]] . W przypadku, gdy ścieżka istnieje, przechodzimy do def(6) sprawdzania stanu PBS, a w przypadku braku ścieżki, po prostu pokazujemy zwykłą ścianę, zwracając kafel #2 do wywołania zwrotnego.  
 
+<p>
 Funkcja pbsinfo() w def(6) kwestionuje stan PBS, a w przypadku PBSRESERVED (tj. Ścieżka została zarezerwowana przez pathfinder), lubimy wyświetlać kafel #0 (drzwi otwarte), w przeciwnym razie kafel #4 (drzwi zamknięte) jest pokazane.  
 
+<p>
 I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak wiele podobnych typów stacji może być obsługiwanych przy użyciu tej samej struktury, tylko przez wprowadzenie pewnych rozszerzeń w układzie kafli stacji.  
+
+<br><br>
 
 <p><a name=example2></a>
 <div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</div>
