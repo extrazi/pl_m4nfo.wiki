@@ -156,7 +156,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <!--<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>-->
-<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
+<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a title="obraz w linku" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" /></a>
 
 <p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
