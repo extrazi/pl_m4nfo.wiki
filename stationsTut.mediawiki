@@ -121,34 +121,36 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 ===Zapewnienie grafiki===
 Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się to w m4nfo w następujący sposób:
 
+<pre>
  spriteblock(
     set(
- // [0 .. 5] <span title='locomotive shed'>'parowozownia'</span>
- 	sprite(shed5.pcx 10 10 09 16 21 -31 4)
- 	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
- 	sprite(shed5.pcx 80 10 09 41 66 -31 1)
- 	sprite(shed5.pcx 150 10 09 41 66 -33 1)
- 	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
- 	sprite(shed5.pcx 270 10 09 16 21 12 4)
+ // [0 .. 5] locomotive shed
+	sprite(shed5.pcx 10 10 09 16 21 -31 4)
+	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
+	sprite(shed5.pcx 80 10 09 41 66 -31 1)
+	sprite(shed5.pcx 150 10 09 41 66 -33 1)
+	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
+	sprite(shed5.pcx 270 10 09 16 21 12 4)
  ...
- // [10 .. 13] ściany & drzwi
- 	sprite(shed5.pcx 10 110 09 18 15 0 0)
- 	sprite(shed5.pcx 28 110 09 18 15 0 0)
- 	sprite(shed5.pcx 46 110 09 18 15 0 0)
- 	sprite(shed5.pcx 64 110 09 18 15 0 0)
+ // [10 .. 13] walls & doors
+	sprite(shed5.pcx 10 110 09 18 15 0 0)
+	sprite(shed5.pcx 28 110 09 18 15 0 0)
+	sprite(shed5.pcx 46 110 09 18 15 0 0)
+	sprite(shed5.pcx 64 110 09 18 15 0 0)
  // [14 .. 15] locomotive shed (snowy roof)
- 	sprite(shed5.pcx 10 130 09 41 66 -31 1)
- 	sprite(shed5.pcx 80 130 09 41 66 -33 1)
+	sprite(shed5.pcx 10 130 09 41 66 -31 1)
+	sprite(shed5.pcx 80 130 09 41 66 -33 1)
  ...
  
  // [18 .. 19] icon locomotive shed
- 	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
- 	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
+	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
+	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
  ...
    )
  )
  
  def(1) spriteset(little(0),lots(0))
+</pre>
 
 <span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>
 
