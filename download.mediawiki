@@ -22,19 +22,22 @@ Informacje na temat instalacji i użytkowania modułów m4nfo znajdują się na 
 ! style="border: 1px solid bronze; background: lightgreen;" | Revision / Data	
 ! style="border: 1px solid bronze; background: lightgreen;" | md5 sum
 |- 
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Trains.html trains]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_trains.zip m4nfo_trains]	||r102 05.07.2019	||62F4D423D947C8EE18571E30C04CD372
+| <!--[[pl///stations | stacje ]]-->[[stations | stacje ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_stations.zip m4nfo_stations]	||r39 23.04.2021	||86B64F0F7126E71E9F0B6F425DCC193C
 |-
-| [[pl///stations | stacje ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_stations.zip m4nfo_stations]	||r28 05.07.2019	||B91306278DAF23D85DB38482BE7BC286
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Trains.html trains]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_trains.zip m4nfo_trains]	||r105 23.04.2021	||F7F678470C6E79510F34754097968E31
 |-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_objects.zip m4nfo_objects]	||r26 05.07.2019	||77084D157365157F468255780D8AEFCD
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_objects.zip m4nfo_objects]	||r30 04.01.2021	||3286C8CA2015EDC491AF9D006F1DC28A
 |-
-| [[pl///railTypes | railtypy ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_railtypes.zip m4nfo_railtypes]	||r13 05.07.2019	||238810309CF68AC8BD7027A0DE728B5B
+|[http://ttdpatch.de/grfspecs/m4nfoManual/rvs.html roadvehicles]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_roadvehs.zip m4nfo_roadvehs]	||r43 04.01.2021	||6DEE682FC910EF681A43C8F78B312D54
 |-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/rvs.html roadvehicles]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_roadvehs.zip m4nfo_roadvehs]	||r43 13.03.2019	||8B3DFC0C10562DDC51C9CF53F4FBD122
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Ships.html ships]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_ships.zip m4nfo_ships]	||r11 04.01.2021 ||9EA53DDCDB2229B201D29A2B5E4A3C7C
 |-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Ships.html ships]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_ships.zip m4nfo_ships]	||r11 13.03.2019	||218D97DCDCC1D2E116C85FD57DEF1043
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Bridges.html bridges]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_bridges.zip m4nfo_bridges]	||r9 04.01.2021 ||E9B6044500BB808CE95113612491215F
 |-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Bridges.html bridges]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_bridges.zip m4nfo_bridges]	||r9 13.03.2019	||466155406069E9A097EAB715673A2CB2
+| [[railTypes | railtypy ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_railtypes.zip m4nfo_railtypes]	||r14 04.01.2021	||E4C88D9BCDE6DA2DC773C27961606386
+|-
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/Roadtypes.html typy dróg ] || [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfo_roadtypes.zip m4nfo_roadtypes ] || r2 04.01.2021 ||E4AB03849C27D849335EEFAC217D43B3
+|-
 |-
 |[http://ttdpatch.de/grfspecs/m4nfoManual/Canals.html canals&rivers]	
 |m4nfo_canals	
