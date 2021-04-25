@@ -29,7 +29,7 @@
 *** [[ stationsTut#finishing3 |Kładąc wszystko razem ]] 
 
 <p><a name=introduction></a>
-<span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->Introduction </span>
+<span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->'''Introduction '''</span>
 </p>
 
 Stacje są istotną funkcją TTD, a od TTDPatch 2.0.1 a6 (10 listopada 2003) możliwe jest kodowanie stacji niestandardowych. Chociaż kodowanie stacji jest nieco trudniejsze niż kodowanie pojazdów, w m4nfo jest o wiele prostsze niż robienie tego w zwykłym nfo.
@@ -396,7 +396,7 @@ I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak
 <br><br>
 
 <p>
-<a name=example2><div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</div></a>
+<a name=example2><div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}--><tt>Przykład 2</tt>:<tt> Współdzielone układy i struktury układów</tt></div></a>
 
 <p>
 <a title="obraz w linku" href=http://ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png]]</a>
