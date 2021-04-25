@@ -9,7 +9,7 @@
 -->__NOTOC__<!--
 --><h1 id='CallbackTutorial' title="Station coding tutorial" style=color:#437669>'''Tutorial kodowania stacji'''</h1>
 
-*   [[ databases\stationsTut#Introduction |Introduction ]] 
+*   [[ stationsTut#Introduction |Introduction ]] 
 *   Przykłady
 **  [[ stationsTut#example1 |Przykład 1]]: Prosta stacja
 *** [[ stationsTut#defineobject1 |Definiowanie stacji ]] 
