@@ -83,8 +83,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 
 <!--<table align=left>
 <tr>
-<th>--><!--
---><!--<blockquote>-->
+<th>-->
 <pre>
  classnames(DEPOT,
  	{US, "Locomotive depot"},
@@ -113,7 +112,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
  	{H, UTF8 "Mozdonyszín"},
  	{RUS, UTF8 "Локомотивное депо"}
  )
-</pre><!--</blockquote>--><!--
+</pre><!--
 </th>
 </tr>
 </table>-->
@@ -123,7 +122,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <div>
-<pre>
+<blockquote>
  spriteblock(
     set(
  // [0 .. 5] locomotive shed
@@ -152,12 +151,12 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  )
  
  def(1) spriteset(little(0),lots(0))
-</pre>
+</blockquote>
 </div>
 
 <p>
 <!--<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>-->
-<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
+<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a title="obraz w linku" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
 
 <p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
@@ -167,8 +166,9 @@ Sprite'y #0 i #1 to grafika platformy, #0 to tylna platforma, a #1 to przednia p
 
 Zwróć uwagę, że "nadmiernie niebieski" dla <span title=roof>'dachowych'</span> 'sprites' #2 i #3. Jest to potrzebne, aby móc ustawić drzwiczki podrzędne drzwi i ściany w taki sposób, aby całkowicie pasowały do ​​granic ich [[stationFunctions#xyoff |'nadrzędnego sprite']] (tego 'sprite' <span title=roof>'dachowego'</span>).
 
-Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] w def(1) zbiera wszystkie podane 'sprites' i udostępnia je w łańcuchu kontroli, który ma zostać ustawiony. Ponieważ nie ma stanów ładowania ładunku dla tego typu stacji, oba jej parametry są zerowane przez funkcje pomocnicze little() i lots().
-<span id='tilelayout1' title"Setting the tile layout" style=color:gray></span><a name=tilelayout1></a>
+Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] w def(1) zbiera wszystkie podane 'sprites' i udostępnia je w łańcuchu kontroli, który ma zostać ustawiony. Ponieważ nie ma stanów ładowania ładunku dla tego typu stacji, oba jej parametry są zerowane przez funkcje pomocnicze little() i lots().  
+
+<a name=tilelayout1 id='tilelayout1' title"Setting the tile layout" style=color:gray></a>
 ===Ustawianie układu kafli===
 Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby [stationFunctions#examples | skomponować kafle stacji ]] z ich poszczególnych 'sprites'. Odbywa się to za pomocą funkcji [[stationFunctions#spritefunctions | layout() ]]. Jego pierwszym parametrem jest ID-stacji powiązany z tym konkretnym układem, po którym następuje blok definicji kafli:
 
