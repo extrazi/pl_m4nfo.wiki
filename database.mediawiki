@@ -77,7 +77,7 @@
 ###   {{#ifexist: database/shipFunctions| [[database/shipFunctions | Ship functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions.html Ship functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions Ship functions]
 ###   {{#ifexist: database/shipCallbacks/Pl | [[database/shipCallbacks | Ship callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html Ship callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks Ship callbacks]
 <!-- . . . . . . . . . . . . . . . . . . Stacje  . . . . . . . . . . . . . . . . -->
-##    [[stations | '''Stacje''' ]]
+##    '''[[stations | Stacje ]]'''
 ###   [[stationProperties | Właściwości stacji ]] 
 ###   [[stationFunctions | Funkcje stacji ]]
 ###   [[stationCallbacks | Callbacks stacji ]]  
@@ -117,7 +117,7 @@
 ###   {{#ifexist: objectFunctions | [[objectFunctions | Object functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html Object functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions Object functions]
 ###   {{#ifexist: objectCallbacks | [[objectCallbacks | Object callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html Object callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks Object callbacks]
 <!-- . . . . . . . . . . . . . . . . . Typy kolei. . . . . . . . . . . . . . . . . -->
-##    [[railTypes | '''Railtypes''' ]]
+##    '''[[railTypes | Railtypes ]]'''
 ###   {{#ifexist: railTypeProperties | [[railTypeProperties | Railtype properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html Railtype properties] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties Railtype properties]
 ###   [[railTypeFunctions | Railtype functions ]]
 ###   {{#ifexist: railTypeScheme | [[railTypeScheme | Standardized railtype scheme ]] |  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme.html Standardized railtype scheme] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme Standardized railtype scheme]
