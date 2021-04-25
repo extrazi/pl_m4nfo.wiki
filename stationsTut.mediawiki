@@ -123,32 +123,32 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 <p>
 <div>
 <blockquote>
- spriteblock(
-    set(
- // [0 .. 5] locomotive shed
- 	sprite(shed5.pcx 10 10 09 16 21 -31 4)
- 	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
- 	sprite(shed5.pcx 80 10 09 41 66 -31 1)
- 	sprite(shed5.pcx 150 10 09 41 66 -33 1)
- 	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
- 	sprite(shed5.pcx 270 10 09 16 21 12 4)
- ...
- // [10 .. 13] walls & doors
- 	sprite(shed5.pcx 10 110 09 18 15 0 0)
- 	sprite(shed5.pcx 28 110 09 18 15 0 0)
- 	sprite(shed5.pcx 46 110 09 18 15 0 0)
- 	sprite(shed5.pcx 64 110 09 18 15 0 0)
- // [14 .. 15] locomotive shed (snowy roof)
- 	sprite(shed5.pcx 10 130 09 41 66 -31 1)
- 	sprite(shed5.pcx 80 130 09 41 66 -33 1)
- ...
- 
- // [18 .. 19] icon locomotive shed
- 	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
- 	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
- ...
-   )
- )
+ spriteblock(  
+    set(  
+ // [0 .. 5] locomotive shed  
+ 	sprite(shed5.pcx 10 10 09 16 21 -31 4)  
+ 	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  
+ 	sprite(shed5.pcx 80 10 09 41 66 -31 1)  
+ 	sprite(shed5.pcx 150 10 09 41 66 -33 1)  
+ 	sprite(shed5.pcx 220 10 09 27 43 -9 -7)  
+ 	sprite(shed5.pcx 270 10 09 16 21 12 4)  
+ ...  
+ // [10 .. 13] walls & doors  
+ 	sprite(shed5.pcx 10 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 28 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 46 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 64 110 09 18 15 0 0)  
+ // [14 .. 15] locomotive shed (snowy roof)  
+ 	sprite(shed5.pcx 10 130 09 41 66 -31 1)  
+ 	sprite(shed5.pcx 80 130 09 41 66 -33 1)  
+ ...  
+  
+ // [18 .. 19] icon locomotive shed  
+ 	sprite(shed5.pcx 10 223 09 46 66 -31 -15)  
+ 	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  
+ ...  
+   )  
+ )  
  
  def(1) spriteset(little(0),lots(0))
 </blockquote>
@@ -156,7 +156,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <!--<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>-->
-<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a title="obraz w linku" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
+<!--<img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" decoding="async" width="100" height="100" srcset="//www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png" data-file-width="20" data-file-height="20" />--><a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img alt="obraz w linku" align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
 
 <p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
