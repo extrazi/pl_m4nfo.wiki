@@ -301,55 +301,59 @@ Pierwsza funkcja będzie obsługiwana przez funkcję m4nfo [[stationFunctions#ti
 Ostatnią rzeczą, którą należy zrobić, jest narysowanie niestandardowych fundamentów podczas budowy na zboczu i pokazanie śnieżnej grafiki podczas budowania na zaśnieżonym terenie. Pierwsza jest obsługiwana przez funkcję [[stationFunctions#spritetype | spritetype() ]], druga za pomocą funkcji [[stationFunctions#tinfo-terrain | tinfo_terrain() ]] .  
 <br>
 Oto kod:
+
+<p>
+<div>
 <pre>
- def(0) spritetype(
+ def(0) spritetype(  
  	ref(CF_NORMAL) if(2) // custom foundation                       
- 	ref(1) else	     // normal ground or building sprite
- )
- 
- def(6) pbsinfo(
- 	reftile(_open) if(PBSRESERVED) // open
- 	reftile(_door_closed) else     // closed
- )
- 
- def(7) tinfo_trackconnect(shiftmask(0,1),
- 	ref(6) if(1)	      // track from below
- 	reftile(_closed) else // no track, show wall
- )
- 
- // snow
- def(6) pbsinfo(
- 	reftile(_open_snow) if(PBSRESERVED) // open
- 	reftile(_door_closed_snow) else	    // closed
- )</pre><pre>
- 
- def(8) tinfo_trackconnect(shiftmask(0,1),
- 	ref(6) if(1)		   // track from below
- 	reftile(_closed_snow) else // no track, show wall
- )
- 
- // check for snow
- def(9) tinfo_terrain(
- 	ref(8) if(SNOW) // snow
- 	ref(7) else     // no snow
- )
- 
- def(10) callback(
- 	ref(9) if(CB_LAYOUT) // tile layout
- 	ref(0) else	     // graphics chain
- )
- 
- // menu
- def(11) callback(
- 	reftile(_icon) if(CB_LAYOUT) // tile layout
- 	ref(0) else		     // graphics chain
- )
- 
- makestation(ENGINESHED,
- 	link(ref(11), MENU)
- 	default(ref(10))
- )
+ 	ref(1) else	     // normal ground or building sprite  
+ )  
+  
+ def(6) pbsinfo(  
+ 	reftile(_open) if(PBSRESERVED) // open  
+ 	reftile(_door_closed) else     // closed  
+ )  
+  
+ def(7) tinfo_trackconnect(shiftmask(0,1),  
+ 	ref(6) if(1)	      // track from below  
+ 	reftile(_closed) else // no track, show wall  
+ )  
+  
+ // snow  
+ def(6) pbsinfo(  
+ 	reftile(_open_snow) if(PBSRESERVED) // open  
+ 	reftile(_door_closed_snow) else	    // closed  
+ )  
+  
+ def(8) tinfo_trackconnect(shiftmask(0,1),  
+ 	ref(6) if(1)		   // track from below  
+ 	reftile(_closed_snow) else // no track, show wall  
+ )  
+  
+ // check for snow  
+ def(9) tinfo_terrain(  
+ 	ref(8) if(SNOW) // snow  
+ 	ref(7) else     // no snow  
+ )  
+  
+ def(10) callback(  
+ 	ref(9) if(CB_LAYOUT) // tile layout  
+ 	ref(0) else	     // graphics chain  
+ )  
+  
+ // menu  
+ def(11) callback(  
+ 	reftile(_icon) if(CB_LAYOUT) // tile layout  
+ 	ref(0) else		     // graphics chain  
+ )  
+  
+ makestation(ENGINESHED,  
+ 	link(ref(11), MENU)  
+ 	default(ref(10))  
+ )  
 </pre>
+</div>
 
 A teraz podsumujmy, co zrobiliśmy. Jak zwykle zacznijmy od końca, od funkcji makestation().
 
