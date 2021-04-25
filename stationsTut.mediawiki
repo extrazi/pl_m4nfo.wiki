@@ -331,8 +331,8 @@ Funkcja pbsinfo() w def(6) kwestionuje stan PBS, a w przypadku PBSRESERVED (tj. 
 I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak wiele podobnych typów stacji może być obsługiwanych przy użyciu tej samej struktury, tylko przez wprowadzenie pewnych rozszerzeń w układzie kafli stacji. 
 
 <p><a name=example2></a>
-<span id="example2" title="Example 2: Shared layouts and layout structures"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</span>
-</p>
+<div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</div>
+<p>
 
 <a title="obraz w linku" href=http://ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png]]</a>
 
