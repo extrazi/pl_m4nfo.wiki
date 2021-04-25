@@ -173,6 +173,9 @@ Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations 
 ===Ustawianie układu kafli===
 Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby [stationFunctions#examples | skomponować kafle stacji ]] z ich poszczególnych 'sprites'. Odbywa się to za pomocą funkcji [[stationFunctions#spritefunctions | layout() ]]. Jego pierwszym parametrem jest ID-stacji powiązany z tym konkretnym układem, po którym następuje blok definicji kafli:
 
+<p>
+<div>
+<pre>
  layout(ENGINESHED,
  
  // [0 .. 1] open
@@ -279,6 +282,8 @@ Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", pot
       regular(19, xyz(0,0,0),dxdydz(16,16,1))
     )
  )
+</pre>
+</div>
 
 Jak widać, są powiązane pary kafli, jedna w kierunku x, a druga w kierunku y. Każdy kafel składający się z 'sprite gruntu', reprezentującego ścieżkę (sprite'y TTD 1011 i 1012) oraz jednego lub więcej 'sprites budowlanych', reprezentujących tylną lub przednią ścianę oraz dach. Należy również pamiętać, że funkcja kafla może otrzymać opcjonalną etykietę ułatwiającą odniesienie do tego konkretnego kafla.
 
