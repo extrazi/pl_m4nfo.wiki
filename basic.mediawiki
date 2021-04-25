@@ -4,7 +4,7 @@
 |[[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]
 |- 
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Basic.html EN]  
-|<!--[[basic|PL]]-->PL
+|<!--[[basic|PL]]-->'''PL'''
 |}</div>
 <!--
  ∆--><!--
