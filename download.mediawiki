@@ -1,6 +1,6 @@
 <div align=right>
 {| 
-|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/Download <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/Download <span title=english>EN </span>] &nbsp; &nbsp; '''PL'''
 |}</div><!--
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}--><!--
 =={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
