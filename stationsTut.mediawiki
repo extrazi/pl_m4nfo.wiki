@@ -35,7 +35,11 @@ Stacje są istotną funkcją TTD, a od TTDPatch 2.0.1 a6 (10 listopada 2003) mo�
 
 Najważniejszą różnicą w porównaniu z kodowaniem pojazdów jest to, że stacje mają nie tylko grafikę i dostęp do szeregu zmiennych gry TTD w taki sam sposób, jak pojazdy, ale także wykorzystują sprite i układ kafli, wprowadzając w ten sposób informacje 3D. Daje to szereg możliwości 'recyklingu' układów sprite'ów lub kafli w kodzie, co może sprawić, że stacje kodujące będą całkiem wydajne.
 
-<div title="Examples"><!--{{sztaluga|pas|text=Przykłady}}-->Przykłady</div>
+<p>
+<div title="Examples"><!--{{sztaluga|pas|text=Przykłady}}-->
+{| width=100%
+| Przykłady
+|}</div>
 <p>
 Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych newGRFów, ale zamiast tego koncentrują się na najważniejszych cechach kodu, zamiast implementować go we wszystkich szczegółach.  <!--
 
@@ -72,6 +76,7 @@ definestation(ENGINESHED,"Engine sheds",
 
 Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to "Engine sheds".
 
+<p>
 Teraz w treści funkcji można znaleźć więcej funkcji właściwości, definiujących jeszcze więcej atrybutów tej stacji:
 
 * class(DEPOT) ustawia ID-klasy stacji na "DEPOT" , aby poprawnie umieścić go w odpowiedniej klasie wewnątrz menu budowania stacji,
@@ -165,8 +170,10 @@ Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#exa
 <p>
 Sprite'y #0 i #1 to grafika platformy, #0 to tylna platforma, a #1 to przednia platforma. Sprite #2 to dach szopy. Teraz TTD narysuje te sprite'y we właściwej kolejności, aby uniknąć błędów graficznych w grze. Osiąga się to poprzez uwzględnienie informacji 3D, które zostaną podane później w funkcji layout(). W każdym razie sprite #0 zostanie narysowany jako pierwszy, następnie zostaną narysowane pojazdy pociągów, potem sprite #1, z <span title=roof>'dachem'</span> (#2) na końcu.
 
+<p>
 Zwróć uwagę, że "nadmiernie niebieski" dla <span title=roof>'dachowych'</span> 'sprites' #2 i #3. Jest to potrzebne, aby móc ustawić drzwiczki podrzędne drzwi i ściany w taki sposób, aby całkowicie pasowały do ​​granic ich [[stationFunctions#xyoff |'nadrzędnego sprite']] (tego 'sprite' <span title=roof>'dachowego'</span>).
 
+<p>
 Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] w def(1) zbiera wszystkie podane 'sprites' i udostępnia je w łańcuchu kontroli, który ma zostać ustawiony. Ponieważ nie ma stanów ładowania ładunku dla tego typu stacji, oba jej parametry są zerowane przez funkcje pomocnicze little() i lots().  
 
 <a name=tilelayout1 id='tilelayout1' title"Setting the tile layout" style=color:gray></a>
@@ -285,21 +292,29 @@ Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", pot
 </pre>
 </div>
 
+<p>
 Jak widać, są powiązane pary kafli, jedna w kierunku x, a druga w kierunku y. Każdy kafel składający się z 'sprite gruntu', reprezentującego ścieżkę (sprite'y TTD 1011 i 1012) oraz jednego lub więcej 'sprites budowlanych', reprezentujących tylną lub przednią ścianę oraz dach. Należy również pamiętać, że funkcja kafla może otrzymać opcjonalną etykietę ułatwiającą odniesienie do tego konkretnego kafla.
 
+<p>
 Każdy z tych 'sprites' jest opisany przez kolejny numer, powiązany z jego rangą w graficznym bloku sprite'ów, trójwymiarową współrzędną, wskazującą jego położenie w przestrzeni 3D oraz jego rozmiar w x, y i wysokość. Niektóre z tych 'sprites' to tak zwane 'sprites' <span title='child'>'potomne'</span>, które nie mają ani współrzędnych, ani rozmiarów, ale zamiast tego definiują dwuwymiarowe <span title='offset'>'przesunięcie'</span> względem lewego górnego rogu ich nadrzędnych 'sprites', dzieląc trójwymiarową ramkę <span title="parent's">'nadrzędną'. Oceniając te liczby, sortownik sprite'ów TTD narysuje sprite'y we właściwej kolejności, odcinając (które mają być) ukryte części.
 
+<p>
 Teraz kafle #0 i #1 (etykieta "_open") reprezentują otwartą szopę (zarówno w kierunku x, jak i y), kafle #2 i #3 ("_closed") wyświetlają szopę bez wpisu, stosując tzw. nazywane [[stationFunctions#xyoff | <span title=child>'podrzędnym</span> sprite']] dla <span title=roof >'dachowego'</span> 'sprite', kafla #4 i #5 ("_door_closed") robią to samo, ale z grafiką zamkniętych drzwi zamiast ściany, kaflami #6/#7, #8/#9 i #10/#11 są takie same tylko ze śnieżnym <span title=roof>'dachem'</span>, a kafle #12/#13 ("_icon") stanowią ikony potrzebne w menu budynku.
-<span id='finishing1' title="Putting it all together" style=color:gray></span><a name=finishing1></a>
+
+<a name=finishing1 id='finishing1' title="Putting it all together" style=color:gray></a>
 ===Kładąc wszystko razem===
 Po przygotowaniu potrzebnych grafik i ich układu będziemy musieli zbudować 'łańcuch kontroli' , łącząc grafikę i układ z ID-stacji, a także zająć się funkcjonalnością szopy.
 
+<p>
 Pierwszą rzeczą, którą chcemy osiągnąć, jest dostosowanie wyglądu szopy w przypadku podłączenia do niej toru. Jeśli przed szopą nie ma toru, powinien przedstawiać prostą ścianę bez drzwi. Drugą cechą, którą chcemy zakodować, jest to, że w przypadku, gdy do szopy prowadzi tor, drzwi szopy powinny otwierać się tylko wtedy, gdy pociąg wjeżdża do lub z szopy.
 
+<p>
 Pierwsza funkcja będzie obsługiwana przez funkcję m4nfo [[stationFunctions#tinfo-trackconnect | tinfo_trackconnect() ]], a druga jest obsługiwana przez funkcję [[stationFunctions#pbsinfo |pbsinfo() ]] .
 
+<p>
 Ostatnią rzeczą, którą należy zrobić, jest narysowanie niestandardowych fundamentów podczas budowy na zboczu i pokazanie śnieżnej grafiki podczas budowania na zaśnieżonym terenie. Pierwsza jest obsługiwana przez funkcję [[stationFunctions#spritetype | spritetype() ]], druga za pomocą funkcji [[stationFunctions#tinfo-terrain | tinfo_terrain() ]] .  
-<br>
+
+<p>
 Oto kod:
 
 <p>
@@ -379,13 +394,15 @@ I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak
 
 <br><br>
 
-<p><a name=example2></a>
-<div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</div>
 <p>
+<a name=example2><div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}-->Przykład 2: Współdzielone układy i struktury układów</div></a>
 
+<p>
 <a title="obraz w linku" href=http://ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png]]</a>
+W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowanych w spriteblock() i dostępny za pomocą funkcji spriteset(). Otwiera to interesujące możliwości udostępniania układów v lub spriteów między stacjami. W tym drugim przykładzie chcemy rozszerzyć stację z przykładu 1 o inną podobną stację ("stary magazyn", patrz zdjęcie po lewej), w taki sposób, aby układy kafli dla obu różniły się tylko adresami sprite'ów. W ten sposób druga stacja nie potrzebuje własnego łańcucha sterowania, ale może używać tego z pierwszej stacji.  
 
-W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowanych w spriteblock() i dostępny za pomocą funkcji spriteset(). Otwiera to interesujące możliwości udostępniania układów v lub spriteów między stacjami. W tym drugim przykładzie chcemy rozszerzyć stację z przykładu 1 o inną podobną stację ("stary magazyn", patrz zdjęcie po lewej), w taki sposób, aby układy kafli dla obu różniły się tylko adresami sprite'ów. W ten sposób druga stacja nie potrzebuje własnego łańcucha sterowania, ale może używać tego z pierwszej stacji.
+<br clear="all">
+
 <span id='defineobject2' title="Defining the stations" style=color:gray></span><a name=defineobject2></a>
 ===Definiowanie stacji===
 Pierwszą rzeczą do dodania byłaby definicja drugiej stacji, jak powyżej.  
@@ -647,6 +664,7 @@ Teraz, gdy druga stacja używa tego samego układu kafli, co pierwsza stacja i o
 
 To wszystko! Ponieważ nowa stacja używa dokładnie tego samego kodu i tych samych wskaźników do struktury sprite i layoutu. Jedyną różnicą są rzeczywiste liczby 'sprites'v w układzie kafli.
 
+<p>
 Jest więcej możliwości. Jednym z nich jest użycie tych samych układów zawierających nawet te same rzeczywiste liczby 'sprites', używając dwóch różnych bloków sprite'ów z prawdziwymi 'sprites'. W tym przypadku potrzebny jest tylko jeden układ kafli, który zostanie skopiowany przez funkcję [[stationFunctions#copylayout | copylayout() ]] dla innych ID-stacji. Zostanie to pokazane w następnym przykładzie. 
 
 <p>
