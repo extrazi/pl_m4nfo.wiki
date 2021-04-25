@@ -125,37 +125,42 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  spriteblock(
     set(
  // [0 .. 5] locomotive shed
-	sprite(shed5.pcx 10 10 09 16 21 -31 4)
-	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
-	sprite(shed5.pcx 80 10 09 41 66 -31 1)
-	sprite(shed5.pcx 150 10 09 41 66 -33 1)
-	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
-	sprite(shed5.pcx 270 10 09 16 21 12 4)
+ 	sprite(shed5.pcx 10 10 09 16 21 -31 4)
+ 	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
+ 	sprite(shed5.pcx 80 10 09 41 66 -31 1)
+ 	sprite(shed5.pcx 150 10 09 41 66 -33 1)
+ 	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
+ 	sprite(shed5.pcx 270 10 09 16 21 12 4)
  ...
  // [10 .. 13] walls & doors
-	sprite(shed5.pcx 10 110 09 18 15 0 0)
-	sprite(shed5.pcx 28 110 09 18 15 0 0)
-	sprite(shed5.pcx 46 110 09 18 15 0 0)
-	sprite(shed5.pcx 64 110 09 18 15 0 0)
+ 	sprite(shed5.pcx 10 110 09 18 15 0 0)
+ 	sprite(shed5.pcx 28 110 09 18 15 0 0)
+ 	sprite(shed5.pcx 46 110 09 18 15 0 0)
+ 	sprite(shed5.pcx 64 110 09 18 15 0 0)
  // [14 .. 15] locomotive shed (snowy roof)
-	sprite(shed5.pcx 10 130 09 41 66 -31 1)
-	sprite(shed5.pcx 80 130 09 41 66 -33 1)
+ 	sprite(shed5.pcx 10 130 09 41 66 -31 1)
+ 	sprite(shed5.pcx 80 130 09 41 66 -33 1)
  ...
  
  // [18 .. 19] icon locomotive shed
-	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
-	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
+ 	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
+ 	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
  ...
    )
  )
  
  def(1) spriteset(little(0),lots(0))
 </pre>
+</div>
 
-<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>
+<p>
+<!--<span title="obraz w linku">[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png]]</span>-->
+<a title="obraz w linku" href="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"><img align=left border=1 hspace=8 vspace=3 src="http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed2.png"></a>
 
+<p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
 
+<p>
 Sprite'y #0 i #1 to grafika platformy, #0 to tylna platforma, a #1 to przednia platforma. Sprite #2 to dach szopy. Teraz TTD narysuje te sprite'y we właściwej kolejności, aby uniknąć błędów graficznych w grze. Osiąga się to poprzez uwzględnienie informacji 3D, które zostaną podane później w funkcji layout(). W każdym razie sprite #0 zostanie narysowany jako pierwszy, następnie zostaną narysowane pojazdy pociągów, potem sprite #1, z <span title=roof>'dachem'</span> (#2) na końcu.
 
 Zwróć uwagę, że "nadmiernie niebieski" dla <span title=roof>'dachowych'</span> 'sprites' #2 i #3. Jest to potrzebne, aby móc ustawić drzwiczki podrzędne drzwi i ściany w taki sposób, aby całkowicie pasowały do ​​granic ich [[stationFunctions#xyoff |'nadrzędnego sprite']] (tego 'sprite' <span title=roof>'dachowego'</span>).
