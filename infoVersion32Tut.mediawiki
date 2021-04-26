@@ -3,10 +3,7 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut <span title=english>EN </span>] &nbsp; &nbsp;  PL
 |}</div><!--
 
--->
-'''m4NFO Manual'''<!--
-
-<!--{{ inne strony/Pl | pl = user:extrazi/database/infoVersion32Tut | en = www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html |sub=menu}}--><!--extraZi/--><!-- {{-}}
+--><!--{{ inne strony/Pl | pl = user:extrazi/database/infoVersion32Tut | en = www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html |sub=menu}}--><!--extraZi/--><!-- {{-}}
 
 {{sztaluga/Pl|top|text=m4nfo Tutorial|link2=user:extrazi/database/animObjectsTut/Pl|Animacja obiektu|link1= user:extrazi/database/tR_general/Pl|Indeks Ogólny}}--><!--extraZi/--><!-- <br/>
 <big>Kompilowanie sprite'ów dla 32 bpp i dodatkowych poziomów powiększenia</big>--><!--
@@ -15,7 +12,7 @@
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
  clear: both; ">Tutorial m4nfo<!--</div>--><!--</H4>--></big><!--
 --><!--{{inne strony| pl = infoVersion32Tut | en = ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut |sub=menu}}--><!--pl/Development/NewGRF/--><!--{{pl/-}}--><!--
---><!--<div  >--><!--<br />--><span name='info version 32' ><!--<br>--><H1 class='wikitext' style="font-size: 24px; color : #437669;<!--gray;--> margin: 6px 0 2px 0;"> '''<font color=#437669>Kompilowanie sprites 32 bpp i dodatkowych poziomów <span title=zoom>powiększenia</span></font>''' </H1></span><!--</div>-->
+--><!--<div  >--><!--<br />--><span name='info version 32' ><!--<br>--><H1 class='wikitext' style="font-size: 24px; color : #437669;<!--gray;--> margin: 6px 0 2px 0;"> '''<font color=#437669>Kompilowanie sprites 32 bpp i dodatkowych poziomów <span title=zoom>powiększenia</span></font>''' </h1></span><!--</div>-->
 
 * [[infoVersion32Tut#introduction | Introduction ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html#introduction Introduction ]--> 
 * [[infoVersion32Tut#example | Przykład ]]: używanie poziomów powiększenia 2X i 4X dla pojazdów<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html#example Example]: using 2X and 4X zoom levels for vehicles -->
