@@ -34,7 +34,7 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
 * używając pliku "count32.m4" zamiast "count.m4" w drugim przebiegu kompilacji m4nfo, ustawiając wersję nfo grf ( [[instal | patrz tutaj ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Install.html patrz tutaj ]--> ) i
 * używając dodatkowych informacji w [[database/realSprites | funkcji sprite() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html funkcji sprite() ]--> m4nfo dla każdego zastosowanego poziomu powiększenia:
 
-<div class="noteblock" style="background: #E0E8E6;
+<div <!--class="noteblock"--> style="background: #E0E8E6;
   color: black;
   border: 1px solid #8CBBAC;
   padding-left: 1px; 
@@ -60,7 +60,8 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
  	        | V200_z4.png 32bpp 10 10 80 32 -12 -48 zi4
  	...
     )
- )  </pre><!--</code>-->
+ )  
+</pre><!--</code>-->
 </div>
 
 Tutaj ustawienie formatu sprite'a na 'ZOOM32' pozwoli funkcji sprite() na dołączenie nazw ścieżek dla dodatkowych 'sprites' .
