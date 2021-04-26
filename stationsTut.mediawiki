@@ -70,16 +70,16 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo od
 
 <p>
 <div>
-<pre>
-definestation(ENGINESHED,"Engine sheds",
-	class(DEPOT)
-	callbacks(CB_LAYOUT)                        
-	exclude_widths(8)
-	exclude_lengths(8)
-	pylons(TTD_ALLTILES)
-	flags(FOUNDATIONS)
-)
-</pre>
+<!--<pre>-->
+ definestation(ENGINESHED,"Engine sheds",
+ 	class(DEPOT)
+ 	callbacks(CB_LAYOUT)                        
+ 	exclude_widths(8)
+ 	exclude_lengths(8)
+ 	pylons(TTD_ALLTILES)
+ 	flags(FOUNDATIONS)
+ )
+<!--</pre>-->
 </div>
 
 Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to "Engine sheds".
