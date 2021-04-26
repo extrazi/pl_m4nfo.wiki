@@ -40,16 +40,16 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 {| border=1
 !Funkcja	!!Znaczenie
 |-
-|style=background:lightgray | [[ #classnames | classnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
+|style=background:lightgray | [[ stations#classnames | classnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
 |Definicja nazw klas stacji
 |-
-|style=background:lightgray | [[ #definestation| definestation(<Station-ID>, {<String>}, <block>) ]] 
+|style=background:lightgray | [[ stations#definestation| definestation(<Station-ID>, {<String>}, <block>) ]] 
 |Definicja stacji
 |-
-|style=background:lightgray | [[ #makestation | makestation(<Station-ID>, <block>) ]] 
+|style=background:lightgray | [[ stations#makestation | makestation(<Station-ID>, <block>) ]] 
 |Aktywacja stacji
 |-
-|style=background:lightgray | [[ #stationnames | stationnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
+|style=background:lightgray | [[ stations#stationnames | stationnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
 |Definicja nazwy (nazw) stacji
 |}
 
