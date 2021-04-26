@@ -71,7 +71,7 @@ Zauważ, że łączenie plików grf części zależy od "formatu kontenera" łą
 |-
 | [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf_x.zip linkgrf_x.zip]	||OS X 10	||13.03.2013	||CF6A704BB85602C68D466073386692F4
 |-
-| [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf_c.zip linkgrf_c.zip]	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
+| linkgrf_c.zip	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
 |- style="text-align: center;"
 | colspan="4"|container format 2
 |-
