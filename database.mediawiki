@@ -121,6 +121,9 @@
 ###   {{#ifexist: railTypeProperties | [[railTypeProperties | Railtype properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html Railtype properties] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties Railtype properties]
 ###   [[railTypeFunctions | Railtype functions ]]
 ###   {{#ifexist: railTypeScheme | [[railTypeScheme | Standardized railtype scheme ]] |  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme.html Standardized railtype scheme] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme Standardized railtype scheme]
+<!-- . . . . . . . . . . . . . . . . . Typy dróg. . . . . . . . . . . . . . . . . -->
+##    '''[http://ttdpatch.de/grfspecs/m4nfoManual/Roadtypes Roadtypes ]'''
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RoadtypeProperties.html Road/tramtypes properties]
 <!-- . . . . . . . . . . . . . . . . Miejscowości . . . . . . . . . . . . . . . . . . -->
 ##    {{#ifexist: towns | [[towns | '''Towns''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Towns.html '''Towns'''] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Towns '''Towns''']
 ###   {{#ifexist: townFunctions | [[townFunctions | Town functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TownFunctions.html Town functions] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TownFunctions Town functions]
@@ -141,13 +144,13 @@
 ###   {{#ifexist: indexTowns | [[indexTowns | Towns ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTowns.html Towns ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexTowns Towns]<br><!--
 --><!--#:-->     __________________________________________________<!--__________-->
 ##<!--***--->    '''Raport techniczny'''
-###   [[tR general | Ogólny ]] 
-###   {{#ifexist: tR_trains | [[tR trains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_trains.html Trains] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_trains Trains]
+###   [[tR_general | Ogólny ]] 
+###   {{#ifexist: tR_trains | [[tR_trains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_trains.html Trains] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_trains Trains]
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_rvs.html Road vehicles] 
-###   {{#ifexist: tR_ships | [[tR ships | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_ships.html Ships] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_ships Ships]
-###   [[tR stations | Stacje ]]
-###   {{#ifexist: tR_objects | [[tR objects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_objects.html Objects] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_objects Objects]
-###   {{#ifexist: tR_cargoes | [[tR cargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes.html Cargoes] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes Cargoes] <br><!--
+###   {{#ifexist: tR_ships | [[tR_ships | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_ships.html Ships] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_ships Ships]
+###   [[tR_stations | Stacje ]]
+###   {{#ifexist: tR_objects | [[tR_objects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_objects.html Objects] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_objects Objects]
+###   {{#ifexist: tR_cargoes | [[tR_cargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes.html Cargoes] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes Cargoes] <br><!--
 --><!--<hr>--><!--#:--> __________________________________________________<!--__________-->
 ##***    '''Tutorial'''
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeTut.html Bridge tutorial]
