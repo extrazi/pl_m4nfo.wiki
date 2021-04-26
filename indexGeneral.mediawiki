@@ -192,7 +192,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 *   [[m4nfoInternalFunctions#setpath | setpath() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setpath setpath() ]-->
 *   [[m4nfoInternalFunctions#textmode | textmode_off() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#textmode textmode_off() ]-->
 *   [[m4nfoInternalFunctions#textmode | textmode_on() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#textmode textmode_on() ]-->
-*   [m4nfoInternalFunctions#word | word()  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#word word() ]--><!--
+*   [[m4nfoInternalFunctions#word | word()  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#word word() ]--><!--
 
 -->
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Templating}}-->
