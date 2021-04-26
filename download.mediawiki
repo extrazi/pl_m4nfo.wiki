@@ -57,14 +57,14 @@ W chwili obecnej konsolidator m4nfo grf jest dostępny jako plik wykonywalny dla
 
 Zauważ, że łączenie plików grf części zależy od "formatu kontenera" łączonego grfs. Łączenie grfs dla [[realSprites#format-info-version32 | formatu kontenera 2 ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 formatu kontenera 2]--> OpenTTD , tj. Z sprite'ami 32 bpp i/lub zoomem wymaga programu linkgrf32. Zobacz poniżej.
 
-{| class="wikitable" style="border: none; background: none;" <!-- style="border-spacing: 2px; border: 1px solid darkgray;" -->
-|-
+{| class="wikitable" style="border: none; background: none; " <!-- style="border-spacing: 2px; border: 1px solid darkgray;" -->
+|- 
 ! style="border: 1px solid bronze; background: lightgreen;" | Archive
 ! style="border: 1px solid bronze; background: lightgreen;" | Wersja
 ! style="border: 1px solid bronze; background: lightgreen;" | Data	
 ! style="border: 1px solid bronze; background: lightgreen;" | md5 sum
-|- style="text-align: center;"
-| colspan="4"|container format 1
+|-  align=center
+| colspan="4" <!--style="text-align: center;"--> |container format 1
 <!-- ! !! !!container format 1 -->
 |-
 |[http://ttdpatch.de/grfspecs/m4nfoManual/linkgrf_w.zip linkgrf_w.zip]	||Windows (32 bit)	||13.03.2013	||46EE7BB989FC87FEFA08178D27AF490B
@@ -72,8 +72,8 @@ Zauważ, że łączenie plików grf części zależy od "formatu kontenera" łą
 | [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf_x.zip linkgrf_x.zip]	||OS X 10	||13.03.2013	||CF6A704BB85602C68D466073386692F4
 |-
 | linkgrf_c.zip	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
-|- style="text-align: center;"
-| colspan="4"|container format 2
+|- align=center 
+| colspan="4" |container format 2
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_w.zip linkgrf32_w.zip]	||Windows (32 bit)	||13.03.2013	||46EE7BB989FC87FEFA08178D27AF490B
 |-
