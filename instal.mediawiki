@@ -3,9 +3,12 @@
 |align=center;style="border-bottom:none;padding:2em 1em 1em 10em;margin:0 0 0 10"|   [[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]  &nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/Install <tt title=english>EN</tt>] &nbsp; &nbsp;'''PL'''
 |}</div><!--
 
-<div align=right style=margin-left:10;color:green>∆ &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>-->
-<!--{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/Install.html| pl = pl/m4nfo/Extrazi/database/instal |sub=menu}} --><!-- {{-}}-->
-<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+<div align=right style=margin-left:10;color:green>∆ &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>--><!--
+
+-->'''m4NFO Manual'''<!--
+{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/Install.html| pl = pl/m4nfo/Extrazi/database/instal |sub=menu}} --><!-- {{-}}--><!--
+
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
 == Introduction ==
 m4nfo najlepiej nadaje się do dużych projektów programistycznych newGRF, które zwykle składają się z rozproszonych plików źródłowych i wymagają pewnego rodzaju zarządzania projektami. Wymaga to dodatkowego wsparcia oprogramowania, co skutkuje 'zaawansowaną instalacją'. Ale oczywiście możliwe jest również użycie m4nfo w bardzo prosty sposób z tylko jednym modułem m4nfo i grfcodec.
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
