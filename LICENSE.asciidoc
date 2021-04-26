@@ -1,0 +1,30 @@
+Copyright Notice
+
+m4nfo - © 2009 - 2020 Michael Blunck - All Rights Reserved. 
+
+Permission to use, copy and distribute this software and its documentation for non-commercial purposes, without fee and without a signed licensing agreement, is hereby granted, provided that the above copyright notice, this paragraph and the following four paragraphs appear in all copies and distributions. Contact the above Copyright holder for commercial licensing opportunities. 
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, LOSS OF USE, DATA, OR PROFITS) ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
+
+THE SOFTWARE AND ACCOMPANYING DOCUMENTATION, IF ANY, PROVIDED HEREUNDER IS PROVIDED "AS IS". THE COPYRIGHT HOLDER HAS NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS. 
+
+ALL COMMERCIAL USE OF THIS SOFTWARE IS STRICTLY PROHIBITED. 
+
+ALL REDISTRIBUTION OF THIS SOFTWARE TO OTHER PARTIES FOR COMMERCIAL USE IS STRICTLY PROHIBITED.
+ 
+_________
+in Polish
+
+Informacja o prawach autorskich
+
+M4NFO - © 2009 - 2020 Michael Blunck - Wszelkie prawa zastrzeżone.
+
+Pozwolenie na wykorzystanie, kopiowanie i rozpowszechnianie tego oprogramowania i jego dokumentacji dla celów niekomercyjnych, bez opłaty i bez podpisanej umowy licencyjnej, pod warunkiem że powyżej powyższego powiadomienia o prawach autorskich, ten akapit i następujące cztery akapity pojawiają się we wszystkich kopiach i dystrybucje. Skontaktuj się z powyższym właścicielem praw autorskich na możliwości licencjonowania komercyjnych.
+
+W żadnym przypadku posiadacz praw autorskich nie może być odpowiedzialny na żadnej Stronie za bezpośrednie, pośrednie, specjalne, przypadkowe lub wynikające odszkodowania (w tym, ale nie wyłącznie, zamówienie towarów zastępczych lub usług, utraty stosowania, danych lub zysków) wynikających Korzystania z tego oprogramowania i jego dokumentacji, nawet jeśli właściciel praw autorskich został doradzany możliwością takiej szkody.
+
+Oprogramowanie i dokumentacja towarzysząca, jeśli w ogóle, podano poniżej, jest dostarczany "jak jest". Posiadacz praw autorskich nie ma obowiązku zapewnienia konserwacji, wsparcia, aktualizacji, ulepszeń lub modyfikacji.
+
+Wszystkie komercyjne wykorzystanie tego oprogramowania jest ściśle zabronione.
+
+Wszystkie redystrybucja tego oprogramowania do innych stron do użytku komercyjnego jest surowo zabronione.
