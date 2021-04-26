@@ -75,9 +75,9 @@ Zauważ, że łączenie plików grf części zależy od "formatu kontenera" łą
 |- align=center 
 | colspan="4" |container format 2
 |-
-|[http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_w.zip linkgrf32_w.zip]	||Windows (32 bit)	||13.03.2013	||46EE7BB989FC87FEFA08178D27AF490B
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_w.zip linkgrf32_w.zip]	||Windows (32 bit)	||13.03.2013	||[http://ttdpatch.de/grfspecs/m4nfoManual/Download#m4nfo%20newGRF%20linker 46EE7BB989FC87FEFA08178D27AF490B]
 |-
-| [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_x.zip linkgrf32_x.zip]	||OS X 10	||13.03.2013	||CF6A704BB85602C68D466073386692F4
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_x.zip linkgrf32_x.zip]	||OS X 10	||13.03.2013	||[http://ttdpatch.de/grfspecs/m4nfoManual/Download#m4nfo%20newGRF%20linker CF6A704BB85602C68D466073386692F4]
 |-
 | [http://www.ttdpatch.de/grfspecs/m4nfoManual/linkgrf32_c.zip linkgrf32_c.zip]	||source	||13.03.2013	||D46C54080D9F67739312F292BE465D8B
 |}
