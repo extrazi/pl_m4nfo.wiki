@@ -105,7 +105,8 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <!--<table align=left>
 <tr>
 <th>-->
-<pre>
+<!--<pre>-->
+
  classnames(DEPOT,
  	{US, "Locomotive depot"},
  	{D, "Bahnbetriebswerk"},
@@ -133,7 +134,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
  	{H, UTF8 "Mozdonyszín"},
  	{RUS, UTF8 "Локомотивное депо"}
  )
-</pre><!--
+<!--</pre>--><!--
 </th>
 </tr>
 </table>-->
