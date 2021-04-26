@@ -148,7 +148,8 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 <p>
 <div>
 <!--<blockquote>-->
-
+{|
+|<br>
  spriteblock(
     set(
  // [0 .. 5] locomotive shed
@@ -177,7 +178,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  )
  
  def(1) spriteset(little(0),lots(0))
-
+|}
 <!--</blockquote>-->
 </div>
 
