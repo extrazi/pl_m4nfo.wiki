@@ -68,14 +68,15 @@ Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się
 ===Definiowanie stacji===
 Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo odbywa się to za pomocą funkcji <!--[[pl///stations#definestation |definestation() ]]-->[[stations#definestation |definestation() ]] i oto ona:  
 
+<br clear="all">
 <p>
 <div>
 <!--<pre>-->
-<br clear="all">
 
+ 
   
   
- definestation(ENGINESHED,"Engine sheds",  
+ definestation(ENGINESHED,"Engine sheds",  <br/>
         class(DEPOT)  
         callbacks(CB_LAYOUT)                       
         exclude_widths(8)  
@@ -87,8 +88,8 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo od
   
 
 <br clear="all">
-<!--</pre>--><br>
-</div>
+<!--</pre>-->
+</div><br />
 
 <p>
 Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to "Engine sheds".
