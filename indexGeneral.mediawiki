@@ -4,14 +4,14 @@
 |}</div><!--
 
 -->
-'''m4NFO Manual'''<!--
+'''m4NFO Manual'''<br><!--
 
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexGeneral | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html |sub=menu}} --><!--{{-}}--><!--
 
 --><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Indeks ogólnych funkcji i stałych m4nfo}}-->
 Indeks ogólnych funkcji i stałych m4nfo<!--
 
---><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
+-->__TOC__<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
 == Content ==
 *   [[indexGeneral#initialisation | Initialisation ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Initialisation Initialisation]-->
 *   [[indexGeneral#controlflow | Flow of control and parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ControlFlow Flow of control and parameter handling ]-->
