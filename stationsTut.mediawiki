@@ -166,7 +166,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  	sprite(shed5.pcx 46 110 09 18 15 0 0)
  	sprite(shed5.pcx 64 110 09 18 15 0 0)
 // [14 .. 15] locomotive shed (snowy roof)  <br>
-	sprite(shed5.pcx 10 130 09 41 66 -31 1)  
+	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
 	sprite(shed5.pcx 80 130 09 41 66 -33 1)  
  ...
 &nbsp;
