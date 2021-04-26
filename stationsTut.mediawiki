@@ -108,17 +108,17 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <!--<pre>-->
 {| border=1
 | classnames(DEPOT,  <br>
-&nbsp;	{US, "Locomotive depot"}, <br>
-&nbsp;	{D, "Bahnbetriebswerk"},  <br>
-&nbsp;	{F, UTF8 "Dépôt de locomotives"},  <br>
-&nbsp;	{E, UTF8 "Depósitos de locomotoras"},  <br>
-&nbsp;	{NL, "Locomotief depot"},  <br>
-&nbsp;	{I, "Rimesse locomotive"},  <br>
-&nbsp;	{PL, "Parowozownia"},  <br>
-&nbsp;	{HR, "Depo za lokomotive"},  <br>
-&nbsp;	{S, "Lokverkstad"},  <br>
-&nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
-&nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
+&nbsp; &nbsp;	{US, "Locomotive depot"}, <br>
+&nbsp; &nbsp;	{D, "Bahnbetriebswerk"},  <br>
+&nbsp; &nbsp;	{F, UTF8 "Dépôt de locomotives"},  <br>
+&nbsp; &nbsp;	{E, UTF8 "Depósitos de locomotoras"},  <br>
+&nbsp; &nbsp;	{NL, "Locomotief depot"},  <br>
+&nbsp; &nbsp;	{I, "Rimesse locomotive"},  <br>
+&nbsp; &nbsp;	{PL, "Parowozownia"},  <br>
+&nbsp; &nbsp;	{HR, "Depo za lokomotive"},  <br>
+&nbsp; &nbsp;	{S, "Lokverkstad"},  <br>
+&nbsp; &nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
+&nbsp; &nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
 )  <br>
 &nbsp;<br>
 stationnames(ENGINESHED,  <br>
