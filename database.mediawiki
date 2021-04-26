@@ -35,9 +35,9 @@
 ####  [[functionBlocks |  Bloki funkcyjne ]] 
 ####  Pojęcie grafiki
 ##### [[realSprites | Real sprites ]] 
-##### {{#ifexist: recolourSprites | [[recolourSprites | Recolour sprites ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html Recolour sprites] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites Recolour sprites]
-##### {{#ifexist: spriteGrouping/Pl | [[spriteGrouping  | Sprite grouping ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html Sprite grouping] }} [http://ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping Sprite grouping]
-##### {{#ifexist: spriteLayout | [[spriteLayout | Sprite layout ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html Sprite layout] }} [http://ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout Sprite layout]
+##### {{#ifexist: recolourSprites | [[recolourSprites | Recolour sprites ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html Recolour sprites] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites Recolour sprites] <!--<img src="https://support.steampowered.com/getimage.php?id=255" alt=external>--> <span title=external> « </span>
+##### {{#ifexist: spriteGrouping/Pl | [[spriteGrouping  | Sprite grouping ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html Sprite grouping] }} [http://ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping Sprite grouping] <span title=external> « </span>
+##### {{#ifexist: spriteLayout | [[spriteLayout | Sprite layout ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html Sprite layout] }} [http://ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout Sprite layout] <span title=external> « </span>
 ####  [[conceptFunctions | Pojęcie funkcji ]] 
 ##### [[conceptFunctions#propertyfunctions | Funkcje właściwości ]] 
 ##### [[conceptFunctions#layoutfunctions | Funkcje układu ]] 
@@ -49,118 +49,118 @@
 ##    '''Ogólnie''' 
 ###   [[initialisation | newGRF initialisation ]] <!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html newGRF initialisation] --> 
 ###   [[flowOfControl | <span title="Flow of control">Przepływ sterowania</span> & <br /> obsługa parametrów ]]  
-###   {{#ifexist: errorHandling | [[errorHandling | Error handling ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling Error handling]
+###   {{#ifexist: errorHandling | [[errorHandling | Error handling ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling Error handling] <span title=external> « </span>
 ###   [[handlingCallbacks | Obsługa callbacks ]] 
 ###   [[textHandling | Obsługa tekstu ]] 
 ###   [[soundHandling | Obsługa dźwięku ]] 
-###   {{#ifexist: recolouringFunctions | [[recolouringFunctions | Recolouring ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html Recolouring]  }} [http://ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions Recolouring]
-###   {{#ifexist: templating | [[templating | Templating ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html Templating] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Templating Templating]
+###   {{#ifexist: recolouringFunctions | [[recolouringFunctions | Recolouring ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html Recolouring]  }} [http://ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions Recolouring] <span title=external> « </span>
+###   {{#ifexist: templating | [[templating | Templating ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html Templating] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Templating Templating] <span title=external> « </span>
 ###   [[globalFunctions | Funkcje globalne ]] 
 ###   [[generalFunctions | Funkcje ogólne ]] 
 ###   [[auxFunctions | Funkcje pomocnicze ]]  
 ###   [[m4nfoInternalFunctions | Funkcje <span title=internal >'wewnętrzne'</span> m4nfo ]]  
-###   {{#ifexist: m4nfoInternalErrors | [[m4nfoInternalErrors | m4nfo internal error messages ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors.html m4nfo internal error messages] }} [http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors m4nfo internal error messages]
+###   {{#ifexist: m4nfoInternalErrors | [[m4nfoInternalErrors | m4nfo internal error messages ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors.html m4nfo internal error messages] }} [http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors m4nfo internal error messages] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . . Koleje . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: trains | [[trains | '''Trains''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html '''Trains''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Trains '''Trains''']
-###   {{#ifexist: trainProperties | [[trainProperties | Train properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html Train properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainProperties Train properties]
-####  {{#ifexist: priceCost | [[priceCost | New price and cost scheme ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/PriceCost.html New price and cost scheme ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/PriceCost New price and cost scheme]
-###   {{#ifexist: trainFunctions | [[trainFunctions | Train functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html Train functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions Train functions]
-###   {{#ifexist: trainCallbacks | [[trainCallbacks | Train callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html Train callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks Train callbacks]
+##    {{#ifexist: trains | [[trains | '''Trains''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html '''Trains''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Trains '''Trains'''] <span title=external> « </span>
+###   {{#ifexist: trainProperties | [[trainProperties | Train properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html Train properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainProperties Train properties] <span title=external> « </span>
+####  {{#ifexist: priceCost | [[priceCost | New price and cost scheme ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/PriceCost.html New price and cost scheme ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/PriceCost New price and cost scheme] <span title=external> « </span>
+###   {{#ifexist: trainFunctions | [[trainFunctions | Train functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html Train functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions Train functions] <span title=external> « </span>
+###   {{#ifexist: trainCallbacks | [[trainCallbacks | Train callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html Train callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks Train callbacks] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . . Pojazdy drogowe . . . . . . . . . . . . . . . . -->
-##    [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvs.html '''Road vehicles''' ] 
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsProperties.html Road vehicle properties ] 
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsFunctions.html Road vehicle functions ] 
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsCallbacks.html Road vehicle callbacks ] 
+##    [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvs.html '''Road vehicles''' ] <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsProperties.html Road vehicle properties ] <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsFunctions.html Road vehicle functions ] <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsCallbacks.html Road vehicle callbacks ] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . . Statki  . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: ships | [[ships | '''Ships''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html '''Ships''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Ships '''Ships''']
-###   {{#ifexist: shipProperties | [[shipProperties | Ship properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipProperties.html Ship properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipProperties Ship properties]
-###   {{#ifexist: shipFunctions| [[shipFunctions | Ship functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions.html Ship functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions Ship functions]
-###   {{#ifexist: shipCallbacks/Pl | [[shipCallbacks | Ship callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html Ship callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks Ship callbacks]
+##    {{#ifexist: ships | [[ships | '''Ships''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html '''Ships''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Ships '''Ships'''] <span title=external> « </span>
+###   {{#ifexist: shipProperties | [[shipProperties | Ship properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipProperties.html Ship properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipProperties Ship properties] <span title=external> « </span>
+###   {{#ifexist: shipFunctions| [[shipFunctions | Ship functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions.html Ship functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions Ship functions] <span title=external> « </span> 
+###   {{#ifexist: shipCallbacks/Pl | [[shipCallbacks | Ship callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html Ship callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks Ship callbacks] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . . Stacje  . . . . . . . . . . . . . . . . -->
 ##    '''[[stations | Stacje ]]'''
 ###   [[stationProperties | Właściwości stacji ]] 
 ###   [[stationFunctions | Funkcje stacji ]]
 ###   [[stationCallbacks | Callbacks stacji ]]  
 <!-- . . . . . . . . . . . . . . . . . Kanały . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: canals | [[canals | '''Canals/rivers''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Canals.html '''Canals/rivers''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Canals '''Canals/rivers''']
-###   {{#ifexist: canalProperties | [[canalProperties | Canal/river properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalProperties.html Canal/river properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CanalProperties Canal/river properties]
-###   {{#ifexist: canalFunctions | [[canalFunctions | Canal/river functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalFunctions.html Canal/river functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CanalFunctions Canal/river functions]
+##    {{#ifexist: canals | [[canals | '''Canals/rivers''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Canals.html '''Canals/rivers''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Canals '''Canals/rivers'''] <span title=external> « </span>
+###   {{#ifexist: canalProperties | [[canalProperties | Canal/river properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalProperties.html Canal/river properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CanalProperties Canal/river properties] <span title=external> « </span>
+###   {{#ifexist: canalFunctions | [[canalFunctions | Canal/river functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalFunctions.html Canal/river functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CanalFunctions Canal/river functions] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . Mosty . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: bridges | [[bridges | '''Bridges''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Bridges.html '''Bridges''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Bridges '''Bridges''']
-###   {{#ifexist: bridgeProperties | [[bridgeProperties | '''Bridges''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeProperties.html Bridge properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/BridgeProperties Bridge properties]
-###   {{#ifexist: bridgeFunctions | [[bridgeFunctions | Bridge functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeFunctions.html Bridge functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/BridgeFunctions Bridge functions]
+##    {{#ifexist: bridges | [[bridges | '''Bridges''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Bridges.html '''Bridges''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Bridges '''Bridges'''] <span title=external> « </span>
+###   {{#ifexist: bridgeProperties | [[bridgeProperties | '''Bridges''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeProperties.html Bridge properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/BridgeProperties Bridge properties] <span title=external> « </span> 
+###   {{#ifexist: bridgeFunctions | [[bridgeFunctions | Bridge functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeFunctions.html Bridge functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/BridgeFunctions Bridge functions] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . Domy . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: houses | [[houses | '''Houses''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html '''Houses''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Houses '''Houses''']
-###   {{#ifexist: houseProperties | [[houseProperties | House properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html House properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseProperties House properties]
-###   {{#ifexist: houseFunctions | [[houseFunctions | House functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html House functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions House functions]
-###   {{#ifexist: houseCallbacks | [[houseCallbacks | House callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseCallbacks.html House callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseCallbacks House callbacks]
+##    {{#ifexist: houses | [[houses | '''Houses''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html '''Houses''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Houses '''Houses'''] <span title=external> « </span>
+###   {{#ifexist: houseProperties | [[houseProperties | House properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html House properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseProperties House properties] <span title=external> « </span>
+###   {{#ifexist: houseFunctions | [[houseFunctions | House functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html House functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions House functions] <span title=external> « </span> 
+###   {{#ifexist: houseCallbacks | [[houseCallbacks | House callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseCallbacks.html House callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/HouseCallbacks House callbacks] <span title=external> « </span> 
 <!-- . . . . . . . . . . . . . . . . . . kafle btanży . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: industrytiles | [[industrytiles | '''Industry tiles''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industrytiles.html '''Industry tiles''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Industrytiles '''Industry tiles''']
-###   {{#ifexist: industrytileProperties | [[industrytileProperties | Industry tile properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileProperties.html Industry tile properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileProperties Industry tile properties]
-###   {{#ifexist: idustrytileFunctions | [[idustrytileFunctions | Industry tile functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions.html Industry tile functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions Industry tile functions]
-###   {{#ifexist: industrytileCallbacks | [[industrytileCallbacks | Industry tile callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks.html Industry tile callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks Industry tile callbacks]
+##    {{#ifexist: industrytiles | [[industrytiles | '''Industry tiles''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industrytiles.html '''Industry tiles''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Industrytiles '''Industry tiles'''] <span title=external> « </span>
+###   {{#ifexist: industrytileProperties | [[industrytileProperties | Industry tile properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileProperties.html Industry tile properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileProperties Industry tile properties] <span title=external> « </span>
+###   {{#ifexist: idustrytileFunctions | [[idustrytileFunctions | Industry tile functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions.html Industry tile functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions Industry tile functions] <span title=external> « </span>
+###   {{#ifexist: industrytileCallbacks | [[industrytileCallbacks | Industry tile callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks.html Industry tile callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks Industry tile callbacks] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . branże . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: industries | [[industries | '''Industries''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html '''Industries''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Industries '''Industries''']
-###   {{#ifexist: industryProperties | [[industryProperties | Industry properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties.html Industry properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties Industry properties]
-###   {{#ifexist: industryFunctions | [[industryFunctions | Industry functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions.html Industry functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions Industry functions]
-###   {{#ifexist: industryCallbacks | [[industryCallbacks | Industry callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks.html Industry callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks Industry callbacks]
-###   {{#ifexist: industryTypes | [[industryTypes | Industry types ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryTypes.html Industry types ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryTypes Industry types]
+##    {{#ifexist: industries | [[industries | '''Industries''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html '''Industries''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Industries '''Industries'''] <span title=external> « </span>
+###   {{#ifexist: industryProperties | [[industryProperties | Industry properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties.html Industry properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties Industry properties] <span title=external> « </span>
+###   {{#ifexist: industryFunctions | [[industryFunctions | Industry functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions.html Industry functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions Industry functions] <span title=external> « </span>
+###   {{#ifexist: industryCallbacks | [[industryCallbacks | Industry callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks.html Industry callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks Industry callbacks] <span title=external> « </span>
+###   {{#ifexist: industryTypes | [[industryTypes | Industry types ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryTypes.html Industry types ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndustryTypes Industry types] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . Ładunki. . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: cargoes | [[cargoes | '''Cargoes''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Cargoes.html '''Cargoes''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Cargoes '''Cargoes''']
-###   {{#ifexist: cargoProperties | [[cargoProperties | Cargo properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoProperties.html Cargo properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoProperties Cargo properties]
+##    {{#ifexist: cargoes | [[cargoes | '''Cargoes''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Cargoes.html '''Cargoes''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Cargoes '''Cargoes'''] <span title=external> « </span>
+###   {{#ifexist: cargoProperties | [[cargoProperties | Cargo properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoProperties.html Cargo properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoProperties Cargo properties] <span title=external> « </span>
 ###   {{#ifexist: cargoFunctions | [[cargoFunctions | Cargo functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoFunctions.html Cargo functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoFunctions Cargo functions]
-###   {{#ifexist: cargoCallbacks | [[cargoCallbacks | Cargo callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoCallbacks.html Cargo callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoCallbacks Cargo callbacks]
-###   {{#ifexist: cargoTypes | [[cargoTypes | Cargo types/classes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html Cargo types/classes ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoTypes Cargo types/classes]
+###   {{#ifexist: cargoCallbacks | [[cargoCallbacks | Cargo callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoCallbacks.html Cargo callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoCallbacks Cargo callbacks] <span title=external> « </span> 
+###   {{#ifexist: cargoTypes | [[cargoTypes | Cargo types/classes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html Cargo types/classes ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/CargoTypes Cargo types/classes] <span title=external> « </span> 
 <!-- . . . . . . . . . . . . . . . . . Obiekty . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: objects | [[objects | '''Objects''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html '''Objects''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Objects '''Objects''']
-###   {{#ifexist: objectProperties | [[objectProperties | Object properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html Object properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties Object properties]
-###   {{#ifexist: objectFunctions | [[objectFunctions | Object functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html Object functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions Object functions]
-###   {{#ifexist: objectCallbacks | [[objectCallbacks | Object callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html Object callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks Object callbacks]
+##    {{#ifexist: objects | [[objects | '''Objects''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html '''Objects''' ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Objects '''Objects'''] <span title=external> « </span>
+###   {{#ifexist: objectProperties | [[objectProperties | Object properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html Object properties ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties Object properties] <span title=external> « </span> 
+###   {{#ifexist: objectFunctions | [[objectFunctions | Object functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html Object functions ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions Object functions] <span title=external> « </span>
+###   {{#ifexist: objectCallbacks | [[objectCallbacks | Object callbacks ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html Object callbacks ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks Object callbacks] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . Typy kolei. . . . . . . . . . . . . . . . . -->
 ##    '''[[railTypes | Railtypes ]]'''
-###   {{#ifexist: railTypeProperties | [[railTypeProperties | Railtype properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html Railtype properties] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties Railtype properties]
+###   {{#ifexist: railTypeProperties | [[railTypeProperties | Railtype properties ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html Railtype properties] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties Railtype properties] <span title=external> « </span>
 ###   [[railTypeFunctions | Railtype functions ]]
-###   {{#ifexist: railTypeScheme | [[railTypeScheme | Standardized railtype scheme ]] |  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme.html Standardized railtype scheme] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme Standardized railtype scheme]
+###   {{#ifexist: railTypeScheme | [[railTypeScheme | Standardized railtype scheme ]] |  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme.html Standardized railtype scheme] }} [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme Standardized railtype scheme] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . Typy dróg. . . . . . . . . . . . . . . . . -->
-##    '''[http://ttdpatch.de/grfspecs/m4nfoManual/Roadtypes Roadtypes ]'''
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RoadtypeProperties.html Road/tramtypes properties]
+##    '''[http://ttdpatch.de/grfspecs/m4nfoManual/Roadtypes Roadtypes ]''' <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RoadtypeProperties.html Road/tramtypes properties] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . Miejscowości . . . . . . . . . . . . . . . . . . -->
-##    {{#ifexist: towns | [[towns | '''Towns''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Towns.html '''Towns'''] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Towns '''Towns''']
-###   {{#ifexist: townFunctions | [[townFunctions | Town functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TownFunctions.html Town functions] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TownFunctions Town functions]
+##    {{#ifexist: towns | [[towns | '''Towns''' ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/Towns.html '''Towns'''] }} [http://ttdpatch.de/grfspecs/m4nfoManual/Towns '''Towns'''] <span title=external> « </span>
+###   {{#ifexist: townFunctions | [[townFunctions | Town functions ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TownFunctions.html Town functions] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TownFunctions Town functions] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . Indeks . . . . . . . . . . . . . . . . . . -->
 ##    '''Index'''
 ###   [[indexGeneral | Ogólne ]] 
-###   {{#ifexist: indexTrains | [[indexTrains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTrains.html Trains ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexTrains Trains]
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/Indexrvs.html Road vehicles ] 
-###   {{#ifexist: indexShips | [[indexShips | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexShips.html Ships ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexShips Ships]
+###   {{#ifexist: indexTrains | [[indexTrains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTrains.html Trains ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexTrains Trains] <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/Indexrvs.html Road vehicles ] <span title=external> « </span>
+###   {{#ifexist: indexShips | [[indexShips | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexShips.html Ships ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexShips Ships] <span title=external> « </span>
 ###   [[indexStations | Stacje ]] 
-###   {{#ifexist: indexHouses | [[indexHouses | Houses ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexHouses.html Houses ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexHouses Houses]
-###   {{#ifexist: indexCanals | [[indexCanals | Canals/rivers ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCanals.html Canals/rivers ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexCanals Canals/rivers]
-###   {{#ifexist: indexObjects | [[indexObjects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexObjects.html Objects ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexObjects Objects]
-###   {{#ifexist: indexIndustryTiles | [[indexIndustryTiles | Industry tiles ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustrytiles.html Industry tiles ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexIndustrytiles Industry tiles]
-###   {{#ifexist: indexIndustries | [[indexIndustries | Industries ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustries.html Industries ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexIndustries Industries]
-###   {{#ifexist: indexCargoes | [[indexCargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCargoes.html Cargoes ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexCargoes Cargoes]
+###   {{#ifexist: indexHouses | [[indexHouses | Houses ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexHouses.html Houses ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexHouses Houses] <span title=external> « </span>
+###   {{#ifexist: indexCanals | [[indexCanals | Canals/rivers ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCanals.html Canals/rivers ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexCanals Canals/rivers] <span title=external> « </span>
+###   {{#ifexist: indexObjects | [[indexObjects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexObjects.html Objects ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexObjects Objects] <span title=external> « </span>
+###   {{#ifexist: indexIndustryTiles | [[indexIndustryTiles | Industry tiles ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustrytiles.html Industry tiles ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexIndustrytiles Industry tiles] <span title=external> « </span>
+###   {{#ifexist: indexIndustries | [[indexIndustries | Industries ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustries.html Industries ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexIndustries Industries] <span title=external> « </span>
+###   {{#ifexist: indexCargoes | [[indexCargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCargoes.html Cargoes ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexCargoes Cargoes] <span title=external> « </span> 
 ###   [[indexRailTypes | Typy <span title=Rail>torów</span> ]]<!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexRailtypes.html Rail types ]-->
-###   {{#ifexist: indexTowns | [[indexTowns | Towns ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTowns.html Towns ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexTowns Towns]<br><!--
+###   {{#ifexist: indexTowns | [[indexTowns | Towns ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTowns.html Towns ] }} [http://ttdpatch.de/grfspecs/m4nfoManual/IndexTowns Towns] <span title=external> « </span> <br><!--
 --><!--#:-->     __________________________________________________<!--__________-->
 ##<!--***--->    '''Raport techniczny'''
 ###   [[tR_general | Ogólny ]] 
-###   {{#ifexist: tR_trains | [[tR_trains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_trains.html Trains] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_trains Trains]
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_rvs.html Road vehicles] 
-###   {{#ifexist: tR_ships | [[tR_ships | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_ships.html Ships] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_ships Ships]
+###   {{#ifexist: tR_trains | [[tR_trains | Trains ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_trains.html Trains] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_trains Trains] <span title=external> « </span>
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_rvs.html Road vehicles] <span title=external> « </span> 
+###   {{#ifexist: tR_ships | [[tR_ships | Ships ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_ships.html Ships] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_ships Ships] <span title=external> « </span> 
 ###   [[tR_stations | Stacje ]]
-###   {{#ifexist: tR_objects | [[tR_objects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_objects.html Objects] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_objects Objects]
-###   {{#ifexist: tR_cargoes | [[tR_cargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes.html Cargoes] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes Cargoes] <br><!--
+###   {{#ifexist: tR_objects | [[tR_objects | Objects ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_objects.html Objects] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_objects Objects] <span title=external> « </span>
+###   {{#ifexist: tR_cargoes | [[tR_cargoes | Cargoes ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes.html Cargoes] }} [http://ttdpatch.de/grfspecs/m4nfoManual/TR_cargoes Cargoes] <span title=external> « </span> <br><!--
 --><!--<hr>--><!--#:--> __________________________________________________<!--__________-->
 ##***    '''Tutorial'''
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeTut.html Bridge tutorial]
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/BridgeTut.html Bridge tutorial] <span title=external> « </span>
 ###   [[callbacksTut |  Callback tutorial ]]
 ###   [[infoVersion32Tut | Kompilowanie newgrfs z 32 bpp i/lub dodatkowym zoomem ]] 
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/stackTut.html Composing vehicles from multiple sprites ] 
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/stackTut.html Composing vehicles from multiple sprites ] <span title=external> « </span> 
 ###   [[animObjectsTut | Animacja obiektu ]]
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ParamTut.html Parameter usage ] 
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ParamTut.html Parameter usage ] <span title=external> « </span> 
 ###   [[stationsTut | Tutorial stacji ]]
-###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ASLTut.html Using advanced sprite layouts ] 
+###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ASLTut.html Using advanced sprite layouts ] <span title=external> « </span> 
 
 <!---<span id=spod title="przewinięcie na top strony" style=float:right>[[database#top|<big>▲</big>]]</span>--> <!--<font color=white> ♪ 	 ♫ </font>-->
 <!-- __NEWSECTIONLINK__ -->
