@@ -5,7 +5,7 @@
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}--><!--
 
 -->
-'''m4NFO Manual'''<br><!--
+'''m4NFO Manual'''<!--
 
 =={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
 == Introduction ==
