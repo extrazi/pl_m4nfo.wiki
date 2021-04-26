@@ -104,41 +104,41 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 
 <!--<table align=left>
 <tr>
-<th>-->
+<th>--><br clear="all">
 <!--<pre>-->
 {|
 | classnames(DEPOT,  <br>
- 	{US, "Locomotive depot"},  <br>
- 	{D, "Bahnbetriebswerk"},  <br>
- 	{F, UTF8 "Dépôt de locomotives"},  <br>
- 	{E, UTF8 "Depósitos de locomotoras"},  <br>
- 	{NL, "Locomotief depot"},  <br>
- 	{I, "Rimesse locomotive"},  <br>
- 	{PL, "Parowozownia"},  <br>
- 	{HR, "Depo za lokomotive"},  <br>
- 	{S, "Lokverkstad"},  <br>
- 	{H, UTF8 "Mozdonyszín"},  <br>
- 	{RUS, UTF8 "Локомотивное депо"}  <br>
- )  <br>
+	{US, "Locomotive depot"}, <br>
+	{D, "Bahnbetriebswerk"},  <br>
+	{F, UTF8 "Dépôt de locomotives"},  <br>
+	{E, UTF8 "Depósitos de locomotoras"},  <br>
+	{NL, "Locomotief depot"},  <br>
+	{I, "Rimesse locomotive"},  <br>
+	{PL, "Parowozownia"},  <br>
+	{HR, "Depo za lokomotive"},  <br>
+	{S, "Lokverkstad"},  <br>
+	{H, UTF8 "Mozdonyszín"},  <br>
+	{RUS, UTF8 "Локомотивное депо"}  <br>
+)  <br>
   <br>
- stationnames(ENGINESHED,  <br>
- 	{US, "Engine sheds"},  <br>
- 	{D, "Lokschuppen"},  <br>
- 	{F, UTF8 "Remises à locomotives"},  <br>
- 	{E, "Naves de locomotoras"},  <br>
- 	{NL, "Locomotiefloods"},  <br>
- 	{I, "Rimesse per locomotive"}  <br>
- 	{PL, "Lokomotywownie"},  <br>
- 	{HR, "Remiza za lokomotive"},  <br>
- 	{S, "Lokstaller"},  <br>
- 	{H, UTF8 "Mozdonyszín"},  <br>
- 	{RUS, UTF8 "Локомотивное депо"}  <br>
- )  <br>
+stationnames(ENGINESHED,  <br>
+	{US, "Engine sheds"},  <br>
+	{D, "Lokschuppen"},  <br>
+	{F, UTF8 "Remises à locomotives"},  <br>
+	{E, "Naves de locomotoras"},  <br>
+	{NL, "Locomotiefloods"},  <br>
+	{I, "Rimesse per locomotive"}  <br>
+	{PL, "Lokomotywownie"},  <br>
+	{HR, "Remiza za lokomotive"},  <br>
+	{S, "Lokstaller"},  <br>
+	{H, UTF8 "Mozdonyszín"},  <br>
+	{RUS, UTF8 "Локомотивное депо"}  <br>
+)
 |}
 <!--</pre>--><!--
 </th>
 </tr>
-</table>-->
+</table>--><br clear="all">
 <span id='providinggraphics1' title"Providing the graphics" style=color:gray></span><a name=providinggraphics1></a>
 ===Zapewnienie grafiki===
 Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się to w m4nfo w następujący sposób:
