@@ -119,9 +119,9 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 &nbsp; &nbsp;	{S, "Lokverkstad"},  <br>
 &nbsp; &nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
 &nbsp; &nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
- )  <br>
+ )  
 &nbsp;<br>
- stationnames(ENGINESHED,  <br>
+ stationnames(ENGINESHED,  
 &nbsp; &nbsp;	{US, "Engine sheds"},  <br>
 &nbsp; &nbsp;	{D, "Lokschuppen"},  <br>
 &nbsp; &nbsp;	{F, UTF8 "Remises à locomotives"},  <br>
