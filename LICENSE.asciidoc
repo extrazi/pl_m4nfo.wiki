@@ -1,0 +1,35 @@
+Copyright Notice
+
+m4nfo - © 2009 - 2020 Michael Blunck - All Rights Reserved. 
+
+Permission to use, copy and distribute this software and its documentation for non-commercial purposes, without fee and without a signed licensing agreement, is hereby granted, provided that the above copyright notice, this paragraph and the following four paragraphs appear in all copies and distributions. Contact the above Copyright holder for commercial licensing opportunities. 
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, LOSS OF USE, DATA, OR PROFITS) ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
+
+THE SOFTWARE AND ACCOMPANYING DOCUMENTATION, IF ANY, PROVIDED HEREUNDER IS PROVIDED "AS IS". THE COPYRIGHT HOLDER HAS NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS. 
+
+ALL COMMERCIAL USE OF THIS SOFTWARE IS STRICTLY PROHIBITED. 
+
+ALL REDISTRIBUTION OF THIS SOFTWARE TO OTHER PARTIES FOR COMMERCIAL USE IS STRICTLY PROHIBITED.
+  
+----
+
+----
+____________
+_in_ *_Polish_* :  
+  
+Informacja o prawach autorskich
+
+M4NFO - © 2009 - 2020 Michael Blunck - Wszelkie prawa zastrzeżone.
+
+Pozwolenie na wykorzystanie, kopiowanie i rozpowszechnianie tego oprogramowania i jego dokumentacji dla celów niekomercyjnych, bez opłaty i bez podpisanej umowy licencyjnej, pod warunkiem że powyżej powyższego powiadomienia o prawach autorskich, ten akapit i następujące cztery akapity pojawiają się we wszystkich kopiach i dystrybucje. Skontaktuj się z powyższym właścicielem praw autorskich na możliwości licencjonowania komercyjnych.
+
+W ŻADNYM PRZYPADKU POSIADACZ PRAW AUTORSKICH NIE MOŻE BYĆ ODPOWIEDZIALNY NA ŻADNEJ STRONIE ZA BEZPOŚREDNIE, POŚREDNIE, SPECJALNE, PRZYPADKOWE LUB WYNIKAJĄCE ODSZKODOWANIA (W TYM, ALE NIE WYŁĄCZNIE, ZAMÓWIENIE TOWARÓW ZASTĘPCZYCH LUB USŁUG, UTRATY STOSOWANIA, DANYCH LUB ZYSKÓW) WYNIKAJĄCYCH KORZYSTANIA Z TEGO OPROGRAMOWANIA I JEGO DOKUMENTACJI, NAWET JEŚLI WŁAŚCICIEL PRAW AUTORSKICH ZOSTAŁ DORADZANY MOŻLIWOŚCIĄ TAKIEJ SZKODY.
+
+OPROGRAMOWANIE I DOKUMENTACJA TOWARZYSZĄCA, JEŚLI W OGÓLE, PODANO PONIŻEJ, JEST DOSTARCZANY "JAK JEST". POSIADACZ PRAW AUTORSKICH NIE MA OBOWIĄZKU ZAPEWNIENIA KONSERWACJI, WSPARCIA, AKTUALIZACJI, ULEPSZEŃ LUB MODYFIKACJI.
+
+WSZYSTKIE KOMERCYJNE WYKORZYSTANIE TEGO OPROGRAMOWANIA JEST ŚCIŚLE ZABRONIONE.
+
+WSZYSTKIE REDYSTRYBUCJA TEGO OPROGRAMOWANIA DO INNYCH STRON DO UŻYTKU KOMERCYJNEGO JEST SUROWO ZABRONIONE.
+
+ 
