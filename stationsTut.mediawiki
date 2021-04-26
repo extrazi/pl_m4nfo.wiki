@@ -71,8 +71,9 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo od
 <p>
 <div>
 <!--<pre>-->
-----
+<br clear="all">
 
+ 
  definestation(ENGINESHED,"Engine sheds",
         class(DEPOT)
         callbacks(CB_LAYOUT)                        
@@ -81,8 +82,9 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo od
         pylons(TTD_ALLTILES)
         flags(FOUNDATIONS)
  )
+ 
 
-----
+<br clear="all">
 <!--</pre>-->
 </div>
 
