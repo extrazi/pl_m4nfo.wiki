@@ -170,13 +170,13 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  	sprite(shed5.pcx 80 130 09 41 66 -33 1)
  ...
  
- // [18 .. 19] icon locomotive shed
+// [18 .. 19] icon locomotive shed  <br>
  	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
  	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
  ...
    )
  )
-&nbsp;<br>
+&nbsp;
  def(1) spriteset(little(0),lots(0))
 |}
 <!--</blockquote>-->
