@@ -4,7 +4,7 @@
 |}</div><!--
 
 -->
-'''m4NFO Manual'''<!--
+<!--'''m4NFO Manual'''--><!--
 
 -->
 <H4 ><div style=" background: #E9EFEC;  
@@ -13,7 +13,7 @@
  clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/stations | en = www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html |sub=menu}}--><!--
 --><!--__TOC__--><!--
---><div class='wikitext' > <span name='Stations'><H1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Stacje''' </H1></span><!--
+--><div class='wikitext' > <span name='Stations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Stacje''' </h1></span><!--
 -->Definiowanie właściwości i obsługa stacji kolejowych</div><!--
 --><br /><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->Introduction<br>
 
