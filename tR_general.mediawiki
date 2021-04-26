@@ -7,8 +7,10 @@
 '''m4NFO Manual & Raport Techniczny'''<!--
 
 --><!--{{inne strony| pl = pl/m4nfo/Extrazi/database/tR general | en = www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html |sub=menu}} {{pl/-}}-->
+
 <p>
 Funkcje ogólne i globalne
+
 <!--{{sztaluga|pas|text=Content}}-->
 == Content ==
 * [[tR_general#globalfunctions | Funkcje globalne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html#GlobalFunctions Global functions ]-->
