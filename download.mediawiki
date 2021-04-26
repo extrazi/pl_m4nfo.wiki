@@ -3,6 +3,10 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/Download <span title=english>EN </span>] &nbsp; &nbsp; '''PL'''
 |}</div><!--
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Download.html| pl = pl/m4nfo/Extrazi/database/download |sub=menu}}  --><!--{{-}}--><!--
+
+-->
+'''m4NFO Manual'''<br><!--
+
 =={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
 == Introduction ==
 Ta strona zawiera informacje o wstępnie skompilowanych modułach m4nfo, z których każdy składa się z jednego z modułów funkcji m4nfo, a także plików count.m4 i count32.m4. Obecnie dostępne są te moduły, których strony trzecie są aktualnie używane do tworzenia zestawów.
