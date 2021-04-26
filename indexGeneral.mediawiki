@@ -1,0 +1,202 @@
+<div align=right>  
+{|  
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|}</div><!--
+
+-->
+'''m4NFO Manual'''<!--
+
+-->
+{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexGeneral | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html |sub=menu}} <!--{{-}}--><!--
+
+--><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Indeks ogólnych funkcji i stałych m4nfo}}-->
+Indeks ogólnych funkcji i stałych m4nfo<!--
+
+--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
+== Content ==
+*   [[indexGeneral#initialisation | Initialisation ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Initialisation Initialisation]-->
+*   [[indexGeneral#controlflow | Flow of control and parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ControlFlow Flow of control and parameter handling ]-->
+*   [[indexGeneral#errorhandling | Error handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ErrorHandling Error handling ]-->
+*   [[indexGeneral#spritehandling | Sprite handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#SpriteHandling Sprite handling ]-->
+*   [[indexGeneral#recolouring | Recolouring ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Recolouring Recolouring ]-->
+*   [[indexGeneral#texthandling | Text handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#TextHandling Text handling ]-->
+*   [[indexGeneral#soundhandling | Sound handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#SoundHandling Sound handling ]-->
+*   [[#functionblocks | m4nfo function blocks ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#FunctionBlocks m4nfo function blocks ]-->
+*   [[indexGeneral#callbackhelperfunctions | Callback helper functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#CallbackHelperFunctions Callback helper functions ]-->
+*   [[indexGeneral#globalfunctions | Global functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GlobalFunctions Global functions ]-->
+*   [indexGeneral[#generalfunctions | General functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GeneralFunctions General functions ]-->
+*   [[indexGeneral#internalfunctions | m4nfo internal functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#InternalFunctions m4nfo internal functions ]-->
+*   [[#templating | Templating ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Templating Templating ]-->
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Initialisation}}-->
+== Initialisation ==
+*   [[initialisation#grfinit | grfinit() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfinit grfinit() ]-->
+**  [[initialisation | grfdescription() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html grfdescription() ]-->
+**  [[initialisation#grfminversion | grfminversion() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfminversion grfminversion() ]-->
+**  [[initialisation | grfname() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html grfname() ]-->
+**  [[initialisation#grfpalette | grfpalette() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfpalette grfpalette() ]-->
+**  [[initialisation#grfparameter | grfparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfparameter grfparameter() ]-->
+**  [[initialisation#grfsetting | grfsetting() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfsetting grfsetting() ]-->
+**  [[initialisation | grfurl() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html grfurl() ]-->
+**  [[initialisation#grfversion | grfversion() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfversion grfversion() ]-->
+**  [[initialisation#setdescription | setdescription() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setdescription setdescription() ]-->
+**  [[initialisation#setname | setname() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setname setname() ]-->
+**  [[initialisation#settype | settype()  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#settype settype() ]-->
+*   GRM()
+*   [[basiConcepts#features | setfeature() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features setfeature() ]-->
+**  _AIRRAFT, _AIRPORT,_BRIDGE, _CANAL, _CARGO, _GLOBAL, _HOUSE, _INDUSTRY, _INDUSTRYTILE, _OBJECT, _RAILTYPE, _ROADVEHICLE, _SHIP, _SIGNAL, _SOUND, _STATION, _TRAIN,
+*   [[m4nfoInternalFunctions#setgrfversion | setgrfversion() ]]
+*   [[m4nfoInternalFunctions | setspriteformat() ]]
+
+<!--<h2 id=ControlFlow>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Flow of control and parameter handling}}--><!--</h2>-->
+==<span id=ControlFlow> Flow of control and parameter handling </span>==
+*   [[flowOfControl#def | def() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#def def() ]-->
+*   [[flowOfControl#deflabel | deflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#deflabel deflabel() ]-->
+*   [[flowOfControl#getothergrfparameter | getothergrfparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#getothergrfparameter getothergrfparameter() ]-->
+*   [[flowOfControl#placelabel | placelabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#placelabel placelabel() ]-->
+*   [[flowOfControl#def | ref() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#def ref() ]-->
+*   [[flowOfControl#pcalc | pcalc() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#pcalc pcalc() ]-->
+**  [[flowOfControl#pcalc | param() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#pcalc param() ]-->
+*   [[flowOfControl#setparameter | setparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#setparameter setparameter() ]-->
+**  [[flowOfControl#setbit | setbit() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#setbit setbit() ]-->
+*   [[flowOfControl | skip() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html skip() ]-->
+*   [[flowOfControl#skipif | skipif() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#skipif skipif() ]-->
+**  CARGO, CLIMATE, FLAGS, GRFACTIVE, OTTDVERSION, PLATFORM, TRACKTYPE, TRAFFICSIDE, TTDPATCHVERSION, WINDOS
+**  [[flowOfControl#getowngrfparameter | getowngrfparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#getowngrfparameter getowngrfparameter() ]
+**  [[ flowOfControl#patchvar | patchvar() ]]<!--[[ user:extrazi/database/flowOfControl/Pl#patchvar | patchvar() ]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#patchvar patchvar() ]-->
+**  [flowOfControl#reflabel | reflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#reflabel reflabel() ]-->
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=ErrorHandling}}-->
+== ErrorHandling == 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html#deactivateset deactivateset() ]
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html#error error() ]
+**  ABORT, ERROR, FATAL, NOTICE, WARNING
+
+<!--<h2--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Sprite handling}}--><!--</h2>-->
+==<span id=SpriteHandling>Sprite handling </span>==
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#spriteblock spriteblock() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#set set() ]
+*** [[pl/m4nfo/Extrazi/database/realSprites | sprite() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html sprite() ]-->
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html spriteset() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings dxdydz() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings glass() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings normal() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings NOSPRITE ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings notransparency() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings recolour() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings xy() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings xyoff() ]
+**  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#buildings xyz() ]
+
+== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Recolouring}} ==
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html colourtable() ]
+**  DOSMAP, WINMAP
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour getcolour() ]
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour_pluscc getcolour_pluscc() ]
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour_plus2cc getcolour_plus2cc() ]
+
+<!--<h2 id=TextHandling>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Text handling}}--><!--</h2>-->
+==<span id=TextHandling> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Text handling}} </span>==
+*   [[textHandling#deftxt | deftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt deftxt() ]--> 
+**  CRLF, T_BLUE, T_LGRAY, T_LORANGE, T_RED, T_PURPLE, T_GRAYGREEN, T_ORANGE, T_GREEN, T_YELLOW, T_LGREEN, T_REDBROWN, T_BROWN, T_WHITE, T_LBLUE, T_DGRAY, T_MAUVE, T_BLACK, UTF8
+*   [[pl/m4nfo/Extrazi/database/textHandling#defgrftext | defgrftext() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext defgrftext() ]--> 
+*   freetextlabel()
+*   freetextstack()
+*   [[textHandling#grftext | grftext() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#grftext grftext() ]--> 
+*   [[textHandling#makettdtext | makettdtext() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#makettdtext makettdtext() ]--> 
+*   [[textHandling#reftxt | reftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#reftxt reftxt() ]--> 
+*   [[textHandling#reftxt | reftxtcb() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#reftxt reftxtcb() ]--> 
+*   [[textHandling#subtext | subtext() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#subtext subtext() ]--> 
+
+<!--<h2 id=SoundHandling>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Sound handling}}--><!--</h2>-->
+==<span id=SoundHandling> Sound handling </span>== 
+*   [[soundHandling#soundtable | soundtable() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#soundtable soundtable() ]-->
+**  [[soundHandling#defsnd | defsnd() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#defsnd defsnd() ]-->
+*   [[soundHandling#refsnd | refsnd() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#refsnd refsnd() ]-->
+
+<!--==--><h2 id=FunctionBlocks> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo function blocks}} </h2><!--==--> 
+*   else
+*   if()
+*   ifday()
+
+<!--<h2 id=CallbackHelperFunctions>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Callback helper functions}} --><!--</h2>-->
+==<span id=CallbackHelperFunctions> Callback helper functions </span>== 
+[[handlingCallbacks#callback-helper-functions | Spójrz tutaj ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html#Callback+helper+functions Spójrz tutaj]-->.
+
+*   cbfail()
+*   cbr()
+*   addveh()
+*   addvehrev()
+*   attach()
+*   customcargo()
+*   animcontrol()
+*   animframe()
+*   effect()
+*   seteffort()
+*   autorefit()
+*   refsnd()
+*   reftile()
+*   grftext()
+
+<!--<h2 id=GlobalFunctions>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Global functions}}--><!--</h2>-->
+==<span id=GlobalFunctions> Global functions </span>== 
+*   [[globalFunctions | anim_counter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html anim_counter() ]-->
+*   [[globalFunctions#calculate | calculate() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate() ]-->
+*   [[globalFunctions#checkparameter | checkparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#checkparameter checkparameter() ]-->
+*   [[globalFunctions | current_climate()]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html current_climate() ]-->
+**  TEMPERATE, ARCTIC, TROPIC, TOYLAND
+*   [[globalFunctions | date() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html date() ]-->
+*   [[globalFunctions | dayofmonth() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html dayofmonth() ]-->
+*   [[globalFunctions  |dayofyear() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html dayofyear() ]-->
+*   [[globalFunctions | game_level() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html game_level() ]-->
+*   [[globalFunctions | game_mode() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html game_mode() ]-->
+*   [[globalFunctions | leapyear() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html leapyear() ]-->
+*   [[globalFunctions | month() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html month() ]-->
+*   [[globalFunctions | snowline() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html snowline() ]-->
+*   [[globalFunctions#subroutine | subroutine() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine() ]--><!--
+
+-->
+<!--<h2 id=GeneralFunctions>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=General functions}}--><!--</h2>-->
+==<span id=GeneralFunctions> General functions </span>== 
+*   [[auxFunctions#parent | engine/industry/town() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#parent engine/industry/town() ]-->
+*   gendertable()
+*   [[generalFunctions#grf-override | grf_override() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#grf_override grf_override() ]-->
+*   [[generalFunctions#incrbasecost | incrbasecost() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#incrbasecost incrbasecost() ]-->
+*   [[generalFunctions | insertcomment() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html insertcomment() ]-->
+*   [[auxFunctions#little-lots | little() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#little+lots little() ]-->
+*   [[auxFunctions#load-move | load() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#load+move load() ]-->
+*   [[auxFunctions#little-lots | lots() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#little+lots lots() ]-->
+*   [[auxFunctions#maymodify | maymodify() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#maymodify maymodify() ]-->
+
+*   [[auxFunctions#load-move | move() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#load+move move() ]-->
+*   [[auxFunctions#nibble | nibble() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#nibble nibble() ]-->
+*   [[auxFunctions#pos | pos() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#pos pos() ]-->
+*   [[generalFunctions#setproperties | setproperties() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setproperties setproperties() ]-->
+*   [[generalFunctions | setrefreshbox() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html setrefreshbox() ]-->
+*   [[generalFunctions#setregister | setregisters() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setregister setregisters() ]-->
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#shiftmask shiftmask() ]
+*   [[generalFunctions#snowlinetable | snowlinetable() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#snowlinetable snowlinetable() ]-->
+
+-->
+<!--<h2>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo internal functions}}--><!--</h2>-->
+==<span id=InternalFunctions> m4nfo internal functions </span>== 
+*   [[m4nfoInternalFunctions | asl_on()/asl_off() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html asl_on()/asl_off() ]-->
+*   [[m4nfoInternalFunctions#export | export() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#export export() ]-->
+*   [[m4nfoInternalFunctions#forloop | forloop() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#forloop forloop() ]-->
+*   [[m4nfoInternalFunctions#import | import() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#import import() ]-->
+*   [[m4nfoInternalFunctions#import-ctt | import_ctt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#import_ctt import_ctt() ]-->
+*   [[m4nfoInternalFunctions#include | nclude() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#include nclude() ]-->
+*   [[m4nfoInternalFunctions#setbaselabel | setbaselabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setbaselabel setbaselabel() ]-->
+*   [[m4nfoInternalFunctions#setfeature | setfeature() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setfeature setfeature() ]-->
+*   [[m4nfoInternalFunctions#setpath | setpath() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setpath setpath() ]-->
+*   [[m4nfoInternalFunctions#textmode | textmode_off() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#textmode textmode_off() ]-->
+*   [[m4nfoInternalFunctions#textmode | textmode_on() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#textmode textmode_on() ]-->
+*   [m4nfoInternalFunctions#word | word()  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#word word() ]--><!--
+
+-->
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Templating}}-->
+== Templating == 
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#GraphicsTemplating Graphics templating]
+*   [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#CodeTemplating Code templating]
+
+<br><!--{{pl/m4nfo/ExtraZi/sztaluga|bottom|text=Indeks ogólnych funkcji i stałych m4nfo|link2=user:extrazi/database/tR_general/Pl|Raporty Techniczne|link1= user:extrazi/database/instrukcja/Pl|Manual}}-->
