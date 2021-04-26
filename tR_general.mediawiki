@@ -6,4 +6,168 @@
 -->
 '''m4NFO Manual & Raport Techniczny'''<!--
 
--->
+--><!--{{inne strony| pl = pl/m4nfo/Extrazi/database/tR general | en = www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html |sub=menu}} {{pl/-}}-->
+Funkcje ogólne i globalne
+<!--{{sztaluga|pas|text=Content}}-->
+== Content ==
+* [[tR_general#globalfunctions | Funkcje globalne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html#GlobalFunctions Global functions ]-->
+* [[tR_general#generalfunctions | Funkcje ogólne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html#GeneralFunctions General functions ]-->
+
+<!--{{sztaluga|pas|text=Global Functions}}-->
+== <span id=GlobalFunctions></span>Global Functions ==
+Funkcje globalne są dostępne dla każdej funkcji TTD. Dokładnie tak, jak [[conceptFunctions#performancefunctions | funkcje wydajnościowe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PerformanceFunctions funkcje wydajnościowe ]--> związane z funkcjami, służą do odpytywania rzeczywistych danych gry w [[basiConcepts#m4nfo-language-structure | łańcuchu sterowania ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#m4nfo+language+structure łańcuchu sterowania ]-->:
+
+{|
+!m4nfo function	!!nfo var	!!Byte	!!Word	!!DWord
+|-
+| anim_counter	||0x0A	||81 0A	||85 0A	 ||rowspan=3|
+|-
+| [[globalFunctions#calculate |calculate ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate ]-->	 	 	|| || ||Custom
+|-
+| [[globalFunctions#getparameter | getparameter ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter ]-->	||0x7F	||81 7F 00 FF	||85 7F 00 FF FF
+|-
+| current_climate	||0x02	||Custom	 ||colspan=2|
+|-
+| current_date	||0x23	 	||colspan=2 | ||89 23 00 FF FF FF FF
+|-
+| dayofmonth	||0x02	||81 02 08 1F	 ||colspan=2|
+|-
+| dayofyear	||0x02	 	|| ||85 02 10 FF FF	 ||rowspan=3|
+|-
+| game_level	||0x22	||81 22 00 FF	 ||rowspan=2|
+|-
+| game_mode	||0x12	||81 12 00 FF
+|-
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour getcolour / getcolour_pluscc / getcolour_plus2cc ]	||0x7F	 	|| ||Custom	 ||
+|-
+| leapyear	||0x02	||81 02 0F 01	 ||rowspan=2 colspan=2|
+|-
+| month	||0x02	||81 02 00 FF
+|-
+| setregisters	||colspan=4|Custom
+|-
+| snowline	||0x20	||81 20 00 FF	 ||colspan=2|
+|-
+| [[globalFunctions#subroutine | subroutine ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine ]-->	||0x7E	||81 7E $1 00 FF	 ||rowspan=2 colspan=2|
+|-
+| trafficside	||0x06	||81 06 00 10
+|-
+| year	||0x01/0x24	||81 01 00 FF	||85 24 00 FF FF	|| 
+|}
+
+<!--{{sztaluga|pas|text=General Functions}}-->
+== <span id=GeneralFunctions></span>General Functions ==
+Funkcje ogólne są funkcjami niezależnymi od funkcji do obsługi parametrów i błędów, rozgałęziania wewnątrz newGRF, definiowania ciągów tekstowych itp. W przeciwieństwie do funkcji globalnych, nigdy nie są używane w łańcuchu sterowania, ale jako samodzielne lub jako parametry innych funkcji:
+
+{| class=wikitable
+! 	!!m4nfo function	!!nfo action/var
+|-
+|rowspan=12 style=vertical-align:middle| [[initialisation | Initialization ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html Initialization ]-->	||grfinit	||rowspan=12 style=vertical-align:middle|Action14
+|-
+|grfdescription
+|-
+|grfminversion
+|-
+|grfname
+|-
+|grfpalette
+|-
+|grfurl
+|-
+|grfversion
+|-
+|grfparameter
+|-
+|grfsetting
+|-
+|setdescription
+|-
+|setname
+|-
+|settype
+|-
+|rowspan=13 style=vertical-align:middle| [[flowOfControl | Flow of control / parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOFControl.html Flow of control / parameter handling ]-->	||def	||rowspan=2 style=vertical-align:middle|Custom
+|-
+|deflabel
+|-
+|getothergrfparameter	||Action0D
+|-
+|getowngrfparameter	||rowspan=2 style=vertical-align:middle|Custom
+|-
+|patchvar
+|-
+|pcalc	||Action0D
+|-
+|placelabel	||Action10
+|-
+|ref	||rowspan=2 style=vertical-align:middle|Custom
+|-
+|reflabel
+|-
+|setparameter	||Action0D
+|-
+|setbit	||Custom
+|-
+|skip	||rowspan=2 style=vertical-align:middle|Action7/9
+|-
+|skipif
+|-
+|rowspan=2 style=vertical-align:middle| [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling ]	||deactivateset	||Action0E
+|-
+|error	||Action0B
+|-
+|rowspan=7 style=vertical-align:middle| [[auxFunctions | Funkcje pomocnicze ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html Auxiliary functions ]-->	|| [[auxFunctions#parent | engine / industry / town ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#parent engine / industry / town ]-->	||rowspan=21 style=vertical-align:middle|Custom
+|-
+| [[auxFunctions#little-lots | little / lots ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#little+lots little / lots ]-->
+|-
+| [[auxFunctions#load-move | load / move ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#load+move load / move ]-->
+|-
+| [[generalFunctions#maymodify | maymodify ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#maymodify maymodify ]-->
+|-
+| [[auxFunctions#nibble | nibble / pos ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#nibble nibble / pos ]-->
+|-
+| [[flowOfControl#pcalc | param ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FLowOfControl.html#pcalc param ]-->
+|-
+| [[auxFunctions#shiftmask | shiftmask ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#shiftmask shiftmask ]-->
+|-
+|rowspan=11 style=vertical-align:middle| [[handlingCallbacks#callback-helper-functions | Callback helper functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html#Callback+helper+functions Callback helper functions ]-->	||cbfail
+|-
+|cbr
+|-
+|addveh / addvehrev
+|-
+|attach
+|-
+|customcargo
+|-
+|animcontrol/animframe
+|-
+|effect
+|-
+|seteffort
+|-
+|autorefit
+|-
+|refsnd
+|-
+|grftext
+|-
+|rowspan=2 style=vertical-align:middle| [[soundHandling | Sound handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html Sound handling ]-->	||defsnd
+|-
+|soundtable
+|-
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html Recolouring ]	||colourtable
+|-
+|rowspan=6| 	|| [[generalFunctions#grf-override | grf_override ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#grf_override grf_override ]-->	||General Action0 (11)
+|-
+| [[generalFunctions#incrbasecost | incrbasecost ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#incrbasecost incrbasecost ]-->	||General Action0 (08)
+|-
+|insertcomment	||Action0C
+|-
+| [[generalFunctions#setproperties | setproperties ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setproperties setproperties ]-->	||Action0
+|-
+|setrefreshbox	||0x93 ... 0x96
+|-
+| [[generalFunctions#snowlinetable | snowlinetable ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#snowlinetable snowlinetable ]-->	||General action0 (10)
+|}
+<!--pl/m4nfo/Extrazi/database/-->
