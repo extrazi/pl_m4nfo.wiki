@@ -21,10 +21,10 @@ M4NFO - © 2009 - 2020 Michael Blunck - Wszelkie prawa zastrzeżone.
 
 Pozwolenie na wykorzystanie, kopiowanie i rozpowszechnianie tego oprogramowania i jego dokumentacji dla celów niekomercyjnych, bez opłaty i bez podpisanej umowy licencyjnej, pod warunkiem że powyżej powyższego powiadomienia o prawach autorskich, ten akapit i następujące cztery akapity pojawiają się we wszystkich kopiach i dystrybucje. Skontaktuj się z powyższym właścicielem praw autorskich na możliwości licencjonowania komercyjnych.
 
-W żadnym przypadku posiadacz praw autorskich nie może być odpowiedzialny na żadnej Stronie za bezpośrednie, pośrednie, specjalne, przypadkowe lub wynikające odszkodowania (w tym, ale nie wyłącznie, zamówienie towarów zastępczych lub usług, utraty stosowania, danych lub zysków) wynikających Korzystania z tego oprogramowania i jego dokumentacji, nawet jeśli właściciel praw autorskich został doradzany możliwością takiej szkody.
+W ŻADNYM PRZYPADKU POSIADACZ PRAW AUTORSKICH NIE MOŻE BYĆ ODPOWIEDZIALNY NA ŻADNEJ STRONIE ZA BEZPOŚREDNIE, POŚREDNIE, SPECJALNE, PRZYPADKOWE LUB WYNIKAJĄCE ODSZKODOWANIA (W TYM, ALE NIE WYŁĄCZNIE, ZAMÓWIENIE TOWARÓW ZASTĘPCZYCH LUB USŁUG, UTRATY STOSOWANIA, DANYCH LUB ZYSKÓW) WYNIKAJĄCYCH KORZYSTANIA Z TEGO OPROGRAMOWANIA I JEGO DOKUMENTACJI, NAWET JEŚLI WŁAŚCICIEL PRAW AUTORSKICH ZOSTAŁ DORADZANY MOŻLIWOŚCIĄ TAKIEJ SZKODY.
 
-Oprogramowanie i dokumentacja towarzysząca, jeśli w ogóle, podano poniżej, jest dostarczany "jak jest". Posiadacz praw autorskich nie ma obowiązku zapewnienia konserwacji, wsparcia, aktualizacji, ulepszeń lub modyfikacji.
+OPROGRAMOWANIE I DOKUMENTACJA TOWARZYSZĄCA, JEŚLI W OGÓLE, PODANO PONIŻEJ, JEST DOSTARCZANY "JAK JEST". POSIADACZ PRAW AUTORSKICH NIE MA OBOWIĄZKU ZAPEWNIENIA KONSERWACJI, WSPARCIA, AKTUALIZACJI, ULEPSZEŃ LUB MODYFIKACJI.
 
-Wszystkie komercyjne wykorzystanie tego oprogramowania jest ściśle zabronione.
+WSZYSTKIE KOMERCYJNE WYKORZYSTANIE TEGO OPROGRAMOWANIA JEST ŚCIŚLE ZABRONIONE.
 
-Wszystkie redystrybucja tego oprogramowania do innych stron do użytku komercyjnego jest surowo zabronione.
+WSZYSTKIE REDYSTRYBUCJA TEGO OPROGRAMOWANIA DO INNYCH STRON DO UŻYTKU KOMERCYJNEGO JEST SUROWO ZABRONIONE.
