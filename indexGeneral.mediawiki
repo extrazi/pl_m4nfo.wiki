@@ -63,7 +63,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 **  CARGO, CLIMATE, FLAGS, GRFACTIVE, OTTDVERSION, PLATFORM, TRACKTYPE, TRAFFICSIDE, TTDPATCHVERSION, WINDOS
 **  [[flowOfControl#getowngrfparameter | getowngrfparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#getowngrfparameter getowngrfparameter() ]
 **  [[ flowOfControl#patchvar | patchvar() ]]<!--[[ user:extrazi/database/flowOfControl/Pl#patchvar | patchvar() ]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#patchvar patchvar() ]-->
-**  [flowOfControl#reflabel | reflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#reflabel reflabel() ]-->
+**  [[flowOfControl#reflabel | reflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#reflabel reflabel() ]-->
 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=ErrorHandling}}-->
 == ErrorHandling == 
@@ -112,9 +112,10 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 ==<span id=SoundHandling> Sound handling </span>== 
 *   [[soundHandling#soundtable | soundtable() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#soundtable soundtable() ]-->
 **  [[soundHandling#defsnd | defsnd() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#defsnd defsnd() ]-->
-*   [[soundHandling#refsnd | refsnd() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#refsnd refsnd() ]-->
+*   [[soundHandling#refsnd | refsnd() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#refsnd refsnd() ]--><!--
 
-<!--==--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo function blocks}}--><!--==--> 
+--><!--
+--><!--==--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo function blocks}}--><!--==--> 
 <h2 id=FunctionBlocks> m4nfo function blocks </h2>
 *   else
 *   if()
@@ -176,7 +177,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 *   [[generalFunctions | setrefreshbox() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html setrefreshbox() ]-->
 *   [[generalFunctions#setregister | setregisters() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setregister setregisters() ]-->
 *   [http://www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html#shiftmask shiftmask() ]
-*   [[generalFunctions#snowlinetable | snowlinetable() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#snowlinetable snowlinetable() ]-->
+*   [[generalFunctions#snowlinetable | snowlinetable() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#snowlinetable snowlinetable() ]--><!--
 
 -->
 <!--<h2>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=m4nfo internal functions}}--><!--</h2>-->
