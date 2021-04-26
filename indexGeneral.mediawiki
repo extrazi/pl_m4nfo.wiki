@@ -4,12 +4,14 @@
 |}</div><!--
 
 -->
-'''m4NFO Manual'''<br><!--
+'''m4NFO Manual'''<!--
 
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexGeneral | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html |sub=menu}} --><!--{{-}}--><!--
 
 --><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Indeks ogólnych funkcji i stałych m4nfo}}-->
-Indeks ogólnych funkcji i stałych m4nfo<!--
+<p>
+<!--<div style="font-size:10px;">-->
+Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 
 -->__NOTOC__<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
 == Content ==
