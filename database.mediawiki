@@ -162,5 +162,5 @@
 ###   [[stationsTut | Tutorial stacji ]]
 ###   [http://www.ttdpatch.de/grfspecs/m4nfoManual/ASLTut.html Using advanced sprite layouts ] 
 
-<span id=spod title="przewinięcie na top strony" style=float:right>[[database#top|<big>▲</big>]]</span> <!--<font color=white> ♪ 	 ♫ </font>-->
+<!---<span id=spod title="przewinięcie na top strony" style=float:right>[[database#top|<big>▲</big>]]</span>--> <!--<font color=white> ♪ 	 ♫ </font>-->
 <!-- __NEWSECTIONLINK__ -->
