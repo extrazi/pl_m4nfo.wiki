@@ -136,36 +136,36 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <div>
-<blockquote>
+<!--<blockquote>-->
  spriteblock(  
     set(  
  // [0 .. 5] locomotive shed  
- 	sprite(shed5.pcx 10 10 09 16 21 -31 4)  
- 	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  
- 	sprite(shed5.pcx 80 10 09 41 66 -31 1)  
- 	sprite(shed5.pcx 150 10 09 41 66 -33 1)  
- 	sprite(shed5.pcx 220 10 09 27 43 -9 -7)  
- 	sprite(shed5.pcx 270 10 09 16 21 12 4)  
+        sprite(shed5.pcx 10 10 09 16 21 -31 4)  
+        sprite(shed5.pcx 35 10 09 27 43 -32 -7)  
+        sprite(shed5.pcx 80 10 09 41 66 -31 1)  
+        sprite(shed5.pcx 150 10 09 41 66 -33 1)  
+        sprite(shed5.pcx 220 10 09 27 43 -9 -7)  
+        sprite(shed5.pcx 270 10 09 16 21 12 4)  
  ...  
  // [10 .. 13] walls & doors  
- 	sprite(shed5.pcx 10 110 09 18 15 0 0)  
- 	sprite(shed5.pcx 28 110 09 18 15 0 0)  
- 	sprite(shed5.pcx 46 110 09 18 15 0 0)  
- 	sprite(shed5.pcx 64 110 09 18 15 0 0)  
+        sprite(shed5.pcx 10 110 09 18 15 0 0)  
+        sprite(shed5.pcx 28 110 09 18 15 0 0)  
+        sprite(shed5.pcx 46 110 09 18 15 0 0)  
+        sprite(shed5.pcx 64 110 09 18 15 0 0)  
  // [14 .. 15] locomotive shed (snowy roof)  
- 	sprite(shed5.pcx 10 130 09 41 66 -31 1)  
- 	sprite(shed5.pcx 80 130 09 41 66 -33 1)  
+        sprite(shed5.pcx 10 130 09 41 66 -31 1)  
+        sprite(shed5.pcx 80 130 09 41 66 -33 1)  
  ...  
   
  // [18 .. 19] icon locomotive shed  
- 	sprite(shed5.pcx 10 223 09 46 66 -31 -15)  
- 	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  
+        sprite(shed5.pcx 10 223 09 46 66 -31 -15)  
+        sprite(shed5.pcx 80 223 09 46 66 -31 -15)  
  ...  
    )  
  )  
  
  def(1) spriteset(little(0),lots(0))
-</blockquote>
+<!--</blockquote>-->
 </div>
 
 <p>
