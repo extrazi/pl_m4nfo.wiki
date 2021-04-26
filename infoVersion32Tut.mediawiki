@@ -47,8 +47,9 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
 --><!--<code>--><span<!--h4--> id="example">
 <!--<pre>--><!--<code>-->
 <!--Example</--><!--h4--><!--span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): --><!--<pre>-->
- Example (using 32 bpp sprites with zoom levels):
- 
+<pre>
+Example (using 32 bpp sprites with zoom levels):
+</pre>
  setpath(newvehicles\DBXL09\sprites)
  
  setspriteformat(ZOOM32)
