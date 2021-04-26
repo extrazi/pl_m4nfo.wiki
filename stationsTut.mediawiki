@@ -4,7 +4,9 @@
 |}</div><!--
 
 {{sztaluga|top|text=Tutorial m4nfo}}-->
+'''Tutorial m4nfo'''<!--
 
+-->
 [http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation"><tt>Pokaż pełny zestaw ramek, aby ułatwić nawigację</tt><span> ] <small>''<tt>(en.)</tt>''</small><!--
 --><!--{{inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/StationsTut.html | pl = \stationsTut |sub=menu}} --><!--
 -->__NOTOC__<!--
@@ -29,7 +31,11 @@
 *** [[ stationsTut#finishing3 |Kładąc wszystko razem ]] 
 
 <p><a name=introduction></a>
-<span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->'''Introduction '''</span>
+<span id="introduction"> <!--{{sztaluga|pas|text=Introduction}}-->
+{| width=100%
+|- width=100%
+|Introduction 
+|}</span>
 </p>
 
 Stacje są istotną funkcją TTD, a od TTDPatch 2.0.1 a6 (10 listopada 2003) możliwe jest kodowanie stacji niestandardowych. Chociaż kodowanie stacji jest nieco trudniejsze niż kodowanie pojazdów, w m4nfo jest o wiele prostsze niż robienie tego w zwykłym nfo.
