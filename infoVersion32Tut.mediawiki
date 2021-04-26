@@ -46,7 +46,8 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
   clear: both; "><!--
 --><!--<code>--><span<!--h4--> id="example">
 <!--<pre>--><code>
- Example</<!--h4-->span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): <!--<pre>-->
+<!--Example</--><!--h4--><!--span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): --><!--<pre>-->
+ Example (używając sprite'ów 32 bpp z poziomami powiększenia): 
  setpath(newvehicles\DBXL09\sprites)
  
  setspriteformat(ZOOM32)
@@ -61,8 +62,8 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
  	...
     )
  )  
-<!--</pre>--></code>
-</div>
+<!--</pre>--><!--</code>-->
+<!--</div>-->
 
 Tutaj ustawienie formatu sprite'a na 'ZOOM32' pozwoli funkcji sprite() na dołączenie nazw ścieżek dla dodatkowych 'sprites' .
 
