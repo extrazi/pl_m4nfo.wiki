@@ -16,8 +16,8 @@
 --><div class='wikitext' > <span name='Stations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Stacje''' </h1></span><!--
 -->Definiowanie właściwości i obsługa stacji kolejowych</div><!--
 --><!--<br />--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
-{| border=1 width=100%
-|Introduction<!--<br>-->
+{| border=1 width="100%"
+||Introduction<!--<br>-->
 |}
 
 Kod stacji składa się z trzech części:
@@ -33,7 +33,7 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 
 <p>
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje}}-->
-{| border=1 width=100%
+{| border=1 width="100%"
 |Funkcje
 |}
 
@@ -55,7 +55,7 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 
 <p>
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
-{| border=1 width=100%
+{| border=1 width="100%"
 |Opis
 |}
 
@@ -150,9 +150,9 @@ Sposób użycia jest dokładnie taki sam, jak [[ stations#classnames | classname
 
 <p>
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=References}}-->
-{| border=1 width=100%
-|References
-}|
+{| border=1 width="100%"
+|<!--width="100%"-->|References
+|}
 
 * [[stationsTut | Tutorial stacji ]]<!--[[pl///stationsTut | Tutorial stacji ]]-->
 
