@@ -24,39 +24,39 @@ Funkcje globalne są dostępne dla każdej funkcji TTD. Dokładnie tak, jak [[co
 {|
 !m4nfo function	!!nfo var	!!Byte	!!Word	!!DWord
 |-
-| anim_counter	||0x0A	||81 0A	||85 0A	 ||rowspan=3|
+| anim_counter	||0x0A	||81 0A	||85 0A	 ||rowspan="3"| &nbsp;
 |-
-| [[globalFunctions#calculate |calculate ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate ]-->	 	 	|| || ||Custom
+| [[globalFunctions#calculate |calculate ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate ]-->	 	 	|| &nbsp; || &nbsp; ||Custom
 |-
 | [[globalFunctions#getparameter | getparameter ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter ]-->	||0x7F	||81 7F 00 FF	||85 7F 00 FF FF
 |-
-| current_climate	||0x02	||Custom	 ||colspan=2|
+| current_climate	||0x02	||Custom	 ||colspan="2"| &nbsp; 
 |-
-| current_date	||0x23	 	||colspan=2 | ||89 23 00 FF FF FF FF
+| current_date	||0x23	 	||colspan="2" | &nbsp; ||89 23 00 FF FF FF FF
 |-
-| dayofmonth	||0x02	||81 02 08 1F	 ||colspan=2|
+| dayofmonth	||0x02	||81 02 08 1F	 ||colspan="2"| &nbsp;
 |-
-| dayofyear	||0x02	 	|| ||85 02 10 FF FF	 ||rowspan=3|
+| dayofyear	||0x02	 	|| &nbsp; ||85 02 10 FF FF	 ||rowspan="3"| &nbsp;
 |-
-| game_level	||0x22	||81 22 00 FF	 ||rowspan=2|
+| game_level	||0x22	||81 22 00 FF	 ||rowspan="2"| &nbsp;
 |-
 | game_mode	||0x12	||81 12 00 FF
 |-
-| [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour getcolour / getcolour_pluscc / getcolour_plus2cc ]	||0x7F	 	|| ||Custom	 ||
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour getcolour / getcolour_pluscc / getcolour_plus2cc ]	||0x7F	 	|| &nbsp; ||Custom	 || &nbsp;
 |-
-| leapyear	||0x02	||81 02 0F 01	 ||rowspan=2 colspan=2|
+| leapyear	||0x02	||81 02 0F 01	 ||rowspan="2" colspan="2"|
 |-
 | month	||0x02	||81 02 00 FF
 |-
-| setregisters	||colspan=4|Custom
+| setregisters	||colspan="4"|Custom
 |-
-| snowline	||0x20	||81 20 00 FF	 ||colspan=2|
+| snowline	||0x20	||81 20 00 FF	 ||colspan="2"| &nbsp;
 |-
-| [[globalFunctions#subroutine | subroutine ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine ]-->	||0x7E	||81 7E $1 00 FF	 ||rowspan=2 colspan=2|
+| [[globalFunctions#subroutine | subroutine ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine ]-->	||0x7E	||81 7E $1 00 FF	 ||rowspan="2" colspan="2"| &nbsp;
 |-
 | trafficside	||0x06	||81 06 00 10
 |-
-| year	||0x01/0x24	||81 01 00 FF	||85 24 00 FF FF	|| 
+| year	||0x01/0x24	||81 01 00 FF	||85 24 00 FF FF	|| &nbsp; 
 |}
 
 <!--{{sztaluga|pas|text=General Functions}}-->
@@ -162,8 +162,8 @@ Funkcje ogólne są funkcjami niezależnymi od funkcji do obsługi parametrów i
 |-
 | [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html Recolouring ]	||colourtable
 |-
-|rowspan=6| 	|| [[generalFunctions#grf-override | grf_override ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#grf_override grf_override ]-->	||General Action0 (11)
-|-
+|rowspan="6"| &nbsp; 	|| [[generalFunctions#grf-override | grf_override ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#grf_override grf_override ]-->	||General Action0 (11)
+|-  
 | [[generalFunctions#incrbasecost | incrbasecost ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#incrbasecost incrbasecost ]-->	||General Action0 (08)
 |-
 |insertcomment	||Action0C
