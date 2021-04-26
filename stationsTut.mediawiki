@@ -107,32 +107,33 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <th>--><br clear="all">
 <!--<pre>-->
 {| border=1
-|  classnames(DEPOT,  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{US, "Locomotive depot"}, <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{D, "Bahnbetriebswerk"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{F, UTF8 "Dépôt de locomotives"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{E, UTF8 "Depósitos de locomotoras"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{NL, "Locomotief depot"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{I, "Rimesse locomotive"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{PL, "Parowozownia"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{HR, "Depo za lokomotive"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{S, "Lokverkstad"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
+|<br>
+ classnames(DEPOT,  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{US, "Locomotive depot"}, <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{D, "Bahnbetriebswerk"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{F, UTF8 "Dépôt de locomotives"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{E, UTF8 "Depósitos de locomotoras"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{NL, "Locomotief depot"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{I, "Rimesse locomotive"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{PL, "Parowozownia"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{HR, "Depo za lokomotive"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{S, "Lokverkstad"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{H, UTF8 "Mozdonyszín"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{RUS, UTF8 "Локомотивное депо"}  <br>
  )  
-&nbsp;<br>
+ 
  stationnames(ENGINESHED,  
-&nbsp; &nbsp; &nbsp; &nbsp;	{US, "Engine sheds"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{D, "Lokschuppen"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{F, UTF8 "Remises à locomotives"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{E, "Naves de locomotoras"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{NL, "Locomotiefloods"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{I, "Rimesse per locomotive"}  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{PL, "Lokomotywownie"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{HR, "Remiza za lokomotive"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{S, "Lokstaller"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{US, "Engine sheds"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{D, "Lokschuppen"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{F, UTF8 "Remises à locomotives"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{E, "Naves de locomotoras"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{NL, "Locomotiefloods"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{I, "Rimesse per locomotive"}  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{PL, "Lokomotywownie"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{HR, "Remiza za lokomotive"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{S, "Lokstaller"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{H, UTF8 "Mozdonyszín"},  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; 	{RUS, UTF8 "Локомотивное депо"}  <br>
  )
 |}
 <!--</pre>--><!--
