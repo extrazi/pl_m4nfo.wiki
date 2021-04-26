@@ -4,7 +4,7 @@
 |}</div><!--
 
 {{sztaluga|top|text=Tutorial m4nfo}}-->
-'''Tutorial m4nfo'''<!--
+'''Tutorial m4nfo'''<br><!--
 
 -->
 [http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation"><tt>Pokaż pełny zestaw ramek, aby ułatwić nawigację</tt><span> ] <small>''<tt>(en.)</tt>''</small><!--
