@@ -9,7 +9,11 @@
 <!--
  ∆--><!--
 {{pl/Development/NewGRF/inne strony|en=ttdpatch.de/grfspecs/m4nfoManual/Basic.html| pl = pl/m4nfo/Extrazi/database/basic |sub=menu}} --><!-- {{-}} --><!--
-{{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}--><!--
+
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Software |link2=user:extrazi/database/download/Pl|Pobieranie|link1= user:extrazi/database/m4NFOmanual/Pl|m4NFO Manual}}-->
+'''m4NFO Manual'''<br>
+<!--
+
 =={{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}==-->
 == Introduction ==
 W zależności od Twoich potrzeb ilość i rodzaj dodatkowego podstawowego oprogramowania (z wyłączeniem modułów m4nfo) będzie się różnić. Ta strona przedstawia podstawowe oprogramowanie potrzebne do
