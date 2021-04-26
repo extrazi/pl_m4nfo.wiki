@@ -8,7 +8,8 @@
 
 --><!--{{inne strony| pl = pl/m4nfo/Extrazi/database/tR general | en = www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html |sub=menu}} {{pl/-}}-->
 
-<p>
+<p>  
+
 Funkcje ogólne i globalne
 
 <!--{{sztaluga|pas|text=Content}}-->
