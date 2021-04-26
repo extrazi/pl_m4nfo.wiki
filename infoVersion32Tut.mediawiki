@@ -1,0 +1,71 @@
+<div align=right>  
+{|  
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|}</div><!--
+
+-->
+'''m4NFO Manual'''<!--
+
+<!--{{ inne strony/Pl | pl = user:extrazi/database/infoVersion32Tut | en = www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html |sub=menu}}--><!--extraZi/--><!-- {{-}}
+
+{{sztaluga/Pl|top|text=m4nfo Tutorial|link2=user:extrazi/database/animObjectsTut/Pl|Animacja obiektu|link1= user:extrazi/database/tR_general/Pl|Indeks Ogólny}}--><!--extraZi/--><!-- <br/>
+<big>Kompilowanie sprite'ów dla 32 bpp i dodatkowych poziomów powiększenia</big>--><!--
+--><big<!--H4--> <!--><div--> style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Tutorial m4nfo<!--</div>--><!--</H4>--></big><!--
+--><!--{{inne strony| pl = infoVersion32Tut | en = ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut |sub=menu}}--><!--pl/Development/NewGRF/--><!--{{pl/-}}--><!--
+--><!--<div  >--><!--<br />--><span name='info version 32' ><!--<br>--><H1 class='wikitext' style="font-size: 24px; color : #437669;<!--gray;--> margin: 6px 0 2px 0;"> '''<font color=#437669>Kompilowanie sprites 32 bpp i dodatkowych poziomów <span title=zoom>powiększenia</span></font>''' </H1></span><!--</div>-->
+
+* [[infoVersion32Tut#introduction | Introduction ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html#introduction Introduction ]--> 
+* [[infoVersion32Tut#example | Przykład ]]: używanie poziomów powiększenia 2X i 4X dla pojazdów<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/infoversion32Tut.html#example Example]: using 2X and 4X zoom levels for vehicles -->
+
+<p <!--size=4-->>
+<!--==--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--><!--==-->
+<span id="introduction"> 
+{| border=1 width="100%"
+|Introduction 
+|}</span>
+
+OpenTTD po wersji 1.2 obsługuje używanie kolorów 32bpp z dodatkowymi sprite'ami dla poziomów powiększenia. Zobacz rozdział [[realSprites#format-info-version32 | Informacje o formacie w wersji 32 ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 Informacje o formacie w wersji 32 ]--> .
+
+Pracując z m4nfo, można również używać sprite'ów 32bpp dla różnych poziomów powiększenia. W rzeczywistości jest to obsługiwane przez [[basic | grfcodec ]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Basic.html grfcodec ]--> przy użyciu 'formatu kontenera 2', który jest włączany przez dodanie parametru '-g 2' podczas wywoływania grfcodec:
+
+ grfcodec -e -g 2 ...
+Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
+
+* używając pliku "count32.m4" zamiast "count.m4" w drugim przebiegu kompilacji m4nfo, ustawiając wersję nfo grf ( [[instal | patrz tutaj ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Install.html patrz tutaj ]--> ) i
+* używając dodatkowych informacji w [[database/realSprites | funkcji sprite() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html funkcji sprite() ]--> m4nfo dla każdego zastosowanego poziomu powiększenia:
+
+<div class="noteblock" style="background: #E0E8E6;
+  color: black;
+  border: 1px solid #8CBBAC;
+  padding-left: 1px; 
+  padding-right: 1px; 
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin: 1px 1px;
+  display: table;
+  clear: both; "><!--
+--><!--<code>--><span<!--h4--> id="example">example</<!--h4-->span> (używając <span=title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): <pre>
+ setpath(newvehicles\DBXL09\sprites)
+ 
+ setspriteformat(ZOOM32)
+ 
+ ...
+ 
+ spriteblock(
+    set(
+ 	sprite(V200.png 8bpp 10 10 20 8 -3 -12 normal
+ 	        | V200_z2.png 32bpp 10 10 40 16 -6 -24 zi2
+ 	        | V200_z4.png 32bpp 10 10 80 32 -12 -48 zi4
+ 	...
+    )
+ )  </pre><!--</code>-->
+</div>
+
+Tutaj ustawienie formatu sprite'a na 'ZOOM32' pozwoli funkcji sprite() na dołączenie nazw ścieżek dla dodatkowych 'sprites' .
+
+Możesz używać formatu 32bpp bez używania jakichkolwiek 32bpp lub dodatkowych sprite'ów powiększających. Możesz również użyć sprite'ów 32bpp bez żadnego powiększenia, ale zawsze musisz dołączyć normalny sprite 8bpp 'awaryjny'.
+
+Domyślnym formatem sprite w m4nfo jest 'NORMAL8' , czyli sprite'y bez powiększenia 8bpp. Pamiętaj, że nie możesz mieszać obu formatów w tym samym pliku new grf.
