@@ -12,11 +12,13 @@ ALL COMMERCIAL USE OF THIS SOFTWARE IS STRICTLY PROHIBITED.
 
 ALL REDISTRIBUTION OF THIS SOFTWARE TO OTHER PARTIES FOR COMMERCIAL USE IS STRICTLY PROHIBITED.
   
-____________
-in Polish :  
-  
-----  
+----
 
+----
+
+____________
+_in_ *_Polish_* :  
+  
 Informacja o prawach autorskich
 
 M4NFO - © 2009 - 2020 Michael Blunck - Wszelkie prawa zastrzeżone.
