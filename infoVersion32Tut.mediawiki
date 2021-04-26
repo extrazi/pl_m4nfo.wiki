@@ -44,11 +44,10 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
   margin: 1px 1px;
   display: table;
   clear: both; "><!--
---><!--<code>--><span<!--h4--> id="example">
+--><!--<code>--><span<!--h4--> id="example"></span>
 <!--<pre>--><!--<code>-->
 <!--Example</--><!--h4--><!--span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): --><!--<pre>-->
-
- Example (using 32 bpp sprites with zoom levels):
+ Przykład (używając sprite'ów 32 bpp z poziomami powiększenia):
 
  
  setpath(newvehicles\DBXL09\sprites)
