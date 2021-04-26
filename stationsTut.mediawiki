@@ -106,7 +106,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <tr>
 <th>--><br clear="all">
 <!--<pre>-->
-{|
+{| border=1
 | classnames(DEPOT,  <br>
 	{US, "Locomotive depot"}, <br>
 	{D, "Bahnbetriebswerk"},  <br>
@@ -120,7 +120,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 	{H, UTF8 "Mozdonyszín"},  <br>
 	{RUS, UTF8 "Локомотивное депо"}  <br>
 )  <br>
-  <br>
+&nbsp;<br>
 stationnames(ENGINESHED,  <br>
 	{US, "Engine sheds"},  <br>
 	{D, "Lokschuppen"},  <br>
