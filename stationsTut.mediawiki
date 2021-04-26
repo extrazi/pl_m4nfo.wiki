@@ -108,31 +108,31 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <!--<pre>-->
 {| border=1
 | classnames(DEPOT,  <br>
-	{US, "Locomotive depot"}, <br>
-	{D, "Bahnbetriebswerk"},  <br>
-	{F, UTF8 "Dépôt de locomotives"},  <br>
-	{E, UTF8 "Depósitos de locomotoras"},  <br>
-	{NL, "Locomotief depot"},  <br>
-	{I, "Rimesse locomotive"},  <br>
-	{PL, "Parowozownia"},  <br>
-	{HR, "Depo za lokomotive"},  <br>
-	{S, "Lokverkstad"},  <br>
-	{H, UTF8 "Mozdonyszín"},  <br>
-	{RUS, UTF8 "Локомотивное депо"}  <br>
+&nbsp;	{US, "Locomotive depot"}, <br>
+&nbsp;	{D, "Bahnbetriebswerk"},  <br>
+&nbsp;	{F, UTF8 "Dépôt de locomotives"},  <br>
+&nbsp;	{E, UTF8 "Depósitos de locomotoras"},  <br>
+&nbsp;	{NL, "Locomotief depot"},  <br>
+&nbsp;	{I, "Rimesse locomotive"},  <br>
+&nbsp;	{PL, "Parowozownia"},  <br>
+&nbsp;	{HR, "Depo za lokomotive"},  <br>
+&nbsp;	{S, "Lokverkstad"},  <br>
+&nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
+&nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
 )  <br>
 &nbsp;<br>
 stationnames(ENGINESHED,  <br>
-	{US, "Engine sheds"},  <br>
-	{D, "Lokschuppen"},  <br>
-	{F, UTF8 "Remises à locomotives"},  <br>
-	{E, "Naves de locomotoras"},  <br>
-	{NL, "Locomotiefloods"},  <br>
-	{I, "Rimesse per locomotive"}  <br>
-	{PL, "Lokomotywownie"},  <br>
-	{HR, "Remiza za lokomotive"},  <br>
-	{S, "Lokstaller"},  <br>
-	{H, UTF8 "Mozdonyszín"},  <br>
-	{RUS, UTF8 "Локомотивное депо"}  <br>
+&nbsp;	{US, "Engine sheds"},  <br>
+&nbsp;	{D, "Lokschuppen"},  <br>
+&nbsp;	{F, UTF8 "Remises à locomotives"},  <br>
+&nbsp;	{E, "Naves de locomotoras"},  <br>
+&nbsp;	{NL, "Locomotiefloods"},  <br>
+&nbsp;	{I, "Rimesse per locomotive"}  <br>
+&nbsp;	{PL, "Lokomotywownie"},  <br>
+&nbsp;	{HR, "Remiza za lokomotive"},  <br>
+&nbsp;	{S, "Lokstaller"},  <br>
+&nbsp;	{H, UTF8 "Mozdonyszín"},  <br>
+&nbsp;	{RUS, UTF8 "Локомотивное депо"}  <br>
 )
 |}
 <!--</pre>--><!--
