@@ -6,8 +6,7 @@
 -->
 '''m4NFO Manual'''<!--
 
--->
-{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexGeneral | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html |sub=menu}} <!--{{-}}--><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexGeneral | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html |sub=menu}} --><!--{{-}}--><!--
 
 --><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Indeks ogólnych funkcji i stałych m4nfo}}-->
 Indeks ogólnych funkcji i stałych m4nfo<!--
