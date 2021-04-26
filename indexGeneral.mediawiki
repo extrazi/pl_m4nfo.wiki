@@ -11,7 +11,7 @@
 --><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Indeks ogólnych funkcji i stałych m4nfo}}-->
 Indeks ogólnych funkcji i stałych m4nfo<!--
 
--->__TOC__<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
+-->__NOTOC__<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
 == Content ==
 *   [[indexGeneral#initialisation | Initialisation ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Initialisation Initialisation]-->
 *   [[indexGeneral#controlflow | Flow of control and parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ControlFlow Flow of control and parameter handling ]-->
@@ -20,7 +20,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 *   [[indexGeneral#recolouring | Recolouring ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Recolouring Recolouring ]-->
 *   [[indexGeneral#texthandling | Text handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#TextHandling Text handling ]-->
 *   [[indexGeneral#soundhandling | Sound handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#SoundHandling Sound handling ]-->
-*   [[#functionblocks | m4nfo function blocks ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#FunctionBlocks m4nfo function blocks ]-->
+*   [[indexGeneral#functionblocks | m4nfo function blocks ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#FunctionBlocks m4nfo function blocks ]-->
 *   [[indexGeneral#callbackhelperfunctions | Callback helper functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#CallbackHelperFunctions Callback helper functions ]-->
 *   [[indexGeneral#globalfunctions | Global functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GlobalFunctions Global functions ]-->
 *   [indexGeneral[#generalfunctions | General functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GeneralFunctions General functions ]-->
