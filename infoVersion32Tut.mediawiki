@@ -47,8 +47,8 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
 --><!--<code>--><span<!--h4--> id="example">
 <!--<pre>--><code>
 <!--Example</--><!--h4--><!--span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): --><!--<pre>-->
- Example (using 32 bpp sprites with zoom levels):<br>
-<pre>
+ Example (using 32 bpp sprites with zoom levels):
+ 
  setpath(newvehicles\DBXL09\sprites)
  
  setspriteformat(ZOOM32)
@@ -57,13 +57,13 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
  
  spriteblock(
     set(
- 	sprite(V200.png 8bpp 10 10 20 8 -3 -12 normal
- 	        | V200_z2.png 32bpp 10 10 40 16 -6 -24 zi2
- 	        | V200_z4.png 32bpp 10 10 80 32 -12 -48 zi4
- 	...
+	sprite(V200.png 8bpp 10 10 20 8 -3 -12 normal
+	        | V200_z2.png 32bpp 10 10 40 16 -6 -24 zi2
+	        | V200_z4.png 32bpp 10 10 80 32 -12 -48 zi4
+	...
     )
  )  
-</pre><!--</code>-->
+<!--</pre>--><!--</code>-->
 <!--</div>-->
 
 Tutaj ustawienie formatu sprite'a na 'ZOOM32' pozwoli funkcji sprite() na dołączenie nazw ścieżek dla dodatkowych 'sprites' .
