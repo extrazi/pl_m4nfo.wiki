@@ -108,7 +108,7 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 <!--<pre>-->
 {| border=1
 |<br>
- classnames(DEPOT,  <br>
+ classnames(DEPOT,  
 &nbsp; &nbsp; &nbsp; &nbsp; 	{US, "Locomotive depot"}, <br>
 &nbsp; &nbsp; &nbsp; &nbsp; 	{D, "Bahnbetriebswerk"},  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; 	{F, UTF8 "Dépôt de locomotives"},  <br>
