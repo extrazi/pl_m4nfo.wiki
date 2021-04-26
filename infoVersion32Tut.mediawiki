@@ -50,7 +50,7 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
 
  Example (using 32 bpp sprites with zoom levels):
 
-
+ 
  setpath(newvehicles\DBXL09\sprites)
  
  setspriteformat(ZOOM32)
