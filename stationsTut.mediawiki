@@ -147,8 +147,8 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 
 <p>
 <div>
-<!--<blockquote>-->
-{|
+<!--<blockquote>--><br clear="all">
+{| border=1
 |<br>
  spriteblock(
     set(
@@ -176,7 +176,7 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
  ...
    )
  )
- 
+&nbsp;<br>
  def(1) spriteset(little(0),lots(0))
 |}
 <!--</blockquote>-->
