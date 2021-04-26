@@ -23,9 +23,9 @@ Indeks ogólnych funkcji i stałych m4nfo<!--
 *   [[indexGeneral#functionblocks | m4nfo function blocks ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#FunctionBlocks m4nfo function blocks ]-->
 *   [[indexGeneral#callbackhelperfunctions | Callback helper functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#CallbackHelperFunctions Callback helper functions ]-->
 *   [[indexGeneral#globalfunctions | Global functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GlobalFunctions Global functions ]-->
-*   [indexGeneral[#generalfunctions | General functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GeneralFunctions General functions ]-->
+*   [[indexGeneral#generalfunctions | General functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#GeneralFunctions General functions ]-->
 *   [[indexGeneral#internalfunctions | m4nfo internal functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#InternalFunctions m4nfo internal functions ]-->
-*   [[#templating | Templating ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Templating Templating ]-->
+*   [[indexGeneral#templating | Templating ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Templating Templating ]-->
 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Initialisation}}-->
 == Initialisation ==
