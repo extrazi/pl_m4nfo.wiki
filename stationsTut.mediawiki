@@ -152,27 +152,27 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 |<br>
  spriteblock(
     set(
-// [0 .. 5] locomotive shed  <br>
-	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
-	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  <br>
-	sprite(shed5.pcx 80 10 09 41 66 -31 1)  <br>
-	sprite(shed5.pcx 150 10 09 41 66 -33 1)  <br>
-	sprite(shed5.pcx 220 10 09 27 43 -9 -7)  
+// <nowiki>[0 .. 5] </nowiki>locomotive shed  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 80 10 09 41 66 -31 1)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 150 10 09 41 66 -33 1)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 220 10 09 27 43 -9 -7)  
  	sprite(shed5.pcx 270 10 09 16 21 12 4)
  ...
-// [10 .. 13] walls & doors  
+// <nowiki>[10 .. 13]</nowiki> walls & doors  
  	sprite(shed5.pcx 10 110 09 18 15 0 0)
  	sprite(shed5.pcx 28 110 09 18 15 0 0)
  	sprite(shed5.pcx 46 110 09 18 15 0 0)
  	sprite(shed5.pcx 64 110 09 18 15 0 0)
-// [14 .. 15] locomotive shed (snowy roof)  <br>
-	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
-	sprite(shed5.pcx 80 130 09 41 66 -33 1)  
+// <nowiki>[14 .. 15]</nowiki> locomotive shed (snowy roof)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
+&nbsp; &nbsp; 	sprite(shed5.pcx 80 130 09 41 66 -33 1)  
  ...
 &nbsp;
-// [18 .. 19] icon locomotive shed  <br>
-	sprite(shed5.pcx 10 223 09 46 66 -31 -15)  <br>
-	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  
+// <nowiki>[18 .. 19]</nowiki> icon locomotive shed  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 10 223 09 46 66 -31 -15)  <br>
+&nbsp; &nbsp;	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  
  ...
    )
  )
