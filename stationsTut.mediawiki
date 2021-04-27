@@ -200,118 +200,128 @@ Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations 
 
 <a name=tilelayout1 id='tilelayout1' title"Setting the tile layout" style=color:gray></a>
 ===Ustawianie układu kafli===
-Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby [stationFunctions#examples | skomponować kafle stacji ]] z ich poszczególnych 'sprites'. Odbywa się to za pomocą funkcji [[stationFunctions#spritefunctions | layout() ]]. Jego pierwszym parametrem jest ID-stacji powiązany z tym konkretnym układem, po którym następuje blok definicji kafli:
+<!--
+
+-->Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby [stationFunctions#examples | skomponować kafle stacji ]] z ich poszczególnych 'sprites'. Odbywa się to za pomocą funkcji [[stationFunctions#spritefunctions | layout() ]]. Jego pierwszym parametrem jest ID-stacji powiązany z tym konkretnym układem, po którym następuje blok definicji kafli:
 
 <p>
 <div>
-<pre>
+<!--<pre>--><br clear="all">
+
+{| 
+|-
+|<br>
+
+ 
  layout(ENGINESHED,
  
- // [0 .. 1] open
+	// <nowiki>[0 .. 1]</nowiki> open  <br>
     tile(_open,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0,  xyz(0,0,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
     )
  
- // [2 .. 3] closed
+	// <nowiki>[2 .. 3]</nowiki> closed
     tile(_closed,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(10, xyoff(8,23)) // wall
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0, xyz(0,0,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(10, xyoff(8,23)) // wall  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(11, xyoff(43,23)) // wall
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp;regular(11, xyoff(43,23)) // wall  <br>
     )
  
- // [4 .. 5] door closed
+	// <nowiki>[4 .. 5]</nowiki> door closed
     tile(_door_closed,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(12, xyoff(8,23)) // door
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0, xyz(0,0,0),dxdydz(16,5,7)) <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(2, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(12, xyoff(8,23)) // door  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(13, xyoff(43,23)) // door
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(3, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(13, xyoff(43,23)) // door  <br>
     )
  
  // snow
  
- // [6 .. 7] open
+	// <nowiki>[6 .. 7]</nowiki> open
     tile(_open_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0, xyz(0,0,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
     )
  
- // [8 .. 9] closed
+	// <nowiki>[8 .. 9]</nowiki> closed
     tile(_closed_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(10, xyoff(8,23)) // wall
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0, xyz(0,0,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(10, xyoff(8,23)) // wall  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(11, xyoff(43,23)) // wall
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(11, xyoff(43,23)) // wall  <br>
     )
  
- // [10 .. 11] door closed
+	// <nowiki>[10 .. 11]</nowiki> door closed
     tile(_door_closed_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(1, xyz(0,11,0),dxdydz(16,5,7))
-      regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(12, xyoff(8,23)) // door
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(0, xyz(0,0,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(1, xyz(0,11,0),dxdydz(16,5,7))  <br>
+	&nbsp; regular(14, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(12, xyoff(8,23)) // door  <br>
     )
     tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(4, xyz(11,0,0),dxdydz(5,16,7))
-      regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(13, xyoff(43,23)) // door
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(5, xyz(0,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(4, xyz(11,0,0),dxdydz(5,16,7))  <br>
+	&nbsp; regular(15, xyz(0,0,16),dxdydz(16,16,26)) // roof  <br>
+	&nbsp; regular(13, xyoff(43,23)) // door  <br>
     )    
     
- // [12 .. 13] icons
+	// <nowiki>[12 .. 13]</nowiki> icons
     tile(_icon,
-      ground(1012)
-      regular(18, xyz(0,0,0),dxdydz(16,16,1))
+	&nbsp; ground(1012)  <br>
+	&nbsp; regular(18, xyz(0,0,0),dxdydz(16,16,1))  <br>
     )
     tile(
-      ground(1011)
-      regular(19, xyz(0,0,0),dxdydz(16,16,1))
+	&nbsp; ground(1011)  <br>
+	&nbsp; regular(19, xyz(0,0,0),dxdydz(16,16,1))  <br>
     )
  )
-</pre>
+
+|}
+<!--</pre>--<
 </div>
 
 <p>
@@ -325,7 +335,9 @@ Teraz kafle #0 i #1 (etykieta "_open") reprezentują otwartą szopę (zarówno w
 
 <a name=finishing1 id='finishing1' title="Putting it all together" style=color:gray></a>
 ===Kładąc wszystko razem===
-Po przygotowaniu potrzebnych grafik i ich układu będziemy musieli zbudować 'łańcuch kontroli' , łącząc grafikę i układ z ID-stacji, a także zająć się funkcjonalnością szopy.
+<!--
+
+-->Po przygotowaniu potrzebnych grafik i ich układu będziemy musieli zbudować 'łańcuch kontroli' , łącząc grafikę i układ z ID-stacji, a także zająć się funkcjonalnością szopy.
 
 <p>
 Pierwszą rzeczą, którą chcemy osiągnąć, jest dostosowanie wyglądu szopy w przypadku podłączenia do niej toru. Jeśli przed szopą nie ma toru, powinien przedstawiać prostą ścianę bez drzwi. Drugą cechą, którą chcemy zakodować, jest to, że w przypadku, gdy do szopy prowadzi tor, drzwi szopy powinny otwierać się tylko wtedy, gdy pociąg wjeżdża do lub z szopy.
@@ -341,55 +353,60 @@ Oto kod:
 
 <p>
 <div>
-<pre>
+<!--<pre>--><br clear="all"> 
+{|
+|<br>
+ 
  def(0) spritetype(  
  	ref(CF_NORMAL) if(2) // custom foundation                       
  	ref(1) else	     // normal ground or building sprite  
  )  
-  
+
  def(6) pbsinfo(  
  	reftile(_open) if(PBSRESERVED) // open  
  	reftile(_door_closed) else     // closed  
  )  
-  
+
  def(7) tinfo_trackconnect(shiftmask(0,1),  
  	ref(6) if(1)	      // track from below  
  	reftile(_closed) else // no track, show wall  
  )  
-  
+
  // snow  
  def(6) pbsinfo(  
  	reftile(_open_snow) if(PBSRESERVED) // open  
  	reftile(_door_closed_snow) else	    // closed  
  )  
-  
+
  def(8) tinfo_trackconnect(shiftmask(0,1),  
  	ref(6) if(1)		   // track from below  
  	reftile(_closed_snow) else // no track, show wall  
  )  
-  
+
  // check for snow  
  def(9) tinfo_terrain(  
  	ref(8) if(SNOW) // snow  
  	ref(7) else     // no snow  
  )  
-  
+
  def(10) callback(  
  	ref(9) if(CB_LAYOUT) // tile layout  
  	ref(0) else	     // graphics chain  
  )  
-  
+
  // menu  
  def(11) callback(  
  	reftile(_icon) if(CB_LAYOUT) // tile layout  
  	ref(0) else		     // graphics chain  
  )  
-  
+
  makestation(ENGINESHED,  
  	link(ref(11), MENU)  
  	default(ref(10))  
  )  
-</pre>
+
+|}
+<!--</pre>-->
 </div>
 <br>
 
@@ -427,21 +444,29 @@ W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowa
 
 <span id='defineobject2' title="Defining the stations" style=color:gray></span><a name=defineobject2></a>
 ===Definiowanie stacji===
-Pierwszą rzeczą do dodania byłaby definicja drugiej stacji, jak powyżej.  
+<!--
 
-<pre>
- definestation(ENGINESHED,{"Engine sheds", "Old warehouses"},
+-->Pierwszą rzeczą do dodania byłaby definicja drugiej stacji, jak powyżej.  
+
+<!--<pre>-->
+{|
+|<br>
+definestation(ENGINESHED,{"Engine sheds", "Old warehouses"},
  	class(DEPOT, PIECEGOODS)
  	callbacks(CB_LAYOUT, CB_LAYOUT)                        
  	exclude_widths(8, 8)
  	exclude_lengths(8, 8)
  	pylons(TTD_ALLTILES, TTD_ALLTILES)
  	flags(FOUNDATIONS, FOUNDATIONS)
- )</pre>
+ )
+|}
+<!--</pre>-->
 
 Jak widać, funkcja definestation() może obsługiwać więcej niż jedną definicję stacji. W tym przypadku ID drugiej stacji zostałby przydzielony automatycznie, tzn. Będzie to ENGINESHED + 1. Ponieważ druga stacja powinna mieć inną klasę, musimy dodać nową klasę i nazwy stacji dla tej stacji.  
 
-<pre>
+<!--<pre>-->
+{| 
+|<br>
  classnames(PIECEGOODS,
  	{US, "Freight stations (piece goods)"},
  	{D, UTF8 "Güterbahnhöfe (Stückgut)"},
@@ -454,7 +479,7 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
  	{S, "Godsstationer (styckegods)"},
  	{H, UTF8 "Teherpályaudvar (darabáru)"},
  	{RUS, UTF8 "Грузовые станции (товары)"}
- )</pre><pre>
+ )<!--</pre><pre>-->
  
  stationnames(ENGINESHED+1,
  	{US, "Old warehouses"},
@@ -468,7 +493,9 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
  	{S, "Packhus"},
  	{H, UTF8 "Régi raktár"},
  	{RUS, UTF8 "Старые склады"}
- )</pre>
+ )
+|}
+<!--</pre>-->
 
 <span id='providinggraphics2' title"Providing the graphics" style=color:gray></span><a name=providinggraphics2></a>
 ===Zapewnienie grafiki===
@@ -629,60 +656,64 @@ Jak widać, struktura układu jest identyczna jak w ENGINESHED, tylko numery 'sp
 ===Kładąc wszystko razem===
 Teraz, gdy druga stacja używa tego samego układu kafli, co pierwsza stacja i oczywiście wymaga tego samego zachowania, co pierwsza, jeśli chodzi o połączenie torów, otwieranie drzwi i rozpoznawanie terenu, dodatkowy kod staje się dość mały:  
 
-<pre>
+<!--<pre>-->
+{| 
+|<br>
+
  def(0) spritetype(
  	ref(CF_NORMAL) if(2) // <span title="custom foundation">'niestandardowy fundament'</span>                       
  	ref(1) else	     // normalny grunt lub sprite budynku
  )
- 
+
  def(6) pbsinfo(
  	reftile(_open) if(PBSRESERVED) // open
  	reftile(_door_closed) else     // closed
  )
- 
+
  def(7) tinfo_trackconnect(shiftmask(0,1),
  	ref(6) if(1)	      // track od dołu
  	reftile(_closed) else // bez toru, pokaż ścianę
  )
- 
+
  // snow
  def(6) pbsinfo(
  	reftile(_open_snow) if(PBSRESERVED) // open
  	reftile(_door_closed_snow) else	    // closed
  )
- 
+
  def(8) tinfo_trackconnect(shiftmask(0,1),
  	ref(6) if(1)		   // track od dołu
  	reftile(_closed_snow) else // bez toru, pokaż ścianę
  )
- 
+
  // check for snow
  def(9) tinfo_terrain(
  	ref(8) if(SNOW) // snow
  	ref(7) else     // no snow
  )
- 
+
  def(10) callback(
  	ref(9) if(CB_LAYOUT) // tile layout
  	ref(0) else	     // łańcuch graficzny
  )
- 
+
  // menu
  def(11) callback(
  	reftile(_icon) if(CB_LAYOUT) // tile layout
  	ref(0) else		     // graphics chain
  )
- 
+
  makestation(ENGINESHED,
  	link(ref(11), MENU)
  	default(ref(10))
  )
- 
- <span style=background:white>// dodatkowy kod dla stacji "stary magazyn"
- makestation(ENGINESHED+1,
- 	link(ref(11), MENU)
- 	default(ref(10))
- )</span></pre>
+
+<span style=background:white>// dodatkowy kod dla stacji "stary magazyn"  <br>
+ makestation(ENGINESHED+1,  <br>
+ &nbsp;	link(ref(11), MENU)  <br>
+ &nbsp;	default(ref(10))  <br>
+ )</span><!--</pre>-->
+|}
 
 To wszystko! Ponieważ nowa stacja używa dokładnie tego samego kodu i tych samych wskaźników do struktury sprite i layoutu. Jedyną różnicą są rzeczywiste liczby 'sprites'v w układzie kafli.
 
@@ -715,10 +746,14 @@ Większość definicji powinna być już znana, z wyjątkiem tych specyficznych 
 * [[stationProperties#animationinfo | anim_info({8,LOOP}) ]] określa liczbę klatek animacji do wykorzystania, a także charakter animacji: zapętlony lub niepętlowy,
 * [[stationProperties#animationtriggers | anim_triggers({ARRIVE, LEAVE}) ]]  definiuje wyzwalacze do użycia w tej animacji. Tutaj definiujemy dwa wyzwalacze: jeden dla przyjeżdżających pociągów, a drugi dla wyjeżdżających pociągów,
 * [[stationProperties#animationspeed | anim_speed(2) ]] ustawia prędkość animacji, tj. umiarkowanie dużą.
-Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcargotriggers|setcargotriggers({PASS, MAIL}) ]] , która określa typy ładunków, dla których powinna nastąpić ponowna randomizacja.
+Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcargotriggers|setcargotriggers({PASS, MAIL}) ]] , która określa typy ładunków, dla których powinna nastąpić ponowna randomizacja.<!--
+
+-->
 <span id='providinggraphics2' title="Providing the graphics" style=color:gray></span><a name=providinggraphics2></a>
 ===Zapewnienie grafiki===
-Graficzne 'sprites' są definiowane w zwykły sposób:
+<!--
+
+-->Graficzne 'sprites' są definiowane w zwykły sposób:
 
 <pre>
  spriteblock(
@@ -738,7 +773,9 @@ Graficzne 'sprites' są definiowane w zwykły sposób:
 
 <span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
 ===Ustawianie układu kafli===
-W następnym kroku należy ustawić układ kafli przy użyciu 'sprites' zdefiniowanych powyżej:
+<!--
+
+-->W następnym kroku należy ustawić układ kafli przy użyciu 'sprites' zdefiniowanych powyżej:
 
  layout(ANIMTEST,
  // [0/1]
@@ -814,9 +851,12 @@ W następnym kroku należy ustawić układ kafli przy użyciu 'sprites' zdefinio
       regular(7, xyz(0,0,0),dxdydz(16,16,1))
     )
  )
+
 <span id='finishing3' title="Putting it all together" style=color:gray></span><a name=finishing3></a>
 ===Kładąc wszystko razem===
-Teraz, po skonfigurowaniu potrzebnej grafiki i ich układu kafli, będziemy musieli zbudować <span title='chain of control'>'łańcuch kontroli'</span>, łącząc grafikę i układ z ID-stacji, a także obsługiwać animację kafli.  
+<!--
+
+-->Teraz, po skonfigurowaniu potrzebnej grafiki i ich układu kafli, będziemy musieli zbudować <span title='chain of control'>'łańcuch kontroli'</span>, łącząc grafikę i układ z ID-stacji, a także obsługiwać animację kafli.  
 
 <pre>
  def(2) anim_frame(
