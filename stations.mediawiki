@@ -28,8 +28,7 @@ Definicja stacji ustawia [[stationProperties | właściwości funkcji ]] stacji,
 
 [[stationFunctions | Funkcje wydajnościowe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html Funkcje wydajnościowe]--> stacji są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji stacji.
 
-Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypisanie zestawów graficznych i/lub wywołań zwrotnych lub innych funkcji odnoszących się do zmiennych do tej konkretnej stacji. Odbywa się to poprzez dostarczenie [[functionBlocks | bloku ]] funkcji specjalnych obsługujących [[flowOfControl#def | <span title= references>odniesienia</span> ]] i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typy ładunków ] do aktywacji stacji. Zobacz poniżej. 
-
+Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypisanie zestawów graficznych i/lub wywołań zwrotnych lub innych funkcji odnoszących się do zmiennych do tej konkretnej stacji. Odbywa się to poprzez dostarczenie [[functionBlocks | bloku ]] funkcji specjalnych obsługujących [[flowOfControl#def | <span title= references>odniesienia</span> ]] i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typy ładunków ] do aktywacji stacji. Zobacz poniżej.  
 
 <p>
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje}}-->
@@ -40,16 +39,16 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 {| border=1
 !Funkcja	!!Znaczenie
 |-
-|style=background:lightgray | [[ stations#classnames | classnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
+|style=background:lightgray | [[ stations#classnames | classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>) ]] 
 |Definicja nazw klas stacji
 |-
-|style=background:lightgray | [[ stations#definestation| definestation(<Station-ID>, {<String>}, <block>) ]] 
+|style=background:lightgray | [[ stations#definestation| definestation(<nowiki><Station-ID>, {<String>}, <block></nowiki>) ]] 
 |Definicja stacji
 |-
-|style=background:lightgray | [[ stations#makestation | makestation(<Station-ID>, <block>) ]] 
+|style=background:lightgray | [[ stations#makestation | makestation(<nowiki><Station-ID>, <block></nowiki>) ]] 
 |Aktywacja stacji
 |-
-|style=background:lightgray | [[ stations#stationnames | stationnames(<Station-ID>, {<Language-ID>, {<String>}}) ]] 
+|style=background:lightgray | [[ stations#stationnames | stationnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>) ]] 
 |Definicja nazwy (nazw) stacji
 |}
 
@@ -59,7 +58,7 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 |Opis
 |}
 
-===<span id='classnames' style=color:gray>classnames(<Station-ID>, {<Language-ID>, {<String>}})</span>===	
+===<span id='classnames' style=color:gray>classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)</span>===	
 Ta funkcja definiuje nazwę(y) klas(y) stacji, powiązanych z co najmniej jednym <span title=identyfikatorem>ID</span>-stacji. Jest używany w taki sam sposób, jak stationnames() .
 
 <p>
@@ -101,7 +100,7 @@ Jak [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#StringTemplatin
 <p>
 Należy pamiętać, że po definicji stacji należy zdefiniować zarówno nazwy klas, jak i nazwy stacji.  
 <span id='definestation' style=color:gray></span>
-===definestation(<Station-ID>, {<String>}, <block>)===	
+===definestation(<nowiki><Station-ID>, {<String>}, <block></nowiki>)===	
 Ta funkcja definiuje jedną lub więcej stacji. Jego parametry to ID (pierwszej) stacji, jeden lub więcej ciągów tekstowych podających domyślną nazwę (nazwy) stacji oraz blok [[stationProperties | funkcji definiujących-właściwości ]] , w których względne położenie funkcji właściwości jest nieistotne.
 
 <p>
@@ -135,25 +134,26 @@ Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> st
 |}
 <br clear="all">
 <span id='makestation' style=color:gray></span>
-===makestation(<Station-ID>, <block<)===	
+===makestation(<nowiki><Station-ID>, <block <</nowiki>)===	
 Ta funkcja aktywuje wcześniej zdefiniowaną stację. Jego parametrami są ID stacji oraz blok specjalnych funkcji związanych z ładunkiem:  
 
 {|
 !Funkcja	!!Znaczenie
 |-
-|link(<ref()>, <CargoType>)	||Łączenie łańcucha grafik lub zależności-zmiennych z tą stacją
+|link(<nowiki><ref()>, <CargoType></nowiki>)	||Łączenie łańcucha grafik lub zależności-zmiennych z tą stacją
 |-
-|default(<ref()>)	||Domyślny <span title=chain>'łańcuch'</span> do użycia z tą stacją
+|default(<nowiki><ref()></nowiki>)	||Domyślny <span title=chain>'łańcuch'</span> do użycia z tą stacją
 |}
 Do celów specjalnych ID stacji można pominąć, aby utworzyć "ogólne wywołanie zwrotne" [[stationCallbacks#cb-aiselect | (CB_AISELECT) ]] .  
+
 <span id='link' style=color:gray></span>
-====link(<ref()>, <CargoType>)====	
+====link(<nowiki><ref()>, <CargoType></nowiki>)====	
 Ta funkcja łączy odniesienie do łańcucha funkcji opisujących grafikę i/lub oceny zmiennych z określonym typem ładunku. Jego parametry są odniesieniem do łańcucha funkcji i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typu ładunku ] .
 
 <p>
 W przypadku stacji można dodatkowo zdefiniować rodzaj ładunku <span title=SPECIAL>SPECJALNEGO</span>, który zapobiega używaniu domyślnego (który pokazywałby sumę całego ładunku). Zamiast tego podany <span title=set-ID>ID-zestawu</span> jest wyświetlany bez ładunku.  
 <span id='default' style=color:gray></span>
-====default(<ref()>)====	
+====default(<nowiki><ref()></nowiki>)====	
 Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub jeśli w funkcji link() nie ma żadnych specjalnych typów-ładunków.
 
 <p>
@@ -170,7 +170,7 @@ Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub je�
 |}
 
 <span id='stationnames' style=color:gray></span>	
-==stationnames(<Station-ID>, {<Language-ID>, {<String>}})==
+==stationnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)==
 Ta funkcja definiuje więcej nazw dla jednej lub więcej stacji niż domyślna podana przez  definestation() . Powinien być używany, jeśli stacja potrzebuje nazw w więcej niż jednym języku. Jego parametry to ID (pierwszej) stacji oraz blok składający się z ID języków i powiązanych nazw.
 
 <p>
@@ -184,6 +184,6 @@ Sposób użycia jest dokładnie taki sam, jak [[ stations#classnames | classname
 
 * [[stationsTut | Tutorial stacji ]]<!--[[pl///stationsTut | Tutorial stacji ]]-->
 
-<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}-->
-<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>
- <!--pl/m4nfo/Extrazi/database/-->
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
+<!--pl/m4nfo/Extrazi/database/-->
