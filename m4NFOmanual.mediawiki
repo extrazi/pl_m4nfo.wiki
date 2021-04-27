@@ -34,12 +34,12 @@ Podsumowując, m4nfo najlepiej sprawdza się w dużych projektach ze względu na
 ...
 <span title="obraz pod linkiem"><!--[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png |frame|left|bez [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png obrazu] ]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png]] ] </span>
 [http://www.ttdpatch.de/download.html MariCo] (by mb) <br/>
-Kolejny duży zestaw, ale tym razem zajmujący się wyłącznie funkcją [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects] . Sam charakter tego zestawu wymagał sprytnej obsługi wszelkiego rodzaju stoków i fundamentów, a także zastosowania skomplikowanych animacji i zadań związanych z przemalowywaniem. Narzędzia m4nfo do modularyzacji były niezbędnymi warunkami wstępnymi prawidłowego wdrożenia. <br><br>
+Kolejny duży zestaw, ale tym razem zajmujący się wyłącznie funkcją [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects] . Sam charakter tego zestawu wymagał sprytnej obsługi wszelkiego rodzaju stoków i fundamentów, a także zastosowania skomplikowanych animacji i zadań związanych z przemalowywaniem. Narzędzia m4nfo do modularyzacji były niezbędnymi warunkami wstępnymi prawidłowego wdrożenia. <!--<br><br>-->
 
 [http://www.ttdpatch.de/download.html NewStations] (by mb) <br/>
 <span title="obraz pod linkiem"><!--[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_icon.png |left|frame| linki [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png obrazu] ]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_icon.png]] ]</span>
 NewStations v0.6 to dość duży zestaw stacji, wykorzystujący skomplikowane funkcje newGRF, takie jak zmiana koloru, animacja i niektóre z bardziej 'niezbadanych' funkcji stacji. Narzędzia m4nfo do obsługi układów stacji, a także możliwość ich szablonowania były tutaj podstawowymi wymaganiami. 
-<br/><br/><br/><br/><!--<br><br>-->
+<!--<br/><br/><br/><br/>-->
 
 == <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Content<!--}}--> ==
 Niniejsza dokumentacja składa się z trzech części. [[instrukcja | Manual Użytkownika]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/UserManual.html Manual Użytkownika]--> skierowany jest do tych, którzy wcześniej zaznajomili się z programowaniem nfo i chcą uzyskać dostęp do bardziej przyjaznego dla użytkownika stylu tworzenia newGRF. Stąd też styl Manual`a jest mniej więcej podobny do tutorial`a , z wieloma przykładami pokazującymi różne funkcje m4nfo.
