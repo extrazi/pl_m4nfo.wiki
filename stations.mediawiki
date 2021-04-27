@@ -24,10 +24,14 @@ Kod stacji składa się z trzech części:
 * ''definicja'' stacji
 * <span title='chain'>'łańcuch'</span> ''funkcji <span title=performance>wydajnościowych''</span> dla stacji, z uwzględnieniem zmiennych związanych z grą oraz grafiki
 * ''aktywacja'' stacji
-Definicja stacji ustawia [[stationProperties | właściwości funkcji ]] stacji, takie jak rozmiar, układ itp. Należy pamiętać, że definicja stacji może wystąpić tylko po wcześniejszym wywołaniu [[initialisation#grfinit | funkcji grfinit() ]] dla pliku newGRF.
+Definicja stacji ustawia [[stationProperties | właściwości funkcji ]] stacji, takie jak rozmiar, układ itp. Należy pamiętać, że definicja stacji może wystąpić tylko po wcześniejszym wywołaniu [[initialisation#grfinit | funkcji grfinit() ]] dla pliku newGRF.  
+<br><br>  
 
-[[stationFunctions | Funkcje wydajnościowe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html Funkcje wydajnościowe]--> stacji są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji stacji.
+<p>
+[[stationFunctions | Funkcje wydajnościowe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html Funkcje wydajnościowe]--> stacji są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji stacji.  
+<br><br>  
 
+<p>
 Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypisanie zestawów graficznych i/lub wywołań zwrotnych lub innych funkcji odnoszących się do zmiennych do tej konkretnej stacji. Odbywa się to poprzez dostarczenie [[functionBlocks | bloku ]] funkcji specjalnych obsługujących [[flowOfControl#def | <span title= references>odniesienia</span> ]] i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typy ładunków ] do aktywacji stacji. Zobacz poniżej.  
 
 <p>
@@ -59,7 +63,8 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 |}
 
 ===<span id='classnames' style=color:gray>classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)</span>===	
-Ta funkcja definiuje nazwę(y) klas(y) stacji, powiązanych z co najmniej jednym <span title=identyfikatorem>ID</span>-stacji. Jest używany w taki sam sposób, jak stationnames() .
+Ta funkcja definiuje nazwę(y) klas(y) stacji, powiązanych z co najmniej jednym <span title=identyfikatorem>ID</span>-stacji. Jest używany w taki sam sposób, jak stationnames() .  
+<br><br>  
 
 <p>
 Możliwe jest zdefiniowanie jednego języka i wielu ciągów dla wielu (kolejnych) <span title="identyfikatorów">ID</span> lub jednego <span title=identyfikatora>ID</span> powiązanego z jednym ciągiem z wielu języków lub obu.
@@ -70,6 +75,7 @@ Należy pamiętać, że wpisy należy cytować, patrz przykłady.
 <p>
 {|
 |<br>
+ 
  Example 1 (one string in multiple languages for one ID):
  
  classnames(_ROOFS,
@@ -101,10 +107,11 @@ Jak [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#StringTemplatin
 Należy pamiętać, że po definicji stacji należy zdefiniować zarówno nazwy klas, jak i nazwy stacji.  
 <span id='definestation' style=color:gray></span>
 ===definestation(<nowiki><Station-ID>, {<String>}, <block></nowiki>)===	
-Ta funkcja definiuje jedną lub więcej stacji. Jego parametry to ID (pierwszej) stacji, jeden lub więcej ciągów tekstowych podających domyślną nazwę (nazwy) stacji oraz blok [[stationProperties | funkcji definiujących-właściwości ]] , w których względne położenie funkcji właściwości jest nieistotne.
+Ta funkcja definiuje jedną lub więcej stacji. Jego parametry to ID (pierwszej) stacji, jeden lub więcej ciągów tekstowych podających domyślną nazwę (nazwy) stacji oraz blok [[stationProperties | funkcji definiujących-właściwości ]] , w których względne położenie funkcji właściwości jest nieistotne.  
+<br><br>  
 
 <p>
-Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> stacji należy pamiętać, że drugi parametr musi podać taką samą liczbę nazw, jak w przypadku funkcji classnames() i stationnames(). <span title=Identyfikatory>ID</span> wielu stacji zostaną określone w sposób następujący po sobie, tj. Przy WAYP0 ustawionym na 0 dodatkowe stacje w drugim przykładzie otrzymają ID 1 <nowiki>..</nowiki> 3.
+Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> stacji należy pamiętać, że drugi parametr musi podać taką samą liczbę nazw, jak w przypadku funkcji classnames() i stationnames(). <span title=Identyfikatory>ID</span> wielu stacji zostaną określone w sposób następujący po sobie, tj. Przy WAYP0 ustawionym na 0 dodatkowe stacje w drugim przykładzie otrzymają ID 1 <nowiki>..</nowiki> 3.   
 
 <p>
 {|
@@ -148,7 +155,8 @@ Do celów specjalnych ID stacji można pominąć, aby utworzyć "ogólne wywoła
 
 <span id='link' style=color:gray></span>
 ====link(<nowiki><ref()>, <CargoType></nowiki>)====	
-Ta funkcja łączy odniesienie do łańcucha funkcji opisujących grafikę i/lub oceny zmiennych z określonym typem ładunku. Jego parametry są odniesieniem do łańcucha funkcji i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typu ładunku ] .
+Ta funkcja łączy odniesienie do łańcucha funkcji opisujących grafikę i/lub oceny zmiennych z określonym typem ładunku. Jego parametry są odniesieniem do łańcucha funkcji i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typu ładunku ] .  
+<br> <br> 
 
 <p>
 W przypadku stacji można dodatkowo zdefiniować rodzaj ładunku <span title=SPECIAL>SPECJALNEGO</span>, który zapobiega używaniu domyślnego (który pokazywałby sumę całego ładunku). Zamiast tego podany <span title=set-ID>ID-zestawu</span> jest wyświetlany bez ładunku.  
