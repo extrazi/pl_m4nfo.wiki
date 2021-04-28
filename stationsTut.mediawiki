@@ -469,31 +469,31 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
 |<br>
 
  classnames(PIECEGOODS,
-&nbsp;	{US, "Freight stations (piece goods)"},  <br>
-&nbsp;	{D, UTF8 "Güterbahnhöfe (Stückgut)"},  <br>
-&nbsp;	{F, "Gares de marchandises (r.o.)"},  <br>
-&nbsp;	{E, UTF8 "Estaciónes de mercancías (bulto)"},  <br>
-&nbsp;	{NL, "Goederenloodsen (stukgoederen)"},  <br>
-&nbsp;	{I, "Scali merci (collettame)"},  <br>
-&nbsp;	{PL, "Stacje towarowe (drobnica)"},  <br>
-&nbsp;	{HR, "Teretne stanice (komadni teret)"},  <br>
-&nbsp;	{S, "Godsstationer (styckegods)"},  <br>
-&nbsp;	{H, UTF8 "Teherpályaudvar (darabáru)"},  <br>
-&nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Freight stations (piece goods)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "Güterbahnhöfe (Stückgut)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{F, "Gares de marchandises (r.o.)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{E, UTF8 "Estaciónes de mercancías (bulto)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Goederenloodsen (stukgoederen)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Scali merci (collettame)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stacje towarowe (drobnica)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{HR, "Teretne stanice (komadni teret)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Godsstationer (styckegods)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Teherpályaudvar (darabáru)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  <br>
  )<!--</pre><pre>-->
  
  stationnames(ENGINESHED+1,
-&nbsp;	{US, "Old warehouses"},  <br>
-&nbsp;	{D, UTF8 "alte Lagerhäuser"},  <br>
-&nbsp;	{F, UTF8 "Vieux entrepôts"},  <br>
-&nbsp;	{E, "Almacenes viejos"},  <br>
-&nbsp;	{NL, "Oude magazijnen"},  <br>
-&nbsp;	{I, "Vecchi magazzini"}  <br>
-&nbsp;	{PL, "Stare magazyny"},  <br>
-&nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
-&nbsp;	{S, "Packhus"},  <br>
-&nbsp;	{H, UTF8 "Régi raktár"},  <br>
-&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Old warehouses"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "alte Lagerhäuser"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{F, UTF8 "Vieux entrepôts"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{E, "Almacenes viejos"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Oude magazijnen"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Vecchi magazzini"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stare magazyny"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Packhus"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Régi raktár"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
  )
 
 |}
