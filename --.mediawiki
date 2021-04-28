@@ -12,6 +12,7 @@ def
 
 <a id="anc"> </a> 
 
+<hr>
 
 <nowiki>
 // <- meta.tag.validhtml.mediawiki
