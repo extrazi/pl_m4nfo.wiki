@@ -196,9 +196,10 @@ https://meta.wikimedia.org/wiki/Help:Template
 
 <!--nie ma [[Category:Nazwa kategorii]]-->
  
-<details markdown='1'><summary>Rozwiń / Zwiń</summary>
-
 - [x] 
 <span style='background-color:#00ff80;'>&</span>		 <span style='color:#00ff40;'>kolor</span>:  
-<br>  </details>  
+<br>   
+<summary>Rozwiń / Zwiń</summary>
+>
+
  
