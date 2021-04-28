@@ -150,6 +150,7 @@ from __future__ import with_statement
 // <- keyword.control.flow.python
 //              ^^^^^^ keyword.control.import.python
 
+<nowiki><source></source></nowwiki>
 </source>
 // <- meta.tag.validhtml.mediawiki
   // <- entity.name.tag.validhtml.source.mediawiki
