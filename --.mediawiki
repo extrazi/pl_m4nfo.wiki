@@ -135,7 +135,7 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda druga (kotwica/anchor)
 // <- markup.underline.link.external.mediawiki
 
-<nowiki><source></source></nowwiki>
+<nowiki><source></source></nowiki>
 <source lang="python">
 // <- meta.tag.validhtml.mediawiki
  // <- entity.name.tag.validhtml.source.mediawiki
