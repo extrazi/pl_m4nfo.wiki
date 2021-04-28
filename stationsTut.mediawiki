@@ -874,9 +874,6 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 
 {|border=1
 |<br>
-<!--<pre>-->
-
- 
  def(2) anim_frame(
  	cbr(0) if(0)
  	cbr(2) if(1)
@@ -887,30 +884,22 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  	cbr(12) if(6)
  	cbr(14) else
  )
- 
-<!--</pre>-->
- 
+
  def(3) anim_trigger(
  	animcontrol(A_START) if(ARRIVE) // <span title=arrive>'przybyć'</span>
  	animcontrol(A_STOP) if(LEAVE)	// <span title="pozostawiać,odejście">'leave'</span>
  	animcontrol(A_NOP) else		// do nothing
  )
- 
 
- 
  def(4) callback(
  	ref(2) if(CB_LAYOUT)
  	ref(3) if(CB_ACONTROL)
  	ref(1) else
  )
- 
 
- 
  makestation(ANIMTEST,
  	default(ref(4))
  )
- 
-
 |}
 
 <!--{{sztaluga|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
