@@ -178,5 +178,10 @@ from __future__ import with_statement
 
 <nowiki>{{#expr: 3 + 2}}</nowiki> = {{#expr: 3 + 2 }}
 
- {{#time: D, j M Y }}
+{zmienna}
  
+{{#switch: {{{zmienna}}}
+|I = i
+|II = ii
+| domyslne
+}}
