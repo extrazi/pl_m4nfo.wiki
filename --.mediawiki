@@ -201,8 +201,13 @@ https://meta.wikimedia.org/wiki/Help:Template
 
 > <
 
-<div class="mw-collapsible {{#ifeq:{{{expand}}}|text| |mw-collapsed}}" style="clear:both">
+<!--<div class="mw-collapsible {{#ifeq:{{{expand}}}|text| |mw-collapsed}}" style="clear:both">
 <font color=grey>font</font>
 <div class="mw-collapsible-content">
  `
-</div></div>
+</div>-->
+<div class="mw-collapsible style="clear:both">
+expand
+<div class="mw-collapsible-content">
+ `text`
+</div>
