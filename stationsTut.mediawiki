@@ -521,12 +521,12 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
  	sprite(shed5.pcx 80 60 09 44 64 -31 -2)
  	sprite(shed5.pcx 150 60 09 44 64 -31 -2)
  	sprite(shed5.pcx 220 60 09 27 43 -9 -7)
- // <nowiki>[10 .. 13] walls & doors
+ // <nowiki>[10 .. 13]</nowiki> walls & doors
  	sprite(shed5.pcx 10 110 09 18 15 0 0)
  	sprite(shed5.pcx 28 110 09 18 15 0 0)
  	sprite(shed5.pcx 46 110 09 18 15 0 0)
  	sprite(shed5.pcx 64 110 09 18 15 0 0)
- // </nowiki>[14 .. 15] snowy roof locomotive shed
+ // <nowiki>[14 .. 15]</nowiki> snowy roof locomotive shed
  	sprite(shed5.pcx 10 130 09 41 66 -31 1)
  	sprite(shed5.pcx 80 130 09 41 66 -33 1)
  // <nowiki>[16 .. 17]</nowiki> snowy roof warehouse
