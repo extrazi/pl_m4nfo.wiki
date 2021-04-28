@@ -479,7 +479,7 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{HR, "Teretne stanice (komadni teret)"},  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{S, "Godsstationer (styckegods)"},  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{H, UTF8 "Teherpályaudvar (darabáru)"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  
  )<!--</pre><pre>-->
 
  stationnames(ENGINESHED+1,
@@ -493,7 +493,7 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{S, "Packhus"},  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{H, UTF8 "Régi raktár"},  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Старые склады"}  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	{RUS, UTF8 "Старые склады"}  
  )
 
 |}
@@ -538,7 +538,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  <br>
 	// <nowiki>[20 .. 21]</nowiki> icon warehouse  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 273 09 49 64 -31 -18)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  
   )
  )<!--</pre><pre>-->
 
@@ -589,7 +589,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  <br>
 // [20 .. 21] icon warehouse  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 273 09 49 64 -31 -18)  <br>
-	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  
    )
  )
 
