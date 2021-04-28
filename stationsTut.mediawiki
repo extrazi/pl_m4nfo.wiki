@@ -603,7 +603,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
       regular(8, xyz(0,0,16),dxdydz(16,16,26)) // roof
       regular(13, xyoff(43,26)) // door
     )
- 
+
  // snow
 	// <nowiki>[6 .. 7]</nowiki> open
     tile(_open_snow,
