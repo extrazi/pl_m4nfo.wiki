@@ -200,8 +200,8 @@ classnames(DEPOT,
 	{S, "Lokverkstad"},
 	{H, UTF8 "Mozdonyszín"},
 	{RUS, UTF8 "Локомотивное депо"}
-)
- 
+)</source>
+<source>
 definestation(ENGINESHED,"Engine sheds",
 	class(DEPOT)
 	callbacks(CB_LAYOUT)                        
@@ -210,7 +210,6 @@ definestation(ENGINESHED,"Engine sheds",
 	pylons(TTD_ALLTILES)
 	flags(FOUNDATIONS)
 )
-
 </source>
 <!--—————————————————————————————-->
 
