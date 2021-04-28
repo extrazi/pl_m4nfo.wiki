@@ -510,7 +510,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
  spriteblock(
   set(
 	// <nowiki>[0 .. 5]</nowiki> locomotive shed  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 80 10 09 41 66 -31 1)  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 150 10 09 41 66 -33 1)  <br>
