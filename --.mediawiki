@@ -56,53 +56,26 @@ def
 //                 ^ markup.heading.tag.mediawiki
 
 == Lists ==
-# Numberred list item 1<!--
-// <- markup.other.special.mediawiki
-  // <- markup.list.mediawiki
--->
-## Numberred list item 2.1<!--
- // <- markup.other.special.mediawiki
-// ^ markup.list.mediawiki
--->
-* A newline<!--
-// <- markup.other.special.mediawiki
--->
-* in a list<!--
- // <- markup.list.mediawiki
--->
-marks the end of the list.<!--
-// <- text.html.mediawiki
--->
+# Numberred list item 1
+## Numberred list item 2.1
+* A newline
+* in a list
+marks the end of the list.
 Of course
 * you can start again.
 *: you can start again.
-** and continue..<!--
-// ^ markup.list.mediawiki
--->
+** and continue..
 
-; Definition lists<!--
-// <- markup.other.special.definition-start.mediawiki
-  // <- markup.list.definition.item.mediawiki
--->
-; item : definition<!--
-  // <- markup.list.definition.item.mediawiki
-//     ^ markup.other.special.equal-sign.mediawiki
-//       ^ markup.list.definition.value.mediawiki
--->
+; Definition lists
+; item : definition
 ; semicolon plus term
 : colon plus definition
 
 ; Mixed definition lists
 ; item 1 : definition
 
-:; sub-item 1 plus term<!--
- // <- markup.other.special.definition-start.mediawiki
-// ^ markup.list.definition.item.mediawiki
--->
-:: two colons plus definition <!--
- // <- markup.other.special.equal-sign.mediawiki
-// ^ markup.list.definition.value.mediawiki
--->
+:; sub-item 1 plus term
+:: two colons plus definition 
 
 :; sub-item 2 : colon plus definition
 ; item 2
@@ -112,73 +85,31 @@ Of course
 *# and nest them
 *#* like this
 *#*; definitions
-*#*: work:<!--
-// <- markup.other.special.mediawiki
- // <- markup.other.special.mediawiki
-  // <- markup.other.special.mediawiki
-// ^ markup.other.special.equal-sign.mediawiki
--->
+*#*: work:
 
-*#*; apple<!--
-// ^ markup.other.special.definition-start.mediawiki
--->
+*#*; apple
 
-*#*; banana <!--
-// ^ markup.other.special.definition-start.mediawiki
-//   ^ markup.list.definition.item.mediawiki
--->
-*#*: fruits <!--
-// ^ markup.other.special.equal-sign.mediawiki
-//  ^ markup.list.definition.value.mediawiki
--->
+*#*; banana 
+*#*: fruits 
 
-## semicolon in text; hmm.. <!--
-//                  ^ markup.list.mediawiki - markup.other.special.definition-start.mediawiki
--->
+## semicolon in text; hmm.. 
 
-## and then: <!--
-//         ^ markup.list.mediawiki - markup.list.definition.item.mediawiki - markup.list.definition.value.mediawiki - markup.other.special.equal-sign.mediawiki
--->
-## is not definition list <!--
-// ^ markup.list.mediawiki - markup.list.definition.item.mediawiki - markup.list.definition.value.mediawiki
--->
-<!--
-<gallery mode="packed-hover"><!--
-//                           ^ meta.gallery.mediawiki
--->
-Linne num 2.jpg
-// <- meta.item.gallery.mediawiki
-// <- markup.underline.link.internal.mediawiki
-Image:Astronotus_ocellatus.jpg | ''[[commons:Astronotus ocellatus|Astronotus ocellatus]]'' (Oscar)<!--
-// <- markup.underline.link.internal.namespace.mediawiki
-//   ^ punctuation.definition.tag.colon.mediawiki
-//    ^ markup.underline.link.internal.mediawiki
--->
-Salmonlarvakils.jpg | ''[[commons:Salmo salar|Salmo salar]]''|250px<!--
-<!--//                  ^ meta.tag.gallery.pipe.mediawiki
-//                                                           ^ meta.tag.gallery.pipe.mediawiki-->
-//                        ^ markup.underline.link.internal.namespace.mediawiki
--->
-File:Australian blenny.jpg|''[[commons:Category:Ecsenius|Ecsenius axelrodi]]''<!--
-//                                                      ^ meta.tag.link.wiki.mediawiki
-//                                                       ^ string.other.title.link.internal.mediawiki
--->
-</gallery>-->
-  // <- entity.name.tag.ref.mediawiki
+## and then: 
+## is not definition list 
+ 
+ <!-- // <- entity.name.tag.ref.mediawiki-->
 
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text ''[[Internal link italic|Link title italic]]'' simple text]]
 //                                                             ^ string.other.image.caption.mediawiki markup.italic.mediawiki
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text [[Internal link italic|Link title ''italic'']] simple text]]
   // <- constant.other.namespace.image.mediawiki
-<!--//                              ^ punctuation.definition.tag.pipe.mediawiki
-//                                           ^ punctuation.definition.tag.caption-pipe.mediawiki-->
+
 //                                             ^ string.other.image.caption.mediawiki
 //                                                           ^ markup.underline.link.internal.mediawiki
 //                                                                                             ^ markup.italic.mediawiki
 //                                                                                ^ string.other.title.link.internal.mediawiki
 //                                                                                                                   ^ meta.tag.inline.any.mediawiki
-
-
+ 
 [[Image:test_image.png]] / [[File:test_file.pdf]]
   // <- meta.image.wiki.mediawiki
   // <- constant.other.namespace.image.mediawiki
@@ -189,13 +120,13 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 //       ^ markup.underline.link.internal.namespace.mediawiki
 //                ^ punctuation.definition.tag.colon.mediawiki
 //                 ^ markup.underline.link.internal.mediawiki
-<!--//                                             ^ punctuation.definition.tag.pipe.mediawiki-->
+
 //                                              ^ string.other.title.link.internal.mediawiki
 //                                                      ^ markup.bold.mediawiki
 //                                                                ^ string.other.title.link.internal.mediawiki
 //                                                                   ^ meta.tag.inline.link.mediawiki
 
-* [https://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#anchor#Metoda-druga-(kotwica/anchor) Example with inline '''style''']
+* [https://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda-druga-(kotwica/anchor) Example with inline '''style''']
 // ^ markup.underline.link.external.mediawiki
 //                                                                       ^ string.other.title.link.external.mediawiki
 //                                                                                              ^ markup.bold.mediawiki
@@ -205,7 +136,6 @@ pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda druga (kotwica/anchor)
 // <- markup.underline.link.external.mediawiki
 
  
-
 <source lang="python">
 // <- meta.tag.validhtml.mediawiki
  // <- entity.name.tag.validhtml.source.mediawiki
@@ -233,8 +163,5 @@ from __future__ import with_statement
 // ^ meta.tag.validhtml.mediawiki
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
-
-
-
 
  
