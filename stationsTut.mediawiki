@@ -874,6 +874,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 
 {|border=1
 |<br>
+<pre>
  def(2) anim_frame(
  	cbr(0) if(0)
  	cbr(2) if(1)
@@ -884,6 +885,8 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  	cbr(12) if(6)
  	cbr(14) else
  )
+ 
+</pre>
  
  def(3) anim_trigger(
  	animcontrol(A_START) if(ARRIVE) // <span title=arrive>'przybyć'</span>
