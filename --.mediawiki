@@ -38,7 +38,7 @@ code
     // <- markup.heading.3.mediawiki
 //               ^ markup.heading.tag.mediawiki
 
-=== Heading 3<ref name="db">[http://openttd.com openttd]</ref> ===
+=== Heading 3 <ref name="db">[http://openttd.com openttd]</ref> ===
 // <- markup.heading.tag.mediawiki
 //  ^ markup.heading.3.mediawiki
 //            ^ markup.heading.3.mediawiki entity.name.tag.ref.mediawiki
