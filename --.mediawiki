@@ -170,12 +170,38 @@ from __future__ import with_statement
 * list element
 :* test
 // <- markup.other.special.mediawiki
-*: <source lang="python">
+ 
+*: <source lang="c++">
+# include
+/* moment */
  // <- markup.other.special.mediawiki
 // ^ meta.tag.validhtml.mediawiki
 //  ^ entity.name.tag.validhtml.source.mediawiki
+main {
+}
 </source>
+ 
+<source lang="m4nfo*>
+// [1 .. 2] test
+ definestation(ENGINESHED,{"Engine sheds", "Old warehouses"},
+	set (
+)
 
+classnames(DEPOT,
+	{US, "Locomotive depot"},
+	{D, "Bahnbetriebswerk"},
+	{F, UTF8 "Dépôt de locomotives"},
+	{E, UTF8 "Depósitos de locomotoras"},
+	{NL, "Locomotief depot"},
+	{I, "Rimesse locomotive"},
+	{PL, "Parowozownia"},
+	{HR, "Depo za lokomotive"},
+	{S, "Lokverkstad"},
+	{H, UTF8 "Mozdonyszín"},
+	{RUS, UTF8 "Локомотивное депо"}
+)
+
+</source>
 <!--—————————————————————————————-->
 
 ====== szablony ======
