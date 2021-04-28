@@ -188,6 +188,8 @@ from __future__ import with_statement
 |II = ii
 | domyslne
 }}
- 
-[[Category:Nazwa kategorii]]
+
+<includeonly>start-{{{1|pqr}}}-end</includeonly> 
+
+<!--nie ma [[Category:Nazwa kategorii]]-->
  
