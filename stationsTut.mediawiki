@@ -897,7 +897,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  	ref(3) if(CB_ACONTROL)
  	ref(1) else
  )
- 
+
  makestation(ANIMTEST,
  	default(ref(4))
  )</pre>
