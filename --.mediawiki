@@ -1,13 +1,13 @@
 <div align=center>draft</div>
 kod:
- def
+ space
 
 <pre>
-def
+pre
 </pre>
 
 <code>
-def
+code
 </code> 
 
 <a id="anc"> </a> 
