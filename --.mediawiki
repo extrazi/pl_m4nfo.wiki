@@ -205,4 +205,4 @@ https://meta.wikimedia.org/wiki/Help:Template
 <font color=grey>font</font>
 <div class="mw-collapsible-content">
  `
-</div>
+</div></div>
