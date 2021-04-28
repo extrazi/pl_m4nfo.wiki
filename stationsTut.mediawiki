@@ -508,7 +508,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 |<br>
 
  spriteblock(
-    set(
+  set(
 	// <nowiki>[0 .. 5]</nowiki> locomotive shed  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  <br>
@@ -539,7 +539,7 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 	// <nowiki>[20 .. 21]</nowiki> icon warehouse  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 10 273 09 49 64 -31 -18)  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  <br>
-   )
+  )
  )<!--</pre><pre>-->
 
  def(1) spriteset(little(0),lots(0))
