@@ -189,5 +189,5 @@ from __future__ import with_statement
 | domyslne
 }}
  
-[[Kategoria:Nazwa kategorii]]
+[[Category:Nazwa kategorii]]
  
