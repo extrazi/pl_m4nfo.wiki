@@ -465,35 +465,35 @@ definestation(ENGINESHED,{"Engine sheds", "Old warehouses"},
 Jak widać, funkcja definestation() może obsługiwać więcej niż jedną definicję stacji. W tym przypadku ID drugiej stacji zostałby przydzielony automatycznie, tzn. Będzie to ENGINESHED + 1. Ponieważ druga stacja powinna mieć inną klasę, musimy dodać nową klasę i nazwy stacji dla tej stacji.  
 
 <!--<pre>-->
-{| 
+{| border=1
 |<br>
 
  classnames(PIECEGOODS,
-&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Freight stations (piece goods)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "Güterbahnhöfe (Stückgut)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{F, "Gares de marchandises (r.o.)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{E, UTF8 "Estaciónes de mercancías (bulto)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Goederenloodsen (stukgoederen)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Scali merci (collettame)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stacje towarowe (drobnica)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{HR, "Teretne stanice (komadni teret)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Godsstationer (styckegods)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Teherpályaudvar (darabáru)"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Freight stations (piece goods)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "Güterbahnhöfe (Stückgut)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{F, "Gares de marchandises (r.o.)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{E, UTF8 "Estaciónes de mercancías (bulto)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Goederenloodsen (stukgoederen)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Scali merci (collettame)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stacje towarowe (drobnica)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{HR, "Teretne stanice (komadni teret)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Godsstationer (styckegods)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Teherpályaudvar (darabáru)"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Грузовые станции (товары)"}  <br>
  )<!--</pre><pre>-->
  
  stationnames(ENGINESHED+1,
-&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Old warehouses"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "alte Lagerhäuser"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{F, UTF8 "Vieux entrepôts"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{E, "Almacenes viejos"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Oude magazijnen"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Vecchi magazzini"}  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stare magazyny"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Packhus"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Régi raktár"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{US, "Old warehouses"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{D, UTF8 "alte Lagerhäuser"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{F, UTF8 "Vieux entrepôts"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{E, "Almacenes viejos"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{NL, "Oude magazijnen"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{I, "Vecchi magazzini"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{PL, "Stare magazyny"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Packhus"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Régi raktár"},  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
  )
 
 |}
