@@ -554,9 +554,10 @@ Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych
 ===Ustawianie układu kafli===
 Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji "spriteblock", należy zdefiniować nowy układ dla drugiej stacji:  
 
-<!--<pre>--><!--
+<!--<pre>-->
 {|border=1
-|<br>-->
+|<br>
+
  layout(ENGINESHED +1,
  
 	// <nowiki>[0 .. 1]</nowiki> open  <br>
@@ -659,7 +660,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
     )
  )
 
-<!--|}-->
+|}
 <!--</pre>-->
 
 Jak widać, struktura układu jest identyczna jak w ENGINESHED, tylko numery 'sprites' są różne.  <!--
