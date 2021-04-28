@@ -216,7 +216,7 @@ definestation(ENGINESHED,"Engine sheds",
 
 ====== szablony ======
 
-[[#top]]
+[[--#top]]
 
 {{#if: warunek | efekt 1 | efekt 2}}
 {{#if: {{{parametr|}}} | Parametr jest nie pusty i oto on: {{{parametr|}}}. | Parametr nie został podany lub jest pusty.}}
