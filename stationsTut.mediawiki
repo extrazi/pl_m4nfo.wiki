@@ -493,7 +493,7 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{HR, UTF8 "Stara skladišta"},  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{S, "Packhus"},  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{H, UTF8 "Régi raktár"},  <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	{RUS, UTF8 "Старые склады"}  <br>
  )
 
 |}
@@ -509,34 +509,34 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 
  spriteblock(
     set(
- // [0 .. 5] locomotive shed
+// [0 .. 5] locomotive shed
  	sprite(shed5.pcx 10 10 09 16 21 -31 4)
  	sprite(shed5.pcx 35 10 09 27 43 -32 -7)
  	sprite(shed5.pcx 80 10 09 41 66 -31 1)
  	sprite(shed5.pcx 150 10 09 41 66 -33 1)
  	sprite(shed5.pcx 220 10 09 27 43 -9 -7)
  	sprite(shed5.pcx 270 10 09 16 21 12 4)
- // [6 .. 9] old warehouse
+// [6 .. 9] old warehouse
  	sprite(shed5.pcx 35 60 09 27 43 -32 -7)
  	sprite(shed5.pcx 80 60 09 44 64 -31 -2)
  	sprite(shed5.pcx 150 60 09 44 64 -31 -2)
  	sprite(shed5.pcx 220 60 09 27 43 -9 -7)
- // [10 .. 13] walls & doors
+// [10 .. 13] walls & doors
  	sprite(shed5.pcx 10 110 09 18 15 0 0)
  	sprite(shed5.pcx 28 110 09 18 15 0 0)
  	sprite(shed5.pcx 46 110 09 18 15 0 0)
  	sprite(shed5.pcx 64 110 09 18 15 0 0)
- // [14 .. 15] snowy roof locomotive shed
+// [14 .. 15] snowy roof locomotive shed
  	sprite(shed5.pcx 10 130 09 41 66 -31 1)
  	sprite(shed5.pcx 80 130 09 41 66 -33 1)
- // [16 .. 17] snowy roof warehouse
+// [16 .. 17] snowy roof warehouse
  	sprite(shed5.pcx 10 175 09 44 64 -31 -2)
  	sprite(shed5.pcx 80 175 09 44 64 -31 -2)</pre><pre>
  
- // [18 .. 19] icon locomotive shed
+// [18 .. 19] icon locomotive shed
  	sprite(shed5.pcx 10 223 09 46 66 -31 -15)
  	sprite(shed5.pcx 80 223 09 46 66 -31 -15)
- // [20 .. 21] icon warehouse
+// [20 .. 21] icon warehouse
  	sprite(shed5.pcx 10 273 09 49 64 -31 -18)
  	sprite(shed5.pcx 80 273 09 49 64 -31 -18)
    )
