@@ -1,0 +1,10 @@
+kod:
+ def
+
+<pre>
+def
+</pre>
+
+<code>
+def
+</code> 
