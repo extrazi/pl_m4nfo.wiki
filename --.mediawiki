@@ -258,7 +258,7 @@ from __future__ import with_statement
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
 
-{{FULLPAGENAMEE}}
+<!--{{FULLPAGENAMEE}}-->
 //    ^^^ keyword.control.magic.mediawiki
 //             ^^ meta.tag.inline.stop.template.mediawiki
 // <- meta.tag.inline.start.template.mediawiki
