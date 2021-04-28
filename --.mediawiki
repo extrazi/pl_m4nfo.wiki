@@ -172,5 +172,9 @@ from __future__ import with_statement
 
  
 
-{{#if: warunek | tekst 1 | tekst 2}}
+{{#if: warunek | efekt 1 | efekt 2}}
+
+{{#ifeq: porównanie A | porównanie B | efekty 1 | efekty 2}}
+
+{{#expr: 3 + 2}}
  
