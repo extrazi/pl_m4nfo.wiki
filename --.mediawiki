@@ -143,6 +143,7 @@ http://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda_druga_(kotwica/ancho
 // <- markup.underline.link.external.mediawiki
 
 ====== <nowiki><source></source></nowiki> ======
+
 <source lang="python">
 // <- meta.tag.validhtml.mediawiki
  // <- entity.name.tag.validhtml.source.mediawiki
