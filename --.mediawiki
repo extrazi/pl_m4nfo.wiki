@@ -206,7 +206,7 @@ https://meta.wikimedia.org/wiki/Help:Template
 <div class="mw-collapsible-content">
  `
 </div>-->
-<div class="mw-collapsible style="clear:both">
+<div class="mw-collapsible >
 expand
 <div class="mw-collapsible-content">
  `text`
