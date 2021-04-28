@@ -674,7 +674,7 @@ Teraz, gdy druga stacja używa tego samego układu kafli, co pierwsza stacja i o
 |<br>
 
  def(0) spritetype(
- 	ref(CF_NORMAL) if(2) // niestandardowy 'fundament'                       
+ 	ref(CF_NORMAL) if(2) // niestandardowy fundament                       
  	ref(1) else	     // normalny grunt lub sprite budynku
  )
 
