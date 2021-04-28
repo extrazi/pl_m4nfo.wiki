@@ -98,13 +98,14 @@ Of course
 ## and then: 
 ## is not definition list 
  
+<!--—————————————————————————————-->
   // <- entity.name.tag.ref.mediawiki
 
 text<ref name="db">citation</ref>
 
 <references/>
 
-======linki & obrazy======
+======linki & obrazy======<!--———-->
 
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text ''[[Internal link italic|Link title italic]]'' simple text]]
 //                                                             ^ string.other.image.caption.mediawiki markup.italic.mediawiki
@@ -142,7 +143,7 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 http://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda_druga_(kotwica/anchor)
 // <- markup.underline.link.external.mediawiki
 
-====== <nowiki><source></source></nowiki> ======
+====== <nowiki><source lang="opcjonalne"></source></nowiki> ======
 
 <source lang="python">
 // <- meta.tag.validhtml.mediawiki
@@ -173,7 +174,7 @@ from __future__ import with_statement
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
 
-====== szablony ====== 
+====== szablony ======<!--——————-->
 
 {{#if: warunek | efekt 1 | efekt 2}}
 {{#if: {{{parametr|}}} | Parametr jest nie pusty i oto on: {{{parametr|}}}. | Parametr nie został podany lub jest pusty.}}
