@@ -886,8 +886,8 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  )
 
  def(3) anim_trigger(
- 	animcontrol(A_START) if(ARRIVE) // <span title=arrive>'przybyć'</span>
- 	animcontrol(A_STOP) if(LEAVE)	// <span title="pozostawiać,odejście">'leave'</span>
+ 	animcontrol(A_START) if(ARRIVE) // przybyć (arrive)
+ 	animcontrol(A_STOP) if(LEAVE)	// odejście {leave)
  	animcontrol(A_NOP) else		// do nothing
  )
 
