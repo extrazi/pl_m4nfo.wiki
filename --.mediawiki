@@ -98,7 +98,9 @@ Of course
 ## and then: 
 ## is not definition list 
  
- <!-- // <- entity.name.tag.ref.mediawiki-->
+  // <- entity.name.tag.ref.mediawiki
+text<ref name=" ">citation</ref>
+<references/>
 
 ======linki & obrazy======
 
