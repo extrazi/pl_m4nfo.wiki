@@ -633,7 +633,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
       regular(17, xyz(0,0,16),dxdydz(16,16,26)) // roof
       regular(11, xyoff(43,26)) // wall
     )
-	// <nowiki>[10 .. 11]</nowiki> door closed
+	// <nowiki>[10 .. 11]</nowiki> door closed  <br>
     tile(_door_closed_snow,
       ground(1012)
       regular(0, xyz(0,0,0),dxdydz(16,5,7))
@@ -648,7 +648,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
       regular(17, xyz(0,0,16),dxdydz(16,16,26)) // roof
       regular(13, xyoff(43,26)) // door
     )
-    
+
 	// <nowiki>[12 .. 13]</nowiki> icons  <br>
     tile(_icon,
       ground(1012)
