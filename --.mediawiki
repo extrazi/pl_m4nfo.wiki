@@ -196,3 +196,5 @@ https://meta.wikimedia.org/wiki/Help:Template
 
 <!--nie ma [[Category:Nazwa kategorii]]-->
  
+<script></script>
+ 
