@@ -503,7 +503,10 @@ Jak widać, funkcja definestation() może obsługiwać więcej niż jedną defin
 ===Zapewnienie grafiki===
 Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stacji:  
 
-<pre>
+<!--<pre>-->
+{| border=1
+|<br>
+
  spriteblock(
     set(
  // [0 .. 5] locomotive shed
@@ -537,10 +540,12 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
  	sprite(shed5.pcx 10 273 09 49 64 -31 -18)
  	sprite(shed5.pcx 80 273 09 49 64 -31 -18)
    )
- )</pre><pre>
+ )<!--</pre><pre>-->
  
  def(1) spriteset(little(0),lots(0))
-</pre>
+
+|}
+<!--</pre>-->
 
 <a title="obraz w linku" href=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png]]</a>
 
