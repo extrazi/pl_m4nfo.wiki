@@ -189,7 +189,8 @@ from __future__ import with_statement
 | domyslne
 }}
 
-<includeonly>start-{{{1|pqr}}}-end</includeonly> 
+<includeonly>start-{{{1|pqr}}}-end</includeonly>
+<noinclude> 'poza szablonem'</noinclude> 
 
 <!--nie ma [[Category:Nazwa kategorii]]-->
  
