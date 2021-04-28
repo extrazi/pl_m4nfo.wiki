@@ -258,18 +258,11 @@ from __future__ import with_statement
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
 
-<!--{{FULLPAGENAMEE}}-->
+{{FULLPAGENAMEE}}
 //    ^^^ keyword.control.magic.mediawiki
 //             ^^ meta.tag.inline.stop.template.mediawiki
 // <- meta.tag.inline.start.template.mediawiki
 
-<!--{{!}}-->
-<!--//^ keyword.control.magic.mediawiki-->
 
-<!--{{#special:userlogin}}
-//      ^^^ keyword.control.magic.mediawiki
-{{#speciale:userlogin}} {{#specialno:userlogin}}
-//      ^^^ keyword.control.magic.mediawiki
-//                               ^^^^^ entity.name.function.template.mediawiki-->
 
  
