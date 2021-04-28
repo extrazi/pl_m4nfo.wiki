@@ -126,7 +126,7 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 //                                                                ^ string.other.title.link.internal.mediawiki
 //                                                                   ^ meta.tag.inline.link.mediawiki
 
-* [https://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda-druga-(kotwica/anchor) Example with inline '''style''']
+* [https://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda_druga_(kotwica/anchor) Example with inline '''style''']
 // ^ markup.underline.link.external.mediawiki
 //                                                                       ^ string.other.title.link.external.mediawiki
 //                                                                                              ^ markup.bold.mediawiki
