@@ -155,8 +155,8 @@ Image:Astronotus_ocellatus.jpg | ''[[commons:Astronotus ocellatus|Astronotus oce
 //    ^ markup.underline.link.internal.mediawiki
 -->
 Salmonlarvakils.jpg | ''[[commons:Salmo salar|Salmo salar]]''|250px<!--
-//                  ^ meta.tag.gallery.pipe.mediawiki
-//                                                           ^ meta.tag.gallery.pipe.mediawiki
+<!--//                  ^ meta.tag.gallery.pipe.mediawiki
+//                                                           ^ meta.tag.gallery.pipe.mediawiki-->
 //                        ^ markup.underline.link.internal.namespace.mediawiki
 -->
 File:Australian blenny.jpg|''[[commons:Category:Ecsenius|Ecsenius axelrodi]]''<!--
@@ -170,8 +170,8 @@ File:Australian blenny.jpg|''[[commons:Category:Ecsenius|Ecsenius axelrodi]]''<!
 //                                                             ^ string.other.image.caption.mediawiki markup.italic.mediawiki
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text [[Internal link italic|Link title ''italic'']] simple text]]
   // <- constant.other.namespace.image.mediawiki
-//                              ^ punctuation.definition.tag.pipe.mediawiki
-//                                           ^ punctuation.definition.tag.caption-pipe.mediawiki
+<!--//                              ^ punctuation.definition.tag.pipe.mediawiki
+//                                           ^ punctuation.definition.tag.caption-pipe.mediawiki-->
 //                                             ^ string.other.image.caption.mediawiki
 //                                                           ^ markup.underline.link.internal.mediawiki
 //                                                                                             ^ markup.italic.mediawiki
@@ -189,7 +189,7 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 //       ^ markup.underline.link.internal.namespace.mediawiki
 //                ^ punctuation.definition.tag.colon.mediawiki
 //                 ^ markup.underline.link.internal.mediawiki
-//                                             ^ punctuation.definition.tag.pipe.mediawiki
+<!--//                                             ^ punctuation.definition.tag.pipe.mediawiki-->
 //                                              ^ string.other.title.link.internal.mediawiki
 //                                                      ^ markup.bold.mediawiki
 //                                                                ^ string.other.title.link.internal.mediawiki
