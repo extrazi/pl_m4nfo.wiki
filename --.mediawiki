@@ -99,6 +99,8 @@ Of course
  
  <!-- // <- entity.name.tag.ref.mediawiki-->
 
+======linki & obrazy======
+
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text ''[[Internal link italic|Link title italic]]'' simple text]]
 //                                                             ^ string.other.image.caption.mediawiki markup.italic.mediawiki
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text [[Internal link italic|Link title ''italic'']] simple text]]
