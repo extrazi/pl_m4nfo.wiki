@@ -266,7 +266,7 @@ from __future__ import with_statement
 {{!}}
 //^ keyword.control.magic.mediawiki
 
-{{#special:userlogin}}
+<!--{{#special:userlogin}}-->
 //      ^^^ keyword.control.magic.mediawiki
 <!--{{#speciale:userlogin}} {{#specialno:userlogin}}-->
 //      ^^^ keyword.control.magic.mediawiki
