@@ -669,12 +669,12 @@ Jak widać, struktura układu jest identyczna jak w ENGINESHED, tylko numery 'sp
 ===Kładąc wszystko razem===
 Teraz, gdy druga stacja używa tego samego układu kafli, co pierwsza stacja i oczywiście wymaga tego samego zachowania, co pierwsza, jeśli chodzi o połączenie torów, otwieranie drzwi i rozpoznawanie terenu, dodatkowy kod staje się dość mały:  
 
-<!--<pre>-->
+<!--<pre>--><!--line nr2:--><!--<span title="custom foundation">'niestandardowy fundament'</span>-->
 {| 
 |<br>
 
  def(0) spritetype(
- 	ref(CF_NORMAL) if(2) // <span title="custom foundation">'niestandardowy fundament'</span>                       
+ 	ref(CF_NORMAL) if(2) // niestandardowy 'fundament'                       
  	ref(1) else	     // normalny grunt lub sprite budynku
  )
 
