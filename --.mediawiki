@@ -170,9 +170,10 @@ from __future__ import with_statement
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
 
- 
+====== szablony ====== 
 
 {{#if: warunek | efekt 1 | efekt 2}}
+{{#if: {{{parametr|}}} | Parametr jest nie pusty i oto on: {{{parametr|}}}. | Parametr nie został podany lub jest pusty.}}
 
 {{#ifeq: porównanie A | porównanie B | efekty 1 | efekty 2}}
 
