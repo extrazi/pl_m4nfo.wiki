@@ -522,10 +522,10 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 150 60 09 44 64 -31 -2)  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 220 60 09 27 43 -9 -7)  <br>
 	// <nowiki>[10 .. 13]</nowiki> walls & doors  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 28 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 46 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 64 110 09 18 15 0 0)  <br>
+ 	sprite(shed5.pcx 10 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 28 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 46 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 64 110 09 18 15 0 0)  
 	// <nowiki>[14 .. 15]</nowiki> snowy roof locomotive shed  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 130 09 41 66 -33 1)  <br>
@@ -555,7 +555,7 @@ Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych
 Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji "spriteblock", należy zdefiniować nowy układ dla drugiej stacji:  
 
 <!--<pre>-->
-{|
+{|border=1
 |<br>
 
  spriteblock(
@@ -573,10 +573,10 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 150 60 09 44 64 -31 -2)  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 220 60 09 27 43 -9 -7)  <br>
 // [10 .. 13] walls & doors  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 28 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 46 110 09 18 15 0 0)  <br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 64 110 09 18 15 0 0)  <br>
+ 	sprite(shed5.pcx 10 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 28 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 46 110 09 18 15 0 0)  
+ 	sprite(shed5.pcx 64 110 09 18 15 0 0)  
 // [14 .. 15] snowy roof locomotive shed  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 130 09 41 66 -33 1)  <br>
