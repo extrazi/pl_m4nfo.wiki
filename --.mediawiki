@@ -105,7 +105,9 @@ text<ref name="db">citation</ref>
 
 <references/>
 
-======linki & obrazy======<!--———-->
+<!--—————————————————————————————-->
+
+======linki & obrazy======
 
 [[Image:Test image 1355.jpg|left|thumb|250px | Simple text ''[[Internal link italic|Link title italic]]'' simple text]]
 //                                                             ^ string.other.image.caption.mediawiki markup.italic.mediawiki
@@ -174,7 +176,9 @@ from __future__ import with_statement
 //  ^ entity.name.tag.validhtml.source.mediawiki
 </source>
 
-====== szablony ======<!--——————-->
+<!--—————————————————————————————-->
+
+====== szablony ======
 
 {{#if: warunek | efekt 1 | efekt 2}}
 {{#if: {{{parametr|}}} | Parametr jest nie pusty i oto on: {{{parametr|}}}. | Parametr nie został podany lub jest pusty.}}
