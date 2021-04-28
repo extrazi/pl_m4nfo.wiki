@@ -192,6 +192,7 @@ from __future__ import with_statement
 <includeonly>start-{{{1|pqr}}}-end</includeonly>
 <noinclude> 'poza szablonem'</noinclude>
 https://meta.wikimedia.org/wiki/Help:Template 
+{{--}}
 
 <!--nie ma [[Category:Nazwa kategorii]]-->
  
