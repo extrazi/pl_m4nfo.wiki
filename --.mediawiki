@@ -145,7 +145,8 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 http://pl.wikipedia.org/wiki/Pomoc:Jak_wstawić_link#Metoda_druga_(kotwica/anchor)
 // <- markup.underline.link.external.mediawiki
 ======source======
-<nowiki><source lang="opcjonalne"> </source></nowiki> [♪ ♦]
+[♪ ♦]
+<nowiki><source lang="opcjonalne"> </source></nowiki> 
 
 <source lang="python">
 // <- meta.tag.validhtml.mediawiki
@@ -214,6 +215,8 @@ definestation(ENGINESHED,"Engine sheds",
 <!--—————————————————————————————-->
 
 ====== szablony ======
+
+[[#top]]
 
 {{#if: warunek | efekt 1 | efekt 2}}
 {{#if: {{{parametr|}}} | Parametr jest nie pusty i oto on: {{{parametr|}}}. | Parametr nie został podany lub jest pusty.}}
