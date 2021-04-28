@@ -263,8 +263,8 @@ from __future__ import with_statement
 //             ^^ meta.tag.inline.stop.template.mediawiki
 // <- meta.tag.inline.start.template.mediawiki
 
-{{!}}
-//^ keyword.control.magic.mediawiki
+<!--{{!}}-->
+<!--//^ keyword.control.magic.mediawiki-->
 
 <!--{{#special:userlogin}}-->
 //      ^^^ keyword.control.magic.mediawiki
