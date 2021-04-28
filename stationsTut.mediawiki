@@ -873,7 +873,8 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 -->Teraz, po skonfigurowaniu potrzebnej grafiki i ich układu kafli, będziemy musieli zbudować <span title='chain of control'>'łańcuch kontroli'</span>, łącząc grafikę i układ z ID-stacji, a także obsługiwać animację kafli.  
 
 {|border=1
-| def(2) anim_frame(
+|<br>
+ def(2) anim_frame(
  	cbr(0) if(0)
  	cbr(2) if(1)
  	cbr(4) if(2)
