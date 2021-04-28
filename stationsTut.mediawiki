@@ -771,7 +771,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 <!--<pre>-->
 {|
 | spriteblock(
-    set(
+   set(
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(animtest.pcx 10 10 09 31 64 -31 0) // 0  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(animtest.pcx 78 10 09 31 64 -31 0) // 1  <br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(animtest.pcx 146 10 09 31 64 -31 0) // 2  <br>
@@ -782,7 +782,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(animtest.pcx 214 48 09 31 64 -31 0) // 7  
     )
  )
-     
+
  def(1) spriteset(little(0),lots(0))
 |}
 <span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
