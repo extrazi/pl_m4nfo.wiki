@@ -1,6 +1,14 @@
- 
-<br><br><br><br><br><br><br><br><br>
+kod:
+ def
 
+<pre>
+def
+</pre>
+
+<code>
+def
+</code> 
 
 <a id="anc"> </a> 
+
  
