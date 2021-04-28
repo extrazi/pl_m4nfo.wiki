@@ -559,7 +559,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
 |<br>
 
  layout(ENGINESHED +1,
- 
+
 	// <nowiki>[0 .. 1]</nowiki> open  <br>
     tile(_open,
       ground(1012)
@@ -605,7 +605,7 @@ Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji 
     )
  
  // snow
- // <nowiki>[6 .. 7]</nowiki> open
+	// <nowiki>[6 .. 7]</nowiki> open
     tile(_open_snow,
       ground(1012)
       regular(0, xyz(0,0,0),dxdydz(16,5,7))
