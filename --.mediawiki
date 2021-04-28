@@ -38,7 +38,7 @@ code
     // <- markup.heading.3.mediawiki
 //               ^ markup.heading.tag.mediawiki
 
-=== Heading 3<ref name="imdb">[http://domain.com/path/ Url name]</ref> ===
+=== Heading 3<ref name="db">[http://domain.com/path/ Url name]</ref> ===
 // <- markup.heading.tag.mediawiki
 //  ^ markup.heading.3.mediawiki
 //            ^ markup.heading.3.mediawiki entity.name.tag.ref.mediawiki
@@ -99,7 +99,7 @@ Of course
 ## is not definition list 
  
   // <- entity.name.tag.ref.mediawiki
-text<ref name=" ">citation</ref>
+text<ref name="db">citation</ref>
 <references/>
 
 ======linki & obrazy======
