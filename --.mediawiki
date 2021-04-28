@@ -172,5 +172,5 @@ from __future__ import with_statement
 
  
 
-{{szablon}}
+{{#if: warunek | tekst 1 | tekst 2}}
  
