@@ -204,7 +204,7 @@ Inline [[namespace:Internal link/Subpage#anchor|Link '''bold''' te|xt]] in strin
 https://meta.wikimedia.org:9723/wiki/Help:Link/ru?a=9&test=abs#anchor
 // <- markup.underline.link.external.mediawiki
 
-Before template {{Context|add=inline value
+<!--Before template {{Context|add=inline value-->
 //              ^ meta.tag.inline.start.template.mediawiki
 //               ^ meta.tag.inline.start.template.mediawiki
 //                ^ entity.name.function.template.mediawiki
@@ -212,20 +212,20 @@ Before template {{Context|add=inline value
 //                        ^ variable.parameter.template.mediawiki
 //                           ^ punctuation.definition.tag.equals-sign.template.mediawiki
 //                            ^ meta.function.parameters.template.mediawiki
- |objname=next value, space in start don't breaks template
+<!-- |objname=next value, space in start don't breaks template-->
  // <- meta.tag.param-delimiter.template.mediawiki
   // <- variable.parameter.template.mediawiki
-|change=multiline value with '''bold text''' and
+<!--|change=multiline value with '''bold text''' and-->
 //                              ^ meta.function.parameters.template.mediawiki markup.bold.html.mediawiki
-continued
- with pre text and inline now works
+<!--continued
+ with pre text and inline now works-->
  // <- meta.function.parameters.template.mediawiki markup.raw.block.mediawiki
-|del=next value
+<!--|del=next value-->
 // <- meta.tag.param-delimiter.template.mediawiki
 //  ^ punctuation.definition.tag.equals-sign.template.mediawiki
- |p1=last value
+<!-- |p1=last value-->
  // <- meta.tag.param-delimiter.template.mediawiki
-}} after template.
+<!--}}--> after template.
 // <- meta.tag.inline.stop.template.mediawiki
  // <- meta.tag.inline.stop.template.mediawiki
 // ^ text.html.mediawiki
