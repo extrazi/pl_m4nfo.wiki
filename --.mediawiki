@@ -201,7 +201,7 @@ classnames(DEPOT,
 	{H, UTF8 "Mozdonyszín"},
 	{RUS, UTF8 "Локомотивное депо"}
 )
-
+ 
 </source>
 <!--—————————————————————————————-->
 
