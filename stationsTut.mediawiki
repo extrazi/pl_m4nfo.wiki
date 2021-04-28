@@ -872,7 +872,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
 
 -->Teraz, po skonfigurowaniu potrzebnej grafiki i ich układu kafli, będziemy musieli zbudować <span title='chain of control'>'łańcuch kontroli'</span>, łącząc grafikę i układ z ID-stacji, a także obsługiwać animację kafli.  
 
-<pre>
+<p>
  def(2) anim_frame(
  	cbr(0) if(0)
  	cbr(2) if(1)
@@ -882,7 +882,9 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  	cbr(10) if(5)
  	cbr(12) if(6)
  	cbr(14) else
- )</pre>
+ )
+ 
+<pre>
  
  def(3) anim_trigger(
  	animcontrol(A_START) if(ARRIVE) // <span title=arrive>'przybyć'</span>
@@ -898,7 +900,7 @@ Jest jeszcze jedna specyficzna funkcja, a mianowicie [[stationProperties#setcarg
  
  makestation(ANIMTEST,
  	default(ref(4))
- )
+ )</pre>
 
 <!--{{sztaluga|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
 --><!--<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
