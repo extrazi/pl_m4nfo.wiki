@@ -266,10 +266,10 @@ from __future__ import with_statement
 <!--{{!}}-->
 <!--//^ keyword.control.magic.mediawiki-->
 
-<!--{{#special:userlogin}}-->
+<!--{{#special:userlogin}}
 //      ^^^ keyword.control.magic.mediawiki
-<!--{{#speciale:userlogin}} {{#specialno:userlogin}}-->
+{{#speciale:userlogin}} {{#specialno:userlogin}}
 //      ^^^ keyword.control.magic.mediawiki
-//                               ^^^^^ entity.name.function.template.mediawiki
+//                               ^^^^^ entity.name.function.template.mediawiki-->
 
  
