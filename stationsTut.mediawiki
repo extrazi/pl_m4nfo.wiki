@@ -554,108 +554,49 @@ Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych
 ===Ustawianie układu kafli===
 Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji "spriteblock", należy zdefiniować nowy układ dla drugiej stacji:  
 
-<pre>
- layout(ENGINESHED +1,
+<!--<pre>-->
+{|
+|<br>
+
+ spriteblock(
+  set(
+// [0 .. 5] locomotive shed  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 10 09 16 21 -31 4)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 35 10 09 27 43 -32 -7)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 10 09 41 66 -31 1)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 150 10 09 41 66 -33 1)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 220 10 09 27 43 -9 -7)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 270 10 09 16 21 12 4)  <br>
+// [6 .. 9] old warehouse  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 35 60 09 27 43 -32 -7)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 60 09 44 64 -31 -2)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 150 60 09 44 64 -31 -2)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 220 60 09 27 43 -9 -7)  <br>
+// [10 .. 13] walls & doors  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 110 09 18 15 0 0)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 28 110 09 18 15 0 0)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 46 110 09 18 15 0 0)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 64 110 09 18 15 0 0)  <br>
+// [14 .. 15] snowy roof locomotive shed  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 130 09 41 66 -31 1)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 130 09 41 66 -33 1)  <br>
+// [16 .. 17] snowy roof warehouse  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 175 09 44 64 -31 -2)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 175 09 44 64 -31 -2)  <br>
  
- // [0 .. 1] open
-    tile(_open,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(7, xyz(0,0,16),dxdydz(16,16,26)) // roof
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(8, xyz(0,0,16),dxdydz(16,16,26)) // roof
-    )
- // [2 .. 3] closed
-    tile(_closed,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(7, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(10, xyoff(8,26)) // wall
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(8, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(11, xyoff(43,26)) // wall
-    )
- // [4 .. 5] door closed
-    tile(_door_closed,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(7, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(12, xyoff(8,26)) // door
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(8, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(13, xyoff(43,26)) // door
-    )
- 
- // snow
- // [6 .. 7] open
-    tile(_open_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(16, xyz(0,0,16),dxdydz(16,16,26)) // roof
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(17, xyz(0,0,16),dxdydz(16,16,26)) // roof
-    )
- // [8 .. 9] closed
-    tile(_closed_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(16, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(10, xyoff(8,26)) // wall
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(17, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(11, xyoff(43,26)) // wall
-    )
- // [10 .. 11] door closed
-    tile(_door_closed_snow,
-      ground(1012)
-      regular(0, xyz(0,0,0),dxdydz(16,5,7))
-      regular(6, xyz(0,11,0),dxdydz(16,5,7))
-      regular(16, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(12, xyoff(8,26)) // door
-    )
-    tile(
-      ground(1011)
-      regular(5, xyz(0,0,0),dxdydz(5,16,7))
-      regular(9, xyz(11,0,0),dxdydz(5,16,7))
-      regular(17, xyz(0,0,16),dxdydz(16,16,26)) // roof
-      regular(13, xyoff(43,26)) // door
-    )
-    
- // [12 .. 13] icons
-    tile(_icon,
-      ground(1012)
-      regular(20, xyz(0,0,0),dxdydz(16,16,1))
-    )
-    tile(
-      ground(1011)
-      regular(21, xyz(0,0,0),dxdydz(16,16,1))
-    )
- )</pre>
+// [18 .. 19] icon locomotive shed  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 223 09 46 66 -31 -15)  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 80 223 09 46 66 -31 -15)  <br>
+// [20 .. 21] icon warehouse  <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	sprite(shed5.pcx 10 273 09 49 64 -31 -18)  <br>
+	sprite(shed5.pcx 80 273 09 49 64 -31 -18)  
+   )
+ )
+
+ def(1) spriteset(little(0),lots(0))
+
+|}
+<!--</pre>-->
 
 Jak widać, struktura układu jest identyczna jak w ENGINESHED, tylko numery 'sprites' są różne.  <!--
 
