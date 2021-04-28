@@ -173,10 +173,11 @@ from __future__ import with_statement
  
 *: <source lang="c++">
 # include
-/* koment */
+/* koment */  
+
  // <- markup.other.special.mediawiki
 // ^ meta.tag.validhtml.mediawiki
-//  ^ entity.name.tag.validhtml.source.mediawiki
+//  ^ entity.name.tag.validhtml.source.mediawiki  
 main {
 }
 </source>
