@@ -19,10 +19,10 @@
 
 <p <!--size=4-->>
 <!--==--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--><!--==-->
-<span id="introduction"> 
+<a id="introduction"> 
 {| border=1 width="100%"
 |Introduction 
-|}</span>
+|}</a>
 
 OpenTTD po wersji 1.2 obsługuje używanie kolorów 32bpp z dodatkowymi sprite'ami dla poziomów powiększenia. Zobacz rozdział [[realSprites#format-info-version32 | Informacje o formacie w wersji 32 ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html#format-info-version32 Informacje o formacie w wersji 32 ]--> .
 
@@ -44,7 +44,7 @@ Muszą też być dodatkowe modyfikacje w m4nfo, a mianowicie
   margin: 1px 1px;
   display: table;
   clear: both; "><!--
---><!--<code>--><span<!--h4--> id="example"></span>
+--><!--<code>--><!--<span--><!--h4--><!-- id="example"></span>--><a id="example"></a>
 <!--<pre>--><!--<code>-->
 <!--Example</--><!--h4--><!--span> (używając <span title="32 bpp sprites with zoom levels">sprite'ów 32 bpp z poziomami powiększenia</span>): --><!--<pre>-->
  Przykład (używając sprite'ów 32 bpp z poziomami powiększenia):
