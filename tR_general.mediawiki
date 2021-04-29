@@ -18,7 +18,7 @@ Funkcje ogólne i globalne
 * [[tR_general#generalfunctions | Funkcje ogólne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_general.html#GeneralFunctions General functions ]-->
 
 <!--{{sztaluga|pas|text=Global Functions}}-->
-== <span id=GlobalFunctions></span>Global Functions ==
+== <a id=GlobalFunctions></a>Global Functions ==
 Funkcje globalne są dostępne dla każdej funkcji TTD. Dokładnie tak, jak [[conceptFunctions#performancefunctions | funkcje wydajnościowe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PerformanceFunctions funkcje wydajnościowe ]--> związane z funkcjami, służą do odpytywania rzeczywistych danych gry w [[basiConcepts#m4nfo-language-structure | łańcuchu sterowania ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#m4nfo+language+structure łańcuchu sterowania ]-->:
 
 {|
@@ -60,7 +60,7 @@ Funkcje globalne są dostępne dla każdej funkcji TTD. Dokładnie tak, jak [[co
 |}
 
 <!--{{sztaluga|pas|text=General Functions}}-->
-== <span id=GeneralFunctions></span>General Functions ==
+== <a id=GeneralFunctions></a>General Functions ==
 Funkcje ogólne są funkcjami niezależnymi od funkcji do obsługi parametrów i błędów, rozgałęziania wewnątrz newGRF, definiowania ciągów tekstowych itp. W przeciwieństwie do funkcji globalnych, nigdy nie są używane w łańcuchu sterowania, ale jako samodzielne lub jako parametry innych funkcji:
 
 {| class=wikitable
