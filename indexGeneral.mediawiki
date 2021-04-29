@@ -16,7 +16,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 -->__NOTOC__<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}-->
 == Content ==
 *   [[indexGeneral#initialisation | Initialisation ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Initialisation Initialisation]-->
-*   [[indexGeneral#controlFlow | Flow of control and parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ControlFlow Flow of control and parameter handling ]-->
+*   [[indexGeneral#ControlFlow | Flow of control and parameter handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ControlFlow Flow of control and parameter handling ]-->
 *   [[indexGeneral#errorhandling | Error handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#ErrorHandling Error handling ]-->
 *   [[indexGeneral#spriteHandling | Sprite handling ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#SpriteHandling Sprite handling ]-->
 *   [[indexGeneral#recolouring | Recolouring ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html#Recolouring Recolouring ]-->
@@ -50,7 +50,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 *   [[m4nfoInternalFunctions | setspriteformat() ]]
 
 <!--<h2 id=ControlFlow>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Flow of control and parameter handling}}--><!--</h2>-->
-==<span id=controlFlow> Flow of control and parameter handling </span>==
+==<span id=ControlFlow> Flow of control and parameter handling </span>==
 *   [[flowOfControl#def | def() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#def def() ]-->
 *   [[flowOfControl#deflabel | deflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#deflabel deflabel() ]-->
 *   [[flowOfControl#getothergrfparameter | getothergrfparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#getothergrfparameter getothergrfparameter() ]-->
