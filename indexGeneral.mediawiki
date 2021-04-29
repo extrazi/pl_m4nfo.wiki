@@ -50,7 +50,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 *   [[m4nfoInternalFunctions | setspriteformat() ]]
 
 <!--<h2 id=ControlFlow>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Flow of control and parameter handling}}--><!--</h2>-->
-<span id=controlFlow></span>
+<span id="controlFlow"></span>
 == Flow of control and parameter handling ==
 *   [[flowOfControl#def | def() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#def def() ]-->
 *   [[flowOfControl#deflabel | deflabel() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#deflabel deflabel() ]-->
