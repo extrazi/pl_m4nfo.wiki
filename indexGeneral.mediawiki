@@ -75,7 +75,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 **  ABORT, ERROR, FATAL, NOTICE, WARNING
 
 <!--<h2--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Sprite handling}}--><!--</h2>-->
-==<span id=spriteHandling>Sprite handling </span>==
+==<a id=spriteHandling>Sprite handling </a>==
 *   [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#spriteblock spriteblock() ]
 **  [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#set set() ]
 *** [[realSprites | sprite() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html sprite() ]-->
@@ -99,7 +99,7 @@ Indeks ogólnych funkcji i stałych m4nfo<!--</div>--><!--
 *   [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html#getcolour_plus2cc getcolour_plus2cc() ]
 
 <!--<h2 id=TextHandling>--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Text handling}}--><!--</h2>-->
-==<span id=TextHandling> Text handling </span>==
+==<a id=TextHandling> Text handling </a>==
 *   [[textHandling#deftxt | deftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt deftxt() ]--> 
 **  CRLF, T_BLUE, T_LGRAY, T_LORANGE, T_RED, T_PURPLE, T_GRAYGREEN, T_ORANGE, T_GREEN, T_YELLOW, T_LGREEN, T_REDBROWN, T_BROWN, T_WHITE, T_LBLUE, T_DGRAY, T_MAUVE, T_BLACK, UTF8
 *   [[textHandling#defgrftext | defgrftext() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext defgrftext() ]--> 
