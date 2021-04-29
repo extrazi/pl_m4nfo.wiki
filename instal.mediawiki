@@ -51,7 +51,9 @@ Po zainstalowaniu ''M4'' , ''make'' , ''grfcodec'' , ''irfanview'' i ''pspad'' ,
 
 Załóżmy, że projekt będzie składem o nazwie 'bluetrain' . W takim przypadku należy założyć katalog 'bluetrain' i dołączyć do niego inny katalog 'sprites' . Ponadto potrzebujesz pliku 'makefile' w katalogu 'bluetrain' , aby sterować narzędziem GNU 'make' . Ten katalog może również zawierać pliki związane z projektem, takie jak plik 'names.m4' z mapowaniem nazwy /ID pojazdu dla wszystkich pojazdów zestawu lub ogólny plik 'bluetrain.m4' zawierający jeszcze więcej elementów związanych z projektem, takich jak jako ciągi tekstowe, stałe odbarwiania, niestandardowe kody błędów, typy ładunków itp. Pokazane tutaj przykłady z mojego "DB Set" newGRF:
 
+ 
  Przykład (names.m4):
+ 
  define(_BR92,0x00)
  define(_BR38,0x01)
  define(_BR18,0x02)
@@ -61,7 +63,9 @@ Załóżmy, że projekt będzie składem o nazwie 'bluetrain' . W takim przypadk
  define(_SVT137,0x06)
  ...
 
+ 
  Przykład (dbxl.m4):
+ 
  // M4 macros for DBXL 0.9
  //	
  
@@ -151,7 +155,9 @@ W ten sposób tylko zaktualizowane pliki są używane do tworzenia nowego GRF.
 
 Oto prototypowy plik ''makefile'' dla wyżej wymienionego projektu:
 
+ 
  Przykład (makefile):
+ 
  # 'bluetrain' makefile
  
  V = sprites\bluetrain
