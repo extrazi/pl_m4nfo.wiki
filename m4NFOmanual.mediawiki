@@ -33,7 +33,7 @@ Podsumowując, m4nfo najlepiej sprawdza się w dużych projektach ze względu na
 == <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->przypadki użycia<!--}}--> ==
 ...
 
-<span title="obraz pod linkiem"><!--[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png |frame|left|bez [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png obrazu] ]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png]] ] </span>
+<span title="obraz pod linkiem"><!--[[File:pl/m4nfo/OpenttdLogoSmall.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png |frame|left|bez [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png obrazu] ]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_full.png [[http://ttdpatch.de/grfspecs/m4nfoManual/img/MariCo_icon.png]] ] </span>  
 '''[http://www.ttdpatch.de/download.html MariCo] (by mb)''' <br/>
 Kolejny duży zestaw, ale tym razem zajmujący się wyłącznie funkcją [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects] . Sam charakter tego zestawu wymagał sprytnej obsługi wszelkiego rodzaju stoków i fundamentów, a także zastosowania skomplikowanych animacji i zadań związanych z przemalowywaniem. Narzędzia m4nfo do modularyzacji były niezbędnymi warunkami wstępnymi prawidłowego wdrożenia. <!--<br><br>-->
 
