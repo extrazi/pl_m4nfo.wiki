@@ -15,7 +15,7 @@
 
 --><!--{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual|pl=pl/m4nfo/Extrazi/database/m4NFOmanual|sub=menu}}--> <!--{{-}}--> <!--__TOC__-->
 == <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=-->Introduction<!--}}--> ==
-'''m4nfo''', [http://www.tt-ms.de/forum/showthread.php?tid=4327 proponowany] i <span title=implemented>'wdrażany'</span> od 2009 roku, jest frontendem języka wysokiego poziomu do generowania niskopoziomowego kodu-bajtowego nfo. [http://www.ttdpatch.de/grfspecs/nfogrfTechRef.html nfo byte-code] to zorientowany maszynowo język opracowany przez Josefa Drexlera w 2000 roku do programowania  'nowych' plików zasobów gry (newGRF) dla następców gry Transport Tycoon, a mianowicie TTDPatch i OpenTTD.
+'''m4nfo''', [http://www.tt-ms.de/forum/showthread.php?tid=4327 proponowany] i <span title=implemented>'wdrażany'</span> od 2009 roku, jest frontendem języka wysokiego poziomu do generowania niskopoziomowego kodu-bajtowego nfo. [http://www.ttdpatch.de/grfspecs/nfogrfTechRef.html '''nfo''' byte-code] to zorientowany maszynowo język opracowany przez Josefa Drexlera w 2000 roku do programowania  'nowych' plików zasobów gry (newGRF) dla następców gry Transport Tycoon, a mianowicie TTDPatch i OpenTTD.
 
 Aby zapewnić programistom newGRF wysoki poziom kontroli, elastyczności i wsparcia, m4nfo stosuje dwojakie podejście: zachowując wydajność charakterystyczną dla zwykłego nfo, z priorytetowym celem generowania małego i szybkiego kodu, wprowadza wyższe poziomy abstrakcji gdzie ma to sens dla programisty, biorąc pod uwagę ustalone nawyki kodowania newGRF.
 
