@@ -1,0 +1,130 @@
+<div align=right>
+{| 
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/DataTypes <span title=english>EN </span>] &nbsp; &nbsp;  PL
+|}</div><!--
+
+-->
+'''m4NFO Manual'''<!--
+--><!--
+{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/dataTypes | en = www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html |sub=menu}}   {{pl/-}}-->
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+== Introduction ==
+'''m4nfo''' używa wielu różnych typów danych dla swoich różnych właściwości i funkcji. Używanie typów danych pomaga użytkownikowi zastosować abstrakcję i zignorować szczegóły reprezentacji.
+
+Każdy typ danych definiuje zbiór wartości, które może przyjąć zmienna (lub funkcja poprzez użycie jej parametrów). Istnieją albo nieustrukturyzowane ("proste") typy danych, jak i typy danych strukturalnych. Te ostatnie mają składać się z pierwszego typu.
+
+<!--== <span id=SimpleDataTypes title="Simple data types"></span>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Proste typy danych}} ==-->
+<a id=SimpleDataTypes title="Simple data types"></a>
+== Proste typy danych ==
+{| 
+!Typ	!!Zakres wartości
+|-
+|Char	||<nowiki><ASCII_char></nowiki> <nowiki>|</nowiki> <nowiki><UTF-8_char></nowiki>
+|-
+|Boolean	||[yes,<nowiki> </nowiki>no] <nowiki>|</nowiki> [TRUE,<nowiki> </nowiki>FALSE]
+|-
+|Nibble	||[0<nowiki> .. </nowiki>15]
+|-
+|Cargo-ID	||[0<nowiki> .. </nowiki>31]
+|-
+|Byte	||[0<nowiki> .. </nowiki>255]
+|-
+|Word	||[0<nowiki> .. </nowiki>65535]
+|-
+|Dword	||[0<nowiki> .. </nowiki>4294967295]
+|-
+|style=vertical-align:middle|Industry-ID	||[0<nowiki> .. </nowiki>36] (TTDPatch)
+[0<nowiki> .. </nowiki>63] (OTTD)
+|-
+|Station-ID, Object-ID, Veh-ID[[<!--pl///-->dataTypes#vehids|[*]]]	||[0<nowiki> .. </nowiki>255]
+|-
+|style=vertical-align:middle|Industrytile-ID	||[0<nowiki> .. </nowiki>255] (TTDPatch)  <!--<br>-->
+[0<nowiki> .. </nowiki>511] <!--||-->(OTTD)
+|-
+|style=vertical-align:middle|Basecost-ID	||[0<nowiki> .. </nowiki>48] (TTDPatch)
+[0<nowiki> .. </nowiki>65] <!--||-->(OTTD)
+|-
+|style=vertical-align:middle|House-ID	||[0<nowiki> .. </nowiki>254] (TTDPatch)
+[0<nowiki> .. </nowiki>511] <!--||-->(OTTD)
+|- 
+|style=vertical-align:middle|Bridge-ID	||[0<nowiki> .. </nowiki>10] (TTDPatch)
+[0<nowiki> .. </nowiki>12] <!--||-->(OTTD)
+|-
+|Text-ID	||[0<nowiki> .. </nowiki>1023]
+|-
+|Sound-ID	||[0<nowiki> .. </nowiki>65535] [[ #soundids | [**] ]]
+|}
+<span id=vehids></span>
+[*] TTD/TTDPatch/OTTD <nowiki><</nowiki>r12924:
+
+* trains: 0 .. 115
+* rvs: 116 .. 203
+* ships: 204 .. 214
+* aircraft: 215 .. 255
+Od wersji OpenTTD r13482, identyfikatory większe niż 255 są dozwolone, do teoretycznego limitu 65535. Każdy zdefiniowany silnik, który nie mieści się w oryginalnym wymienionym zakresie, nie będzie miał domyślnych właściwości, w tym nazwy.
+
+Od czasu OpenTTD r25835, ID obiektów zostały zwiększone do 64 000.
+
+<span id="soundids"></span>
+[**] Sound-ID 0 .. 72 to oryginalne dźwięki TTD
+
+<!--==<span id=StructuredDataTypes title='Structured data types'></span> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Strukturyzowane typy danych}} ==-->
+<a id=StructuredDataTypes></a>
+==Strukturyzowane typy danych ==
+{| border=1 
+!Typ	!!Zakres wartości	!!Stosowanie
+|- 
+|Range	||<nowiki><Nibble> .. <Nibble></nowiki> <nowiki>|</nowiki> <nowiki><Byte> .. <Byte></nowiki> <nowiki>|</nowiki> <nowiki><Word> .. <Word></nowiki>	||zakres kolejnych numerów
+|-
+|Enum	||<nowiki><Byte></nowiki>	||Typ wyliczeniowy
+|-
+|String	||{<nowiki><Char></nowiki>}	||Definicja nazw i innych tekstów
+|- 
+|style=vertical-align:middle|Label	||style=vertical-align:middle|<nowiki><Char></nowiki>*4	||Definicja etykiet (klas) dla stacji, ładunków i typów kolei
+|- 
+|Date	||([1<nowiki> .. 31] - [1 .. 12] - <Word>) </nowiki><nowiki>| </nowiki><br><nowiki> (<Word> / [1 .. 12] / [1 .. </nowiki>31])	||style="vertical-align: middle;"|Definicja dat
+|-
+|Coordinate	||<nowiki><Nibble>, <Nibble></nowiki>	||Współrzędna: wartość-x, wartość-y
+|- 
+|rowspan=5 style="vertical-align: middle;"|Unit-term	||<nowiki><Word> [km/h, KM/H, mph, MPH]</nowiki>	||Definicja prędkości
+|-
+|<nowiki><Word> [hp, HP, ps, PS, kw, KW]</nowiki>	||Definicja mocy
+|-
+|<nowiki><Word> [t, T, tnl, TNL, tnsh, TNSH, kg (*), KG (*)]</nowiki>	||Definicja wagi
+|-
+|<nowiki><Byte> [kn, KN, kp, KP, lbf, LBF]</nowiki>	||Definicja siły pociągowej
+|-
+|style="vertical-align: middle;"|<nowiki><Byte></nowiki> [%]	||Definicja wartości procentowych (refitcost, canalspeed, ...)
+|-
+| [[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#features | Feature ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features Feature ]-->	||[_TRAIN,<nowiki> _ROADVEHICLE, _SHIP, _STATION, _CANAL, _BRIDGE, _HOUSE, _GLOBAL, _CARGO, _SOUND, 
+_OBJECT, _RAILTYPE, _AIRCRAFT, _INDUSTRYTILE, </nowiki>_INDUSTRY]	
+|style="vertical-align: middle;"|Definicja funkcji TTD do użycia
+|-
+| [[<!--pl/m4nfo/Extrazi/database/-->stationProperties#tiletypelayout | TileType ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout TileType ]-->	||[0,<nowiki> 2, 4, </nowiki>6]	||Typy kafli stacji TTD
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html#enginetype EngineType]	||[STEAM,<nowiki> DIESEL, ELECTRIC, MONORAIL, MAGLEV, </nowiki>WAGON]	||Definicja typów silników
+|-
+|Callback	||Feature-specific, see there	||Definicja callbacków
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html CargoClass]	||[TRVL,<nowiki> POST, EXPRESS, VALUE, BULK, PGOODS, LIQUID, REEF, HAZARD, SHELTER, </nowiki>WEIGHT]	
+||Definicja klas ładunków
+|-
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html CargoType ]	||[PASS,<nowiki> COAL, WATR, MAIL, OIL, LVST, GOOD, GRAI, WHEA, MAIZ, WOOD, IORE, CORE, STEL, 
+PLAS, VALU, GOLD, DIAM, SPECIAL, </nowiki>MENU]	
+|Definicja oryginalnych typów ładunków TTD. Dla ładunków niestandardowych
+typy (ECS, FIRS) patrz tutaj.
+|-
+|Climate	||[INACTIVE,<nowiki> TEMPERATE, ARCTIC, TROPIC, </nowiki>TOYLAND]	||Definicja klimatu
+|-
+|Effect	||[NONE,<nowiki> NOPOWER, steam(), diesel(), </nowiki>electric()]	||Efekt silnika
+|-
+|List	||<nowiki><par_1>, <par_2>, ..., <par_n></nowiki>	||Definicja listy może zawierać typy strukturalne
+|-
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html#townzone TownZone ]	||[TZ_OUTSKIRTS,<nowiki> TZ_PERIPHERY, TZ_RESIDENTIAL, TZ_COMMERCIAL, </nowiki>TZ_CENTRE]	||Definicja stref miejskich
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html House-size]	||[SINGLE,<nowiki> DOUBLEX, DOUBLEY, </nowiki>QUAD]	||Definicja wielkości domu
+|-
+| [[<!--pl/m4nfo/Extrazi/database/-->textHandling#defgrftext | Language-ID ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext Language-ID ]-->	||style=vertical-align:middle;|<nowiki>[ALL, D, E, F, HR, I, NL, H, PL, RUS, S, SRB, UK, </nowiki>US]	
+||style=vertical-align:middle | Definicja języków
+|}
+(*) = tylko pojazdy drogowe
