@@ -3,12 +3,14 @@ kod:
  space
 
 <pre>
-pre
+pre 	 
 </pre>
 
 <code>
-code
+code 
 </code> 
+
+
 
 <a id="anc"> </a> 
 
@@ -212,6 +214,13 @@ definestation(ENGINESHED,"Engine sheds",
 	flags(FOUNDATIONS)
 )
 </source>
+
+<!--<source>-->
+<pre>
+<span style="background:yellow">tlo</span>
+<!--</source>-->
+</pre>
+
 <!--—————————————————————————————-->
 
 ====== szablony ======
