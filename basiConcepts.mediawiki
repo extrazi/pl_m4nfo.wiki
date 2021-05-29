@@ -1,4 +1,9 @@
-<!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->
+<div align=right>  
+{|  
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
+|}</div><!--
+
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
 == Introduction ==<!--<div class="titlebar">Introduction</div>-->
 Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi informacjami, przydatne może być krótkie wprowadzenie do terminologii:
