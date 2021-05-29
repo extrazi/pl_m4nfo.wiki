@@ -1,0 +1,47 @@
+<div align=right>  
+{|  
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/RealSprites <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
+|}</div><!--
+
+--><!--
+{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/realSprites | en = www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html |sub=menu}} {{pl/-}}
+== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} ==-->
+== Introduction ==
+
+Real'sprites' są graficzną częścią plików GRF, są tym, co użytkownik faktycznie widzi w grze. Od wersji 1.2 OpenTTD istnieją dwa wyraźnie różne sposoby pisania prawdziwych 'sprites' , w zależności od używanej wersji informacji.
+
+TTDPatch i OpenTTD do wersji 1.2 rozumieją tylko informacje GRF w wersji 7.
+
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format info version 7}} ==-->
+== Format info version 7 ==
+<span title=Real>'Prawdziwy</span> sprite' ma następujący format:
+
+ <!--<small>--> <sprite_attributes> ::= [<label>,] <filename> <xpos> <ypos> <flags> <ysize> <xsize> <xrel>  <yrel> 
+ sprite(<sprite_attributes>) <!--</small>-->
+
+{| class=wikitable
+|colspan=3 border=none|<nowiki><sprite_attributes></nowiki> 
+|-
+!Element	!![[dataTypes | Rozmiar]]	!!Opis
+|-
+|<nowiki><label></nowiki>	||string	||Etykieta umożliwiająca opcjonalne odwoływanie się do tego 'sprite'
+|-
+|<nowiki><filename></nowiki>	||string*	||Nazwa pliku, w którym zostanie znaleziony 'sprite'
+|-
+|<nowiki><xpos></nowiki>	||dec	||Pozycja x lewego górnego rogu 'sprite' w pliku
+|-
+|<nowiki><ypos></nowiki>	||dec	||Pozycja y lewego górnego rogu 'sprite' w pliku
+|-
+|<nowiki><flags></nowiki>	||B	||"Flagi", patrz poniżej
+|-
+|<nowiki><ysize></nowiki>	||dec	||Rozmiar y sprite'a
+|-
+|<nowiki><xsize></nowiki>	||dec	||Rozmiar x 'sprite'
+|-
+|<nowiki><xrel></nowiki>	||dec	||Pozycja x lewego górnego rogu 'sprite' względem "środka" (zwykle jest to wartość ujemna)
+|-
+|<nowiki><yrel></nowiki>	||dec	||Pozycja y lewego górnego rogu 'sprite' względem "środka" (zwykle jest to wartość ujemna)
+|}
+
+* W przeciwieństwie do ciągów tekstowych w kodzie GRF, ten ciąg nie powinien mieć kończącej liczby "00" i nie powinien być umieszczany w cudzysłowie.
+
