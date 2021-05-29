@@ -6,5 +6,245 @@
 -->
 '''m4NFO Manual'''<!--
 
--->
+{{pl/Development/NewGRF/inne strony|en=www.ttdpatch.de/grfspecs/m4nfoManual/UserManual.html|pl=pl/m4nfo/Extrazi/database/instrukcja|sub=menu}} {{pl/-}}-->
+* [[<!--pl/m4nfo/Extrazi/database/-->instrukcja#introduction | Introduction]] <!--<br/>-->
+* [[<!--pl/m4nfo/Extrazi/database/-->instrukcja#content-provisional | Content ]]
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+== Introduction ==
+Zamiast zwykłego tekstu wprowadzającego, oto jak wyglądałaby implementacja bardzo prostego pociągu (silnika i wagonu) w m4nfo (dzięki uprzejmości Snail: French NG train set):
+
+ Example (a very simple train):
  
+ include(fset.m4)               // all local IDs, texts, etc  
+ include(fset_templates.m4)     // vehicle templates
+ 
+ setfeature(_TRAIN)
+ 
+ grfinit(GRF_FRENCHSET,
+ 	grfname(ALL,"French Set Protoype v0.02 12/12/2011")
+ 	grfdescription(ALL, UTF8 CRLF T_LGRAY " © 2010 - 2012 by Jacopo Coletto.")
+ 	grfurl(ALL, "http://www.frenchset.fr")
+ 	grfpalette(DOS)
+ 	grfversion(2)
+ 	grfminversion(1)
+ )
+ 
+ //------------------------------------------------------------------
+ // tank locomotive "030T Tramway"
+ //------------------------------------------------------------------
+ 
+ definevehicle(_030TRAMWAY,{"030T Tramway"},
+ 	newgraphics()
+ 	intro(1-1-1881)
+ 	climate(TEMPERATE)
+ 	reliability(16)
+ 	vehlife(23)
+ 	modlife(60)
+ 	enginetype(STEAM)
+ 	railtype(RAIL)
+ 	speed(45 km/h)
+ 	power(125 hp)
+ 	runningcost(55)
+ 	dualhead(NO)
+ 	capacity(0)
+ 	weight(15 t)
+ 	price(2)
+ 	aiusage(0)
+ 	effort(35 kN)
+ 	vehlen(3/8)         // make 62.5% shorter
+ 	seteffect(steam(4)) // set position of steam effect
+ 	retire(16)	    // 16 years
+ 	flags(FLIPPING)	    // allow "flipping" in OTTD
+ )
+ 
+ //------------------------------------------------------------------
+ // short passenger coach
+ //------------------------------------------------------------------
+ 
+ definevehicle(_MSP, {"Passenger coach"},
+ 	newgraphics()
+ 	intro(1-1-1881)
+ 	climate(TEMPERATE)
+ 	vehlife(30)
+ 	modlife(120)
+ 	loadamount(4)
+ 	speed(40 km/h)
+ 	enginetype(WAGON)
+ 	railtype(RAIL)
+ 	runningcost(5) 
+ 	dualhead(NO)
+ 	cargotype(MENU) // use first refittable
+ 	capacity(18)
+ 	weight(5 t)
+ 	price(40)
+  	cargoclasses(+PASS, -EXPRESS) // exclude "tourists"
+ 	vehlen(4/8)     // make 50% shorter
+ 	retire(16)      // 16 years
+ )
+ 
+ namevehicle(_MSP,
+ 	D,"Reisezugwagen",
+ 	F,"Voiture voyageur",
+ 	E,UTF8 "Vagón de pasajeros",
+ 	I,"Carrozza viaggiatori"
+ )
+ 
+ //------------------------------------------------------------------
+ // graphics: tank locomotive "030T Tramway"
+ //------------------------------------------------------------------
+ 
+ spriteblock(
+    set(
+ 	template({TMPL_NG_6M},030T_Tramway.pcx, x(10,26,58,100,
+ 	    128,144,176,218), y(10))
+    )
+ )
+ 
+ def(0) spriteset(move(0),load(0))
+ 
+ //------------------------------------------------------------------
+ // graphics: menu entry for "030T Tramway"
+ //------------------------------------------------------------------
+ 
+ spriteblock(
+    set(
+ 	sprite(030T_Tramway.pcx 260 10 _WEST) // black
+    )
+ )
+ 
+ def(1) spriteset(move(0),load(0))
+ 
+ //------------------------------------------------------------------
+ // graphics: tramway coach
+ //------------------------------------------------------------------
+ 
+ spriteblock(
+    set(
+ 	template({TMPL_NG_6M},voyageurs_courte.pcx, x(10,26,58,100,
+ 	    10,26,58,100), y(10))
+     )
+ )
+ 
+ def(2) spriteset(move(0),load(0))
+ 
+ makevehicle(_030TRAMWAY,
+ 	link(ref(1), MENU)     // purchase menu entry
+ 	default(ref(0))        // locomotive
+ 	override(_MSP, ref(2)) // tramway coach
+ )
+Powyższy przykład daje tylko pierwsze wrażenie. Ten manual zapewni dokładny wgląd w to, jak kodować (prawie) wszystkie 'features' dostępne w TTD: pojazdy, stacje, domy, branże, obiekty itp. oraz jak w łatwy do zrozumienia sposób wykorzystać najbardziej zawiłe cechy 'newGRFs' TTDPatch .
+
+Części poniższych tekstów zakładają, że czytelnik ma minimalne pojęcie o standardowych informacjach i zrozumieniu terminologii związanej z tworzeniem oprogramowania.
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content (provisional)}}-->
+== Content (provisional) ==
+*	[[<!--pl/m4nfo/Extrazi/database/-->installation | Instalacja ]]
+*	[[<!--pl/m4nfo/Extrazi/database/-->basiConcepts | Bazowe koncepcje: ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html Basic concepts: ]-->
+**	[[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#grf-files | Pliki GRF ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#GRF GRF files ]-->, parametry, nfo, ...
+**	[[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#m4nfo-language-structure | Struktura języka m4nfo ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#m4nfo+language+structure m4nfo language structure ]--> przegląd
+**	[[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#features | funkcje (trainsi, stacje, ...) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features features (trains, stations, ...) ]-->
+**	[[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#structuring | Strukturyzacja plików źródłowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Structuring Structuring source files ]-->
+*	Słownictwo i notacja:
+**	[[<!--pl/m4nfo/Extrazi/database/-->dataTypes | Typy danych, jednostki, wartości fixed, stałe ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html Data types, units, fixed values, constants ]-->
+**	Bloki, funkcja if(), nawiasy kwadratowe, cbr(), ...
+**	Pojęcie grafiki 
+***	[[<!--pl/m4nfo/Extrazi/database/-->realSprites |Real sprites]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html Real sprites ]-->, TTD sprites, sprite replacement, [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html recolour sprites ]
+***	<!--[[user:extrazi/database/spriteGrouping/Pl | Grouping sprites]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html Grouping sprites ]: spriteblock(), set()
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html Sprite layout ]: spriteset()
+**	Pojęcie funkcji
+***	[[<!--pl/m4nfo/Extrazi/database/-->conceptFunctions#propertyfunctions |Property functions ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PropertyFunctions Property functions ]-->
+***	[[<!--pl/m4nfo/Extrazi/database/-->conceptFunctions#layoutfunctions |Funkcje układu ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#LayoutFunctions Layout functions ]-->
+***	[[<!--pl/m4nfo/Extrazi/database/-->conceptFunctions#performancefunctions |Funkcje wydajności ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PerformanceFunctions Performance functions ]-->
+***	[[<!--pl/m4nfo/Extrazi/database/-->conceptFunctions#auxiliaryfunctions |Funkcje pomocnicze ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#AuxiliaryFunctions Auxiliary functions ]-->
+***	Funkcje globalne: funkcje losowe, zdarzenie dźwiękowe, <span title=resetorder>'resetowanie'</span> , getcolour
+***	Funkcje ogólne: niezależne od 'features', np. obsługa błędów lub rozgałęzianie wewnątrz newGRF, definicja ciągów tekstowych
+**	[[<!--pl/m4nfo/Extrazi/database/-->initialisation| newGRF initialisation ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html newGRF initialisation ]-->
+**	[[<!--pl/m4nfo/Extrazi/database/-->handlingCallbacks | Obsługa 'callbacks' ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html Handling callbacks ]-->
+**	[[<!--pl/m4nfo/Extrazi/database/-->textHandling | Obsługa tekstu ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html Text handling ]--> , użytkowanie [[<!--pl/m4nfo/Extrazi/database/-->textHandling#deftxt | etykiety w rozproszonych plikach ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt labels within distributed files ]-->
+**	[[<!--pl/m4nfo/Extrazi/database/-->soundHandling | Obsługa dźwięku ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html Sound handling ]-->
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html Templating ]
+*	Ogólne 
+**	[[<!--pl/m4nfo/Extrazi/database/-->flowOfControl | Przepływ kontroli ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html Flow of control ]--> , obsługa parametrów
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html Error handling ], komunikaty, dezaktywacja newGRF
+**	[[<!--pl/m4nfo/Extrazi/database/-->globalFunctions | Funkcje globalne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html Global functions ]-->, ustawienie kosztów podstawowych, <span title=override>'nadpisanie'</span> newGRF
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolouringFunctions.html Recolouring ]
+**	bloki funkcyjne m4nfo 
+**	[[<!--pl/m4nfo/Extrazi/database/-->m4nfoInternalFunctions | Funkcje <span title=internal>wewnętrzne</span> m4nfo ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html m4nfo internal functions ]--> , przypisywanie <span title=features>'cech'</span> , export/import
+*	Strony dotyczące funkcji: 
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html trains ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html train properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html train functions ], tabela translacji ładunków, tabela translacji typu kolejowego
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html train callbacks ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvs.html road vehicles ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsProperties.html road vehicle properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsFunctions.html road vehicle functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsCallbacks.html road vehicle callbacks ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html ships ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipProperties.html ship properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipFunctions.html ship functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html ship callbacks ]
+**	[[<!--pl/m4nfo/Extrazi/database/-->stations | stations ]]
+***	[[<!--pl/m4nfo/Extrazi/database/-->stationProperties | właściwości stacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html station properties ]-->
+***	[[<!--pl///-->stationFunctions | funkcje stacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html station functions ]-->, układ kafli
+***	[[<!--pl/m4nfo/Extrazi/database/-->stationCallbacks | 'callbacks' stacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html station callbacks ]-->
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html houses ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html house properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html house functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseCallbacks.html house callbacks ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Canals.html canals and rivers ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalProperties.html canal/river properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CanalFunctions.html canal/river functions ]
+**	mosty [...] 
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html objects ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html object properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html object functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html object callbacks ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Industrytiles.html industry tiles ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileProperties.html industry tile properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileFunctions.html industry tile functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustrytileCallbacks.html industry tile callbacks ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html industries ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryProperties.html industry properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryFunctions.html industry functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndustryCallbacks.html industry callbacks ]
+***	typy branż
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Cargoes.html cargoes ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoProperties.html cargo properties ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoFunctions.html cargo functions ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoCallbacks.html cargo callbacks ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html cargo types/classes ] 
+**	[[<!--pl///-->railTypes | 'railtypy' ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Railtypes.html railtypes ]-->
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html railtype properties ]
+***	[[<!--pl///-->railTypeFunctions | funkcje 'railtyp' ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeFunctions.html railtype functions ]-->
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/Towns.html towns ]
+***	[http://www.ttdpatch.de/grfspecs/m4nfoManual/TownFunctions.html town functions ]
+**	font glyphs [...]
+**	nazwy miast [...]
+*	Dodatek:
+**	TTDPatch flagi
+**	TTD domyślne branże -> instrukcja nfo
+**	TTD domyślne kafle branżowe -> instrukcja nfo
+**	TTD koszty bazowe -> instrukcja nfo
+**	TTD efekty dźwiękowe ???
+**	TTD domyślne identyfikatory pojazdów -> instrukcja nfo
+**	TTD domyślne właściwości domu -> instrukcja nfo
+**	TTD strefy miejsowości -> Marcin
+**	TTD klasy kafli, krajobraz -> Marcin
+**	TTD domyślne translacje kolorów -> instrukcja nfo
+**	TTD kafel stoków
+**	TTD strings -> instrukcja nfo
+**	TTD kody <span title=strings>'ciągów' 
+*	Index
+**	[[<!--pl/m4nfo/Extrazi/database/-->indexGeneral | Ogólne]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexGeneral.html General ]-->
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTrains.html Trains ]
+**	Pojazdy drogowe
+**	Statki
+**	Stacje
+**	Domy
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCanals.html Canals/rivers ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexObjects.html Objects ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustryTiles.html Industry tiles ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexIndustries.html Industries ]
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexCargoes.html Cargoes ]
+**	[[<!--pl///-->indexRailTypes | Typy kolei ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexRailTypes.html Rail types ]-->
+**	[http://www.ttdpatch.de/grfspecs/m4nfoManual/IndexTowns.html Towns ]
