@@ -1,0 +1,205 @@
+<!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+== Introduction ==<!--<div class="titlebar">Introduction</div>-->
+Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi informacjami, przydatne może być krótkie wprowadzenie do terminologii:
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
+== Opis ==
+<span id="GRF+files"> </span>
+<h3 name="GRF+files"> Transport Tycoon's GRF<!--<font color=white>+</font>--> files </h3>
+Transport Tycoon (TTD) wykorzystuje tak zwane 'Pliki Zasobów Gry' , które są zbiorem 'sprite'ów', z których większość to prostokątne obiekty graficzne, które są wyświetlane na ekranie przez silnik gry. Przykładami są grafika pojazdu, kafle krajobrazu i prawie wszystko, co można zobaczyć na ekranie w grze.
+
+Te pliki GRF składają się po prostu z jednego sprite'a po drugim, aż do końca pliku bez dołączonych metainformacji. Istnieją jednak sprite'y, które nie przedstawiają grafiki do wyświetlenia, ale służą do innych celów, np. tak zwane 'sprite'y recolour' , które są odwzorowaniami sprite'ów graficznych 'recolouring' lub mapami wysokości TTD.
+
+Zobacz [http://www.ttdpatch.de/grfspecs/GRFFileFormat.html tutaj] <small>''(lub [http://www.ttdpatch.net/grfcodec/grf.html ang.] , [[pl/m4nfo/Extrazi/database/formatGRF|format .GRF]])''</small> szczegółowy format plików GRF. 
+
+<span id="newGRF+files"> </span>
+<h3 name='newGRF+files'>TTDPatch's newGRF<!--<font color=white>+</font>--> files</h3>
+Pliki newGRF TTDPatch są bardziej wyrafinowane: w rzeczywistości są 'rozszerzeniami gier' dla TTD. W przeciwieństwie do oryginalnych plików TTD GRF, nowy format zawiera zarówno grafikę ('realne sprite'y'), jak robią to pliki TTD GRF, jak i kod programu nfo ('pseudo sprites').
+
+Tak więc, używając newGRF, można zrobić wiele interesujących rzeczy:
+
+* dodawanie nowych pojazdów z nowatorskimi funkcjami i grafiką w zależności od zmiennych gry,
+* dodawanie nowych budynków i/lub gałęzi przemysłu z nowatorskimi funkcjami, takimi jak animacje graficzne i/lub właściwości i mechanika produkcji/obsługi ładunku,
+* dodawanie nowych stacji i/lub nowych rodzajów torów, w tym niestandardowych sygnałów i tuneli,
+* graficzne zamienniki kafli krajobrazowych, dróg, mostów, kanałów i/lub rzek,
+* dodawanie wszelkiego rodzaju 'nowych obiektów' , zarówno wodnych, jak i/lub lądowych,
+* modyfikacja cen i/lub kosztów,
+* etc, pp.
+Podczas opracowywania TTDPatch, nowe specyfikacje GRF uległy dużym zmianom. Dlatego '''wersja GRF''' musi określać wersję specyfikacji, która ma być używana podczas kodowania nowego zestawu GRF. Oczywiście wersja GRF wpływa na funkcjonalność newGRF, ponieważ z czasem mogą wystąpić zmiany w zachowaniu różnych funkcji NewGRF. W przypadku TTDPatch aktualna wersja GRF to wersja '''7''', a dla OpenTTD najnowsza wersja GRF to wersja '''8'''.
+
+W m4nfo numer wersji GRF jest automatycznie określany w [[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() funkcji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfinit grf_init() function]--> zestawu. Ponieważ m4nfo r96, domyślną wersją GRF jest 8, tj. Podczas kodowania zestawu dla TTDPatch należy go ustawić na wersję 7, za pomocą funkcji [[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#setgrfversion | setgrfversion() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setgrfversion setgrfversion() ]--> przed grfinit(). W przypadku rozproszonych plików źródłowych należy również użyć setgrfversion() w każdym pliku źródłowym, dla różnych wersji GRF niż wersja 8.
+
+Język programowania 'pseudo sprite'ów' newGRF nazywa się nfo. Typowa instrukcja nfo jest zbudowana z kolejnego 'numeru sprite' , liczby określającej długość 'sprite' i samego pseudo 'sprite' , w tym etykiety dla bieżącej [http://www.ttdpatch.de/grfspecs/Action0.html#Feature funkcji] <small>''(lub [[pl/Extrazi/specs.tt/Action0#feature |feature]] )''</small> i określonego numeru, 'c-ID' , używanego jako odniesienie cele. Ten pseudo 'sprite' jest podawany jako zwykły strumień bajtów, który wygląda bardziej czytelnie maszynowo niż przyjemnie dla ludzkiego oka.
+
+Słownik nfo podzielony jest na tak zwane 'actions' , z których każda odpowiada za określone zadania, takie jak inicjalizacja obiektów (akcja0), deklaracja prawdziwych 'sprites' (akcja1), zarządzanie zestawami 'sprites' (akcja2), obsługa wariacji na podstawie zmiennych i parametry (varaction2), łączenie identyfikatorów cech z odpowiednimi łańcuchami wariacji i zestawami sprite (akcja3), administrowanie ciągami tekstowymi (akcja4), obsługa rozgałęzień (akcja7 i akcja9), obsługa błędów (akcjaB) itp., str.
+
+Pełną specyfikację nfo można znaleźć [http://www.ttdpatch.de/grfspecs/nfogrfTechRef.html tutaj ] . Jest to lektura obowiązkowa dla udanego kodowania newGRF przy użyciu zwykłego nfo i cenne źródło informacji dla pomyślnego kodowania newGRF przy użyciu m4nfo.
+
+Zarówno w TTDPatch, jak i OpenTTD, '''wersja NFO''' definiuje format plików nfo, czyli wejście / wyjście GRFCodec i nforenum. Obecny numer wersji to 7. Ponieważ nowsze wersje OpenTTD obsługują grafikę 32bpp z wyraźnymi poziomami powiększenia, istnieje inna wersja NFO '''32''', która również obsługuje/wymaga nowego formatu pliku GRF (wersja kontenera 2.0).
+
+W m4nfo obsługiwane są wszystkie wersje GRF i NFO. 
+
+===<!--<h3--><span id="m4nfo+language+structure"></span> m4nfo <!--<font color=white>+</font>-->language <!--<font color=white>+</font>-->structure <!--</h3>-->===
+Głównymi cechami m4nfo są koncepcje ' '''bloków''' ' i ' <span title=chaining>'''łańcuchów'''</span> '  . Obie są dziedziczone z nfo. 'Blok' w m4nfo odpowiada ocenie 'pseudosprite' nfo, a <span title=chaining>'łańcuchowanie'</span> (reprezentujące przepływ kontroli) przez nfo za pomocą tak zwanych 'c-ID' jest realizowane przy użyciu 'referencji' .
+
+W przypadku, gdy funkcja m4nfo jest częścią <span title='chain'>'łańcucha'</span>, musi zadeklarować odniesienie, aby stała się dostępna i zawierać jedno lub więcej odniesień, aby uzyskać dostęp do innych funkcji m4nfo. To znaczy.:
+
+ def(<reference>, <m4nfo-function>({<parameter>},{<reference>}>)
+Dla lepszej czytelności, w m4nfo początkowe odniesienie do funkcji jest wizualnie oddzielone od funkcji:
+
+ def(<reference>) <m4nfo-function({<parameter>},{<reference>}>
+Więc,
+
+ Format (function chaining):
+ 
+ def(<Byte>[, <Label>]) - defines a reference for a function
+ ref(<Byte> | <Label>) - references a function
+
+W poniższym przykładzie istnieją dwa <span title=chains>'''łańcuchy'''</span>  kontroli, jeden jest podświetlony na niebiesko, a drugi na żółto. Niebieska łączy  <span style="background:lightgray">def(5)</span> <- <span style="background:lightgray">ref(5)</span> <- <span style="background:lightgray">def(6)</span> <- <span style="background:lightgray">ref(6)</span> <- def(8) <- ref(8), a żółta łączy def(7) <- ref(7) <- def(8) <- ref(8).
+
+Należy odnotować, że przepływ kontroli, zarówno w nfo, jak i m4nfo, jest zawsze <span title='upside down'>'do góry nogami'</span> , tj. Jego źródłem (w tym przykładzie) jest funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html#makevehicle makevehicle() ] , łącząca ID-pojazdu z powiązanymi ikonkami graficznymi za pomocą tego zilustrowanego <span title='chain of control'>'łańcucha kontroli'</span> . Potraktuj to jako drzewo <span title=reversed>'odwrócone'</span> , w którym liście muszą być zdefiniowane przed pniem.
+
+W ten sposób w przypadku [[pl///handlingCallbacks | wywołania zwrotnego ]] <span style=background:lightblue>CB_POWR</span> wykonywane są efekty steam w def(7) ('<span style=background:lightblue>effect</span>()' zwraca wynik callback), podczas gdy w gałęzi graphics w def (8) łańcuch punktów kontrolnych do <span style=background:lightgray>def(6)</span> i - poprzez gałąź 'else' - wskazuje na funkcję animacji (<span style=background:lightgray>def(5)</span>).
+
+ Example (chaining):
+ 
+ // graphics
+ def(5) animation(
+      ref(0) if(3) 
+      ref(1) if(2)
+      ref(2) if(1)
+      ref(3) else
+ )
+ 
+ def(6) flipped(
+ 	ref(4) if(FORWARD) // offsets, animation and lights "forwards"
+ 	ref(5) else	   // offsets, animation and lights "backwards"
+ )
+ 
+ // effect
+ <span style=background:<!--#ffff00-->yellow>def(7)</span> flipped(
+ 	<span style=background:lightblue>effect</span>(steam(4)) if(FORWARD)
+ 	<span style=background:lightblue>effect</span>(steam(8)) else
+ )
+ 
+ // callbacks engine
+ def(8) callback(
+ 	<span style=background:<!--lightyellow-->yellow>ref(7)</span> if(<span style=background:lightblue>CB_POWR</span>)      // steam position
+ 	ref(LIGHTS) if(CB_RCOL) // switch lights
+ 	ref(6) else	        // graphics  
+ )
+ 
+ makevehicle(_030TRAMWAY,
+ 	link(ref(1),MENU)     // purchase menu
+ 	default(ref(8))       // locomotive
+ 	override(_MSP,ref(4)) // tramway coach
+ )
+
+'''Blok''' stanowi wewnętrzną część funkcji, chociaż technicznie rzecz biorąc jest jednym z parametrów funkcji (chociaż nie jest ograniczony do wartości liczbowej, ciągu tekstowego lub funkcji). Blok ( <span title=highlighted>'podświetlony' na żółto) zawiera jedną lub więcej funkcji if() i dokładnie jedną 'else':
+
+ Example (block):
+ 
+ def(20) veh_cargotype(
+ 	<span style=background:yellow>ref(1) if(FERT)</span>	      // fertilizer (ECS)
+ 	<span style=background:yellow>ref(2) if(FMSP)</span>	      // farm supplies (FIRS)
+ 	<span style=background:yellow>ref(3) if(CERE, GRAI)</span> // cereals (ECS), grain
+ 	<span style=background:yellow>ref(4) if(IORE)</span>	      // iron ore
+ 	<span style=background:yellow>ref(5) else</span>
+ )
+Nie każda funkcja w m4nfo potrzebuje lub może używać bloku. Blok jest potrzebny tylko dla funkcji zwracających wartość, na podstawie której musi zostać podjęta decyzja, przez większość czasu powodując powiązanie z inną funkcją. Na przykład funkcje losowe lub spriteset nie mają bloku:
+
+ Example (functions w/o a block):
+ 
+ def(5) randomrel(LOAD,0,ref(1),ref(2),ref(3),ref(4))
+ 
+ def(2) spriteset(move(1,23,25,27,5),load(1,23,25,27,5)) // blue
+
+W rzeczywistości m4nfo używa całkiem różnych typów funkcji, które zostaną szczegółowo wyjaśnione, a mianowicie:
+
+* funkcje właściwości - do definiowania właściwości w różnych funkcjach określających cechy (np. w [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html#definevehicle definevehicle() ] ),
+* funkcje układu - w celu zdefiniowania układu sprite'ów na podstawie ich grafiki, współrzędnych i informacji 3D, jak np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#SpriteFunctions spriteset() ] powyżej,
+* funkcje wydajności - aby uzyskać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#HandlingFunctions szczegółowe informacje ] o danej funkcji (np. aktualna prędkość pociągu), a także uzyskać dostęp do zmiennych związanych z grą, takich jak aktualna data, klimat itp.
+* funkcje pomocnicze - z których korzystają te dwa poprzednie typy funkcji,
+* funkcje globalne - funkcje, które mogą być używane przez wiele funkcji, np. funkcje losowe,
+* funkcje ogólne - są niezależne od funkcji, np. obsługa błędów lub rozgałęzianie wewnątrz newGRF.
+
+<h3 id=Features><!--===--> m4nfo Features <!--===--></h3>
+Pojęcie 'features' w m4nfo jest [http://www.ttdpatch.de/grfspecs/Action0.html#Feature <span title=inherited>'dziedziczone' z nfo ] <small>''(lub link [[pl/Extrazi/specs.tt/Action0#feature|action0 feature]])''</small>, ponieważ całkiem dobrze pasuje do jego modułowego podejścia. Aby obsłużyć funkcję w m4nfo, należy załadować skojarzony z nią plik biblioteki M4, a odpowiednią funkcję należy wypowiedzieć, wywołując funkcję [[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#setfeature | setfeature() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setfeature setfeature() ]--> z odpowiednim parametrem (patrz tabela poniżej).
+
+Funkcje obecnie obsługiwane przez m4nfo to:
+
+{| class="wikitable"
+|-
+!Feature	!!keyword	!!support	!!module
+|-
+|trains	||_TRAIN	 	||rowspan=12 style=background:lightgreen| ||trains.m4
+|-
+|road vehicles	||_ROADVEHICLE	 ||roadvehs.m4
+|-
+|ships	||_SHIP	 ||ships.m4
+|-
+|stations	||_STATION	 ||stations.m4
+|-
+|canals	||_CANAL	||canals.m4
+|-
+|bridges	||_BRIDGE	 ||bridges.m4
+|-
+|houses	||_HOUSE	 ||houses.m4
+|-
+|global variables	|| 	 ||header.m4
+|-
+|cargoes	||_CARGO	 ||cargos.m4
+|-
+|sound effects	||_SOUND	 ||
+|-
+|newobjects	||_OBJECT	 ||objects.m4
+|-
+|rail types	||_RAILTYPE	 ||railtypes.m4
+|-
+|aircraft	||_AIRCRAFT	 ||rowspan=3 style=background:yellow| ||rowspan=6|	 
+|-
+|industry tiles	||_INDUSTRYTILE  
+|-
+|industries	||_INDUSTRY 
+|-
+|airports	||_AIRPORT	||rowspan=3 style=background:red| 
+|-
+|signals	||_SIGNAL 
+|-
+|airport tiles	||_AIRPORTTILE 
+|}
+Typy danych, stałe i funkcje używane wspólnie przez którąkolwiek z tych funkcji są zawarte w module 'header.m4' . Musi to być zawsze dołączone do modułu określonej funkcji:
+
+ Example (setting and using a feature):
+ 
+ // start of file
+ include(names.m4) // local stuff
+ 
+ setfeature(_TRAIN)
+ 
+ ...
+ 
+ definevehicle(...)
+ 
+ ...
+ 
+ makevehicle(...)
+Odnotowując, że gdy używane "prekompilowanego" modułu, np. ''m4nfo_trains.m4'' , nie musisz dołączać ani tego, ani nagłówka m4nfo, ani pliku funkcji, ale tylko  "prywatne" pliki dołączane (np. ''names.m4'' powyżej).
+
+<!--===--><!--<h3--><<!--sp-->a<!--n--> id=Structuring style=color:gray> Structuring m4nfo source files</<!--sp-->a<!--n-->><!--</h3>--><!--===-->
+<p><!--====--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} --><!--====--></p>
+=== Introduction ===
+W m4nfo, w przeciwieństwie do zwykłego nfo, nie jest możliwe mieszanie 'funkcji' w jednym i tym samym newGRF lub w jednym i tym samym pliku źródłowym. Pierwsze ograniczenie jest słabe, ale chociaż nie jest powszechnie akceptowane projektowanie nowych GRF-ów zawierających różne funkcje ze względu na kompatybilność, możesz to zrobić, zachowując każdą funkcję we własnym pliku źródłowym.
+
+Jednak drugie ograniczenie jest trudne. Istnieje kilka przyczyn tego 'ograniczenia', z których najważniejsze to fakt, że m4nfo nie musi sprawdzać rzeczywistej funkcji dla '''każdej''' funkcji i nie musi sprawdzać poprawności funkcji dla określonej funkcji : moduły funkcji zawierają tylko funkcje, które są gwarantowane dla wstępnie ustawionej funkcji.
+
+Zaleca się podzielenie dużego projektu na kilka plików źródłowych, aby ułatwić obsługę całego projektu. Na przykład w przypadku dużego zestawu pociągów te pliki mogą być:
+
+* plik 'ogólny' , odpowiedzialny za sprawdzanie takich rzeczy, jak wersja TTDPatch/OTTD, klimat lub różne flagi TTDPatch (np. [http://www.ttdpatch.de/grfspecs/PatchManual/NewVehicleGraphics.html newtrains]  ), w tym [[#top | inicjalizacja ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html initialisation ]--> newGRF, w tym specjalne grafiki, takie jak sprite void, set basecosts, [[#top | tablice tracktype ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html tracktype tables ]--> , [[ #top | translacja ładunku tabele ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html cargo translation tables ]--> , ciągi tekstowe dla przyrostków tekstowych ładunku, ciągi tekstowe dla komunikatów o błędach, ciągi dla tekstów pomocy lokomotywy i tabele zmiany koloru,
+* plik z [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html#definevehicle definicjami ] dla wszystkich lokomotyw i wagonów,
+* plik zawierający grafikę i kod dla <span title=coaches>'wagony pas.'</span>,
+* plik zawierający grafikę i kod dla lokomotyw
+* plik z definicjami dla wszystkich wagonów towarowych,
+* plik zawierający grafikę i kod dla wagonów towarowych,
+* plik z dodatkowymi udogodnieniami takimi jak bramki czy ... ,
