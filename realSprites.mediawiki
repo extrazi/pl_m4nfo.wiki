@@ -68,8 +68,8 @@ TTDPatch i OpenTTD do wersji 1.2 rozumieją tylko informacje GRF w wersji 7.
  )
 
 <a nane=filename></a>
-=== <nowiki><filename></nowiki> ===
-Określa nazwę pliku graficznego zawierającego sprite'y. Dołączenie nazwy pliku do każdej funkcji sprite() pozwala na ich dystrybucję w różnych plikach. Ścieżka powinna być ścieżką względną, lub w ogóle ją pominąć, a zamiast tego powinna być podana przez zewnętrzną zmienną w jednym z lokalnych plików .m4 lub ustawiona przez funkcję [[<!--pl/m4nfo/Extrazi/database/-->m4nfoInternalFunctions#setpath |  setpath() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setpath setpath() ]--> . Zobacz przykład.
+=== <nowiki><</nowiki>filename<nowiki>></nowiki> ===
+Określa nazwę pliku graficznego zawierającego sprite'y. Dołączenie nazwy pliku do każdej funkcji sprite() pozwala na ich dystrybucję w różnych plikach. Ścieżka powinna być ścieżką względną, lub w ogóle ją pominąć, a zamiast tego powinna być podana przez zewnętrzną zmienną w jednym z lokalnych plików .m4 lub ustawiona przez funkcję [[m4nfoInternalFunctions#setpath |  setpath() ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions#setpath setpath() ]--> . Zobacz przykład.
 
 === xpos+ypos+ysize+xsize === 
 <p><div id='xpos+ypos+ysize+xsize' title="xpos+ypos+ysize+xsize" style=color:gray><font size=3>''' <xpos, ypos, ysize, and xsize> '''</font></div>
@@ -80,7 +80,7 @@ Są dość łatwe do ustawienia, o ile pamiętasz, że kolejność to X, Y, Y, X
 W grfcodec 0.9.7 i wcześniejszych wersjach jest błąd, który uniemożliwia im prawidłowe zakodowanie 'sprite' z mniejszą wartością ypos niż jakikolwiek wcześniejszy sprite. Najlepszym sposobem na obejście tego błędu jest aktualizacja do najnowszej wersji.
 
 <!--===<font id='flags' --><!--size=4--><!-- color=gray><nowiki> <flags></nowiki> </font>--><!--<br/>--><!--===-->
-===<nowiki><flags></nowiki>===
+===<nowiki><</nowiki>flags<nowiki>></nowiki>===
 W przeciwieństwie do innych liczb jest to bajt szesnastkowy. Obecnie obsługiwane są następujące bity:
 
 {|
@@ -109,7 +109,7 @@ TTD przechowuje jeden punkt dla każdego 'sprite' . xrel i yrel określają, jak
 Zmniejszenie rozmiaru xsize i ysize o połowę oraz zanegowanie wyników daje przyzwoity punkt wyjścia dla tych wartości, a dalsze korekty można wykonać manualnie, za pomocą NFOEditor lub (w TTDPatch 2.0.1 alpha 69 i nowszych) za pomocą [http://www.ttdpatch.de/grfspecs/PatchManual/GRFAuthorHelperWindow.html GRFAuthorHelperWindow ] .
 
 <!--===<font id='Ranges'--><!--size=4--><!-- color=gray> <ranges> </font><br/>===-->
-=== <nowiki> <ranges> </nowki> ===
+=== <nowiki><</nowiki>ranges<nowiki>></nowki> ===
 Zakresy czterech liczb po flagach są następujące:
 
 ysize: 1 .. 255
