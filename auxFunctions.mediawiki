@@ -128,7 +128,7 @@ Ta funkcja służy do definiowania zestawu stanów ruchu pojazdu. Liczby na poda
 W przykładzie 1 <span title=coach>'powóz'</span> używa tego samego sprite'a (numer 0, pierwszy sprite w bloku sprite) zarówno dla swojego jedynego stanu ruchu, jak i dla jedynego stanu ładowania. W przykładzie 2, wagon towarowy używa 4 różnych 'sprites' dla swoich stanów ruchu i używa tych samych 'sprites' dla swoich stanów załadunku. W przykładzie 3 wagon towarowy używa 3 różnych 'sprites' dla swoich stanów ruchu i używa 3 różnych 'sprites' dla swoich stanów załadunku.
 
 <!--===<span id='little+lots' style=color:gray>little(<List>), lots(<List>)</span>===-->
-<a id='little+lots' > </a>
+<a id='little+lots' name=little-lots> </a>
 === little(<nowiki><List>), lots(<List></nowiki>) ===	
 Te dwie funkcje pomocnicze służą do definiowania zestawów stanów ładowania dla kafli stacji. Liczby na podanych listach muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock().
 
