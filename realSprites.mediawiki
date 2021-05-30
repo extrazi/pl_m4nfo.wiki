@@ -4,7 +4,13 @@
 |}</div><!--
 
 -->
-== Introduction ==
+{|
+| ==== ''' Manuał M4nfo ''' ====
+|}
+= Real sprites =
+{|
+| Introduction 
+|}
 
 Real'sprites' są graficzną częścią plików GRF, są tym, co użytkownik faktycznie widzi w grze. Od wersji 1.2 OpenTTD istnieją dwa wyraźnie różne sposoby pisania prawdziwych 'sprites' , w zależności od używanej wersji informacji.
 
@@ -44,7 +50,8 @@ TTDPatch i OpenTTD do wersji 1.2 rozumieją tylko informacje GRF w wersji 7.
 
 == Opis ==
 
-<<!--span-->font id='label' <!--style=-->size<!--:-->=3<!--;--> color<!--:-->=gray>''' <label> '''</font<!--span-->><br/>
+<!--<--><!--span--><!--font id='label' --><!--style=--><!--size--><!--:--><!--=3--><!--;--><!-- color--><!--:--><!--=gray>''' <label> '''</font--><!--span--><!--><br/>-->
+<font id='label' size=3 color=gray>''' <nowiki><label></nowiki> '''</font><br/>
 'Sprite' można nadać etykietę. Zwykle nie ma to sensu, ponieważ w bloku 'sprites' mogą znajdować się tysiące 'sprites' , ale mogą wystąpić przypadki, w których byłoby to pomocne w zarządzaniu dużymi, ale ustrukturyzowanymi zestawami 'sprites' . Etykiety te można stosować również w układach kafli na stacjach:
 
  Example:
