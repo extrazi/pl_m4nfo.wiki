@@ -74,7 +74,6 @@ Te funkcje definiują poziom hierarchii. Większość funkcji TTD ma powiązany 
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html _OBJECT]	||Miejscowość obiektu
 |}
 
-<br>
 
 Oznacza to, że <span title="bracketing">"umieszczanie w nawiasach"</span> bloku w m4nfo przez dowolną z tych funkcji oznacza adresowanie obiektu powiązanego z funkcjami zamiast bieżącego. Oznacza to, że w przypadku funkcji _TRAIN użycie funkcji engine() spowodowałoby zapytanie o dane nie z bieżącego pojazdu w składzie pociągu, ale z lokomotywy, a w przypadku domu użycie polecenia town() zapyta o miejscowośc dom <span title=belongs>'należy' do.
 
