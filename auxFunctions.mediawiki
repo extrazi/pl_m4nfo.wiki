@@ -18,7 +18,7 @@ etykieta<!--
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
  clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4>--><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/auxFunctions | en = www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html |sub=menu}}--><!--
--->__TOC__<!--
+--><!--__TOC__--><!--
 --><!--<div class='wikitext' > <span name='GlobalFunctions'><H1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje pomocnicze''' </H1></span>--><!--
 --><!--Korzystanie z funkcji pomocniczych</div>--><!--
 --><!--<br />--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}<br>-->
@@ -82,7 +82,7 @@ Oznacza to, że <span title="bracketing">"umieszczanie w nawiasach"</span> bloku
  )
 <!--===<span id='nibble' style=color:gray>nibble(<Coordinate>)</span>===-->
 <a id='nibble' > </a>
-=== nibble(<Coordinate>) ===	
+=== nibble(<nowiki><Coordinate></nowiki>) ===	
 Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych spakowanych-bajtami w zwykłej postaci (<x>, <y>). Zakres parametrów to [-8 ... +7], zarówno dla przesunięć x, jak i y. Zobacz przykład:
 
  Przykład (sprawdzić położenie kafla w obiekcie):
@@ -93,7 +93,7 @@ Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych spakowan
  )
 <!--===<span id='pos' style=color:gray>pos(<Coordinate>)</span>===-->
 <a id='pos' > </a>
-=== pos(<Coordinate>) ===	
+=== pos(<nowiki><Coordinate></nowiki>) ===	
 Ta funkcja dostarcza podane współrzędne w postaci upakowanej-bajtami do innej funkcji. Zakres parametrów to [-8 ... +7], zarówno dla współrzędnych x, jak i y. Należy pamiętać, że współrzędna (0,0) odnosi się do samego bieżącego kafla. Zobacz przykład:
 
  Przykład (sprawdź typ sąsiada (x = 0, y = -1) kafel obiektu):
@@ -103,13 +103,13 @@ Ta funkcja dostarcza podane współrzędne w postaci upakowanej-bajtami do innej
  	cbr(0) else
  )
 <!--===<span id='load+move' style=color:gray>load(<List>)</span>===-->
-<a id='load+move' name=load-move>load(<List>)</a>
-=== load(<List>)===	
+<a id='load+move' name=load-move> </a>
+=== load(<nowiki><List></nowiki>) ===	
 Ta funkcja służy do definiowania zestawu stanów obciążenia pojazdu. Liczby na podanej liście muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock(). Liczby przedstawiające grafikę, którą pojazd powinien pokazywać podczas załadunku lub rozładunku. Na przykład, jeśli ma dwa stany, pełny lub pusty, wymagałoby to dwóch parametrów. Jeśli ma trzy stany, pełny, w połowie pełny lub pusty, potrzebowałby trzech.
 
 <!--===<span style=color:gray>move(<List>)</span>===--->
-<a > </a>
-=== move(<List>) ===	
+<a name=move> </a>
+=== move(<nowiki><List></nowiki>) ===	
 Ta funkcja służy do definiowania zestawu stanów ruchu pojazdu. Liczby na podanej liście muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock(). Znaczenie jest takie samo jak powyżej.
 
  Przykład 1 (<span title=wagon os.>'coach'</span>):
@@ -128,8 +128,8 @@ Ta funkcja służy do definiowania zestawu stanów ruchu pojazdu. Liczby na poda
 W przykładzie 1 <span title=coach>'powóz'</span> używa tego samego sprite'a (numer 0, pierwszy sprite w bloku sprite) zarówno dla swojego jedynego stanu ruchu, jak i dla jedynego stanu ładowania. W przykładzie 2, wagon towarowy używa 4 różnych 'sprites' dla swoich stanów ruchu i używa tych samych 'sprites' dla swoich stanów załadunku. W przykładzie 3 wagon towarowy używa 3 różnych 'sprites' dla swoich stanów ruchu i używa 3 różnych 'sprites' dla swoich stanów załadunku.
 
 <!--===<span id='little+lots' style=color:gray>little(<List>), lots(<List>)</span>===-->
-<a id='little+lots' >little(<List>), lots(<List>)</a>
-=== little(<List>), lots(<List>) ===	
+<a id='little+lots' > </a>
+=== little(<nowiki><List>), lots(<List></nowiki>) ===	
 Te dwie funkcje pomocnicze służą do definiowania zestawów stanów ładowania dla kafli stacji. Liczby na podanych listach muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock().
 
 Podobnie w przypadku pojazdów, decyduje to o ustawieniu grafiki w zależności od ilości oczekującego ładunku. Są jednak dwa zastrzeżenia. Po pierwsze, na stacji może czekać 12 różnych ładunków, a nie tylko jeden. Po drugie, maksymalna kwota to 4095 dla wszystkich stacji i wszystkich rodzajów ładunków.
@@ -154,10 +154,10 @@ Jeśli chodzi o drugą kwestię, TTDPatch wprowadza rozróżnienie między ładu
  def(4) randomcb(__roofs, ARRIVE,16,ref(1),ref(2),ref(2),ref(3))
 <!--===<span id='shiftmask' style=color:gray>shiftmask(<shift>,<mask>)</span>===-->
 <a id='shiftmask' > </a>
-=== shiftmask(<shift>,<mask>) ===
+=== shiftmask(<nowiki><shift>,<mask></nowiki>) ===
 Ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. Jego pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku funkcji, a drugi parametr oznacza wartość, z jaką należy wykonać ORAZ wynik po przesunięciu.
 
-Zwróć uwagę, że parametr <mask> może mieć rozmiar WORD w danym kontekście. Zobacz przykład:
+Zwróć uwagę, że parametr <nowiki><mask></nowiki> może mieć rozmiar WORD w danym kontekście. Zobacz przykład:
 
  Przykład 1 (bity użytkownika pojazdu):
  
@@ -184,14 +184,14 @@ Zwróć uwagę, że parametr <mask> może mieć rozmiar WORD w danym kontekście
  )
 <!--===<span id='shiftmask_add_div' style=color:gray>shiftmask_add_div(<shift>,<mask>,<add>,<nowiki><div></nowiki>)</span>===-->
 <a id='shiftmask_add_div' > </a>
-=== shiftmask_add_div(<shift>,<mask>,<add>,<nowiki><div></nowiki>) ===
+=== shiftmask_add_div(<nowiki><shift>,<mask>,<add>,<div></nowiki>) ===
 Jak wyżej, ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. Jego pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku funkcji, a drugi parametr oznacza wartość, z jaką należy wykonać ORAZ wynik po przesunięciu.
 
 Ponadto trzeci i czwarty parametr określają wartości, aby jeszcze bardziej dostosować poprzedni wynik, dodając do niego i/lub dzieląc.
 
 <!--===<span id='shiftmask_add_mod' style=color:gray>shiftmask_add_mod(<shift>,<mask>,<add>,<mod>)</span>===-->
 <a id='shiftmask_add_mod'> </a>
-=== shiftmask_add_mod(<shift>,<mask>,<add>,<mod>) ===
+=== shiftmask_add_mod(<nowiki><shift>,<mask>,<add>,<mod></nowiki>) ===
 Podobnie, ta funkcja działa jak powyżej, tylko poprzez zastosowanie funkcji modulo zamiast dzielenia.
 
 <!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
