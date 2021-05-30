@@ -1,23 +1,31 @@
-
 <div align=right>  
 {|  
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
---><!--
+-->
+{|
+|==== Manual Użytkownika m4nfo i Raport ====
+|}
+= Koncepcja funkcji =
+<!--
+
+-->__NOTOC__<!--
 {{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/conceptFunctions | en = www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html |sub=menu}} --><!--{{-}}--><!--
 == {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} ==-->
-== Introduction ==
+{|
+|== Introduction ==
+|}
 '''m4nfo''' jest zbudowany wokół funkcji. Czyli w m4nfo nie ma przypisań, wszystko odbywa się poprzez wywołanie funkcji i ustawienie parametrów.
 
 Istnieją różne klasy funkcji:
 
-* [[#propertyfunctions | Właściwości funkcji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PropertyFunctions Property functions]--> - do definiowania pojedynczych właściwości "features" gry (pojazdy, domy, stacje, ...)
-* [[#layoutfunctions | Funkcje układu ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#LayoutFunctions Layout functions]--> - zdefiniować układ 'sprites' za pomocą ich grafiki, współrzędnych i informacji 3D,
-* [[#performancefunctions | Funkcje wydajności ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PerformanceFunctions Performance functions]--> - aby uzyskać specjalne informacje o danej funkcji lub uzyskać dostęp do zmiennych związanych z grą, takich jak data, klimat, etc,
-* [[#auxiliaryfunctions | Funkcje pomocnicze ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#AuxiliaryFunctions Auxiliary functions]--> - używany głównie do oceny specjalnych parametrów funkcji wydajności,
-* [[#generalfunctions | Funkcje ogólne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#GeneralFunctions General functions]--> - do obsługi niezależnych od funkcji funkcji gry, takich jak obsługa błędów lub przepływ kontroli, definiowanie ciągów tekstowych, etc,
-* [[#globalfunctions | Funkcje globalne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#GlobalFunctions Global functions]--> - funkcje związane z cechami globalne dla danego newGRF, takie jak funkcje losowe, obsługa dźwięku, zmiana koloru, etc.
+* [[conceptFunctions#propertyfunctions | Właściwości funkcji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PropertyFunctions Property functions]--> - do definiowania pojedynczych właściwości "features" gry (pojazdy, domy, stacje, ...)
+* [[conceptFunctions#layoutfunctions | Funkcje układu ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#LayoutFunctions Layout functions]--> - zdefiniować układ 'sprites' za pomocą ich grafiki, współrzędnych i informacji 3D,
+* [[conceptFunctions#performancefunctions | Funkcje wydajności ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PerformanceFunctions Performance functions]--> - aby uzyskać specjalne informacje o danej funkcji lub uzyskać dostęp do zmiennych związanych z grą, takich jak data, klimat, etc,
+* [[conceptFunctions#auxiliaryfunctions | Funkcje pomocnicze ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#AuxiliaryFunctions Auxiliary functions]--> - używany głównie do oceny specjalnych parametrów funkcji wydajności,
+* [[conceptFunctions#generalfunctions | Funkcje ogólne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#GeneralFunctions General functions]--> - do obsługi niezależnych od funkcji funkcji gry, takich jak obsługa błędów lub przepływ kontroli, definiowanie ciągów tekstowych, etc,
+* [[conceptFunctions#globalfunctions | Funkcje globalne ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#GlobalFunctions Global functions]--> - funkcje związane z cechami globalne dla danego newGRF, takie jak funkcje losowe, obsługa dźwięku, zmiana koloru, etc.
 
 <!--==<span--><!--h2--><!-- id='PropertyFunctions' title="Property functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje właściwości}} </--><!--h2--><!--span>==--><a id='PropertyFunctions' title="Property functions"> </a>
 ==Funkcje właściwości==	
@@ -63,7 +71,7 @@ Format układu sprite jest taki sam dla domów, kafelków branżowych i obiektó
  )
 Powyższy przykład definiuje zestaw 'sprites' dla jednej płytki, składający się z 'sprite' naziemnego ("WODA") wraz z 'sprite' budynku ("2", kawałek kreta), innego 'sprite' budynku ("LIGREEN5", światełko kreta ) i 'sprite' dziecięcego bez informacji 3D ("ANIMGREEN", animowane światło kreta).
 
-m4nfo dostarcza zestaw funkcji do obsługi tych układów sprite'ów, do definiowania sprite'ów gruntu lub budowania (w trybie normalnym, przezroczystym lub zmieniającym kolor) oraz do definiowania przesunięć i zakresów współrzędnych. Zostały one szczegółowo wyjaśnione w odpowiednich wpisach w niniejszej instrukcji, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#SpriteFunctions tutaj], [[pl///stationFunctions#spritefunctions | tutaj ]] lub [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#SpriteFunctions tutaj] .
+m4nfo dostarcza zestaw funkcji do obsługi tych układów sprite'ów, do definiowania sprite'ów gruntu lub budowania (w trybie normalnym, przezroczystym lub zmieniającym kolor) oraz do definiowania przesunięć i zakresów współrzędnych. Zostały one szczegółowo wyjaśnione w odpowiednich wpisach w niniejszej instrukcji, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#SpriteFunctions tutaj], <!--[[pl///stationFunctions#spritefunctions | tutaj ]]-->[[stationFunctions#spritefunctions | tutaj ]] lub [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#SpriteFunctions tutaj] .
 
 <!--==<span--><!--h2--><!-- id='PerformanceFunctions' title="Performance functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje wykonawcze}} </--><!--h2--><!--span>==--><a id='PerformanceFunctions' title="Performance functions"> </a>
 ==Funkcje wykonawcze==	
@@ -85,8 +93,8 @@ Inne elementy tej klasy to funkcje, które pakują lub rozpakowują parametry ws
 
 <!--==<span--><!--h2--><!-- id='GlobalFunctions' title="Global functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje globalne}} </--><!--h2--><!--span>==--><a id='GlobalFunctions' title="Global functions"> </a>
 ==Funkcje globalne==	
-Są to funkcje zależne od funkcji, takie jak funkcje losowe, funkcje [[pl///soundHandling | związane z dźwiękiem ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html związane z dźwiękiem ]--> , [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#GlobalFunctions tabele translacji ]  typu cargo lub kolejowe itp. Większość z nich można by użyć z więcej niż jedną z cech TTD.
+Są to funkcje zależne od funkcji, takie jak funkcje losowe, funkcje [[soundHandling | związane z dźwiękiem ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html związane z dźwiękiem ]--> , [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#GlobalFunctions tabele translacji ]  typu cargo lub kolejowe itp. Większość z nich można by użyć z więcej niż jedną z cech TTD.
 
 <!--==<span--><!--h2--><!-- id='GeneralFunctions' title="General functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje ogólne}} </--><!--h2--><!--span>==--><a id='GeneralFunctions' title="General functions"> </a>
 ==Funkcje ogólne==	
-Są to funkcje niezależne od funkcji, takie jak [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html obsługa błędów ] , [[pl///flowOfControl | rozgałęzianie ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html rozgałęzianie wewnątrz ]--> wewnątrz newGRF, definicja [[pl///textHandling | ciągów tekstowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html ciągów tekstowych ]--> itp.
+Są to funkcje niezależne od funkcji, takie jak [http://www.ttdpatch.de/grfspecs/m4nfoManual/ErrorHandling.html obsługa błędów ] , [[flowOfControl | rozgałęzianie ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html rozgałęzianie wewnątrz ]--> wewnątrz newGRF, definicja [[textHandling | ciągów tekstowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html ciągów tekstowych ]--> itp.
