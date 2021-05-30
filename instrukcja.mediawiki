@@ -14,6 +14,7 @@
 * <!--[[pl/m4nfo/Extrazi/database/instrukcja#introduction | Introduction]]-->[[instrukcja#introduction | Introduction]] <!--<br/>-->
 * [[instrukcja#content-provisional | Content ]]
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
+<a name=introduction> </a>
 {|
 | Introduction 
 |}
@@ -144,6 +145,7 @@ Części poniższych tekstów zakładają, że czytelnik ma minimalne pojęcie o
 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content (provisional)}}--><!--
 == Content (provisional) ==-->
+<a name=content-provisional> </a>
 {|
 |Content (provisional) 
 |}
