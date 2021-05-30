@@ -4,18 +4,26 @@
 |}</div><!--
 
 -->
-'''m4NFO Manual'''<!--
+{|
+|===='''m4NFO Manual'''====
+|}
+= Typy danych =
+<!--
 --><!--
-{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/dataTypes | en = www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html |sub=menu}}   {{pl/-}}-->
+{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/dataTypes | en = www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html |sub=menu}}   {{pl/-}}-->__NOTOC__
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
-== Introduction ==
+{|
+| Introduction 
+|}
 '''m4nfo''' używa wielu różnych typów danych dla swoich różnych właściwości i funkcji. Używanie typów danych pomaga użytkownikowi zastosować abstrakcję i zignorować szczegóły reprezentacji.
 
 Każdy typ danych definiuje zbiór wartości, które może przyjąć zmienna (lub funkcja poprzez użycie jej parametrów). Istnieją albo nieustrukturyzowane ("proste") typy danych, jak i typy danych strukturalnych. Te ostatnie mają składać się z pierwszego typu.
 
 <!--== <span id=SimpleDataTypes title="Simple data types"></span>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Proste typy danych}} ==-->
 <a id=SimpleDataTypes title="Simple data types"></a>
-== Proste typy danych ==
+{|
+|=== Proste typy danych ===
+|}
 {| 
 !Typ	!!Zakres wartości
 |-
@@ -36,7 +44,7 @@ Każdy typ danych definiuje zbiór wartości, które może przyjąć zmienna (lu
 |style=vertical-align:middle|Industry-ID	||[0<nowiki> .. </nowiki>36] (TTDPatch)
 [0<nowiki> .. </nowiki>63] (OTTD)
 |-
-|Station-ID, Object-ID, Veh-ID[[<!--pl///-->dataTypes#vehids|[*]]]	||[0<nowiki> .. </nowiki>255]
+|Station-ID, Object-ID, Veh-ID[[dataTypes#vehids|[*]]]	||[0<nowiki> .. </nowiki>255]
 |-
 |style=vertical-align:middle|Industrytile-ID	||[0<nowiki> .. </nowiki>255] (TTDPatch)  <!--<br>-->
 [0<nowiki> .. </nowiki>511] <!--||-->(OTTD)
@@ -52,7 +60,7 @@ Każdy typ danych definiuje zbiór wartości, które może przyjąć zmienna (lu
 |-
 |Text-ID	||[0<nowiki> .. </nowiki>1023]
 |-
-|Sound-ID	||[0<nowiki> .. </nowiki>65535] [[ #soundids | [**] ]]
+|Sound-ID	||[0<nowiki> .. </nowiki>65535] [[ dataTypes#soundids | [**] ]]
 |}
 <span id=vehids></span>
 [*] TTD/TTDPatch/OTTD <nowiki><</nowiki>r12924:
@@ -70,7 +78,9 @@ Od czasu OpenTTD r25835, ID obiektów zostały zwiększone do 64 000.
 
 <!--==<span id=StructuredDataTypes title='Structured data types'></span> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Strukturyzowane typy danych}} ==-->
 <a id=StructuredDataTypes></a>
-==Strukturyzowane typy danych ==
+{|
+|===Strukturyzowane typy danych ===
+|}
 {| border=1 
 !Typ	!!Zakres wartości	!!Stosowanie
 |- 
@@ -96,11 +106,11 @@ Od czasu OpenTTD r25835, ID obiektów zostały zwiększone do 64 000.
 |-
 |style="vertical-align: middle;"|<nowiki><Byte></nowiki> [%]	||Definicja wartości procentowych (refitcost, canalspeed, ...)
 |-
-| [[<!--pl/m4nfo/Extrazi/database/-->basiConcepts#features | Feature ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features Feature ]-->	||[_TRAIN,<nowiki> _ROADVEHICLE, _SHIP, _STATION, _CANAL, _BRIDGE, _HOUSE, _GLOBAL, _CARGO, _SOUND, 
+| [[basiConcepts#features | Feature ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#Features Feature ]-->	||[_TRAIN,<nowiki> _ROADVEHICLE, _SHIP, _STATION, _CANAL, _BRIDGE, _HOUSE, _GLOBAL, _CARGO, _SOUND, 
 _OBJECT, _RAILTYPE, _AIRCRAFT, _INDUSTRYTILE, </nowiki>_INDUSTRY]	
 |style="vertical-align: middle;"|Definicja funkcji TTD do użycia
 |-
-| [[<!--pl/m4nfo/Extrazi/database/-->stationProperties#tiletypelayout | TileType ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout TileType ]-->	||[0,<nowiki> 2, 4, </nowiki>6]	||Typy kafli stacji TTD
+| [[stationProperties#tiletypelayout | TileType ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout TileType ]-->	||[0,<nowiki> 2, 4, </nowiki>6]	||Typy kafli stacji TTD
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html#enginetype EngineType]	||[STEAM,<nowiki> DIESEL, ELECTRIC, MONORAIL, MAGLEV, </nowiki>WAGON]	||Definicja typów silników
 |-
@@ -124,7 +134,7 @@ typy (ECS, FIRS) patrz tutaj.
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html House-size]	||[SINGLE,<nowiki> DOUBLEX, DOUBLEY, </nowiki>QUAD]	||Definicja wielkości domu
 |-
-| [[<!--pl/m4nfo/Extrazi/database/-->textHandling#defgrftext | Language-ID ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext Language-ID ]-->	||style=vertical-align:middle;|<nowiki>[ALL, D, E, F, HR, I, NL, H, PL, RUS, S, SRB, UK, </nowiki>US]	
+| [[textHandling#defgrftext | Language-ID ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext Language-ID ]-->	||style=vertical-align:middle;|<nowiki>[ALL, D, E, F, HR, I, NL, H, PL, RUS, S, SRB, UK, </nowiki>US]	
 ||style=vertical-align:middle | Definicja języków
 |}
 (*) = tylko pojazdy drogowe
