@@ -19,9 +19,9 @@
 --><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html Pokaż pełny zestaw ramek, aby ułatwić nawigację ] <small>''(en.)''</small>{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html | pl = pl/m4nfo/Extrazi/database/animObjectsTut |sub=menu}} --><!--{{-}} --><!--
 --><!--__TOC__--><!--<br/>--><!--
 --><!--<big>--><!--<h1 id='CallbackTutorial' title="Object animation tutorial" style=color:#437669>'''Tutorial animacji obiektów'''</h1>--><!--</big>-->
-*  [[<!--pl/m4nfo/Extrazi/database/-->animObjectsTut#introduction | Introduction ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html#introduction Introduction ]--> 
+*  [[animObjectsTut#introduction | Introduction ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html#introduction Introduction ]--> 
 *  Przykłady 
-** [[<!--pl/m4nfo/Extrazi/database/-->animObjectsTut#example1 | Przykład 1 ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html#example1 Example 1 ]-->: prosta animacja obiektu
+** [[animObjectsTut#example1 | Przykład 1 ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/AnimObjectsTut.html#example1 Example 1 ]-->: prosta animacja obiektu
 <p>
 <!--==--><!--<span id="introduction"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} </span>--><!--==--><!--
 </p>--><a id="introduction"> </a>
@@ -65,7 +65,7 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie obiektu. W m4nfo r
  	buildingheight(2)
  	numviews(4)
  )
-Jak widać z treści funkcji, ID tego obiektu to "_LIGHTS" (pewna liczba zdefiniowana wcześniej), jego ID-klasy jest ustawiony na "MC01" (aby odpowiednio uwzględnić go we właściwej klasie w menu budowania obiektu), jego nazwa_klasy jest ustawiana na łańcuch, do którego odwołuje się identyfikator tekstowy "moles" , a jego nazwa obiektu na łańcuch, do którego odwołuje się "molelight"  (obie definicje pominięto w tym tutorial`u, [[pl/m4nfo/Extrazi/database/textHandling#deftxt | zobacz manual użytkownika ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt see the user manual ]--> ).
+Jak widać z treści funkcji, ID tego obiektu to "_LIGHTS" (pewna liczba zdefiniowana wcześniej), jego ID-klasy jest ustawiony na "MC01" (aby odpowiednio uwzględnić go we właściwej klasie w menu budowania obiektu), jego nazwa_klasy jest ustawiana na łańcuch, do którego odwołuje się identyfikator tekstowy "moles" , a jego nazwa obiektu na łańcuch, do którego odwołuje się "molelight"  (obie definicje pominięto w tym tutorial`u, [[textHandling#deftxt | zobacz manual użytkownika ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt see the user manual ]--> ).
 
 Ten obiekt będzie dostępny w klimacie umiarkowanym, arktycznym i subtropikalnym, ma rozmiar 1*1 , może być zbudowany za określoną cenę w ramach czasowych od 1 stycznia 1880 do 1 stycznia 2050, musi być zbudowany na wodzie, ma animacja i używa [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html#CB_TEXT funkcji zwrotnej ] <small>''(cb)''</small> "dodatkowy tekst" .
 
