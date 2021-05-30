@@ -19,13 +19,14 @@ W '''m4nfo''' 'blok' stanowi korpus funkcji funkcji wykonawczej. Jako taki jest 
 
 {|
 |
-<code> Przykład (blok funkcyjny): 
- def(10) typecount(TOWN,
-         </code><br>
-&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(9) if(0)</span><br>
-&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(8) if(1)</span><br>
-&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(7) if(2 .. 3)</span><br>
-&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> <span style=background:lightgray>DISALLOW</span> else</span><br>
+<!--<code>-->
+ Przykład (blok funkcyjny): 
+ 
+ def(10) typecount(TOWN, 
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(9) if(0)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(8) if(1)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(7) if(2 .. 3)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> <span style=background:lightgray>DISALLOW</span> else</span><br>
  )
 |}
 <!--</code>-->
