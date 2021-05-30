@@ -142,7 +142,7 @@ W wersji 32 informacji OpenTTD prawdziwy sprite ma następujący format:
 </source>
 
 <!--</small>-->
-'''Prośba odnotowania''', że parametry <xsize> i <ysize> zostały zamienione w info version32!
+'''Prośba odnotowania''', że parametry <nowiki><xsize> i <ysize></nowiki> zostały zamienione w info version32!
 
 Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powiększenia. W tym przypadku format jest następujący:
 
