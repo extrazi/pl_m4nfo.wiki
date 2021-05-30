@@ -103,7 +103,7 @@ Ta funkcja dostarcza podane współrzędne w postaci upakowanej-bajtami do innej
  	cbr(0) else
  )
 <!--===<span id='load+move' style=color:gray>load(<List>)</span>===-->
-<a id='load+move' >load(<List>)</a>
+<a id='load+move' name=load-move>load(<List>)</a>
 === load(<List>)===	
 Ta funkcja służy do definiowania zestawu stanów obciążenia pojazdu. Liczby na podanej liście muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock(). Liczby przedstawiające grafikę, którą pojazd powinien pokazywać podczas załadunku lub rozładunku. Na przykład, jeśli ma dwa stany, pełny lub pusty, wymagałoby to dwóch parametrów. Jeśli ma trzy stany, pełny, w połowie pełny lub pusty, potrzebowałby trzech.
 
