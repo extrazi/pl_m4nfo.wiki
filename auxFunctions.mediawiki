@@ -33,11 +33,15 @@ W m4nfo funkcje <span title='auxiliary'>'pomocnicze'</span> są używane w konte
 |-
 |Blok	|| [[ auxFunctions#parent | engine/industry/town ]] 	||Oznaczanie hierarchii w blokach funkcji wydajności
 |-
-|rowspan=4 valign=middle|Lista parametrów	|| [[ auxFunctions#little-lots | little/lots ]] 	||Ocena zestawu 'sprites' stacji
+|rowspan=6 valign=middle|Lista parametrów	|| [[ auxFunctions#label | label ]] || obrót 4-char <nowiki><Label></nowiki> w DWORD  
+|-
+| [[ auxFunctions#little-lots | little/lots ]] 	||Ocena zestawu 'sprites' stacji
 |-
 | [[ auxFunctions#load-move | load/move ]] 	||Ocena zestawu sprite'ów pojazdu
 |-
 | [[ auxFunctions#nibble | nibble/pos ]] 	||Pakowanie i rozpakowywanie współrzędnych
+|-
+| [[ auxFunctions#signed | signed ]] || Wprowadzanie liczb ujemnych za pomocą uzupełnienia dwóch 
 |-
 | [[ auxFunctions#shiftmask |  shiftmask/shiftmask_add_div/shiftmask_add_mod ]] 	||dostosowanie wyników funkcji wydajności
 |}
