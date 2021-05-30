@@ -5,10 +5,17 @@
 
 --><!--
 {{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/functionBlocks | en = www.ttdpatch.de/grfspecs/m4nfoManual/FunctionBlocks.html |sub=menu}} {{pl/-}}-->
+{|
+| ==== Manual  &nbsp;  m4nfo ====
+|}
+= Bloki funkcji =
 wynik jest traktowany jako a.
-<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
-== Introduction ==
-W '''m4nfo''' 'blok' stanowi korpus funkcji funkcji wykonawczej. Jako taki jest technicznie parametrem tej funkcji, najczęściej jedynym i ostatnim. Ale w przeciwieństwie do zwykłego parametru nie przypisuje wartości liczbowych, ciągów tekstowych ani funkcji, ale reprezentuje sekwencję kodu, wykonywaną warunkowo w zależności od tego, jak przepływ sterowania jest zmieniany przez wartość zwracaną przez funkcję wydajności osadzania. W ten sposób składa się z wielu odniesień (łańcuchowych do innych funkcji) lub wyników wywołania zwrotnego, z których każdy jest wybierany przez [[#if|funkcję if() ]] , oraz z jednej gałęzi else, bardzo podobnej do konstrukcji przełącznika/wielkości liter 'C'..
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--><!--
+== Introduction ==-->
+{|
+| Introduction 
+|}
+W '''m4nfo''' 'blok' stanowi korpus funkcji funkcji wykonawczej. Jako taki jest technicznie parametrem tej funkcji, najczęściej jedynym i ostatnim. Ale w przeciwieństwie do zwykłego parametru nie przypisuje wartości liczbowych, ciągów tekstowych ani funkcji, ale reprezentuje sekwencję kodu, wykonywaną warunkowo w zależności od tego, jak przepływ sterowania jest zmieniany przez wartość zwracaną przez funkcję wydajności osadzania. W ten sposób składa się z wielu odniesień (łańcuchowych do innych funkcji) lub wyników wywołania zwrotnego, z których każdy jest wybierany przez [[functionBlocks#if|funkcję if() ]] , oraz z jednej gałęzi else, bardzo podobnej do konstrukcji przełącznika/wielkości liter 'C'..
 
 <code> Przykład (blok funkcyjny): 
  def(10) typecount(TOWN,
@@ -22,7 +29,7 @@ W tym przykładzie jest jeden normalny parametr (TOWN), po którym następuje bl
 
 Każda linia kodu w bloku musi składać się z odwołania lub wyniku wywołania zwrotnego, po którym następuje funkcja if() lub etykieta else na końcu bloku.
 
-W przypadku pustego bloku (tj. Braku funkcji if()) wynik funkcji jest traktowany jako [[<!--pl/m4nfo/Extrazi/database/-->handlingCallbacks | wynik wywołania zwrotnego ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html wynik wywołania zwrotnego ]--> .
+W przypadku pustego bloku (tj. Braku funkcji if()) wynik funkcji jest traktowany jako <!--[[pl/m4nfo/Extrazi/database/handlingCallbacks | wynik wywołania zwrotnego ]]-->[[handlingCallbacks | wynik wywołania zwrotnego ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html wynik wywołania zwrotnego ]--> .
 
 
 <pre> if(<List>) </pre>
