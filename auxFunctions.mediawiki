@@ -53,19 +53,19 @@ W m4nfo funkcje <span title='auxiliary'>'pomocnicze'</span> są używane w konte
 |}
 <!--===<span id="parent" style=color:gray>engine/industry/town(<block>)</span>===-->
 <a id="parent" > </a>
-=== engine/industry/town(<block>) ===	
+=== engine/industry/town(<nowiki><block></nowiki>) ===	
 Te funkcje definiują poziom hierarchii. Większość funkcji TTD ma powiązany lub <span title="parent">"macierzysty"</span> obiekt:
 
 {|
-!<span title=Feature>'Cecha'</span>	!!Powiązany obiekt	!!Funkcja
+! <span title=Feature>'Cecha'</span> 	!!Powiązany obiekt	!!Funkcja
 |-
-|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html _TRAIN]/[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvs.html _ROADVEHICLE]/[http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html _SHIP]/_AIRCRAFT	||Pierwszy pojazd <span title=consist>'składu'</span> (jeśli istnieje)	||engine()
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Trains _TRAIN ] <nowiki>/</nowiki>[http://ttdpatch.de/grfspecs/m4nfoManual/rvs _ROADVEHICLE ] <nowiki>/</nowiki>[http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html  _SHIP] <nowiki>/</nowiki>_AIRCRAFT	||Pierwszy pojazd <span title=consist>'składu'</span> (jeśli istnieje)	||engine()
 |-
 |<!--[[pl///stations|_STATION]]	-->[[stations|_STATION]] ||Miejscowość, do której należy ta stacja	||rowspan=3 valign=middle|town()
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Bridges.html _BRIDGE]	||Miejscowość mostu
 |-
-|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html _HOUSE]	||<span title='Town of building'>'Miejscowość budowli'</span>
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html _HOUSE]	|| <span title='Town of building'>'Miejscowość budowli'</span>
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Industrytiles.html _INDUSTRYTILE]	||Przemysł zawierający ten kafel	||industry()
 |-
@@ -73,6 +73,8 @@ Te funkcje definiują poziom hierarchii. Większość funkcji TTD ma powiązany 
 |-
 |[http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html _OBJECT]	||Miejscowość obiektu
 |}
+
+<br>
 
 Oznacza to, że <span title="bracketing">"umieszczanie w nawiasach"</span> bloku w m4nfo przez dowolną z tych funkcji oznacza adresowanie obiektu powiązanego z funkcjami zamiast bieżącego. Oznacza to, że w przypadku funkcji _TRAIN użycie funkcji engine() spowodowałoby zapytanie o dane nie z bieżącego pojazdu w składzie pociągu, ale z lokomotywy, a w przypadku domu użycie polecenia town() zapyta o miejscowośc dom <span title=belongs>'należy' do.
 
