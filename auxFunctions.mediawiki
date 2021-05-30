@@ -3,8 +3,196 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Korzystanie z funkcji pomocniczych
+-->
+{| width=100%
+|==== Manual użytkownika m4nfo i Raport Techniczny ====
+|}
+= Funkcje pomocnicze =
+Korzystanie z funkcji pomocniczych
 
 etykieta<!--
 
--->. . 
+--><!--
+<H4 ><div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4>--><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/auxFunctions | en = www.ttdpatch.de/grfspecs/m4nfoManual/AuxFunctions.html |sub=menu}}--><!--
+-->__TOC__<!--
+--><!--<div class='wikitext' > <span name='GlobalFunctions'><H1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje pomocnicze''' </H1></span>--><!--
+--><!--Korzystanie z funkcji pomocniczych</div>--><!--
+--><!--<br />--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}<br>-->
+{|
+| ===== Introduction =====
+|}
+
+W m4nfo funkcje <span title='auxiliary'>'pomocnicze'</span> są używane w kontekście funkcji wydajnościowych, najprawdopodobniej wewnątrz ich list parametrów, w celu dostosowania ich wyników lub uporządkowania parametrów specjalnych.
+
+{|
+!<span title=Scope>'Zasięg'</span>	!!Funkcja	!!Opis
+|-
+|Blok	|| [[ auxFunctions#parent | engine/industry/town ]] 	||Oznaczanie hierarchii w blokach funkcji wydajności
+|-
+|rowspan=4 valign=middle|Lista parametrów	|| [[ auxFunctions#little-lots | little/lots ]] 	||Ocena zestawu 'sprites' stacji
+|-
+| [[ auxFunctions#load-move | load/move ]] 	||Ocena zestawu sprite'ów pojazdu
+|-
+| [[ auxFunctions#nibble | nibble/pos ]] 	||Pakowanie i rozpakowywanie współrzędnych
+|-
+| [[ auxFunctions#shiftmask |  shiftmask/shiftmask_add_div/shiftmask_add_mod ]] 	||dostosowanie wyników funkcji wydajności
+|}
+
+<p>
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Description>Opis</span>}}</p>--><a title=Description> </a>
+{|
+| ===== Opis =====
+|}
+<!--===<span id="parent" style=color:gray>engine/industry/town(<block>)</span>===-->
+<a id="parent" > </a>
+=== engine/industry/town(<block>) ===	
+Te funkcje definiują poziom hierarchii. Większość funkcji TTD ma powiązany lub <span title="parent">"macierzysty"</span> obiekt:
+
+{|
+!<span title=Feature>'Cecha'</span>	!!Powiązany obiekt	!!Funkcja
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html _TRAIN]/[http://www.ttdpatch.de/grfspecs/m4nfoManual/rvs.html _ROADVEHICLE]/[http://www.ttdpatch.de/grfspecs/m4nfoManual/Ships.html _SHIP]/_AIRCRAFT	||Pierwszy pojazd <span title=consist>'składu'</span> (jeśli istnieje)	||engine()
+|-
+|<!--[[pl///stations|_STATION]]	-->[[stations|_STATION]] ||Miejscowość, do której należy ta stacja	||rowspan=3 valign=middle|town()
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Bridges.html _BRIDGE]	||Miejscowość mostu
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Houses.html _HOUSE]	||<span title='Town of building'>'Miejscowość budowli'</span>
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Industrytiles.html _INDUSTRYTILE]	||Przemysł zawierający ten kafel	||industry()
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Industries.html _INDUSTRY]	||Miejscowość, do którego należy ta branża	||rowspan=2 valign=middle|town()
+|-
+|[http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html _OBJECT]	||Miejscowość obiektu
+|}
+
+Oznacza to, że <span title="bracketing">"umieszczanie w nawiasach"</span> bloku w m4nfo przez dowolną z tych funkcji oznacza adresowanie obiektu powiązanego z funkcjami zamiast bieżącego. Oznacza to, że w przypadku funkcji _TRAIN użycie funkcji engine() spowodowałoby zapytanie o dane nie z bieżącego pojazdu w składzie pociągu, ale z lokomotywy, a w przypadku domu użycie polecenia town() zapyta o miejscowośc dom <span title=belongs>'należy' do.
+
+ Przykład (sprawdź wiek silnika <span title="składu">'consist'</span>):
+ 
+ def(6) yearbuilt(
+ 	engine(
+ 		ref(4) if(< 1922)
+ 		ref(5) else
+ 	)
+ )
+<!--===<span id='nibble' style=color:gray>nibble(<Coordinate>)</span>===-->
+<a id='nibble' > </a>
+=== nibble(<Coordinate>) ===	
+Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych spakowanych-bajtami w zwykłej postaci (<x>, <y>). Zakres parametrów to [-8 ... +7], zarówno dla przesunięć x, jak i y. Zobacz przykład:
+
+ Przykład (sprawdzić położenie kafla w obiekcie):
+ 
+ def(51) position(
+ 	ref(47) if(nibble(0,0)) // upper part
+ 	ref(46) else		// lower part
+ )
+<!--===<span id='pos' style=color:gray>pos(<Coordinate>)</span>===-->
+<a id='pos' > </a>
+=== pos(<Coordinate>) ===	
+Ta funkcja dostarcza podane współrzędne w postaci upakowanej-bajtami do innej funkcji. Zakres parametrów to [-8 ... +7], zarówno dla współrzędnych x, jak i y. Należy pamiętać, że współrzędna (0,0) odnosi się do samego bieżącego kafla. Zobacz przykład:
+
+ Przykład (sprawdź typ sąsiada (x = 0, y = -1) kafel obiektu):
+ 
+ def(1) objinfo_type(pos(0,-1),
+ 	cbr(1) if(_MOLE,_QUAY,_QUAYEXT1 .. _QUAYEXT4)
+ 	cbr(0) else
+ )
+<!--===<span id='load+move' style=color:gray>load(<List>)</span>===-->
+<a id='load+move' >load(<List>)</a>
+=== load(<List>)===	
+Ta funkcja służy do definiowania zestawu stanów obciążenia pojazdu. Liczby na podanej liście muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock(). Liczby przedstawiające grafikę, którą pojazd powinien pokazywać podczas załadunku lub rozładunku. Na przykład, jeśli ma dwa stany, pełny lub pusty, wymagałoby to dwóch parametrów. Jeśli ma trzy stany, pełny, w połowie pełny lub pusty, potrzebowałby trzech.
+
+<!--===<span style=color:gray>move(<List>)</span>===--->
+<a > </a>
+=== move(<List>) ===	
+Ta funkcja służy do definiowania zestawu stanów ruchu pojazdu. Liczby na podanej liście muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock(). Znaczenie jest takie samo jak powyżej.
+
+ Przykład 1 (<span title=wagon os.>'coach'</span>):
+ 
+ spriteset(move(0),load(0))
+ 
+ 
+ Przykład 2 (freight wagon):
+ 
+ spriteset(move(0,1,2,3),load(0,1,2,3))
+ 
+ Przykład 3 (freight wagon):
+ 
+ spriteset(move(0,9,11),load(0,8,10))
+
+W przykładzie 1 <span title=coach>'powóz'</span> używa tego samego sprite'a (numer 0, pierwszy sprite w bloku sprite) zarówno dla swojego jedynego stanu ruchu, jak i dla jedynego stanu ładowania. W przykładzie 2, wagon towarowy używa 4 różnych 'sprites' dla swoich stanów ruchu i używa tych samych 'sprites' dla swoich stanów załadunku. W przykładzie 3 wagon towarowy używa 3 różnych 'sprites' dla swoich stanów ruchu i używa 3 różnych 'sprites' dla swoich stanów załadunku.
+
+<!--===<span id='little+lots' style=color:gray>little(<List>), lots(<List>)</span>===-->
+<a id='little+lots' >little(<List>), lots(<List>)</a>
+=== little(<List>), lots(<List>) ===	
+Te dwie funkcje pomocnicze służą do definiowania zestawów stanów ładowania dla kafli stacji. Liczby na podanych listach muszą odnosić się do numerów zestawów sprite z poprzedniej funkcji spriteblock().
+
+Podobnie w przypadku pojazdów, decyduje to o ustawieniu grafiki w zależności od ilości oczekującego ładunku. Są jednak dwa zastrzeżenia. Po pierwsze, na stacji może czekać 12 różnych ładunków, a nie tylko jeden. Po drugie, maksymalna kwota to 4095 dla wszystkich stacji i wszystkich rodzajów ładunków.
+
+Jeśli chodzi o pierwszą kwestię, ilość ładunku, do którego się to odnosi, zależy od funkcji makestation(), która uruchomiła ten zestaw sprites():
+
+* jeśli typ ładunku jest dokładnie dopasowany, jest to ilość pasującego ładunku (np. makestation() powiedziane "w przypadku węgla użyj tego zestawu spriteset()")
+* jeśli użyto wartości domyślnej, jest to suma wszystkich typów ładunków
+* jeśli stacja jest wyświetlana do <span title=construction>'budowy'</span>, wyświetlana jest kwota maksymalna
+Jeśli chodzi o drugą kwestię, TTDPatch wprowadza rozróżnienie między ładunkiem "małym" a <span title="lots of">"dużym"</span>. Kwota, w której to nastąpi, jest ustawiana przez funkcję właściwości <!--[[pl/m4nfo/Extrazi/database/auxFunctions | threshold() ]]-->[[auxFunctions | threshold() ]] , która domyślnie wynosi zero. Ale jeśli jest ustawiona na wartość niezerową, na przykład 200, wówczas zakres od 0 do 199 jest dzielony przez <numlittlesets>, a pozostały zakres od 200 do 4095 jest dzielony przez <numlotssets>. Jeśli threshold() jest ustawiona na zero, "małe" zestawy nigdy nie są używane, więc <numlittlesets> może wynosić zero. Jednak <numlotssets> nigdy nie może mieć wartości zero.
+
+ Przykład 1 (użyj zestawu sprite grafiki):
+ 
+ def(ALL_NORMAL) spriteset(little(0),lots(0))
+ 
+ 
+ Przykład 2 (wybierz wyniki <span title="wywołania zwrotnego">'callback'</span> reprezentujące losowe sprites):
+ 
+ def(1) cbset(little(0,0,8,16,24,32,40,48),lots(56))
+ def(2) cbset(little(0,8,16,24,32,40,48,56),lots(64))
+ def(3) cbset(little(0,16,24,32,40,48,56,64),lots(64))
+ def(4) randomcb(__roofs, ARRIVE,16,ref(1),ref(2),ref(2),ref(3))
+<!--===<span id='shiftmask' style=color:gray>shiftmask(<shift>,<mask>)</span>===-->
+<a id='shiftmask' > </a>
+=== shiftmask(<shift>,<mask>) ===
+Ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. Jego pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku funkcji, a drugi parametr oznacza wartość, z jaką należy wykonać ORAZ wynik po przesunięciu.
+
+Zwróć uwagę, że parametr <mask> może mieć rozmiar WORD w danym kontekście. Zobacz przykład:
+
+ Przykład 1 (bity użytkownika pojazdu):
+ 
+ // check if only bit 0 set (long-distance only)
+ def(6) getubits(shiftmask(0,UB_ALL),
+ 	attach(ATT_OK) if(UB_F) // Fernverkehr
+ 	ref(5) else
+ )
+ 
+ 
+ Przykład 2 (sprawdź własne nachylenie kafla):
+ def(8) tinfo_slope(pos(0,0),shiftmask(0,NORTH+SOUTH),
+ 	ref(5) if(NORTH)
+ 	ref(6) if(SOUTH)
+ 	ref(7) else
+ )   
+ 
+ 
+ Przykład 3 (dostosuj wynik licznika animacji, aby losowo wstrzymywać animację):
+ 
+ def(22) anim_counter(shiftmask(0,0x1FF),
+ 	animframe(A_NEXT) if(0) // <span title=proceed>'kontynuować'</span>
+ 	animframe(1) else // pozostań w pauzy
+ )
+<!--===<span id='shiftmask_add_div' style=color:gray>shiftmask_add_div(<shift>,<mask>,<add>,<nowiki><div></nowiki>)</span>===-->
+<a id='shiftmask_add_div' > </a>
+=== shiftmask_add_div(<shift>,<mask>,<add>,<nowiki><div></nowiki>) ===
+Jak wyżej, ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. Jego pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku funkcji, a drugi parametr oznacza wartość, z jaką należy wykonać ORAZ wynik po przesunięciu.
+
+Ponadto trzeci i czwarty parametr określają wartości, aby jeszcze bardziej dostosować poprzedni wynik, dodając do niego i/lub dzieląc.
+
+<!--===<span id='shiftmask_add_mod' style=color:gray>shiftmask_add_mod(<shift>,<mask>,<add>,<mod>)</span>===-->
+<a id='shiftmask_add_mod'> </a>
+=== shiftmask_add_mod(<shift>,<mask>,<add>,<mod>) ===
+Podobnie, ta funkcja działa jak powyżej, tylko poprzez zastosowanie funkcji modulo zamiast dzielenia.
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
