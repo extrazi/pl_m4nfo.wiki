@@ -79,7 +79,7 @@ TTDPatch i OpenTTD do wersji 1.2 rozumieją tylko informacje GRF w wersji 7.
 Określa nazwę pliku graficznego zawierającego sprite'y. Dołączenie nazwy pliku do każdej funkcji sprite() pozwala na ich dystrybucję w różnych plikach. Ścieżka powinna być ścieżką względną, lub w ogóle ją pominąć, a zamiast tego powinna być podana przez zewnętrzną zmienną w jednym z lokalnych plików .m4 lub ustawiona przez funkcję [[m4nfoInternalFunctions#setpath |  setpath() ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions#setpath setpath() ]--> . Zobacz przykład.
 
 === xpos+ypos+ysize+xsize === 
-<p><div id='xpos+ypos+ysize+xsize' title="xpos+ypos+ysize+xsize" style=color:gray><font size=3>''' <xpos, ypos, ysize, and xsize> '''</font></div>
+<p><div id='xpos+ypos+ysize+xsize' title="xpos+ypos+ysize+xsize" style=color:gray><font size=3>''' <nowiki><xpos, ypos, ysize, and xsize></nowiki> '''</font></div>
 Są dość łatwe do ustawienia, o ile pamiętasz, że kolejność to X, Y, Y, X, a nie X, Y, X, Y.
 
 Żaden sprite nie może również zawierać zerowych pikseli; ysize i xsize muszą mieć co najmniej 1.
@@ -108,7 +108,7 @@ Najczęstsze wartości flag to "01" i "09". "03" jest przydatna w przypadku duż
 <!--===<font color=white>xrel+and+yrel</font>===-->
 === xrel+and+yrel === 
 <!-- #xrel.2Band.2Byrel -->
-<p><div id='xrel+and+yrel' title="xrel+and+yrel" style=color:gray;><font size=3>''' <xrel and yrel> '''</font></div><!--<br/>--><!--===--><!--</p>-->
+<p><div id='xrel+and+yrel' title="xrel+and+yrel" style=color:gray;><font size=3>''' <nowiki><xrel and yrel></nowiki> '''</font></div><!--<br/>--><!--===--><!--</p>-->
 Te dwie liczby prawdopodobnie staną się zmorą twojego życia.
 
 TTD przechowuje jeden punkt dla każdego 'sprite' . xrel i yrel określają, jak daleko w prawo i w dół (odpowiednio) ma przejść od punktu TTD do lewego górnego rogu 'sprite' . Zobacz [http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates wpis o współrzędnych ] w Tutorial`u TTDPatch.
@@ -116,7 +116,7 @@ TTD przechowuje jeden punkt dla każdego 'sprite' . xrel i yrel określają, jak
 Zmniejszenie rozmiaru xsize i ysize o połowę oraz zanegowanie wyników daje przyzwoity punkt wyjścia dla tych wartości, a dalsze korekty można wykonać manualnie, za pomocą NFOEditor lub (w TTDPatch 2.0.1 alpha 69 i nowszych) za pomocą [http://www.ttdpatch.de/grfspecs/PatchManual/GRFAuthorHelperWindow.html GRFAuthorHelperWindow ] .
 
 <!--===<font id='Ranges'--><!--size=4--><!-- color=gray> <ranges> </font><br/>===-->
-=== <nowiki><</nowiki>ranges<nowiki>></nowki> ===
+===<nowiki><</nowiki>ranges<nowiki>></nowiki>===
 Zakresy czterech liczb po flagach są następujące:
 
 ysize: 1 .. 255
