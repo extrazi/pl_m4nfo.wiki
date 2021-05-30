@@ -84,6 +84,39 @@ Oznacza to, że <span title="bracketing">"umieszczanie w nawiasach"</span> bloku
  		ref(5) else
  	)
  )
+
+<a name=signed> </a>
+=== signed(- <nowiki><Byte></nowiki>) ===
+Funkcja ta przekształca liczbę ujemną w jej uzupełnienie.Do użycia w funkcji if(), w przypadku, gdy funkcja bloku zwraca wynik ujemny, np. funkcja działania stacji plt_midpos():
+
+ Example (check age of consist's engine):
+ 
+ def(9) plt_midpos(
+ 	self(
+ 		ref(6) 
+ if(signed(-2))
+ 		ref(7) 
+ if(signed(-1))
+ 		ref(8) if(0)
+ 		ref(9) if(1)
+ 		ref(0) else
+ 	)
+ )
+
+<a name=label> </a>
+=== label(<nowiki><Label></nowiki>) ===
+Funkcja ta służy do przekształcenia etykiety 4-char, np. grf ID, w słowo Dword :
+
+ Example (check grf ID for adjacent 
+ station tile):
+ 
+ def(11) tinfo_grfid(pos(1,0),
+ 	ref(1) if(label(6D 62 06 01)) // or 6D620601 or 
+ GRF_NEWSTATIONS
+ 	ref(0) else
+ )
+Znaki etykiety muszą być podane jako kody ascii, a nie jako znaki rzeczywiste.
+
 <!--===<span id='nibble' style=color:gray>nibble(<Coordinate>)</span>===-->
 <a id='nibble' > </a>
 === nibble(<nowiki><Coordinate></nowiki>) ===	
