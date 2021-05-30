@@ -17,13 +17,18 @@ wynik jest traktowany jako a.
 |}
 W '''m4nfo''' 'blok' stanowi korpus funkcji funkcji wykonawczej. Jako taki jest technicznie parametrem tej funkcji, najczęściej jedynym i ostatnim. Ale w przeciwieństwie do zwykłego parametru nie przypisuje wartości liczbowych, ciągów tekstowych ani funkcji, ale reprezentuje sekwencję kodu, wykonywaną warunkowo w zależności od tego, jak przepływ sterowania jest zmieniany przez wartość zwracaną przez funkcję wydajności osadzania. W ten sposób składa się z wielu odniesień (łańcuchowych do innych funkcji) lub wyników wywołania zwrotnego, z których każdy jest wybierany przez [[functionBlocks#if|funkcję if() ]] , oraz z jednej gałęzi else, bardzo podobnej do konstrukcji przełącznika/wielkości liter 'C'..
 
+{|
+|
 <code> Przykład (blok funkcyjny): 
  def(10) typecount(TOWN,
-         <span style=background:yellow> ref(9) if(0)</span>
-         <span style=background:yellow> ref(8) if(1)</span>
-         <span style=background:yellow> ref(7) if(2 .. 3)</span>
-         <span style=background:yellow> <span style=background:lightgray>DISALLOW</span> else</span>
- )</code>. 
+         </code><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(9) if(0)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(8) if(1)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> ref(7) if(2 .. 3)</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span style=background:yellow> <span style=background:lightgray>DISALLOW</span> else</span><br>
+ )
+|}
+<!--</code>-->
 
 W tym przykładzie jest jeden normalny parametr (TOWN), po którym następuje blok, podświetlony na żółto, jako drugi parametr funkcji wydajności. W bloku znajdują się trzy odwołania i jeden wynik wywołania zwrotnego (DISALLOW).
 
