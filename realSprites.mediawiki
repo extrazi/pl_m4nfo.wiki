@@ -133,13 +133,16 @@ Przezroczystość i efekt szkła można osiągnąć za pomocą [http://www.ttdpa
 <!--==--> <p><div id=format-info-version32><!--</div>--><!--format<font color=white>-</font>info<font color=white>-</font>version32 --><!--==--><!--
 --><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format info version 32}}-->
 Format info version 32</div><!--</p>-->
-W wersji 32 informacji OpenTTD prawdziwy sprite ma następujący format:
+W wersji 32 informacji OpenTTD realny sprite ma następujący format:
 
 <!-- <small>-->
-<source>
- <nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags>
- sprite(<sprite_attributes></nowiki>) 
-</source>
+<!--<source>-->
+{|
+|
+<!-- --><nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags></nowiki><br><nowiki>
+<!-- -->sprite(<sprite_attributes></nowiki>) 
+|}
+<!--</source>-->
 
 <!--</small>-->
 '''Prośba odnotowania''', że parametry <nowiki><xsize> i <ysize></nowiki> zostały zamienione w info version32!
@@ -147,13 +150,16 @@ W wersji 32 informacji OpenTTD prawdziwy sprite ma następujący format:
 Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powiększenia. W tym przypadku format jest następujący:
 
 <!-- <small>-->
+{|
+|
 <nowiki>
- <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags>
- | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags>
- | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags>
- | <filename> mask <xsize> <ysize>
- ... 
+<!-- --><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags></nowiki><br><nowiki>
+ | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
+ | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
+ | <filename> mask <xsize> <ysize></nowiki><br><nowiki>
+ ... </nowiki><br><nowiki>
  sprite(<sprite_attributes></nowiki>) 
+|}
 <!--</small>-->
 Typ pierwszego 'sprite' musi zawsze mieć wartość 8bpp i 'normalny' poziom powiększenia (patrz poniżej). Kolejne wiersze dla alternatywnych 'sprites' mogą być dowolnego typu i poziomu powiększenia. Dostępne typy to:
 
