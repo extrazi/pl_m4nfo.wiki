@@ -118,12 +118,14 @@ Zmniejszenie rozmiaru xsize i ysize o połowę oraz zanegowanie wyników daje pr
 <!--===<font id='Ranges'--><!--size=4--><!-- color=gray> <ranges> </font><br/>===-->
 ===<nowiki><</nowiki>ranges<nowiki>></nowiki>===
 Zakresy czterech liczb po flagach są następujące:
+<br>
 
-ysize: 1 .. 255
-xsize: 1 .. 65535
-xrel: -32768 .. 32767
-yrel: -32768 .. 32767
+ysize: 1 .. 255  <br>
+xsize: 1 .. 65535  <br>
+xrel: -32768 .. 32767  <br>
+yrel: -32768 .. 32767  <br>
 
+<br>
 Należy odnotować, że ysize*xsize nie może przekraczać 65535.
 
 Przezroczystość i efekt szkła można osiągnąć za pomocą [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html RecolourSprites ]
@@ -133,18 +135,26 @@ Przezroczystość i efekt szkła można osiągnąć za pomocą [http://www.ttdpa
 Format info version 32</div><!--</p>-->
 W wersji 32 informacji OpenTTD prawdziwy sprite ma następujący format:
 
- <small> <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags>
- sprite(<sprite_attributes>) </small>
+<!-- <small>-->
+<source>
+ <nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags>
+ sprite(<sprite_attributes></nowiki>) 
+</source>
+
+<!--</small>-->
 '''Prośba odnotowania''', że parametry <xsize> i <ysize> zostały zamienione w info version32!
 
 Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powiększenia. W tym przypadku format jest następujący:
 
- <small> <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags>
+<!-- <small>-->
+<nowiki>
+ <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags>
  | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags>
  | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags>
  | <filename> mask <xsize> <ysize>
  ... 
- sprite(<sprite_attributes>) </small>
+ sprite(<sprite_attributes></nowiki>) 
+<!--</small>-->
 Typ pierwszego 'sprite' musi zawsze mieć wartość 8bpp i 'normalny' poziom powiększenia (patrz poniżej). Kolejne wiersze dla alternatywnych 'sprites' mogą być dowolnego typu i poziomu powiększenia. Dostępne typy to:
 
 {|
