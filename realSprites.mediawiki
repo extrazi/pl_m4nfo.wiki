@@ -188,17 +188,17 @@ rozmiar
 (smooth border)	
 !opis
 |-
-|zo8	||8x out	||8 x 3	||8 x 4	||8 x 3	||-3, 0	||rowspan=3 style=vertical-align:middle|<span title='zoomed out'>'pomniejszone'</span>
+|zo8	||8x out	||8 x 3	||8 x 4	||8 x 3	||<nowiki>-3, 0</nowiki>	||rowspan=3 style=vertical-align:middle|<span title='zoomed out'>'pomniejszone'</span>
 |-
-|zo4	||4x out	||16 x 8	||16 x 7	||16 x 7	||-7, 0
+|zo4	||4x out	||16 x 8	||16 x 7	||16 x 7	||<nowiki>-7, 0</nowiki>
 |-
-|zo2	||2x out	||32 x 16	||32 x 15	||32 x 15	||-15, 0
+|zo2	||2x out	||32 x 16	||32 x 15	||32 x 15	||<nowiki>-15, 0</nowiki>
 |- <!--style="background: transparent;"-->
-|style=background:lightblue|normal	||style=background:lightblue|none	||style=background:lightblue|64 x 32	||style=background:lightblue|64 x 31	||style=background:lightblue|64 x 31	||style=background:lightblue|-31, 0	||style=background:lightblue|standard
+|style=background:lightblue|normal	||style=background:lightblue|none	||style=background:lightblue|64 x 32	||style=background:lightblue|64 x 31	||style=background:lightblue|64 x 31	||style=background:lightblue|<nowiki>-31, 0</nowiki>	||style=background:lightblue|standard
 |-
-|zi2	||2x in	||128 x 64	||128 x 62	||128 x 63	||-62, -1	||rowspan=2 style=vertical-align:middle|zoomed in
+|zi2	||2x in	||128 x 64	||128 x 62	||128 x 63	||<nowiki>-62, -1</nowiki>	||rowspan=2 style=vertical-align:middle|zoomed in
 |-
-|zi4	||4x in	||256 x 128	||256 x 124	||256 x 127	||-124, -2
+|zi4	||4x in	||256 x 128	||256 x 124	||256 x 127	||<nowiki>-124, -2</nowiki>
 |}
 Wersja Info 32 obsługuje tylko dwa typy flag: 'nocrop' i 'chunked' . Mają one takie samo znaczenie jak bity 6 i 3 w wersji informacyjnej 7.
 
