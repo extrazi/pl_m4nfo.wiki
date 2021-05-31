@@ -7,6 +7,7 @@
 {|
 | ==== ''' Manuał M4nfo ''' ====
 |}
+__NOTOC__
 = Real sprites =
 {|
 | Introduction 
