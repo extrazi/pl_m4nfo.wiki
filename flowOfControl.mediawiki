@@ -21,9 +21,9 @@
 
 *   Introduction
 *   [[ flowOfControl#flowcontrolfunctions | Funkcje przepływu sterowania i obsługi parametrów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#FlowControlFunctions Functions for flow of control and parameter handling ]-->
-**  [[flowOfControl#pcalc | pcalc() ]] 
-**  [[flowOfControl#skipif | skipif() ]] 
-*** [[flowOfControl#examples | Przykłady ]]
+**  [[ flowOfControl#pcalc | pcalc() ]] 
+**  [[ flowOfControl#skipif | skipif() ]] 
+*** [[ flowOfControl#examples | Przykłady ]]
 <p><!--
 {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}
 </p>-->
@@ -136,7 +136,7 @@ Ta funkcja umieszcza etykietę rozgałęzienia w określonym miejscu w newGRF. Z
 Ta funkcja odczytuje podany parametr innego newGRF i zapisuje go do podanego parametru docelowego. W przypadku podania VERSION jako innego parametru newGRF, zwracane jest '''version''' newGRF, podane w funkcji <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grfinit() ]]-->[[initialisation#grfinit | grfinit() ]] . W przypadku, gdy numer wersji nie został ustawiony dla tego newGRF, zwracane jest 0 (tylko OpenTTD).
 
 <!--<span id='pcalc'><h3 style="color:gray;">pcalc(<nowiki><expression></nowiki>)</h3> 	</span>-->
-<a id=pcalc>	</a>
+<a id="pcalc"></a>
 <h3 style="color:gray;">pcalc(<nowiki><expression></nowiki>)</h3> 	
 
 Funkcja ta pozwala na ustawienie wartości parametrów newGRF (tj. Tych zwykle ustawianych jako opcje w pliku newgrf(w).cfg ), a także na wykonywanie na nich operacji matematycznych.
@@ -281,7 +281,7 @@ Ta funkcja ustawia dany parametr newGRF na wartość odpowiednio do wzorca bitow
 Odnotacja , że funkcja setparameterbits() ustawia tylko określone bity w parametrze docelowym. Nie modyfikuje nieokreślonych bitów. W takich przypadkach będziesz musiał użyć funkcji setparameter() , tj. Ustawić parametr z wartością/liczbą.
 
 <!--<span id='skipif'><h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	</span>-->
-<a id=skipif> </a>
+<a id=skipif name=skipif></a>
 <h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	
 Ta funkcja pozwala na pominięcie określonej liczby elementów w łańcuchu kontroli (zwykle funkcji) w pliku newGRF. Można to wykorzystać na przykład do wyświetlania grafiki specyficznej dla klimatu, sprawdzania wersji TTDPatch i komunikatów o błędach lub dezaktywacji w obecności innych aktywnych plików newGRF.
 
@@ -449,7 +449,7 @@ Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy p
 
 <!--<p id="examples">{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Examples>Przykłady</span>}}
 </p>--><p>
-<a id=examples name=examples title=Examples> </a>
+<a id="examples" name=examples title=Examples></a>
 {|
 |Przykłady
 |}
