@@ -3,6 +3,237 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/IndexStations <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Indeks funkcji m4nfo i stałych dla stacji <!--
+--><!--
 
--->. . 
+-->
+<H4 > <div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual <!--użytkownika-->&nbsp; m4nfo &nbsp;i&nbsp; Raport &nbsp;Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/indexStations | en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexStations.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='IndexStations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Index (stacje)''' </H1></span><!--
+-->Indeks funkcji m4nfo i stałych dla stacji</div><!--
+--><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}<br>-->
+{|
+| Content
+|}
+
+* [[indexStations#definitionfunctions | Funkcje definicji ]]
+* [[indexStations#propertyfunctions | Funkcje właściwości ]] 
+* [[indexStations#layoutfunctions | Funkcje układu ]] 
+* [[indexStations#performancefunctions | Funkcje wydajności ]] 
+* [[indexStations#callbacks | Callbacks ]]  
+* [[indexStations#randomfunctions | Funkcje losowe ]] 
+* [[indexStations#globalfunctions | Funkcje globalne ]]
+* [[indexStations#auxiliaryfunctions | Funkcje pomocnicze ]] 
+* [[indexStations#miscfunctions | Różne funkcje ]] 
+
+<!--<br>
+<p class="titlebar" id='DefinitionFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Station definition functions}}
+</p>-->
+<a id='DefinitionFunctions'>
+{|
+| Station definition functions
+|}</a>
+
+*  <!--[[pl///stations#definestation |definestation(<Station-ID>, <String>, <block>)]]-->[[stations#definestation |definestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#definestation definestation(<Station-ID>, <String>, <block>) ]--> 
+*  [[stations#namestation |namestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, {<nowiki><</nowiki>Language-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#namestation namestation(<Station-ID>, {<Language-ID>, <String>}) ]--> 
+*  [[stations#namestationclass |namestationclass(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, {<nowiki><</nowiki>Language-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#namestationclass namestationclass(<Station-ID>, {<Language-ID>, <String>}) ]--> 
+*  [[stations#makestation |makestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>,<nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#makestation makestation(<Station-ID>,<block>) ] 
+** <!--[[../../stations/Pl#default |default(<ref()>) ]]-->[[stations#default |default(<nowiki><</nowiki>ref()<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#default default(<ref()>) ]--> 
+** [[stations#link |link(<nowiki><</nowiki>ref()<nowiki>></nowiki>,<nowiki><</nowiki>CargoType<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#link link(<ref()>,<CargoType>) ]--> 
+
+<!--<br>
+<p class="titlebar" id='PropertyFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Station property functions}}
+</p>-->
+<a id='PropertyFunctions'>
+{|
+| Station property functions
+|}</a>
+
+*  <!--[[pl/m4nfo/Extrazi/database/stationProperties#animationinfo | anim_info(<Byte>, LOOP | NOLOOP) ]]-->[[stationProperties#animationinfo | anim_info]](<nowiki><</nowiki>Byte<nowiki>></nowiki>, LOOP <nowiki>|</nowiki> NOLOOP) <!--]]-->
+*  [[stationProperties#animationspeed | anim_speed(<nowiki><</nowiki>Byte<nowiki>></nowiki>) ]]
+*  [[stationProperties#animationtriggers | anim_triggers(<nowiki><</nowiki>List<nowiki>></nowiki>) ]] 
+** ALLTRIGGERS, ARRIVE, BUILT, LEAVE, LOADING, NEWCARGO, NOCARGO, PERIODIC
+*  [[stationProperties#bridge-height | bridge_height(<nowiki><</nowiki>Byte<nowiki>></nowiki>, <nowiki><</nowiki>Byte<nowiki>></nowiki>, <nowiki><</nowiki>Byte<nowiki>></nowiki>, <nowiki><</nowiki>Byte<nowiki>></nowiki>) ]] 
+*  [[stationProperties#callbacks | callbacks(<nowiki><</nowiki>List::Callback<nowiki>></nowiki>) ]] 
+** CB_AFRAME, CB_ASPEED, CB_AVAILABLE, CB_LAYOUT, CB_SLOPE
+*  [[stationProperties#classlabel | classlabel(<nowiki><</nowiki>Label<nowiki>></nowiki>) ]] 
+*  [[stationProperties#include | excludelengths(<nowiki><</nowiki>List::Byte<nowiki>></nowiki>) ]] 
+*  [[stationProperties#include | excludewidths(<nowiki><</nowiki>List::Byte<nowiki>></nowiki>) ]] 
+*  [[stationProperties#flags | flags(<nowiki><</nowiki>List<nowiki>></nowiki>) ]] 
+** DIVAMOUNT, EXTENDED, FOUNDATIONS, GROUNDSPRITES, RANDOMBITS
+*  [[stationProperties#include | includelengths(<nowiki><</nowiki>List::Byte<nowiki>></nowiki>) ]] 
+*  [[stationProperties#include | includewidths(<nowiki><</nowiki>List::Byte<nowiki>></nowiki>) ]] 
+*  [[stationProperties#nontrack | nontrack(<nowiki><</nowiki>List::[0 .. 7]<nowiki>></nowiki>) ]] 
+*  [[stationProperties#pylons | nopylons(<nowiki><</nowiki>List::[0 .. 7]<nowiki>></nowiki>) ]] 
+*  [[stationProperties#nowires | nowires(<nowiki><</nowiki>List::[0 .. 7]<nowiki>></nowiki>) ]] 
+*  [[stationProperties#pylons | pylons(<nowiki><</nowiki>List::[0 .. 7]<nowiki>></nowiki>) ]] 
+*  [[stationProperties#setcargotriggers | setcargotriggers(<nowiki><</nowiki>List::CargoType<nowiki>></nowiki>) ]] 
+*  [[stationProperties#threshold | threshold(<nowiki><</nowiki>Word<nowiki>></nowiki>) ]] 
+*  [[stationProperties#tiletypelayout | tiletypelayout({<nowiki><</nowiki>tiletypes<nowiki>></nowiki>),} ]] 
+*  [[stationProperties#wires | wires(<nowiki><</nowiki>List::[0 .. 7]<nowiki>></nowiki>) ]] 
+
+<!--<br>
+<p class="titlebar" id='LayoutFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Station layout functions}}
+</p>-->
+<a id=LayoutFunctions>
+{|
+| Station layout functions
+|}</a>
+
+*  <!--[[pl///stationFunctions#layout |layout(<block>) ]]-->[[stationFunctions#layout |layout(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#layout layout(<block>) ]-->
+*  [[stationFunctions#tile |tile(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tile tile(<block>) ]--> 
+*  <!--[[../../stationFunctions/Pl#ground |ground(<sprite>[, CUSTOM<nowiki>]</nowiki>) ]]-->[[stationFunctions#ground |ground(<nowiki><</nowiki>sprite<nowiki>></nowiki>[, CUSTOM<nowiki>]</nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#ground ground(<sprite>[, CUSTOM<nowiki>]</nowiki>) ]--> 
+** NOSPRITE
+*  <!--[[pl///stationFunctions#normal |regular(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>) ]]-->[[stationFunctions#normal |regular]](<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()></nowiki>)<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#normal regular(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>) ]--> 
+*  [[stationFunctions#notransparency | notransparency]](<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()></nowiki>) <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#notransparency  notransparency(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>) ]--> 
+*  <!--[[../../stationFunctions/Pl#glass |glass(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>[, <recolour-sprite><nowiki>]</nowiki>>) ]]-->[[stationFunctions#glass |glass]](<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>[, <recolour-sprite></nowiki><nowiki>]</nowiki><nowiki>></nowiki>) <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#glass glass(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>[, <recolour-sprite><nowiki>]</nowiki>>) ]--> 
+*  [[stationFunctions#recolour |recolour]](<nowiki><</nowiki>tile-id<nowiki>></nowiki>, (<nowiki><</nowiki>xyz()<nowiki>></nowiki>, <nowiki><</nowiki>dxdydz()<nowiki>></nowiki>, <nowiki><</nowiki>recolour-sprite<nowiki>></nowiki>) <nowiki>|</nowiki> <nowiki><</nowiki>xyoff()<nowiki>></nowiki>)  <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#recolour recolour(<tile-id>, (<xyz()>, <dxdydz()>, <recolour-sprite>) | <xyoff()>) ]--> 
+*  [[stationFunctions#xyz |xyz(<nowiki><</nowiki>Byte<nowiki>></nowiki>*3) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#xyz xyz(<Byte>*3) ]--> 
+*  [[stationFunctions#xy |xy(<nowiki><</nowiki>Byte<nowiki>></nowiki>*2) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#xy xy(<Byte>*2) ]--> 
+*  [[stationFunctions#dxdydz |dxdydz(<nowiki><</nowiki>Byte<nowiki>></nowiki>*3) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#dxdydz dxdydz(<Byte>*3) ]--> 
+*  [[stationFunctions#xyoff |xyoff(<nowiki><</nowiki>Byte<nowiki>></nowiki>*2) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#xyoff xyoff(<Byte>*2) ]--> 
+*  [[stationFunctions#copylayout |copylayout(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, <nowiki><</nowiki>Station-ID<nowiki>></nowiki> {,<nowiki><</nowiki>Station-ID<nowiki>></nowiki>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#copylayout copylayout(<Station-ID>, <Station-ID> {,<Station-ID>}) ]--> 
+*  [[stationFunctions#copylayout |copytilelayout(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, <nowiki><</nowiki>Station-ID<nowiki>></nowiki> {,<nowiki><</nowiki>Station-ID<nowiki>></nowiki>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#copylayout copytilelayout(<Station-ID>, <Station-ID> {,<Station-ID>}) ]--> 
+*  
+
+
+<!--<p class="titlebar" id='PerformanceFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Station performance functions}}
+</p>-->
+<a id='PerformanceFunctions'>
+{|
+| Station performance functions
+|}</a>
+
+*  [[stationFunctions#anim_frame |anim_frame([<nowiki><</nowiki>Coordinate<nowiki>></nowiki>,<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#anim_frame anim_frame([<Coordinate>,<nowiki>]</nowiki> <block>) ]--> 
+*  [[stationFunctions#anim-trigger |anim_trigger(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#anim_trigger anim_trigger(<block>) ]--> 
+*  [[stationFunctions#callback |callback(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#callback callback(<block>) ]--> 
+*  [[stationFunctions#cargo-trigger |cargo_trigger(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_trigger cargo_trigger(<block>) ]--> 
+*  [[stationFunctions#performancefunctions |else]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#PerformanceFunctions else ]--> 
+*  [[stationFunctions#pbsinfo |pbsinfo(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#pbsinfo pbsinfo(<block>) ] 
+*  [[stationFunctions/Pl#plt |plt_axis(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_axis(<block>) ]--> 
+*  [[stationFunctions#plt |plt_edges(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_edges(<block>) ]--> 
+*  [[stationFunctions#plt |plt_even(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_even(<block>) ]--> 
+*  [[stationFunctions#plt |plt_index(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_index(<block>) ]--> 
+*  [[stationFunctions#plt |plt_indexrev(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_indexrev(<block>) ]--> 
+*  [[stationFunctions#plt |plt_length(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_length(<block>) ]--> 
+*  [[stationFunctions#plt |plt_midnum(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_midnum(<block>) ]--> 
+*  [[stationFunctions#plt |plt_midpos(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_midpos(<block>) ]--> 
+*  [[stationFunctions#plt |plt_num(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_num(<block>) ]--> 
+*  [[stationFunctions#plt |plt_numrev(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_numrev(<block>) ]--> 
+*  [[stationFunctions#plt |plt_pos(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_pos(<block>) ]--> 
+*  [[stationFunctions#plt |plt_posrev(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_posrev(<block>) ]--> 
+*  [[stationFunctions#plt |plt_tiletype([<nowiki><</nowiki>shiftmask<nowiki>></nowiki>,<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_tiletype([<shiftmask>,<nowiki>]</nowiki> <block>) ]--> 
+*  [[stationFunctions#plt |plt_total(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt plt_total(<block>) ]--> 
+*  [[stationFunctions |randombits(<nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html randombits(<block>) ]--> 
+*  [[stationFunctions#spritetype| spritetype(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#spritetype spritetype(<block>) ]--> 
+*  [[stationFunctions#stationage |stationage(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#stationage stationage(<block>) ]--> 
+*  [[stationFunctions#test-axis |test_axis(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_axis test_axis(<block>) ]--> 
+*  [[stationFunctions#test-plt |test_pltlength(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_plt test_pltlength(<block>) ]--> 
+*  [[stationFunctions#test-plt |test_pltnum(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_plt test_pltnum(<block>) ]--> 
+*  [[stationFunctions#test-plt |test_pltpos(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_plt test_pltpos(<block>) ]--> 
+*  [[stationFunctions#test-plt |test_plttotal(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_plt test_plttotal(<block>) ]--> 
+*  [[stationFunctions#test-axis |test_position(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_axis test_position(<block>) ]--> 
+*  [[stationFunctions#test_axis test_size(<nowiki><<nowiki>block</nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_axis test_size(<block>) ]--> 
+*  [[stationFunctions#test_slope test_slope(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_slope test_slope(<block>) ]--> 
+*  [[stationFunctions#test-axis |test_tiletype(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#test_axis test_tiletype(<block>) ]--> 
+*  [[stationFunctions#tinfo-flatwater| tinfo_flatwater(<nowiki><</nowiki>Coordinate<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_flatwater tinfo_flatwater(<Coordinate>, <block>) ]--> 
+*  [[stationFunctions#tinfo-lclass |tinfo_lclass(<nowiki><</nowiki>Coordinate<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_lclass tinfo_lclass(<Coordinate>, <block>) ]--> 
+** LC_TERRAIN, LC_RAIL, LC_ROAD, LC_HOUSE, LC_TREES, LC_STATIONTILE, LC_WATER, LC_VOID, LC_INDUSTRYTILE, LC_TUNNELBRIDGE, LC_OBJECT
+*  [[stationFunctions#tinfo_slope |tinfo_slope(<nowiki><</nowiki>Coordinate<nowiki>></nowiki>, [shiftmask(0,<nowiki><</nowiki>Byte&gT;),<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_slope tinfo_slope(<Coordinate>, [shiftmask(0,<Byte&gT;),<nowiki>]</nowiki> <block>) ]--> 
+** EAST, FLAT, NORTH, SOUTH, STEEP, WEST
+*  [[stationFunctions#tinfo_statid |tinfo_statid([<nowiki><</nowiki>Coordinate<nowiki>></nowiki>,<nowiki>]</nowiki> 
+<nowiki><</nowiki>block<nowiki>></nowiki>)tinfo_terrain([<nowiki><</nowiki>Coordinate<nowiki>></nowiki>,<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_statid tinfo_statid([<Coordinate>,<nowiki>]</nowiki> <block>)tinfo_terrain([<Coordinate>,<nowiki>]</nowiki> <block>) ]--> 
+** NORMAL, DESERT, RAINFOREST, SNOW
+*  [[stationFunctions#tinfo_trackconnect| tinfo_trackconnect([shiftmask(0,<nowiki><</nowiki>Byte<nowiki>></nowiki>),<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_trackconnect tinfo_trackconnect([shiftmask(0,<Byte>),<nowiki>]</nowiki> <block>) ]--> 
+*  [[stationFunctions#tinfo_trackexist |tinfo_trackexist([shiftmask(0, <nowiki><</nowiki>Byte<nowiki>></nowiki>),<nowiki>]</nowiki> <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_trackexist tinfo_trackexist([shiftmask(0,<Byte>),<nowiki>]</nowiki> <block>) ]--> 
+*  [[stationFunctions#tinfo-tracktype |tinfo_tracktype(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_tracktype tinfo_tracktype(<block>) ]--> 
+*  [[stationFunctions#tinfo-water |tinfo_water(<nowiki><</nowiki>Coordinate<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_water tinfo_water(<Coordinate>, <block>) ]--> 
+*  [[stationFunctions#tinfo-waterclass |tinfo_waterclass(<nowiki><</nowiki>Coordinate<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_waterclass tinfo_waterclass(<Coordinate>, <block>) ]--> 
+*  [[stationFunctions#position |position(<nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#position position(<block>) ]--> 
+*  [[stationFunctions#yearbuilt |yearbuilt(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#yearbuilt yearbuilt(<block>) ]--> 
+
+<!--<br>
+<p class="titlebar" id='Callbacks'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Station Callbacks}}
+</p>-->
+<a id=Callbacks>
+{|
+| Station Callbacks 
+|}</a>
+
+*  <!--[[pl/m4nfo/Extrazi/database/stationCallbacks#cb-acontrol | CB_ACONTROL ]]-->[[stationCallbacks#cb-acontrol | CB_ACONTROL ]] 
+** A_NOP, A_START, A_STOP
+*  [[stationCallbacks#cb-aframe | CB_AFRAME ]] 
+** A_NOP, A_STOP
+*  [[stationCallbacks#cb-aspeed | CB_ASPEED ]] 
+*  [[stationCallbacks#cb-autoslope | CB_AUTOSLOPE ]] 
+*  [[stationCallbacks#cb-colour | CB_COLOUR ]] 
+*  [[stationCallbacks#cb-slope | CB_SLOPE ]] 
+** FLAT, EAST, NORTH, SOUTH, STEEP, WEST
+*  [[stationCallbacks#cb-text | CB_TEXT ]] 
+*  [[stationCallbacks#cb-tiletype | CB_TILETYPE ]] 
+
+<!--<br>
+<p class="titlebar" id='Callback helper functions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Callback helper functions}}
+</p>-->
+<a id='Callback helper functions'>
+{|
+| Callback helper functions
+|}</a>
+
+* <!--[[pl/m4nfo/Extrazi/database/handlingCallbacks#callback-helper-functions | animcontrol(<Byte>), animframe(<Byte>), grftext(<Text-ID>), reftxtcb(<String>) ]]-->[[handlingCallbacks#callback-helper-functions | animcontrol(<nowiki><Byte>), animframe(<Byte>), grftext(<Text-ID>), reftxtcb(<String></nowiki>) ]] 
+
+<!--<br>
+<p class="titlebar" id='AuxiliaryFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Auxiliary functions}}
+</p>-->
+<a id=AuxiliaryFunctions>
+{|
+| Auxiliary functions
+|}</a>
+* [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#nibble nibble(<nowiki><Coordinate></nowiki>) ] 
+* [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#pos pos(<nowiki><Coordinate></nowiki>) ] 
+* [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#self self(<nowiki><Block></nowiki>) ] 
+* [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#shiftmask shiftmask(<nowiki><shift>,<mask></nowiki>) ] 
+
+<!--<br>
+<p class="titlebar" id='RandomFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Random functions}}
+</p>-->
+<a class="titlebar" id='RandomFunctions'>
+{|
+| Random functions
+|}</a>
+* [[stationFunctions#random |random(<nowiki><</nowiki>trigger<nowiki>></nowiki>, <nowiki><</nowiki>randombit<nowiki>></nowiki>, <nowiki><</nowiki>List::ref()<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#random random(<trigger>, <randombit>, <List::ref()>) ]--> 
+* [[stationFunctions#re-randomisation |randomcb(<nowiki><</nowiki>Label<nowiki>></nowiki>, <nowiki><</nowiki>trigger<nowiki>></nowiki>, <nowiki><</nowiki>randombit<nowiki>></nowiki>, <nowiki><</nowiki>List::ref()<nowiki>></nowiki>)  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#re-randomisation randomcb(<Label>, <trigger>, <randombit>, <List::ref()>) ]--> 
+* [[stationFunctions#random |rerandom(<nowiki><</nowiki>Label<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#random rerandom(<Label>, <block>) ]--> 
+
+<!--<br>
+<p class="titlebar" id='GlobalFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Global functions}}
+</p>-->
+<a id=GlobalFunctions>
+{|
+| Global functions
+|}</a>
+* <!--[[pl///textHandling#deftxt |deftxt(<String>,{<Language-ID>,<String>}) ]]-->[[textHandling#deftxt |deftxt(<nowiki><</nowiki>String<nowiki>></nowiki>,{<nowiki><</nowiki>Language-ID<nowiki>></nowiki>,<nowiki><</nowiki>String<nowiki>></nowiki>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Texthandling.html#deftxt deftxt(<String>,{<Language-ID>,<String>}) ]--> 
+
+<!--<br>
+<p class="titlebar" id='MiscFunctions'>
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Miscellaneous functions}}
+</p>-->
+<a id=MiscFunctions>
+{|
+| Miscellaneous functions
+|}</a>
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
