@@ -3,7 +3,127 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Bazowe informacje na temat wywołań zwrotnych
-<!--
+--><!--
 
---> . . 
+--> 
+<H4 > <div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual &nbsp;<!--użytkownika--> m4nfo &nbsp;i&nbsp; Raport&nbsp; Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/handlingCallbacks | en = www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='HandlingCallbacks'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Obsługa Wywołań zwrotnych''' </h1></span><!--
+-->Bazowe informacje o <span title='wywołaniach zwrotnych'>'callbackach'</span></div><!--
+--><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}<br>-->
+{|
+| ==== Introduction ====
+|}
+
+To jest wprowadzenie do pojęcia callbacków i ich ogólnego zastosowania. Aby zastosować wywołania zwrotne w określonym kontekście specyficznym dla funkcji (pojazdy, stacje, domy, branże, ...), zobacz odpowiednie strony ( [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html pociągi ] , [http://www.ttdpatch.de/grfspecs/m4nfoManual/ShipCallbacks.html statki ] , [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectCallbacks.html obiekty ] , ...) dla tej właśnie funkcji.
+
+Oprócz ustawiania statycznych właściwości funkcji przez <!--[[pl/m4nfo/Extrazi/database/conceptFunctions#propertyfunctions | funkcje właściwości ]]-->[[conceptFunctions#propertyfunctions | funkcje właściwości ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/ConceptFunctions.html#PropertyFunctions funkcje właściwości ]--> w różnych funkcjach define*() , TTDPatch implementuje drugie podejście, które umożliwia dynamiczną zmianę właściwości funkcji w grze, w zależności od funkcji związanych z grą lub interakcji gracza.
+
+Osiąga się to za pomocą <span title= 'callbacks'>'wywołań zwrotnych'</span> , specjalnych działań, które TTDPatch <span title= 'calls'>'wywołuje' w celu modyfikacji różnych atrybutów funkcji (np. Pojazdu kolejowego) wcześniej zdefiniowanej.
+
+<!--
+{|
+|<span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/CallbackChain.png</span>
+|}--><!--
+[[File:pl/m4nfo/CallbackChain.gif|--><!--link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/CallbackChain.png--><!--|left|frame|--><!--alt=ilustracja--><!--|<br><br><span title=obraz>[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/CallbackChain.png ang.]</span><br><br><br>]]-->
+[[ http://www.ttdpatch.de/grfspecs/m4nfoManual/img/CallbackChain.png | link w obrazie ]]
+
+Odbywa się to poprzez identyfikację zdarzenia i możliwego typu wywołania zwrotnego w różnych funkcjach callback(). Np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html funkcja callback() dla pojazdów kolejowych ] umożliwia zmianę właściwości pojazdu, takich jak długość, ładowność, wielkość ładunku, moc, prędkość, kolor, dźwięk, dodatkowe teksty itp.
+
+W jakikolwiek sposób, w zależności od typu wywołania zwrotnego (CB_PROP na ilustracji po lewej), łańcuch kontroli jest odwracany wstecz, aż do funkcji, która obsługuje wywołanie zwrotne zwracając prawidłowy <span title= 'callback result'>'wynik funkcji zwrotnej'</span> , najczęściej przy użyciu funkcji [[handlingCallbacks#callback-helper-functions | cbr() ]]<!-- [http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html#Callback+helper+functions cbr() ]--> lub pozwala jej <span title=fail>zawieść</span>. W tym drugim przypadku wartość poprzednio ustawiona przez odpowiednią funkcję właściwości zostanie zachowana. 
+
+Należy pamiętać, że 'wynik wywołania zwrotnego' różni się od <span title= 'reference'>'odniesienia'</span> , przy czym to drugie jest używane przez większość czasu w kodowaniu grf. Ogólnie wynik wywołania zwrotnego jest albo wartością zastępującą wartość domyślną z odpowiedniej funkcji właściwości (np. CB_RCAP zmieniająca pojemność pojazdu), albo jest to rodzaj BOOLEAN, zezwalający lub nie zezwalający na coś związanego z tym konkretnym wywołaniem zwrotnym (np. , CB_SLOPE sprawdzanie, czy określony typ nachylenia nadaje się do umieszczenia budynku lub branży).
+
+W zasadzie funkcja callback() może obsługiwać każdy typ wywołania zwrotnego oddzielnie. Gałąź 'else'  w bloku funkcji callback() pobierająca każdy inny wynik funkcji callback(), czy to inny typ wywołania zwrotnego (a ztgus pozwala na <span title='chaining'>'łańcuch'</span> wywołań zwrotnych), czy też bezpośrednie lub pośrednie odwołanie do graficznego bloku sprite .
+
+Tak więc, jeśli potrzebujesz obsługiwać więcej niż jeden typ wywołania zwrotnego, musisz obsługiwać każdy typ osobno, dołączając odpowiednie odwołania do ich łańcuchów obsługi wywołań zwrotnych w bloku funkcji callback(). Zobacz przykład poniżej.
+
+ 
+ Przykład (obsługa wielu typów <span title='wywołań zwrotnych'>'callback'</span>):
+ 
+ def(10) callback(
+ 	cbr(5) if(CB_LOAD)	   // set loading amount = 5
+ 	grftext(TSX_SGLM) if(CB_TSFX) // set text suffix
+ 	ref(5) if(CB_PROP)	   // change property (capacity)
+ 	ref(4) else		   // graphics  
+ )
+
+Jeśli wywołanie zwrotne pozostanie niezauważone, za pomocą instrukcji 'else' zostanie przekazane do łańcucha graficznego i tam automatycznie <span title='fail'>'zawiedzie'</span> . Np. jeśli na ilustracji po lewej byłby inny typ wywołania zwrotnego CB_WLEN, nie powiedzie się, ponieważ nie jest obsługiwany poprawnie i kończy się prawidłowym wynikiem wywołania zwrotnego.
+
+W przypadku, gdy newGRF nie zawiera żadnych ikonek graficznych, które mogą być użyte jako nieprawidłowe wyniki wywołania zwrotnego, można użyć funkcji cbfail().
+<!--===<font color=white>Description</font>===
+--><!--<p>--><!--
+--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}
+--><!--</p>-->
+<a id=Description> </a>
+{|
+| ==== Opis ====
+|}
+Prośba odnotowania, że w m4nfo, oprócz zwykłej funkcji cbr(), jest więcej możliwości zwracania wyników wywołania zwrotnego. Jak widać w powyższym przykładzie, funkcja grftext() również zwraca wynik wywołania zwrotnego, chociaż jest on nieco ukryty dla użytkownika.
+
+Inne funkcje wbudowane w m4nfo zwracające prawidłowe wyniki wywołania zwrotnego to:
+
+<!--<span id="Callback+helper+functions"></span>-->
+<a id="Callback+helper+functions"></a>
+{|
+!Funkcja pomocnika 'Callback'	<!--&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->  
+!Callback <!--&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;--> 
+!Opis <!--&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->  
+|-
+|cbr(<nowiki><Word></nowiki>)	||rowspan=2 valign=middle|wszystko	||ogólny wynik wywołania zwrotnego
+|-
+|cbfail()	||zwraca nieprawidłowy wynik wywołania zwrotnego
+<!--|}
+{|--><!--
+-->|-
+|style=border:0px colspan=3|
+|-
+|addveh(<nowiki><Veh-ID></nowiki>)	||rowspan=2 valign=middle|CB_ARTI	||dodać część pojazdu do pojazdu przegubowego
+|-
+|addvehrev(<nowiki><Veh-ID></nowiki>)	||dodaj odwróconą część pojazdu do pojazdu <span title=articulated>'przegubowego'</span>
+|-
+|attach(<nowiki><error></nowiki>)	||CB_ATAC	||flag komunikat o błędzie przy dołączaniu pojazdu do składu
+|-
+|animcontrol(<nowiki><Byte></nowiki> | A_STOP | A_START | A_NOP [,<nowiki><Sound-ID></nowiki>])		||CB_ACONTROL	||uruchom/zatrzymaj animację w określonej klatce [i odtwórz dźwięk]
+|-
+|animframe(<nowiki><Byte></nowiki> | A_STOP | A_NOP [,<nowiki><Sound-ID></nowiki>])	||CB_AFRAME	||ustaw klatkę lub zatrzymaj animację [i odtwórz dźwięk]
+|-
+|autorefit(<nowiki><Word></nowiki> [,%])	||CB_RCOST	||oznaczenie automatycznego dopasowania i ustaw koszt <span title='ponownego montażu'>'refit'</span>
+|-
+|customcargo(<nowiki><CargoType></nowiki> * 3)	||CB_CARGOTYPES	||zwrócić 3 niestandardowe ładunki
+|-
+|effect(<nowiki><EffectType></nowiki>)	||CB_POWR	||[http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html#seteffect ustaw typ efektu ] i położenie pojazdu
+|-
+|rowspan=2 valign=middle| [[textHandling#grftext | grftext (<nowiki><Text-ID></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#grftext grftext (<Text-ID>) ]--> , <!--[[pl/m4nfo/Extrazi/specs.tt/textHandling#reftxtcb | reftxtcb (<Label>) ]]-->[[textHandling#reftxtcb | reftxtcb (<nowiki><Label></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#reftxtcb reftxtcb (<Label>) ]-->	||CB_TEXT	||rowspan=2 valign=middle|zwraca ID-tekstu wcześniej zdefiniowanego ciągu tekstowego
+|-
+| CB_TSFX
+|-
+|refsnd(<nowiki><Sound-ID></nowiki>)	||CB_SOUND	||zwraca ID-dźwięku wcześniej zdefiniowanego dźwięku
+|-
+|reftile(<nowiki><Label>[+<Word></nowiki>])	||CB_LAYOUT	||zwraca numer kafla jako wynik <span title=callback>'cb'</span>
+|-
+|seteffort(<Unit-term:tractive-effort>,<unit_term:weight>)	||rowspan=7 valign=middle|CB_PROP	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość wysiłku pociągowego ] jako wynik wywołania zwrotnego
+|-
+|setpower(<nowiki><Unit-term:power></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość mocy ] jako wynik wywołania zwrotnego
+|-
+|setspeed(<nowiki><Unit-term:speed></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość prędkości ] jako wynik wywołania zwrotnego
+|-
+|setengineprice(<nowiki><Dword></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP cenę <span title=engine>silnika</span> ] jako wynik wywołania zwrotnego
+|-
+|setwagonprice(<nowiki><Dword></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP cene autokaru / wagonu ] jako wynik 'cb'
+|-
+|setenginecost(<nowiki><Dword></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP koszt eksploatacji silnika ] jako wynik wywołania zwrotnego
+|-
+|setwagoncost(<nowiki><Dword></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP koszty eksploatacji 'coach' / wagonu ] w wyniku zwrotnego
+|-
+|setlen(1/8 .. 8/8)	||CB_WLEN	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_WLEN długość pojazdu ] jako wynik 'cb'
+|}
+
+Należy pamiętać, że ponieważ m4nfo jest oparty na procesorze makr (M4), łatwo jest zdefiniować dostępne lokalnie stałe, np. <span title=ALLOW>ZEZWÓL</span> lub <span title=DISALLOW>ZABLOKUJ</span>, które sprowadzałyby się do prostego cbr(0) lub cbr(1), które mogą być użyte dla niektórych specjalne typy wywołań zwrotnych, np. CB_SLOPE, gdy zezwalasz lub nie zezwalasz na umieszczanie budynków na określonych typach zboczy. Albo coś innego.
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
