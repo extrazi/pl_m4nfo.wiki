@@ -222,8 +222,9 @@ Dostępne wpisy kosztu podstawowego to:
  )
 Należy pamiętać, że użycie funkcji basecost() z wieloma parametrami da taką samą liczbę 'spriteów' kodu nfo. Dlatego jeśli trzeba pominąć funkcję basecost() , w <!--[[pl/m4nfo/Extrazi/database/flowOfControl#skipif | funkcji skipif() ]]-->[[flowOfControl#skipif | funkcji skipif() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#skipif funkcji skipif()]--> należy użyć tej samej liczby, a nie tylko "1" . Aby zapoznać się z przykładem, [http://www.ttdpatch.de/grfspecs/m4nfoManual/PriceCost.html#example1 zobacz tutaj ] . 
 
-===<span<!--h4><font color=white>--> id='grf_override'<!--</font></h4>--><!--
---><!--<font size=3--> style=color<!--=-->:gray><!--'''-->grf_override(<block>) </span>===<!--'''</font> <br>-->
+<!--===<span--><!--h4><font color=white>--><!-- id='grf_override'--><!--</font></h4>--><!--
+--><!--<font size=3--><!-- style=color--><!--=--><!--:gray>--><!--'''--><!--grf_override(<block>) </span>===--><!--'''</font> <br>-->
+===<span id='grf_override' style=color:gray>grf_override(<nowiki><block></nowiki>) </span>===
 Ta funkcja musi być używana, aby umożliwić newGRF modyfikowanie danych innego newGRF w OpenTTD. Zawiera listę 'źródłowych' i 'docelowych' nowych identyfikatorów GRF, aby umożliwić silnikom w źródłowym newGRF "nadpisanie" <small>''(override)''</small> tych w docelowym newGRF, ale tylko wtedy, gdy włączona jest funkcja "silników dynamicznych" OpenTTD.
 
 Blok parametrów jest ustawiany przez jeden lub więcej wpisów funkcji [[generalFunctions#maymodify | maymodify() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#maymodify maymodify() ]--> .
