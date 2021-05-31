@@ -283,8 +283,8 @@ Ta funkcja ustawia dany parametr newGRF na wartość odpowiednio do wzorca bitow
 Odnotacja , że funkcja setparameterbits() ustawia tylko określone bity w parametrze docelowym. Nie modyfikuje nieokreślonych bitów. W takich przypadkach będziesz musiał użyć funkcji setparameter() , tj. Ustawić parametr z wartością/liczbą.
 
 <!--<span id='skipif'><h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	</span>-->
-<a id=skipif name='skipif'>''' '''</a>
-<h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	
+<a name=skipif> </a>
+=== skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>) === 	
 Ta funkcja pozwala na pominięcie określonej liczby elementów w łańcuchu kontroli (zwykle funkcji) w pliku newGRF. Można to wykorzystać na przykład do wyświetlania grafiki specyficznej dla klimatu, sprawdzania wersji TTDPatch i komunikatów o błędach lub dezaktywacji w obecności innych aktywnych plików newGRF.
 
 Parametry są następujące:
@@ -451,7 +451,7 @@ Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy p
 
 <!--<p id="examples">{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Examples>Przykłady</span>}}
 </p>--><p>
-<a id="examples" name='examples' title=Examples>''' '''</a>
+<a name='examples' title=Examples></a>
 {|
 |Przykłady
 |}
