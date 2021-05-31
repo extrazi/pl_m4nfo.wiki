@@ -52,7 +52,7 @@ Funkcje ogólne są funkcjami niezależnymi od funkcji, np. do obsługi parametr
 |style=bacjground:lightblue| [[generalFunctions#setproperties | setproperties]](<nowiki><</nowiki>ID<nowiki>></nowiki> <nowiki>|</nowiki> <nowiki><</nowiki>Range::ID<nowiki>></nowiki>) <!--]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setproperties setproperties(<ID> | <Range::ID>) ]--> 
 |Zastosuje pojedynczą funkcję właściwości do <span title="identyfikatorów">ID</span> funkcji
 |-
-|style=bacjground:lightblue| [[generalFunctions#setrefreshbox |  setrefreshbox(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setrefreshbox setrefreshbox(<block>) ]--> 
+|style=bacjground:lightblue| <!--[[generalFunctions#setrefreshbox |  setrefreshbox(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]-->setrefreshbox(<nowiki><</nowiki>block<nowiki>></nowiki>)<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setrefreshbox setrefreshbox(<block>) ]--> 
 |setrefreshbox
 |-
 |style=bacjground:lightblue| [[generalFunctions#setregister |  setregisters(<nowiki><</nowiki>register<nowiki>></nowiki>, <nowiki><</nowiki>List::value<nowiki>></nowiki>, <nowiki><</nowiki>reference<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setregister setregisters(<register>, <List::value>, <reference>) ]--> 
@@ -224,6 +224,7 @@ Należy pamiętać, że użycie funkcji basecost() z wieloma parametrami da tak�
 
 <!--===<span--><!--h4><font color=white>--><!-- id='grf_override'--><!--</font></h4>--><!--
 --><!--<font size=3--><!-- style=color--><!--=--><!--:gray>--><!--'''--><!--grf_override(<block>) </span>===--><!--'''</font> <br>-->
+<a id=grf-override></a>
 ===<span id='grf_override' style=color:gray>grf_override(<nowiki><block></nowiki>) </span>===
 Ta funkcja musi być używana, aby umożliwić newGRF modyfikowanie danych innego newGRF w OpenTTD. Zawiera listę 'źródłowych' i 'docelowych' nowych identyfikatorów GRF, aby umożliwić silnikom w źródłowym newGRF "nadpisanie" <small>''(override)''</small> tych w docelowym newGRF, ale tylko wtedy, gdy włączona jest funkcja "silników dynamicznych" OpenTTD.
 
