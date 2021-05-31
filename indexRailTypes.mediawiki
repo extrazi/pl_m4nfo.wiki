@@ -3,6 +3,125 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/IndexRailtypes <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Indeks funkcji m4nfo i stałych dla typów kolei <!--
+-->
+{|
+| ====Manuał M4nfo i Raport Techniczny====
+|}
+<!--
 
--->. . 
+--><!--
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}}--><!--
+--><!--
+--><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/IndexRailtypes.html | pl = pl/m4nfo/Extrazi/database/indexRailTypes |sub=menu}} --><!--
+--><!--__TOC__-->
+=<!--<h1--><span id='IndexRailTypes' title="Index (rail types)" style="font-size: 24px; color:#437669; margin: 6px 0 2px 0;">'''Index (typy szyn)'''</span><!--</h1>-->=
+Indeks funkcji m4nfo i stałych dla typów kolei<br><br>
+
+<p>
+<!--<span >--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}} --><!--</span>--><!--
+</p>-->
+{|
+| ==== Content ====
+|}
+
+* [[ indexRailTypes#definitionfunctions|Definition functions ]] 
+* [[indexRailTypes#propertyfunctions|Property functions ]] 
+* [[indexRailTypes#performancefunctions|Performance functions ]] 
+* [[indexRailTypes#globalfunctions|Global functions ]] 
+* [[indexRailTypes#miscfunctions |Miscellaneous functions ]] 
+
+<p><!--
+<span id=DefinitionFunctions title="Rail type definition functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje definicji typu szyny}} </span>
+</p>-->
+<a id=DefinitionFunctions title="Rail type definition functions"> 
+{|
+| Funkcje definicji typu szyny
+|} </a> 
+
+*   [[railTypes#definerailtype |definerailtype(<nowiki><</nowiki>Label<nowiki>>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+*   [[railTypes#makerailtype |makerailtype(<nowiki><</nowiki>Label<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+**  [[railTypes#makerailtype |default(<nowiki><</nowiki>ref()<nowiki>></nowiki>) ]] 
+**  [[railTypes#makerailtype |link(<nowiki><</nowiki>ref()<nowiki>></nowiki>,<nowiki><</nowiki>rail_type_element<nowiki>></nowiki>) ]] 
+*** RT_ICON, RT_OLAY, RT_ULAY, RT_TNNL, RT_WIRE, RT_PYLN, RT_BRDG, RT_XING, RT_DEPO, RT_FNCE, RT_TUPO, RT_SGNL
+*   
+
+<p><!--
+<span id=PropertyFunctions title="Rail type property functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje właściwości typu szynowego}} </span>
+</p>-->
+<a id=PropertyFunctions title="Rail type property functions"> 
+{|
+| Funkcje właściwości typu szynowego
+|} </a>
+
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#acceleration acceleration(<nowiki><Byte></nowiki>) ] 
+** RAIL, MONO, MGLV
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#alternate_list alternate_list(<nowiki><List::Label></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#autoreplacetext autoreplacetext(<nowiki><String></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#compatible_list compatible_list(<nowiki><List::Label></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html costfactor(<nowiki><Word></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#curvespeed curvespeed(<nowiki><Byte></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#introdate introdate(<nowiki><Date></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#introduce_list introduce_list(<nowiki><List::Label></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html maintenancefactor(<nowiki><Word></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#mapcolour mapcolour(<nowiki><Byte></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#menutext menutext(<nowiki><String></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#newenginetext newenginetext(<nowiki><String></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#powered_list powered_list(<nowiki><List::Label></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#railtypeflags railtypeflags(<nowiki><List></nowiki>) ] 
+** RT_CATY, RT_XING
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#railtypename railtypename(<nowiki><String></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#required_list required_list(<nowiki><List::Label></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#speedlimit speedlimit(<nowiki><Word></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#stationtype stationtype(<nowiki><Byte></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#toolbartext toolbartext(<nowiki><String></nowiki>) ] 
+*  [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html#vehwindowtext vehwindowtext(<nowiki><String></nowiki>) ]
+
+<p><!--
+<span id=PerformanceFunctions title="Rail type performance functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje wydajnościowe typu szynowego}} </span>
+</p>-->
+<a id=PerformanceFunctions title="Rail type performance functions"> 
+{|
+| Funkcje wydajnościowe typu szynowego
+|} </a>
+
+*  [[railTypeFunctions#performancefunctions|depotdate(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+*  [[railTypeFunctions#displaymode|displaymode(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+** DP_VIEWPORT, DP_SIGNALGUI
+*  [[railTypeFunctions#performancefunctions|gatesclosed(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+*  [[railTypeFunctions#performancefunctions|terrain(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+*  [[railTypeFunctions#townzone |townzone(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+** TZ_CENTRE, TZ_COMMERCIAL, TZ_RESIDENTIAL, TZ_PERIPHERY, TZ_OUTSKIRTS
+*  <!--[[pl///railTypeFunctions#performancefunctions|tunneltype(<block>) ]]-->[[railTypeFunctions#performancefunctions|tunneltype(<nowiki><</nowiki>block<nowiki>></nowiki>) ]] 
+*  [[railTypeFunctions#signaltype |signaltype(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]
+*  [[railTypeFunctions#signaltype |signalvariant(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]
+*  [[railTypeFunctions#signaltype |signalstate(<nowiki><</nowiki>block<nowiki>></nowiki>) ]]
+
+<p><!--
+<span id=RandomFunctions title="Random functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje losowe}} </span>
+</p>-->
+<a id=RandomFunctions title="Random functions"> 
+{|
+| Funkcje losowe
+|} </a>
+
+* <!--[[pl///railTypeFunctions#random |randomrel(0, <randombit>, <List::ref()>) ]]-->[[railTypeFunctions#random |randomrel(0, <nowiki><</nowiki>randombit<nowiki>></nowiki>, <nowiki><</nowiki>List::ref()<nowiki>></nowiki>) ]]
+
+<p><!--
+<span id=GlobalFunctions title="Global functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje globalne}} </span>
+</p>-->
+<a id=GlobalFunctions title="Global functions"> 
+{|
+| Funkcje globalne
+|} </a>
+
+
+<p><!--
+<span id=MiscFunctions title="Miscellaneous functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Różne funkcje}} </span>
+</p>-->
+<a id=MiscFunctions title="Miscellaneous functions"> 
+{|
+| Różne funkcje
+|} </a>
+
+<!--{{extraZi/sztaluga/Pl|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
+--><!--<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
