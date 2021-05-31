@@ -103,7 +103,10 @@ Funkcje def ) i ref() są implementacją <span title='chaining'>'łańcuchowania
 
 Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowane'</span>, a nawet  [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating <span title='templated'>'szablonowane'</span> ] przez funkcje makr m4nfo.
 
+{|
+| 
  Przykład (etykietowane referencje):
+
  
  def(0xB0, FP_RHEIN) callback(
  	ref(6) if(CB_LOAD) // ilość załadunku
@@ -119,6 +122,7 @@ Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowa
  	ref(FP_RHEIN) if(1928 .. 1940) // Rheingold refit
  	ref(FP_) else          	       // generic
  )
+|}
 
 Należy pamiętać, że nadmierne etykietowanie może spowodować, że źródło będzie nieczytelne i nie będzie działać poza granicami plików. Ponadto ze względów bezpieczeństwa etykiety są <span title='write-once'>'jednorazowe'</span>, a w rzadkich przypadkach, gdy zachodzi potrzeba przedefiniowania etykiety, należy ją cytować w zwykłych nawiasach klamrowych.
 
@@ -127,11 +131,14 @@ Ta funkcja definiuje rozgałęzioną etykietę w newGRF, tj. Normalny przepływ 
 
 Parametr tej funkcji, a także parametrów placelabel() i reflabel() jest ciągiem tekstowym, który można dowolnie wybrać. Jest wewnętrznie tłumaczony na unikalny identyfikator o rozmiarze bajtu, stąd tylko 255 różnych etykiet jest dozwolonych w nowym pliku GRF.
 
-Używanie etykiet skoku to jedyny sposób na pominięcie więcej niż 255 'sprites' naraz. Parametr <num-skip> skipif() pozwala tylko na ustawienie 255 elementów.
+Używanie etykiet skoku to jedyny sposób na pominięcie więcej niż 255 'sprites' naraz. Parametr <nowiki><num-skip></nowiki> skipif() pozwala tylko na ustawienie 255 elementów.
 
-W rzadkich przypadkach, gdy chcesz użyć etykiet skoku w rozproszonych plikach źródłowych, jest to możliwe w ograniczony sposób. Zobacz przykład w sekcji dotyczącej <!--[[pl///textHandling#deftxt|obsługi tekstu ]]-->[[textHandling#deftxt|obsługi tekstu ]] .
+W rzadkich przypadkach, gdy chcesz użyć etykiet skoku w rozproszonych plikach źródłowych, jest to możliwe w ograniczony sposób. Zobacz przykład w sekcji dotyczącej <!--[[pl///textHandling#deftxt|obsługi tekstu ]]-->[[ textHandling#deftxt | obsługi tekstu ]].
 
-<span id='placelabel'><h3 style="color:gray;">placelabel(<nowiki><String></nowiki>)</h3> 	</span>
+<!--<span id='placelabel'><h3 style="color:gray;">placelabel(<nowiki><String></nowiki>)</h3> 	</span>-->
+<a id='placelabel'></a>
+=== placelabel(<nowiki><</nowiki>String<nowiki>></nowiki>) === 	
+
 Ta funkcja umieszcza etykietę rozgałęzienia w określonym miejscu w newGRF. Zobacz [[flowOfControl#example | przykład poniżej ]] .
 
 <span id='getothergrfparameter'><h3 style="color:gray;">getothergrfparameter(<nowiki><target-param>, <grf-ID>, <grf-param> |</nowiki> VERSION)</h3> 	</span>
@@ -234,7 +241,7 @@ Jeśli na przykład parametr(0) i parametr(1) są ustawione w pliku newgrf(w).cf
   margin: 1px 1px;
 display: table;
   clear: both; ">
- <span title='Example: setting parameters to be used in snowline calculation'>Przykład: ustawienie parametrów, które mają być używane w obliczeniach linii śniegu:</span><pre> 
+ <span title='Example: setting parameters to be used in snowline calculation'>Przykład: ustawienie parametrów, które mają być używane w obliczeniach linii śniegu:</span><!--<pre> -->
  
  define(SLOW,2) // min snowline
  define(SHI,8)  // max snowline 
@@ -250,7 +257,8 @@ display: table;
  
  pcalc(diff := max_height - min_height)
  pcalc(step := diff / 12)
- ...</pre></div>
+ ...
+<!--</pre>--></div>
 
 <span id='setparameter'><h3 style="color:gray;">setparameter(<nowiki><Byte>, <Dword>) / setparameterbits(<Byte>, <Dword></nowiki>)</h3> 	</span>
 Ta funkcja ustawia dany parametr newGRF na wartość odpowiednio do wzorca bitowego podanego przez drugi parametr. Jest najbardziej przydatny do zarządzania <!--[[pl/m4nfo/Extrazi/database/initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]]-->[[initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]] , ale także do sprawdzania dostępności określonego nowego GRF, lub innych rzeczy związanych z parametrami:
