@@ -5,7 +5,7 @@
 
 -->
 {|
-| ==== Manual &nbsp; M4nfo &nbsp; i &nbsp; Raport &nbsp; Techniczny ==== 
+| ====Manual &nbsp; M4nfo &nbsp;i &nbsp;Raport &nbsp;Techniczny==== 
 |}<!--
 
 -->__NOTOC__<!--
