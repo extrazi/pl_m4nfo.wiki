@@ -172,7 +172,7 @@ Dane wyglądają następująco:
 |Opis
 |}
 <h4 ><nowiki><target, source1, source2></nowiki></h4> 	 
-Te argumenty określają parametry docelowe i źródłowe. Mogą to być parametry newGRF, zdefiniowane przez funkcję pomocniczą grfparameter() lub specjalne zmienne używane w funkcji [[flowOfControl#skipif | skipif() ]] , patrz opis tam. Ponadto argumenty <source> mogą być prostymi wartościami liczbowymi.
+Te argumenty określają parametry docelowe i źródłowe. Mogą to być parametry newGRF, zdefiniowane przez funkcję pomocniczą grfparameter() lub specjalne zmienne używane w funkcji [[flowOfControl#skipif | skipif() ]] , patrz opis tam. Ponadto argumenty <nowiki><source></nowiki> mogą być prostymi wartościami liczbowymi.
 
 <h4 ><nowiki><operator></nowiki></h4> 	 
 Operacja do wykonania na argumentach źródłowych. Wynik tego obliczenia zostanie zapisany w parametrze docelowym.
@@ -312,11 +312,11 @@ Parametry są następujące:
 |}
 
 <span id='num-skip'><h4 style="color:gray;">num-skip</h4> 	</span>
-Ten parametr określa, ile elementów zostanie pominiętych, jeśli <span title="<nowiki><</nowiki>warunek<nowiki>></nowiki>"><condition></span> jest prawdziwy. Jeśli <num-skip> jest ustawione na EXIT, cała reszta pliku newGRF zostanie pominięta, w przeciwnym razie dokładnie tyle elementów zostanie pominiętych. Jeśli to spowoduje pominięcie <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() ]]-->[[initialisation#grfinit | grf_init() ]] , plik newGRF zostanie uznany za nieaktywny.
+Ten parametr określa, ile elementów zostanie pominiętych, jeśli <span title="<nowiki><</nowiki>warunek<nowiki>></nowiki>"><nowiki><condition></nowiki></span> jest prawdziwy. Jeśli <nowiki><num-skip></nowiki> jest ustawione na EXIT, cała reszta pliku newGRF zostanie pominięta, w przeciwnym razie dokładnie tyle elementów zostanie pominiętych. Jeśli to spowoduje pominięcie <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() ]]-->[[initialisation#grfinit | grf_init() ]] , plik newGRF zostanie uznany za nieaktywny.
 
-Jeśli <condition> ma wartość false, przetwarzanie jest kontynuowane w następnym elemencie.
+Jeśli <nowiki><condition></nowiki> ma wartość false, przetwarzanie jest kontynuowane w następnym elemencie.
 
-Począwszy od TTDPatch 2.0.1 alpha 49, można przeskoczyć do określonej pozycji w pliku newGRF poprzez zdefiniowanie  <span title="labels">"etykiet"</span> za pomocą funkcji [[flowOfControl#deflabel | deflabel() ]] . Jeśli parametr <num-skip> jest ustawiony na etykietę przez funkcję [[flowOfControl#reflabel | reflabel() ]] , znajdującą się gdzieś w pliku newGRF, to przetwarzanie pliku newGRF zostaje wznowione z elementem następującym po tej etykiecie, zamiast pomijania tylu elementów. Tylko w ten sposób można pominąć więcej niż 255 elementów naraz.
+Począwszy od TTDPatch 2.0.1 alpha 49, można przeskoczyć do określonej pozycji w pliku newGRF poprzez zdefiniowanie  <span title="labels">"etykiet"</span> za pomocą funkcji [[flowOfControl#deflabel | deflabel() ]] . Jeśli parametr <nowiki><num-skip></nowiki> jest ustawiony na etykietę przez funkcję [[flowOfControl#reflabel | reflabel() ]] , znajdującą się gdzieś w pliku newGRF, to przetwarzanie pliku newGRF zostaje wznowione z elementem następującym po tej etykiecie, zamiast pomijania tylu elementów. Tylko w ten sposób można pominąć więcej niż 255 elementów naraz.
 
 Od wersji 2.0.1 alfa 70 zduplikowane etykiety są w pełni obsługiwane. Skok będzie zawsze do pierwszej pasującej etykiety, która następuje. Jeśli nie nastąpi żadna pasująca etykieta, zamiast niej zostanie użyta pierwsza pasująca etykieta w pliku newGRF.
 
@@ -351,9 +351,11 @@ Ten parametr ustawia zmienną, na której będzie opierać się decyzja. Może t
 |-
 |OTTDVERSION	||OpenTTD version
 |-
-|FLAGS	||[http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagi TTDPatch ] <small>''(lub <!--[[pl////specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags|TTDPatchFlags]])''</small>
+|FLAGS	||[http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagi TTDPatch ] <small>''(lub <!--[[pl////specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags TTDPatchFlags])''</small>
 |-
-|rowspan=24|  	||MULTIHEAD
+|rowspan=25 border=none|  	
+|-
+| MULTIHEAD
 |-
 |STARTYEAR
 |-
@@ -538,7 +540,7 @@ Te funkcje pomocnicze są używane w kontekście funkcji skipif () do oceny niek
 Ta funkcja uzyskuje dostęp do podanego parametru newGRF i udostępnia go jako drugi parametr funkcji [[flowOfControl#skipif | skipif() ]] . Zobacz [[flowOfControl#example | przykład powyżej ]] .
 
 <span id='patchvar'><h3 style="color:gray;">patchvar(<nowiki><Byte></nowiki>)</h3> 	</span>
-Ta funkcja pobiera [http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagę TTDPatch ] <small>''( lub link <!--[[pl/Extrazi/specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags | TTDPatchFlags ]] )''</small> i udostępnia ją do użycia przez skipif(). Zobacz [[flowOfControl#table-vars | tabelę powyżej ]] dla użytecznych flag TTDPatch.
+Ta funkcja pobiera [http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagę TTDPatch ] <small>''( lub link <!--[[pl/Extrazi/specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags  TTDPatchFlags ] )''</small> i udostępnia ją do użycia przez skipif(). Zobacz [[flowOfControl#table-vars | tabelę powyżej ]] dla użytecznych flag TTDPatch.
 
 <span id='reflabel'><h3 style="color:gray;">reflabel(<nowiki><String></nowiki>)</h3> 	</span>
 Ta funkcja odwołuje się do wstępnie zdefiniowanej etykiety. Musi być użyty jako pierwszy parametr w funkcji skipif().
