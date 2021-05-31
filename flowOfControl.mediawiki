@@ -3,6 +3,531 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Przepływ kontroli parametrów i obsługa parametrów<!--
+--><!--Przepływ kontroli parametrów i obsługa parametrów--><!--
 
---> . . 
+-->
+<H4 > <div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/flowOfControl | en = www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='FlowOfControl'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Flow of control''' </h1></span><!--
+-->Przebieg kontroli parametrów i obsługi parametrów</div><!--
+--><br /><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}<br>-->
+{|
+|Content
+|}
+
+*   Introduction
+*   [[ flowOfControl#flowcontrolfunctions | Funkcje przepływu sterowania i obsługi parametrów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/FlowOfControl.html#FlowControlFunctions Functions for flow of control and parameter handling ]-->
+**  [[flowOfControl#pcalc | pcalc() ]] 
+**  [[flowOfControl#skipif | skipif() ]] 
+*** [[flowOfControl#examples | Przykłady ]]
+<p><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}
+</p>-->
+{|
+|Introduction
+|}
+
+Ten rozdział dotyczy "przepływu kontroli" w newGRF. Ogólnie rzecz biorąc, istnieje jeden "łańcuch" dla każdego ID funkcji TTD (pojazdy, stacje, domy, ...), łączący funkcję aktywacji <span title='identyfikatorów'>ID</span> (makevehicle(), makestation(), ...) z jego graficznymi ikonkami i/lub wartości <span title=property>właściwości</span>. Zobacz także tutaj, aby zobaczyć [[basiConcepts#m4nfo-language-structure | przykład ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html#m4nfo+language+structure example ]--> .
+
+<!--{| 
+|http://www.ttdpatch.de/grfspecs/m4nfoManual/img/flow.png 
+|}--><!--<span title=en.>[[File:pl/m4nfo/Flow.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/flow.png|left|--><!--frame--><!--|--><!--ilustracja--><!--]]</span>-->[[http://ttdpatch.de/grfspecs/m4nfoManual/img/flow.png | link w obrazie ]]
+
+W m4nfo łańcuchy te składają się z "bloków" funkcyjnych, które w zwykłym nfo odpowiadają wartościowaniu tak zwanego "pseudosprite" . Takie łańcuchy mogą być dość długie i zawierać wiele decyzji pośrednich, opartych na danych lub generowanych losowo, a także mogą zawierać  <span title="callbacks">"wywołania zwrotne"</span>, specjalne funkcje, które są <span title="called">"wywoływane" w celu modyfikacji różnych właściwości, na przykład wpływ pojazdów kolejowych.
+
+Na przykład, rysunek po lewej stronie przedstawia łańcuch sterowania z jego różnorodnymi blokami funkcyjnymi (callback(), cargo(), getubits(), year(), yearbuilt() ) dla silnika wysokoprężnego DB Set V200. Jak widać, przepływ kontroli rozgałęzia się również wzdłuż łańcucha, wyświetlając <span title= "tree">"drzewo"</span> (<span title='upside down'>'do góry nogami'</span>), z każdym jego liściem kończącym się "wynikiem wywołania zwrotnego" (cbr) lub 'real sprite' (grafika). <!--<br><br><br><br><br><br>-->
+
+==<span id='FlowControlFunctions' style="color:gray;">'''Functions for flow of control'''</span>==	
+{|
+!Funkcja	!!Opis 
+|-
+|style=background:lightblue | [[flowOfControl#def | def(<nowiki><Byte> [,<Label></nowiki>]) ]] 
+|Zdefiniuj odniesienie
+|-
+|ref(<nowiki><Byte> | <Label></nowiki>)	||Odniesienie do funkcji
+|-
+|style=background:lightblue | [[flowOfControl#deflabel | deflabel(<nowiki><String></nowiki>) ]] 
+|Zdefiniuj etykietę gałęzi
+|-
+|style=background:lightblue | [[flowOfControl#placelabel | placelabel(<nowiki><String></nowiki>) ]]
+|Umieść etykietę <span title=branch>'gałęzi'</span>
+|-
+|style=background:lightblue | [[ flowOfControl#getothergrfparameter | getothergrfparameter]](<nowiki><</nowiki>target-param<nowiki>></nowiki>, <nowiki><</nowiki>grf-ID<nowiki>></nowiki>, <nowiki><</nowiki>grf-param<nowiki>></nowiki> <nowiki>|</nowiki> VERSION) <!--]] -->
+|Odczytaj parametr innego newGRF
+|-
+|style=background:lightblue | [[flowOfControl#pcalc | pcalc(<nowiki><</nowiki>expression<nowiki>></nowiki>) ]] 
+|Przypisz nowe parametry GRF i oblicz wyniki
+|-
+|style=background:lightblue | [[flowOfControl#setparameter | setparameter(<nowiki><Byte>, <Dword>) / setparameterbits(<Byte>, <Dword></nowiki>) ]] 
+|Ustaw wartość parametru / bity dla tego nowego GRF
+|-
+|skip(<nowiki><Byte></nowiki>)	||Bezwarunkowo pomiń tę liczbę sprite'ów
+|-
+|style=background:lightblue | [[flowOfControl#skipif | skipif(<nowiki><Byte>, <Byte>, <Byte>, <Word></nowiki>) ]] 
+|Zmień przepływ kontroli
+<!--|}
+{|--><!--
+-->|-
+|style=border:0 |
+|-
+|style=background:lightblue  | [[flowOfControl#getowngrfparameter | getowngrfparameter(<nowiki><Byte></nowiki>) ]] <!--&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;--> 
+|Pobierz parametr dla tego newGRF <!--&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->  
+|-
+|style=background:lightblue | [[flowOfControl#patchvar | patchvar(<nowiki><Byte></nowiki>) ]] 
+|Użyj flagi TTDPatch jako zmiennej dla skipif()
+|-
+|style=background:lightblue | [[flowOfControl#reflabel | reflabel(<nowiki><String></nowiki>) ]] 
+|Odniesienie do etykiety oddziału
+|-
+|style=background:lightblue | [[flowOfControl#setbit | setbit(<nowiki><Byte></nowiki>) ]]
+|Ustaw bit w parametrze
+|}
+
+<p id=Description><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}
+</p>-->
+{|
+|Opis
+|}
+
+<span id="def"><h3 style="color:gray;">def(<nowiki><Byte> [,<Label>]) / ref(<Byte> | <Label></nowiki>)</h3> 	</span>
+Funkcje def ) i ref() są implementacją <span title='chaining'>'łańcuchowania'</span> zwykłego nfo w m4nfo. Funkcja def() definiuje odniesienie do funkcji m4nfo, która ma być połączona w  <span title='chained'>'łańcuch'</span>, a funkcja ref() odwołuje się do funkcji m4nfo. Obie funkcje są specjalnymi funkcjami m4nfo (nie zawierają bloku funkcyjnego), ale po prostu śledzą łańcuchowe odniesienia, stanowiące  <span title='flow of control'>'przepływ kontroli'</span> w nowym kodzie GRF. Zobacz tutaj, <!--[[pl/m4nfo/Extrazi/database/basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]]-->[[basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]] .
+
+Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowane'</span>, a nawet  [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating <span title='templated'>'szablonowane'</span> ] przez funkcje makr m4nfo.
+
+ Przykład (etykietowane referencje):
+ 
+ def(0xB0, FP_RHEIN) callback(
+ 	ref(6) if(CB_LOAD) // ilość załadunku
+ 	ref(3) if(CB_RCAP) // pojemność
+ 	ref(4) if(CB_TSFX) // text suffix
+ 	ref(5) else        // graphics
+ )
+ 
+ ...
+ 
+ // mail
+ def(3) yearbuilt(
+ 	ref(FP_RHEIN) if(1928 .. 1940) // Rheingold refit
+ 	ref(FP_) else          	       // generic
+ )
+
+Należy pamiętać, że nadmierne etykietowanie może spowodować, że źródło będzie nieczytelne i nie będzie działać poza granicami plików. Ponadto ze względów bezpieczeństwa etykiety są <span title='write-once'>'jednorazowe'</span>, a w rzadkich przypadkach, gdy zachodzi potrzeba przedefiniowania etykiety, należy ją cytować w zwykłych nawiasach klamrowych.
+
+<span id='deflabel'><h3 style="color:gray;">deflabel(<String>)</h3> 	</span>
+Ta funkcja definiuje rozgałęzioną etykietę w newGRF, tj. Normalny przepływ sterowania jest modyfikowany przez funkcję [[flowOfControl#reflabel | reflabel() ]] wewnątrz funkcji [[flowOfControl#skipif | skipif() ]], aby kontynuować w miejscu, w którym ta sama etykieta zostanie [[flowOfControl#placelabel | <span title=placed>umieszczona</span> ]] . Zobacz [[flowOfControl#example | przykład ]] poniżej.
+
+Parametr tej funkcji, a także parametrów placelabel() i reflabel() jest ciągiem tekstowym, który można dowolnie wybrać. Jest wewnętrznie tłumaczony na unikalny identyfikator o rozmiarze bajtu, stąd tylko 255 różnych etykiet jest dozwolonych w nowym pliku GRF.
+
+Używanie etykiet skoku to jedyny sposób na pominięcie więcej niż 255 'sprites' naraz. Parametr <num-skip> skipif() pozwala tylko na ustawienie 255 elementów.
+
+W rzadkich przypadkach, gdy chcesz użyć etykiet skoku w rozproszonych plikach źródłowych, jest to możliwe w ograniczony sposób. Zobacz przykład w sekcji dotyczącej <!--[[pl///textHandling#deftxt|obsługi tekstu ]]-->[[textHandling#deftxt|obsługi tekstu ]] .
+
+<span id='placelabel'><h3 style="color:gray;">placelabel(<nowiki><String></nowiki>)</h3> 	</span>
+Ta funkcja umieszcza etykietę rozgałęzienia w określonym miejscu w newGRF. Zobacz [[flowOfControl#example | przykład poniżej ]] .
+
+<span id='getothergrfparameter'><h3 style="color:gray;">getothergrfparameter(<nowiki><target-param>, <grf-ID>, <grf-param> |</nowiki> VERSION)</h3> 	</span>
+Ta funkcja odczytuje podany parametr innego newGRF i zapisuje go do podanego parametru docelowego. W przypadku podania VERSION jako innego parametru newGRF, zwracane jest '''version''' newGRF, podane w funkcji <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grfinit() ]]-->[[initialisation#grfinit | grfinit() ]] . W przypadku, gdy numer wersji nie został ustawiony dla tego newGRF, zwracane jest 0 (tylko OpenTTD).
+
+<span id='pcalc'><h3 style="color:gray;">pcalc(<nowiki><expression></nowiki>)</h3> 	</span>
+Funkcja ta pozwala na ustawienie wartości parametrów newGRF (tj. Tych zwykle ustawianych jako opcje w pliku newgrf(w).cfg ), a także na wykonywanie na nich operacji matematycznych.
+
+<p><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}}
+</p>-->
+{|
+|Format
+|}
+<small>
+ pcalc(<nowiki><target> := <source1> [<operator> <source2>]</nowiki>)
+</small>
+Dane wyglądają następująco:
+
+<nowiki><target></nowiki> - parametr docelowy 	<br>
+<nowiki><operator></nowiki> - obliczenia do wykonania 	<br>
+<nowiki><source1></nowiki>	- pierwszy argument 	<br>
+<nowiki><source2></nowiki>	- drugi argument 	<br>
+<p id=Description><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}
+</p>-->
+{|
+|Opis
+|}
+<h4 ><nowiki><target, source1, source2></nowiki></h4> 	 
+Te argumenty określają parametry docelowe i źródłowe. Mogą to być parametry newGRF, zdefiniowane przez funkcję pomocniczą grfparameter() lub specjalne zmienne używane w funkcji [[flowOfControl#skipif | skipif() ]] , patrz opis tam. Ponadto argumenty <source> mogą być prostymi wartościami liczbowymi.
+
+<h4 ><nowiki><operator></nowiki></h4> 	 
+Operacja do wykonania na argumentach źródłowych. Wynik tego obliczenia zostanie zapisany w parametrze docelowym.
+
+{|
+!Operator	!!Operacja	!!Wynik
+|-
+| :=	||Przypisanie	||target := source1
+|-
+| +	||Dodanie	||target := source1 + source2
+|-
+| -	||Odejmowanie	||target := source1 - source2
+|-
+| *	||Mnożenie bez znaku	||rowspan=2 valign=middle|target := source1 * source2
+|-
+| S*	||Mnożenie <span title=Signed >'ze znakiem'<span>
+|-
+| <<	||Przesunięcie bitu <span title=Unsigned>'bez znaku'</span>	||target := source1 << source2 if source2>0, or target = source1 >>  abs(source2) if source2 < 0. source1 jest uważane za bez znaku 
+|-
+| S<<	||Przesunięcie bitu ze znakiem	||tak samo jak 05, ale source1 jest uważane za <span title=signed>'ze znakiem</span>
+|-
+| AND	||Bitowo AND	||target := source1 AND source2
+|-
+| NOT	||Bitowo NOT	||target := NOT source1
+|-
+| OR	||Bitowo OR	||target := source1 OR source2
+|-
+| /	||Dzielenie bez znaku	||rowspan=2 valign=middle|target := source1 / source2
+|-
+| S/	||Signed division
+|-
+| MOD	||Unsigned modulo	||rowspan=2 valign=middle|target := source1 % source2
+|-
+| SMOD	||Signed modulo
+|}
+
+<h3 style="color:gray;">param(<nowiki><Byte></nowiki>)</h3> 	 
+Ta funkcja pomocnicza jest potrzebna do zdefiniowania parametrów, które mają być używane w pcalc() . Zobacz przykłady.
+
+<p><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Notes}}
+</p>-->
+{|
+|Notes
+|}
+Parametr jest traktowany jako zdefiniowany, jeśli zachodzi którakolwiek z poniższych sytuacji: nadano mu dowolną wartość w liście parametrów newgrf(w).cfg; lub parametr o wyższym numerze został ustawiony na dowolną wartość przez wcześniejsze wywołanie funkcji pcalc().
+
+Jeśli na przykład parametr(0) i parametr(1) są ustawione w pliku newgrf(w).cfg, a pcalc() ustawia parametr(4), to parametr(2) i parametr(3) zostaną automatycznie zdefiniowane i uzyskać wartość zero.
+<br><br />
+
+<p ><!--
+{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Examples>Przykłady</span>}}
+</p><br/>-->
+<a title=Examples> </a>
+{|
+|Przykłady
+|}
+
+<div class="noteblock" id=example style="background: #E0E8E6;
+  color: black;
+  border: 1px solid #8CBBAC;
+  padding-left: 1px; 
+  padding-right: 1px; 
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin: 1px 1px;
+display: table;
+  clear: both; ">
+ <span title='Example: setting parameters to be used in snowline calculation'>Przykład: ustawienie parametrów, które mają być używane w obliczeniach linii śniegu:</span><pre> 
+ 
+ define(SLOW,2) // min snowline
+ define(SHI,8)  // max snowline 
+ 
+ // define named parameters
+ define(max_height, param(0))
+ define(min_height, param(1)) 
+ define(diff, param(2))
+ define(step, param(3))
+ 
+ pcalc(min_height := eval(SLOW * 8)) // snowline is multiple of 8
+ pcalc(max_height := eval(SHI * 8))  // ditto
+ 
+ pcalc(diff := max_height - min_height)
+ pcalc(step := diff / 12)
+ ...</pre></div>
+
+<span id='setparameter'><h3 style="color:gray;">setparameter(<nowiki><Byte>, <Dword>) / setparameterbits(<Byte>, <Dword></nowiki>)</h3> 	</span>
+Ta funkcja ustawia dany parametr newGRF na wartość odpowiednio do wzorca bitowego podanego przez drugi parametr. Jest najbardziej przydatny do zarządzania <!--[[pl/m4nfo/Extrazi/database/initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]]-->[[initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]] , ale także do sprawdzania dostępności określonego nowego GRF, lub innych rzeczy związanych z parametrami:
+
+<span name=example></span>
+ Przykład: ustawianie i odczytywanie bitów parametrów:
+ 
+ skipif(6,CLIMATE,==,TEMPERATE) // skip if temperate
+ 
+ // not temp, now check for AlpineClimate active?
+ skipif(2,GRFACTIVE,+,GRF_ALPINESET)
+ 
+ // not temp, check for AlpineClimate inactive but will be activated?
+ skipif(1,GRFACTIVE,-+,GRF_ALPINESET)
+ 
+ skip(EXIT) // neither temp nor alpineclimate 
+       
+ setparameterbits(2,_ALPINE) // mark it
+ 
+ skipif(1,getowngrfparameter(2),BITSET,_ALPINE)
+ skip(EXIT) // Parameter not set
+ 
+ ...
+ 
+ skipif(1,getowngrfparameter(2),BITSET,_ALPINE)
+ definevehicle(_SELF2, {""},
+ 	cargotype(COAL)
+ ) 
+
+Odnotacja , że funkcja setparameterbits() ustawia tylko określone bity w parametrze docelowym. Nie modyfikuje nieokreślonych bitów. W takich przypadkach będziesz musiał użyć funkcji setparameter() , tj. Ustawić parametr z wartością/liczbą.
+
+<span id='skipif'><h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	</span>
+Ta funkcja pozwala na pominięcie określonej liczby elementów w łańcuchu kontroli (zwykle funkcji) w pliku newGRF. Można to wykorzystać na przykład do wyświetlania grafiki specyficznej dla klimatu, sprawdzania wersji TTDPatch i komunikatów o błędach lub dezaktywacji w obecności innych aktywnych plików newGRF.
+
+Parametry są następujące:
+
+{|
+!Parametr	!!Opis
+|-
+|<nowiki><num-skip></nowiki>	||Liczba elementów do pominięcia
+|-
+| <variable>	||Na której zmiennej należy podjąć decyzję
+|-
+| <condition>	||Jaki stan sprawdzić
+|-
+| <value>	||Wartość do porównania
+|-
+| <mask>	||Maska bitowa używana podczas porównywania wartości
+|}
+
+<span id='num-skip'><h4 style="color:gray;">num-skip</h4> 	</span>
+Ten parametr określa, ile elementów zostanie pominiętych, jeśli <span title="<nowiki><</nowiki>warunek<nowiki>></nowiki>"><condition></span> jest prawdziwy. Jeśli <num-skip> jest ustawione na EXIT, cała reszta pliku newGRF zostanie pominięta, w przeciwnym razie dokładnie tyle elementów zostanie pominiętych. Jeśli to spowoduje pominięcie <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() ]]-->[[initialisation#grfinit | grf_init() ]] , plik newGRF zostanie uznany za nieaktywny.
+
+Jeśli <condition> ma wartość false, przetwarzanie jest kontynuowane w następnym elemencie.
+
+Począwszy od TTDPatch 2.0.1 alpha 49, można przeskoczyć do określonej pozycji w pliku newGRF poprzez zdefiniowanie  <span title="labels">"etykiet"</span> za pomocą funkcji [[flowOfControl#deflabel | deflabel() ]] . Jeśli parametr <num-skip> jest ustawiony na etykietę przez funkcję [[flowOfControl#reflabel | reflabel() ]] , znajdującą się gdzieś w pliku newGRF, to przetwarzanie pliku newGRF zostaje wznowione z elementem następującym po tej etykiecie, zamiast pomijania tylu elementów. Tylko w ten sposób można pominąć więcej niż 255 elementów naraz.
+
+Od wersji 2.0.1 alfa 70 zduplikowane etykiety są w pełni obsługiwane. Skok będzie zawsze do pierwszej pasującej etykiety, która następuje. Jeśli nie nastąpi żadna pasująca etykieta, zamiast niej zostanie użyta pierwsza pasująca etykieta w pliku newGRF.
+
+<div class="noteblock" style="background: #E0E8E6;
+  color: black;
+  border: 1px solid #8CBBAC;
+  padding-left: 1px; 
+  padding-right: 1px; 
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin: 1px 1px;
+  display: table;
+  clear: both;">
+Note:
+ 
+ Zwykle nie jest bezpieczne przeskakiwanie do tyłu, tj. Do wcześniejszej pozycji w pliku newGRF. Chociaż TTDPatch z radością to zrobi, otrzymasz dziwne wyniki, jeśli pewne funkcje zostaną powtórzone przez taki skok. </div>
+
+<span id='variable'><h4 style="color:gray;">zmienna</h4> 	</span>
+Ten parametr ustawia zmienną, na której będzie opierać się decyzja. Może to być jeden z parametrów newGRF, za pomocą funkcji [[flowOfControl#getowngrfparameter | getowngrfparameter() ]] lub wbudowanej zmiennej TTDPatch, patrz tabela poniżej. Jeśli jest to parametr newGRF, który nie został określony w pliku newgrf(w).cfg, lub zmienna GRFACTIVE z nowymGRF-ID, który nie istnieje, skok jest ignorowany i żadne elementy nie są pomijane, jedynym wyjątkiem jest typ warunku "--" , który pominie elementy, jeśli newGRF-ID również nie istnieje.
+
+<!--<span id="table-vars"></span>-->
+{| class="wikitable" id="table-vars"
+!Zmienna	!!Opis
+|-
+|CLIMATE	||<!--[[pl///dataTypes#structureddatatypes | Obecny klimat ]]-->[[dataTypes#structureddatatypes | Obecny klimat ]]
+|-
+|WINDOS	||TTD version, "DOS" lub "WIN"
+|-
+|PLATFORM	||TTDPatch ("TTDPATCH") lub OpenTTD ("OTTD")
+|-
+|TTDPATCHVERSION	||TTDPatch version
+|-
+|OTTDVERSION	||OpenTTD version
+|-
+|FLAGS	||[http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagi TTDPatch ] <small>''(lub <!--[[pl////specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags|TTDPatchFlags]])''</small>
+|-
+|rowspan=24|  	||MULTIHEAD
+|-
+|STARTYEAR
+|-
+|NEWTRAINS
+|-
+|NEWRVS
+|-
+|NEWSHIPS
+|-
+|SIGNALSONTRAFFICSIDE
+|-
+|ELECTRIFIEDRAILWAY
+|-
+|BUILDONSLOPES
+|-
+|NEWSTATIONS
+|-
+|BUILDONCOASTS
+|-
+|CANALS
+|-
+|FREIGHTTRAINS
+|-
+|NEWHOUSES
+|-
+|SPEEDLIMIT
+|-
+|PBSIGNALLING
+|-
+|NEWINDUSTRIES
+|-
+|TEMPSNOWLINE
+|-
+|NEWCARGOS
+|-
+|NEWSOUNDS
+|-
+|TRAMS
+|-
+|SHORTRVS
+|-
+|ARTICULATEDRVS
+|-
+|DYNAMIC
+|-
+|VARRUNNINGCOST
+|-
+|GRFACTIVE	||Sprawdza, czy nowyGRF-ID jest aktywny, czy nie
+|-
+|CARGO	||Sprawdza, czy [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typy ładunku] jest dostępny, czy nie
+|-
+|RAILTYPE	||Sprawdza, czy <!--[[pl///railTypes | typ szyny ]]-->[[railTypes | typ szyny ]] jest dostępny, czy nie
+|}
+
+<span id='num-skip'><h4 style=color:gray;>condition</h4> 	</span>
+Ten parametr definiuje warunek, który ma być używany do oceny skipif() . Do wyboru jest kilka warunków (patrz przykłady zastosowania poniżej):
+
+{|
+!<span title=Condition>'Warunek'</span>	!!Opis
+|-
+|BITSET	||Sprawdź bit podany przez ustawianą wartość
+|-
+|BITCLR	||Sprawdź, czy bit podany przez wartość jest czysty
+|-
+| ==	||Parametr jest równy wartości
+|-
+| !=	||Parametr nie jest równy wartości
+|-
+| <	||Parametr jest mniejszy niż wartość
+|-
+| >	||Parametr jest większy niż wartość
+|-
+| +	||GRF-ID jest aktywny (tylko dla zmiennej GRFACTIVE)
+|-
+| -	||GRF-ID nie jest aktywny (tylko dla zmiennej GRFACTIVE)
+|-
+| -+	||GRF-ID nie jest jeszcze aktywny, ale zostanie aktywowany (tylko dla zmiennej GRFACTIVE)
+|-
+| ++	||GRF-ID jest lub będzie aktywne (tylko dla zmiennej GRFACTIVE)
+|-
+| --	||GRF-ID nie jest i nie będzie aktywne (tylko dla zmiennej GRFACTIVE)
+|-
+| +	||Typ ładunku jest dostępny (zmienna jest ignorowana; wartością jest etykieta)
+|-
+| -	||Typ ładunku jest niedostępny (zmienna jest ignorowana; wartością jest etykieta)
+|-
+| +	||Zdefiniowano etykietę typu szyny (zmienna jest ignorowana; wartością jest etykieta)*
+|-
+| -	||Etykieta typu szyny nie jest zdefiniowana (zmienna jest ignorowana; wartością jest etykieta)*
+|}
+* Dostępne tylko w OpenTTD
+
+<span id='num-skip'><h4 style=color:gray;>value</h4> 	</span>
+Z tym parametrem porównuje się zmienną. Jego rozmiar zależy od typu <variable>:
+
+W przypadku testów bitowych (BITSET, BITCLR) zawsze musi to być pojedynczy bajt z zakresu  0 .. 7, określający bit do przetestowania.
+
+Na potrzeby testowania dostępności typów ładunku i kolei wartość musi określać etykietę ładunku / rodzaju kolei. Aby to zadziałało, etykieta musi być <span title="quoted">"zacytowana"</span> w ten sposób: {WATER} , w przeciwnym razie byłaby traktowana jako indeks tabeli tłumaczeń.
+
+Jeśli w przypadku warunku "+" nie jest zdefiniowany ładunek ani typ szyny z tą etykietą, podana liczba elementów jest pomijana. Dla warunku "-", elementy są pomijane, jeśli została zdefiniowana etykieta typu ładunku lub szyny. Oba testy działają niezależnie od kolejności plików newGRF w newgrf(w).cfg; ładunek jest uważany za dostępny, nawet jeśli jest zdefiniowany w późniejszym pliku newGRF. Aby to działało poprawnie, nie wolno pomijać definicji ładunku z warunkami  "+" lub "-". To samo dotyczy typów szyn.
+
+Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy parametr, podczas dostępu do zmiennej. Jest to przydatne podczas sprawdzania szeregu nowych identyfikatorów GRF. Należy pamiętać, że parametr podany jako maska ​​musi być uporządkowany w taki sam sposób, jak podana wartość, patrz przykłady.
+
+<p id="examples"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Examples>Przykłady</span>}}
+</p>-->
+<a title=Examples> </a>
+{|
+|Przykłady
+|}
+
+{|
+!Parametr <!--&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->       	!!Opis <!--&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->     
+|-
+|skip(5)	||pomiń 5
+|-
+|skip(EXIT)	||Zakończ nowy plik GRF
+<!--|}
+{|--><!--
+-->|-
+|style=border:0;background:white |
+|-
+|skipif(1, FLAGS, BITSET, NEWTRAINS)	||pomiń 1, jeśli ustawiony jest bit dla „nowych pociągów”
+|-
+|skipif(1, patchvar(MULTIHEAD), ==, 0)	||pomiń 1, jeśli TTDPatch var  [http://www.ttdpatch.de/grfspecs/PatchManual/MultiheadedEngines.html "multihead"] jest ustawione na zero
+|-
+|skipif(6, CLIMATE, ==, TEMPERATE)	||pomiń 6, jeśli aktywny jest klimat umiarkowany
+|-
+|skipif(1, TTDPATCHVERSION, <nowiki>></nowiki>, 2359)	||pomiń 1, jeśli wersja TTDPatch jest wyższa niż r2359
+|-
+|skipif(1, OTTDVERSION, <nowiki><</nowiki>, 0x14080000)	||pomiń 1, jeśli wersja OpenTTD jest niższa niż stabilna 1.4.0
+|-
+|skipif(reflabel(noDBrails), PLATFORM, ==, TTDPATCH)	||pomiń do etykiety "noDBrails", jeśli TTDPatch
+|-
+|skipif(2, GRFACTIVE, +, GRF_ALPINESET)	||pomiń 2, jeśli AlpineSet jest aktywny
+|-
+|skipif(2, GRFACTIVE, +, 6d 62 04 00, FF FF 00 00)	||pomiń 2, jeśli jakikolwiek newGRF z ID "6d 62 xx xx" jest aktywny
+|-
+|skipif(1, GRFACTIVE, -+, GRF_ALPINESET)	||pomiń 1, jeśli AlpineSet jest nieaktywny, ale zostanie aktywowany później
+|-
+|skipif(1, getowngrfparameter(0), BITSET, _ALPINE)	||pomiń 1, jeśli ustawiony jest specjalny bit w newGRF parametr 0
+|-
+|skipif(reflabel(noDBrails), getowngrfparameter(1), BITCLR, _DBRAILS)	||pomiń do etykiety "noDBrails", jeśli specjalny bit ("_DBRAILS") w newGRF parametr 1 nie jest ustawiony
+|-
+|skipif(reflabel(WINJMP), WINDOS, ==, WIN)	||pomiń do etykiety WINJMP, jeśli gra działa w systemie Windows (nie DOS)
+|-
+|skipif(33, CARGO, -, {BRCK})	||pomiń 33, jeśli typ ładunku "BRCK" jest nieznany
+|-
+|skipif(EXIT, TRAFFICSIDE, ==, LEFT)	||wznowić nowyGRF, jeśli "jazda po stronie ruchu" jest ustawiona na "lewo"
+|}
+<span name=example></span>
+ Przykład: obsługa etykiet skoku:
+ 
+ deflabel(noDBrails)
+ 
+ // not for TTDPatch!
+ skipif(reflabel(noDBrails),PLATFORM,==,TTDPATCH)
+ 
+ skipif(2,GRFACTIVE,+,GRF_DBRAILS)
+ skipif(1,GRFACTIVE,-+,GRF_DBRAILS)
+ skip(reflabel(noDBrails)) // no DBrails
+ 
+ skipif(reflabel(noDBrails),getowngrfparameter(0),BITSET,_DBRAILS)
+ // parameter set to "no DBrails"
+ 
+ // branch line
+ setproperties(_BR92 .. _BR38,
+ 	tracktype(SABN)
+ )
+ 
+ ...
+ 
+ setproperties(_BR111,
+ 	tracktype(SACE)
+ )
+ 
+ placelabel(noDBrails)
+
+<span id="'xxx'></span><h3 style="color:gray;">Auxiliary functions</h3>
+Te funkcje pomocnicze są używane w kontekście funkcji skipif () do oceny niektórych jej parametrów. Powinny być używane tylko w tym kontekście.
+
+<span id='getowngrfparameter'><h3 style="color:gray;">getowngrfparameter(<nowiki><Byte></nowiki>)</h3> 	</span>
+Ta funkcja uzyskuje dostęp do podanego parametru newGRF i udostępnia go jako drugi parametr funkcji [[flowOfControl#skipif | skipif() ]] . Zobacz [[flowOfControl#example | przykład powyżej ]] .
+
+<span id='patchvar'><h3 style="color:gray;">patchvar(<nowiki><Byte></nowiki>)</h3> 	</span>
+Ta funkcja pobiera [http://www.ttdpatch.de/grfspecs/TTDPatchFlags.html flagę TTDPatch ] <small>''( lub link <!--[[pl/Extrazi/specs.tt/TTDPatchFlags|TTDPatchFlags]]-->[[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TTDPatchFlags | TTDPatchFlags ]] )''</small> i udostępnia ją do użycia przez skipif(). Zobacz [[flowOfControl#table-vars | tabelę powyżej ]] dla użytecznych flag TTDPatch.
+
+<span id='reflabel'><h3 style="color:gray;">reflabel(<nowiki><String></nowiki>)</h3> 	</span>
+Ta funkcja odwołuje się do wstępnie zdefiniowanej etykiety. Musi być użyty jako pierwszy parametr w funkcji skipif().
+
+<span id='setbit'><h3 style="color:gray;">setbit(<nowiki><Byte></nowiki>)</h3> 	</span>
+Ta funkcja ustawia określony bit w danym parametrze swojej funkcji nadrzędnej. Musi być używany jako drugi parametr w funkcji [[flowOfControl#setparameter | setparameter() ]] .
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
