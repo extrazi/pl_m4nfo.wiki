@@ -3,6 +3,247 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Korzystanie z funkcji globalnych <!--
+-->
+{|
+| ==== Manual M4nfo ====
+|} <!--
 
--->. . 
+--><!--
+{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html | pl = pl/m4nfo/Extrazi/database/globalFunctions |sub=menu}} --><!--{{-}}--><!--
+--><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny|link2=user:extrazi/database/generalFunctions/Pl|Funkcje ogólne|link1= user:extrazi/database/soundHandling/Pl|Obsługa dźwięku}} --><!--<br/>--><!--
+--><!--=--><!--<big>--><<!--span-->h1 id='GlobalFunctions' style="font-size: 24px; margin: 6px 0 2px 0;"><font color=#437669>'''Funkcje globalne'''</font></h1><!--=--><!--</big> <br>--><!--
+-->Korzystanie z funkcji globalnych
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} ==-->
+{|
+| === Introduction ===
+|}
+Funkcje globalne w m4nfo mogą być używane ze wszystkimi funkcjami TTD (pojazdy, stacje, domy, ...). Służą do sprawdzania rzeczywistych danych gry w łańcuchu kontrolnym:
+{| class=wikitable
+!Funkcja	!!Opis
+|-
+|anim_counter([<shiftmask>,] <block>)	||Ogólny licznik animacji, zwiększany przy każdym takcie gry
+|-
+|style=background:lightblue| [[globalFunctions#calculate | calculate(<expression>, <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate(<expression>, <block>) ]--> 
+|Szacuje wyrażenia
+|-
+|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable(<List::Label>) ] 
+|Tabela translacji ładunków
+|-
+|style=background:lightblue| [[globalFunctions#getparameter | getparameter(<parameter>, [<shiftmask>,] <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter(<parameter>, [<shiftmask>,] <block>) ]--> 
+|Odczyt parametru newGRF
+|-
+|current_climate(<block>)	||Current climate (1 == TEMPERATE, 2 == ARCTIC, 4 == TROPIC, 8 == TOYLAND)
+|-
+|date(<block>)	||Bieżąca data (liczona jako dni od 1920 r.)
+|-
+|dayofmonth(<block>)	||Dzień miesiąca (0 .. 30)
+|-
+|dayofyear(<block>)	||Dzień roku (0… 364, <span title="resp.">'odp.'</span> 0… 365)
+|-
+|game_level(<block>)	||Poziom trudności gry (0 == easy, 1 == medium, 2 == hard, 3 == custom)
+|-
+|game_mode(<block>)	||Tryb gry (0 == title screen, 1 == in game, 2 == in editor)
+|-
+|leapyear(<block>)	||Rok przestępny (1 == YES, 0 == NO)
+|-
+|month(<block>)	||Obecny miesiąc (jan == 1 .. dec == 12)
+|-
+|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#railtypetranslationtable railtypetranslationtable(<List::Label>) ] 
+|Tabela translacji typu szyny
+|-
+|snowline(<block>)	||Wysokość linii śniegu, 0xFF, jeśli śniegu w ogóle nie ma
+|-
+|style=background:lightblue| [[globalFunctions#subroutine |  subroutine(<reference>, <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine(<reference>, <block>) ]--> 
+|Wywołanie <span title=Subroutine>'podprogramu'</span>
+|-
+|trafficside(<block>)	||Strona ruchu drogowego (1 == right, 0 == left)
+|-
+|year(<block>)	||Bieżący rok liczony od 1920 roku
+|}
+{|
+| === Opis ===
+|}
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}} ==-->
+<!--<h4><font color=white>calculate</font></h4>
+<font size=3 color=gray>'''calculate(<expression>, <block>) '''</font> <br>-->
+<h4><font color=white>calculate</font></h4>
+<font size=3 color=gray>'''calculate(<nowiki><expression>, <block></nowiki>) '''</font> <br>
+Ta funkcja pozwala na ocenę wyrażeń złożonych z funkcji wydajnościowych, liczb zwykłych i operatorów. Służy do łączenia kilku wyników funkcji przed podjęciem decyzji.
+
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}} ==-->
+{|
+| === Format ===
+|}
+{|
+|<!-- --><font size=1> 
+ calculate(<nowiki><expression>, <block>)
+ <expression> ::= "{" <term> <operator> <term> {<operator> <term>} "}" 
+ <term> ::= <function> | <number></nowiki> </font>
+|}
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}} ==-->
+{|
+| === Opis ===
+|}
+<nowiki><operator></nowiki> może mieć następujące wartości:
+{| border=1
+!Operator	!!Opis
+|-
+| +	||Dodanie a[*] + b
+|-
+| -	||Odejmowanie a - b
+|-
+|MIN	||Minimum (a, b), <span title=unsigned>'bez znaku'</span>
+|-
+|MAX	||Maximum (a, b), unsigned
+|-
+|SMIN	||Minimum (a, b), <span title='signed'>'ze znakiem'</span>
+|-
+|SMAX	||Maximum (a, b), signed
+|-
+| /	||Dzielenie a / b, unsigned
+|-
+|MOD	||Modulo a % b, unsigned
+|-
+|S/	||Division as above, signed
+|-
+|SMOD	||Modulo jak wyżej, sygn
+|-
+| *	||Mnożenie a * b, wynik zostanie obcięty do Byte/Word/Dword
+|-
+|AND	||Bitowo a AND b
+|-
+|OR	||Bitowo a OR b
+|-
+|XOR	||Bitowo a XOR b
+|-
+|CMP	||Porównanie; wynik jest "0" if a < b, "1" if a == b and "2" if a > b, obie wartości bez znaku
+|-
+|SCMP	||Jak wyżej, ale obie wartości są <span title=ze znakiem>'signed'</span>
+|-
+|ROR	||Rotuj pozycje a na b w prawo, zawsze 32-bitowa rotacja
+|-
+| <<	||Przesuń a o b pozycje w lewo, b powinno być w zakresie 0 .. 31
+|-
+| >>	||Przesuń a o b pozycje w prawo, bez znaku; b powinno mieścić się w zakresie 0 .. 31
+|-
+|S>>	||Przesuń a na b pozycje w prawo, ze znakiem; b powinno mieścić się w zakresie 0 .. 31
+|}
+[*] a jest wartością wynikającą z bieżącego okresu, a b jest wartością wynikającą z następnego okresu.
+
+<nowiki><function></nowiki> może być dowolną <span title=non-custom>niestandardową</span>[[globalFunctions#non-custom |<tt>[*]</tt> ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#non-custom [*] ]--> funkcją wydajnościową, funkcjami globalnymi <!--[[pl/m4nfo/Extrazi/database/globalFunctions#subroutine | subroutine() ]]-->[[globalFunctions#subroutine | subroutine() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine()]--> i [[globalFunctions#getparameter | getparameter() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter()]--> lub następującymi funkcjami specjalnymi:
+{| 
+!Funkcja	!!Opis
+|-
+|store(<nowiki><Byte></nowiki>)	||przechowywać wartość w rejestrze tymczasowym
+|-
+|register(<nowiki><Byte></nowiki>)	||wartość dostępu z rejestru tymczasowego
+|}
+Nie ma pierwszeństwa operatora, wszystkie terminy w wyrażeniu są przetwarzane od lewej do prawej.
+<p>
+<span <!--<h4><font color=white>-->id=non-custom><!--</font></h4>--></span>
+</p>
+[*] Na przykład, [http://www.ttdpatch.de/grfspecs/m4nfoManual/TR_trains.html#PerformanceFunctions zobacz tutaj] dla trains
+
+<!--== {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Examples}} ==-->
+{|
+| === Examples ===
+|}
+ 
+ Przykład 1 (vehicle aging):
+ 
+ def(0x20) calculate({date() - lastmaintenance() * 100 / servint()},
+    engine(
+ 	ref(16) if(word(0) .. 12)  // light: 00 .. 12%
+ 	ref(17) if(13 .. 25)	   // normal: 13 .. 25%  
+ 	ref(18) if(26 .. 50)	   // dark: 26 .. 50%
+ 	ref(19) else		   // very dark: > 50%
+    )
+ )
+ 
+ Przykład 2 (push/pull: checking foreign vehicles):
+ 
+ def(11) calculate({idcount(_A80D,) + idcount(_MR,) - veh_num()},
+    engine(
+ 	ref(8) if(1) // no foreign vehicles except trailer
+ 	cbr(0) else  // foreign vehicles
+    )
+ )
+ 
+ Przykład 3 (automatic change of light):
+ 
+ def(LIGHTS) calculate({veh_posabs(BACK,) SMIN 1 * 4 store(0)
+  			veh_posabs(FRONT,) SMIN 1 * 2 OR register(0) store(0)
+ 			veh_num() SMIN 1 OR register(0)},
+    ref(5) if(0)       // single forward/backward	
+    ref(6) if(5)       // head forward/backward
+    ref(7) if(3)       // tail forward/backward
+    ref(LI_OFF)	else   // no lights at all
+ )
+ 
+ Przykład 4 (setting callback result from newGRF parameter 1):
+ 
+ // LVST, BDMT, FICR := 150/300/450/600
+ def(0x74, __newcapacity) calculate({getparameter(1,) * 150},
+ 	cbfail() else
+ )
+ 
+ ...
+ 
+ // livestock, building materials, fibre crops
+ def(5) callback(
+ 	ref(__newcapacity) if(CB_RCAP)
+ 	cbr(15) if(CB_LOAD)
+ 	ref(0) else
+ )
+Należy odnotować, <nowiki><expression></nowiki> musi być zawsze cytowane, a funkcjom wydajnościowym należy nadać poprawną liczbę parametrów (z wyłączeniem parametru <nowiki><block></nowiki>), aby uniknąć niepotrzebnych [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors.html komunikatów o błędach] m4nfo. Zobacz przykład 2. 
+
+<!--<h4><font color=white>getparameter</font></h4>
+<font size=3 color=gray>'''getparameter(<parameter>, [<shiftmask>,] <block>) '''</font> <br>-->
+<h4><font color=white>getparameter</font></h4>
+<font size=3 color=gray>'''getparameter(<nowiki><parameter>, [<shiftmask>,] <block></nowiki>) '''</font> <br>
+Ta funkcja odczytuje parametr aktualnego newGRF (jeśli jest podany). Wynikiem może być wartość Byte lub Word i można nim manipulować za pomocą funkcji pomocniczej [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#shiftmask shiftmask() ] . Jest również dostępny na liście zakupów. Zobacz przykład 4 powyżej. 
+
+<!--<h4><font color=white>subroutine</font></h4>
+<font size=3 color=gray>'''subroutine(<reference>, <block>) '''</font> <br>-->
+<h4><font color=white>subroutine</font></h4>
+<font size=3 color=gray>'''subroutine(<nowiki><reference>, <block></nowiki>) '''</font> <br>
+Ta funkcja stanowi wywołanie podprogramu, przy czym pierwszy podany parametr jest używany jako odniesienie do podprogramu.
+
+Sam podprogram (który może składać się z normalnego łańcucha lub funkcji specjalnej) musi dostarczyć swój wynik (y) jako wynik (y) wywołania zwrotnego, które mogą być użyte jako normalne wartości z bloku funkcyjnego wywołującego podprogram, patrz przykłady.
+
+Korzystanie z podprogramów jest najbardziej przydatne wewnątrz funkcji calculate() , ale może być również używane w opłacalny sposób z dowolnego punktu w łańcuchu kontroli.
+
+ 
+ Przykład (using subroutines):
+ 
+ define(SLOPE_WATER,200) // using a very high c-ID
+ 
+ // return values:
+ // 0 - flat, no slope 
+ // 1 - slope NW, no water in front
+ // 2 - slope SE, no water in front
+ // 3 - slope NW, water in front
+ // 4 - slope SE, water in front
+ 
+ def(10) tinfo_waterclass(position(0,1),
+ 	cbr(1) if(WC_LAND) // no water in front
+ 	cbr(3) else	   // water
+ )
+ 
+ def(11) tinfo_waterclass(position(0,-1),
+ 	cbr(2) if(WC_LAND) // no water in back
+ 	cbr(4) else	   // water
+ )
+ 
+ def(SLOPE_WATER) tinfo_slope(position(0,0),shiftmask(0,NORTH+WEST+SOUTH+EAST),
+ 	ref(10) if(NORTH+WEST) // slope, check water tile front
+ 	ref(11) if(SOUTH+EAST) // slope, check water tile back
+ 	cbr(0) else	       // flat
+ )
+ 
+ ...
+ 
+ def(1) subroutine(SLOPE_WATER,
+ 	cbr(0) if(4) // access to water
+ 	cbr(58) else // no water access, fence
+ )
