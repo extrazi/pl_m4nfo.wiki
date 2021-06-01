@@ -62,7 +62,7 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 |Opis
 |}
 
-===<span id='classnames' style=color:gray>classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)</span>===	
+===<a id='classnames' style=color:gray>classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)</a>===	
 Ta funkcja definiuje nazwę(y) klas(y) stacji, powiązanych z co najmniej jednym <span title=identyfikatorem>ID</span>-stacji. Jest używany w taki sam sposób, jak stationnames() .  
 <br><br>  
 
@@ -105,7 +105,7 @@ Jak [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#StringTemplatin
 
 <p>
 Należy pamiętać, że po definicji stacji należy zdefiniować zarówno nazwy klas, jak i nazwy stacji.  
-<span id='definestation' style=color:gray></span>
+<a id='definestation' style=color:gray></a>
 ===definestation(<nowiki><Station-ID>, {<String>}, <block></nowiki>)===	
 Ta funkcja definiuje jedną lub więcej stacji. Jego parametry to ID (pierwszej) stacji, jeden lub więcej ciągów tekstowych podających domyślną nazwę (nazwy) stacji oraz blok [[stationProperties | funkcji definiujących-właściwości ]] , w których względne położenie funkcji właściwości jest nieistotne.  
 <br><br>  
@@ -117,7 +117,7 @@ Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> st
 {|
 |<br>
  
- Example 1 (definition of a single station):
+ Przykład 1 (definicja jednej stacji):
  
  definestation(_ROOFS,"Roofs",
  	class(PLATFORMS)
@@ -129,7 +129,7 @@ Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> st
  	flags({GROUNDSPRITES, DIVAMOUNT, FOUNDATIONS})
  )
  
- Example 2 (definition of 4 way points in one go):
+ Przykład 2 (definition of 4 way points in one go):
  
  definestation(WAYP0,{"regular", "regular", "regular", "gantry"},
  	class("WAYP","WAYP","WAYP","WAYP")
@@ -139,8 +139,9 @@ Podczas określania więcej niż jednego <span title=identyfikatora>ID</span> st
  	flags(GROUNDSPRITES,GROUNDSPRITES,GROUNDSPRITES,GROUNDSPRITES)
  )  
 |}
+
 <br clear="all">
-<span id='makestation' style=color:gray></span>
+<a id='makestation' style=color:gray></a>
 ===makestation(<nowiki><Station-ID>, <block <</nowiki>)===	
 Ta funkcja aktywuje wcześniej zdefiniowaną stację. Jego parametrami są ID stacji oraz blok specjalnych funkcji związanych z ładunkiem:  
 
@@ -153,14 +154,15 @@ Ta funkcja aktywuje wcześniej zdefiniowaną stację. Jego parametrami są ID st
 |}
 Do celów specjalnych ID stacji można pominąć, aby utworzyć "ogólne wywołanie zwrotne" [[stationCallbacks#cb-aiselect | (CB_AISELECT) ]] .  
 
-<span id='link' style=color:gray></span>
+<a id='link' style=color:gray></a>
 ====link(<nowiki><ref()>, <CargoType></nowiki>)====	
 Ta funkcja łączy odniesienie do łańcucha funkcji opisujących grafikę i/lub oceny zmiennych z określonym typem ładunku. Jego parametry są odniesieniem do łańcucha funkcji i [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typu ładunku ] .  
 <br> <br> 
 
 <p>
 W przypadku stacji można dodatkowo zdefiniować rodzaj ładunku <span title=SPECIAL>SPECJALNEGO</span>, który zapobiega używaniu domyślnego (który pokazywałby sumę całego ładunku). Zamiast tego podany <span title=set-ID>ID-zestawu</span> jest wyświetlany bez ładunku.  
-<span id='default' style=color:gray></span>
+
+<a id=default style=color:gray></a>
 ====default(<nowiki><ref()></nowiki>)====	
 Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub jeśli w funkcji link() nie ma żadnych specjalnych typów-ładunków.
 
@@ -177,7 +179,7 @@ Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub je�
  )
 |}
 
-<span id='stationnames' style=color:gray></span>	
+<a id=stationnames style=color:gray></a>	
 ==stationnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)==
 Ta funkcja definiuje więcej nazw dla jednej lub więcej stacji niż domyślna podana przez  definestation() . Powinien być używany, jeśli stacja potrzebuje nazw w więcej niż jednym języku. Jego parametry to ID (pierwszej) stacji oraz blok składający się z ID języków i powiązanych nazw.
 
