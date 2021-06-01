@@ -3,6 +3,264 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Funkcje do administrowania plikami źródłowymi m4nfo <!--
+--><!--
 
--->. . 
+-->
+<H4 > <div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/m4nfoInternalFunctions | en = www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='m4nfoInternalFunctions'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;" > '''funkcje wewnętrzne m4nfo''' </H1></span><!--
+-->Funkcje do administrowania plikami źródłowymi m4nfo</div><!--
+--><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}<br>-->
+{|
+| Introduction
+|}
+
+Są to funkcje wewnętrzne, które nie kompilują żadnych źródeł m4nfo do plików newGRF, ale służą do zarządzania różnymi aspektami obsługi plików źródłowych m4nfo.
+
+{|
+!Funkcja	!!Opis
+|-
+|asl_on()/asl_off()	||Przełącznik na [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#SpriteFunctions 'Advanced Sprite Layout' ] 
+|-
+|style=background:lightgray | <!--[[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#export-import | export(m4_<String>)/import(m4_<String>) ]]-->[[m4nfoInternalFunctions#export-import | export(m4_<String>)/import(m4_<String>) ]]
+|Interfejs między plikami źródłowymi
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#forloop | forloop]](<nowiki><variable>, <m4nfo-expression>, <List></nowiki> <nowiki>|</nowiki> <nowiki><Range></nowiki>) ]]
+|Ogólna iteracyjna funkcja tworzenia szablonów
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#include | include(<String>) ]]
+|<span title=include>dołącz</span> inny plik źródłowy (M4)
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#setbaselabel | setbaselabel(<Word>) ]]
+|Ustaw bazowy sprite zgodnie z blokiem sprite'ów
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#setfeature | setfeature(<Feature>) ]]
+|Przypisz <span title="feature">"funkcję"</span> TTD
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#setgrfversion | setgrfversion(<version>) ]]
+|Ustawia wersję GRF do użycia
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#setpath | setpath(<String>) ]]
+|Przypisz ścieżkę do katalogu graficznych 'sprites'
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#textmode | textmode_on()/textmode_off() ]]
+|Tymczasowo wyłącz przetwarzanie makr
+|-
+|style=background:lightgray | [[m4nfoInternalFunctions#word | word(<Byte>) ]]
+|Wymuś wartość rozmiaru WORD
+|-
+|zoom32_on()/zoom32_off()	||specjalna obsługa dla sprite'ów 32 bpp i/lub powiększonych, zobacz [[realSprites#format-info-version32 | tutaj ]] i [[infoVersion32Tut | tutorial ]]
+|}
+W przeciwieństwie do setfeature(), te funkcje mogą być używane wielokrotnie.
+
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span=Description>Opis</span>}}-->
+<a title=Description>
+{|
+| Opis
+|}</a>
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='export-import' style=color:gray>export(m4_<String>)/import(m4_<String>) - Interfejs między plikami źródłowymi</span>--><!--</h3>--><!--===-->
+<a id=export-import></a>
+=== export(m4_<String>)/import(m4_<String>) - Interfejs między plikami źródłowymi ===
+	 
+Aby skrócić czas kompilacji i poprawić przejrzystość kodera, m4nfo obsługuje rozproszone pliki źródłowe, a nawet łączenie wstępnie skompilowanych plików części grf. Dlatego potrzebny jest interfejs między plikami źródłowymi, który zapewniają funkcje export() i import().
+
+W tej chwili dostępne są cztery moduły:
+
+* m4_sys - automatycznie utworzony plik systemowy, ATM zawierający tylko specjalną zmienną "__parcount" , która przechowuje liczbę użytych dotychczas parametrów,
+* m4_ctt - automatycznie utworzony plik zawierający zdefiniowaną przez użytkownika "tabelę translacji ładunku",
+* m4_cost - automatycznie utworzony plik zawierający wszystkie vars potrzebne do [http://www.ttdpatch.de/grfspecs/m4nfoManual/PriceCost.html rzeczywistych cen i schematu kosztów ],
+* m4_* - zapisywalny plik(i) zawierające <!--[[pl///textHandling#deftxt | ID-tekstowe ]]-->[[textHandling#deftxt | ID-tekstowe ]] (używane głównie dla [http://www.ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects ] )
+
+ 
+ Przykład 1 (initializing "real" price and cost):
+ 
+ // file "dbxl90_0.nfx"
+ 
+ setfeature(_TRAIN)
+ import(m4_sys)
+ 
+ setcurrency(DEM) // init vehicle prices & running costs
+ 
+ basecost(
+ 	...
+ 	{BUILD_ENGINES, maxengineprice(3'000'000)},
+ 	{BUILD_WAGONS, maxwagonprice(500'000)},
+ )
+ 
+ cargotranslationtable(
+ 	{"PASS"}, {"MAIL"}, {"OIL_"}, {"LVST"},
+ 	...
+ 	{"BRCK"}
+ )
+
+ 
+ Przykład 2 (defining vehicles):
+ 
+ // file "dbxl90_3.nfx"
+ 
+ // file "dbxl90_3.nfx"
+ setfeature(_TRAIN)
+ import(m4_sys)
+ import(m4_ctt)
+ import(m4_cost)
+ 
+ definevehicle(_SLOW, {STR_LOW},
+ 	newgraphics()
+ 	climate(TEMPERATE, ARCTIC)
+ 	enginetype(WAGON)
+ 	railtype(RAIL)
+ 	lifecycle(1-1-1900, 1940, 1960)
+ 	price(3000)
+ 	runningcost(60)
+ 	cargoclasses(+BULK, +PGOODS, +EXPRESS, -LIQUID, -REEF, -TRVL)
+ 	cargolist(+FRUT, -LVST, -WOOL, -VEHI, -COPR, -BEAN, -NUTS, -JAVA)
+ 	...
+ )
+
+ 
+ Przykład 3 (exporting user-defined text labels in MariCo):
+ 
+ deftxt(warn_water,
+ 	US, T_BLACK "Mole lights can only be built on water.
+ 	  Lights will be positioned automatically.",
+ 	...
+ 	RUS, UTF8 T_BLACK "Маяки могут быть построены только на открытой воде.
+ 	  Позиция для маяка будет выбрана автоматически."
+ )
+ 
+ ...
+ 
+ export(m4_text, {warn_water}, {warn_coast}, {moles}, {molelight}, {specialquaytiles})
+Należy pamiętać, że <span title=string-IDs>ID-ciągów</span> w funkcji export() muszą być cytowane! Zobacz też [[textHandling#deftxt | deftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt deftxt() ]--> .
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='forloop' style=color:gray>forloop(<variable>, <m4nfo-expression>, <List> | <Range>)</span>--><!--</h3>--><!--===-->
+<a id=forloop> </a>
+=== forloop(<variable>, <m4nfo-expression>, <List> | <Range>) ===
+	 
+Ta funkcja wypisuje <m4nfo-expression> dla każdego ze swoich argumentów, podanych jako zakres (1 .. 3) lub lista (1,2,3). <variable> określa symbol używany w <m4nfo-expression>, który ma być zastąpiony przez bieżące argumenty, przy czym sama <variable> może zostać użyta wewnątrz wyrażenia algebraicznego. Zobacz [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating przykłady tutaj ] .
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='import' style=color:gray>import()</span>--><!--</h3>--><!--===-->
+<a id=import> </a>
+=== import() ===
+	 
+Ta funkcja służy do "importu" wcześniej zdefiniowanych i wyeksportowanych etykiet do bieżącego pliku źródłowego. W tej chwili nie jest możliwy import tylko określonych etykiet, zawsze trzeba importować wszystkie etykiety.
+
+ 
+ Przykład (importing text labels in MariCo):
+ 
+ include(mbobjects.m4)
+ 
+ setfeature(_OBJECT)
+ import()
+ ...
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='import_ctt' style=color:gray>import_ctt()</span>--><!--</h3>--><!--===-->
+<a id=import_ctt> </a>
+=== import_ctt() ===
+	 
+Ta funkcja importuje ID-ładunku wcześniej zdefiniowane przez funkcję [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable() ] w innym pliku źródłowym. Jest to potrzebne tylko w przypadku rozproszonych plików źródłowych i należy mieć na uwadze zależność między ID ładunku zdefiniowanymi przez CTT w jednym pliku, a ID-ładunku używanymi w innych, zarządzając nim np. za pomocą narzędzia do budowania śledzącego zależności, takiego jak 'Make' .
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='include' style=color:gray>include(<String>)</span>--><!--</h3>--><!--===-->
+<a id=include> </a>
+=== include(<String>) ===
+	 
+To makro M4 zawiera plik <String> w bieżącej pozycji. Plik może zawierać dowolny prawidłowy kod m4nfo, prywatne stałe i/lub definicje makr.
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='setbaselabel' style=color:gray>setbaselabel(<Word>)</span>--><!--</h3>--><!--===-->
+<a id=setbaselabel> </a>
+=== setbaselabel(<Word>) ===
+	 
+Ta funkcja ustawia 'sprite bazowe' jako odniesienie dla etykiet, które mają być zdefiniowane w bloku sprite o [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#ExtendedFormat rozszerzonym formacie ] . Jego parametr musi zgadzać się z parametrem podanym w następnym bloku 'sprites', identyfikującym pierwszy zestaw w bloku. Zobacz przykład:
+
+ 
+ <!--<font size=2>-->Przykład (ustawianie etykiety podstawowej w blokach sprite'ów w rozszerzonym formacie):
+ <!--<small>-->
+ setbaselabel(333)
+ spriteblock(+333,
+       forloop(X,   {set(sp_tomb_vi_guer0_{}X,template({NG_6p6M},tombereau.png,x(LAYOUT_SYMMETRIC),y(10)))}, 3 .. 5)
+ )
+ 
+ def(0) spriteset(move(sp_tomb_vi_guer0_3), load(sp_tomb_vi_guer0_4))
+ def(1) spriteset(move(sp_tomb_vi_guer0_3), load(sp_tomb_vi_guer0_5))<!--</font>--><!--</small>-->
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='setfeature' style=color:gray>setfeature(<Feature>)</span>--><!--</h3>--><!--===-->
+<a id=setfeature> </a>
+=== setfeature(<Feature>) ===
+	 
+Ta funkcja ustawia [[basiConcepts#features | <span title= "feature">"funkcję"</span> TTD ]] (pojazd, stacja, dom, przemysł, ...), która ma być używana dla wszystkich funkcji w tym konkretnym pliku źródłowym. Musi być ustawiony na początku pliku (patrz przykład powyżej), przed użyciem którejkolwiek z funkcji m4nfo. Podczas pracy z rozproszonymi plikami źródłowymi należy to ustawić w każdym pliku. Listę zaimplementowanych funkcji można [[basiConcepts#features | znaleźć tutaj ]] .
+
+Pamiętaj, że możesz ustawić (i używać) tylko jedną funkcję na plik. W przypadku, gdybyś musiał użyć więcej niż jednej funkcji w newGRF (np. Kafle branżowe, branże i ładunki), musisz podzielić je na różne pliki źródłowe.
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='setgrfversion' style=color:gray>setgrfversion(<version>)</span>--><!--</h3>--><!--===-->
+<a id=setgrfversion> </a>
+=== setgrfversion(<version>) ===
+	 
+Ta funkcja ustawia wersję GRF, która ma być używana dla nowego GRF. Parametr <version> musi mieć wartość  '7' lub '8' , w zależności od używanej wersji GRF. Wersja 7 to ostatnia wersja GRF TTDPatch, a wersja 8 to aktualna wersja GRF OpenTTD.
+
+Główne różnice między tymi wersjami to:
+
+* wszystkie wyniki wywołań zwrotnych są 15-bitowe w v8
+* w wersji 8 zmieniono znaczenie niektórych wyników wywołań zwrotnych (np. w celu sprawdzenia dostępności)
+* wywołania zwrotne CB_WLEN i CB_LOAD zostały usunięte w wersji 8
+* [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html <span title='cargo slots'>sloty ładunkowe</span> ] (poza [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoProperties.html#cargoslot definicjami ładunku ] ) zostały usunięte w v8
+* wysokości kafli w v8 są teraz mierzone w pikselach zamiast w poziomach wysokości (8 px)
+Ponieważ wersja GRF wpływa na zachowanie różnych funkcji newGRF, dotyczy to również m4nfo. Niektóre z tych różnic są obsługiwane automatycznie, ale inne, głównie wtedy, gdy użytkownicy dostarczają własne makra do wyników wywołania zwrotnego, muszą zostać uwzględnione. Kolejną ważną zmianą w wersji 8 jest usunięcie CB_LOAD i CB_WLEN (wywołania zwrotne nfo 12 i 11). Ich funkcjonalność została zastąpiona przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP CB_PROP ] i użycie funkcji właściwości loadamount() i Vehlen(). Domyślnie dla m4nfo jest wersja 8. W przypadku, gdy potrzebujesz wersji 7, należy to ustawić przed funkcją grfinit().
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='setpath' style=color:gray>setpath(<String>)</span>--><!--</h3>--><!--===-->
+<a id=setpath> </a>
+=== setpath(<String>) ===
+	 
+Ta funkcja ustawia ścieżkę do katalogu dla używanych ikonek graficznych. Może to być ścieżka absolutna lub względna, w zależności od tego, co uzna za stosowne. Jest to wymagane tylko w plikach określających grafikę, czyli za pomocą funkcji sprite() .
+
+ 
+ Przykład (ustawienie ścieżki dla graficznych sprites):
+ 
+ setfeature(_TRAIN)
+ setpath(C:\eigene~1\mb\ttdlx\sprites\newvehicles\DBXL09\sprites)
+ 
+ ...
+ 
+ spriteblock(
+  set(
+   sprite(db_br18.pcx 226 30 01 13 48 -23 -9)
+  )
+ )
+Ustawienie ścieżki jest wymagane tylko dla plików źródłowych zawierających prawdziwe (graficzne) sprite'y, aw przypadku, gdy funkcja sprite() określa tylko nazwę pliku (co jest zalecane).
+
+Alternatywnie, możesz bezpośrednio ustawić wewnętrzną zmienną PATH m4nfo:
+
+ define(PATH,{__NUMBER C:\eigene~1\mb\ttdlx\sprites\newvehicles\DBXL09\sprites})
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='textmode' style=color:gray>textmode_on()/textmode_off()</span>--><!--</h3>--><!--===-->
+<a id=textmode> </a>
+=== textmode_on()/textmode_off() ===
+	 
+Ponieważ makroprocesor M4 używa przecinka (",") jako separatora parametrów, przecinki w łańcuchach tekstowych mogą być problematyczne. Ponadto nazwy makr M4 i m4nfo w ciągach tekstowych również stanowią problem, ponieważ M4 lubi je rozszerzać również w tym kontekście. Zazwyczaj warto je cytować (np. "Specjalne kafle nabrzeża: <span title='ticket office'>kasa biletowa</span>{,} <span title=benches>ławki</span>{,} marina{,} delfiny przy nabrzeżu"), ale zagnieżdżone wywołania funkcji mogą wymagać wielu cudzysłowów w zależności od poziomu zagnieżdżenia (np. "Wagon z platformą (ciężki  {<nowiki>{</nowiki>load}<nowiki>}</nowiki> )").
+
+Aby uchronić programistę przed liczeniem poziomów cytowania, funkcje textmode_on() i textmode_off() są używane do wyłączania przetwarzania makr M4 w ciągach m4nfo  (" ... ") . Odbywa się to poprzez tymczasową zamianę znaku cudzysłowu (") na znak komentarza (//). W konsekwencji nie możesz używać normalnego komentarza wewnątrz bloku textmode_on() .. textmode_off(). Zamiast tego możesz użyć "#" jako rozwiązanie awaryjne, jeśli potrzebujesz komentarza wewnątrz takiego bloku.
+
+<!--===--><!--<h3 style=color:gray>--><!--<span id='word' style=color:gray>word(<Byte>)</span>--><!--</h3>--><!--===-->
+<a id=word> </a>
+=== word(<Byte>) ===
+	 
+Ogólnie, bloki funkcyjne m4nfo używają automatycznej oceny wielkości bajtów, słów lub podwójnych słów. Odbywa się to poprzez sprawdzenie pierwszego parametru w pierwszej funkcji [[m4nfoInternalFunctions | if() ]] i wzięcie pod uwagę typu wyniku funkcji (BYTE, WORD lub DWORD). Jednak mogą wystąpić sytuacje, w których nie działa to zgodnie z zamierzeniami, a w niektórych z tych przypadków funkcja word() może być używana do wymuszania oceny przy użyciu wartości o rozmiarze WORD. Pamiętaj, że jest to już nieaktualne i może zostać wycofane w przyszłości.
+
+ 
+ Przykład (użycie funkcji word() w celu wymuszenia oceny rozmiaru słowa):
+ 
+ // ostatnia konserwacja po 1930 roku?
+ def(8) lastmaintenance(
+    engine(
+ 	ref(4) if(word(0) .. 3653) // wciąż bawarski brąz
+ 	ref(5) else		   // kontynuuj z DRG brown
+    )
+ )
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
