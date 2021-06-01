@@ -106,7 +106,7 @@ Inne funkcje wbudowane w m4nfo zwracające prawidłowe wyniki wywołania zwrotne
 |-
 |reftile(<nowiki><Label>[+<Word></nowiki>])	||CB_LAYOUT	||zwraca numer kafla jako wynik <span title=callback>'cb'</span>
 |-
-|seteffort(<Unit-term:tractive-effort>,<unit_term:weight>)	||rowspan=7 valign=middle|CB_PROP	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość wysiłku pociągowego ] jako wynik wywołania zwrotnego
+|seteffort(<nowiki><Unit-term:tractive-effort>,<</nowiki>unit_term:weight>)	||rowspan=7 valign=middle|CB_PROP	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość wysiłku pociągowego ] jako wynik wywołania zwrotnego
 |-
 |setpower(<nowiki><Unit-term:power></nowiki>)	||zwraca [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_PROP wartość mocy ] jako wynik wywołania zwrotnego
 |-
