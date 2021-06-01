@@ -117,6 +117,7 @@ Dodatkowo do animacji potrzebujemy zielonego światła (ANIMGREEN). I właśnie 
 ===<span id='includinggraphics' title="Including the graphics sprites" style="color:gray;font-size: 18px;  color : #033629; margin: 1px 0;"> W tym sprite'y graficzne </span>===
 Teraz, gdy potrzebne sprite'y zostały zdefiniowane w funkcji "spriteblock", potrzebujemy środków, aby skomponować obiekt z poszczególnych 'sprites' w "kafel". Odbywa się to za pomocą funkcji "spriteset":
 
+ 
  //------------------------------------------------------------------
  // sprite sets with 8 lighthouses green
  //------------------------------------------------------------------
@@ -195,6 +196,7 @@ Niestety, teraz robi się trochę za długo, ponieważ potrzebujemy tych trzech 
 
 W każdym razie ostatecznie kończymy na tej części kodu:
 
+ 
  //------------------------------------------------------------------
  // mole straight in x with lighthouse green
  //------------------------------------------------------------------
@@ -230,6 +232,7 @@ Jeśli nie zostanie znaleziony żaden kafelek wody ("ref(0)"), budowany jest nor
 
 Teraz znowu pominęliśmy trzy inne możliwości, a mianowicie zielone światło w kierunku y i czerwone światła w kierunku x i y. Wyobraź sobie, że te uzyskały def. 51, 52 i 53, a teraz dobiegamy końca całego ćwiczenia:
 
+ 
  //------------------------------------------------------------------
  // make 4 "views" (green light in x and y, red light in x and y)
  //------------------------------------------------------------------
