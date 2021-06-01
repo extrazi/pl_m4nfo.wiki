@@ -9,7 +9,9 @@
 <H4 > <div style=" background: #E9EFEC;  
  font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
- clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4><!--
+ clear: both; ">{|
+|Manual &nbsp;<!--użytkownika-->m4nfo &nbsp;& &nbsp;Raport &nbsp;Techniczny 
+|}</div></H4><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/m4nfoInternalFunctions | en = www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html |sub=menu}}--><!--
 --><!--__TOC__--><!--
 --><div class='wikitext' > <span name='m4nfoInternalFunctions'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;" > '''funkcje wewnętrzne m4nfo''' </H1></span><!--
@@ -26,31 +28,31 @@ Są to funkcje wewnętrzne, które nie kompilują żadnych źródeł m4nfo do pl
 |-
 |asl_on()/asl_off()	||Przełącznik na [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#SpriteFunctions 'Advanced Sprite Layout' ] 
 |-
-|style=background:lightgray | <!--[[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#export-import | export(m4_<String>)/import(m4_<String>) ]]-->[[m4nfoInternalFunctions#export-import | export(m4_<String>)/import(m4_<String>) ]]
+|style=background:lightgray | <!--[[pl/m4nfo/Extrazi/database/m4nfoInternalFunctions#export-import | export(m4_<String>)/import(m4_<String>) ]]-->[[m4nfoInternalFunctions#export-import | export(m4_<nowiki><</nowiki>String>)/import(m4_<nowiki><</nowiki>String>) ]] 
 |Interfejs między plikami źródłowymi
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#forloop | forloop]](<nowiki><variable>, <m4nfo-expression>, <List></nowiki> <nowiki>|</nowiki> <nowiki><Range></nowiki>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#forloop | forloop]](<nowiki><</nowiki>variable>, <nowiki><</nowiki>m4nfo-expression>, <nowiki><</nowiki>List> <nowiki>|</nowiki> <nowiki><</nowiki>Range>) <!--]]-->
 |Ogólna iteracyjna funkcja tworzenia szablonów
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#include | include(<String>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#include | include(<nowiki><</nowiki>String>) ]]
 |<span title=include>dołącz</span> inny plik źródłowy (M4)
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#setbaselabel | setbaselabel(<Word>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#setbaselabel | setbaselabel(<nowiki><</nowiki>Word>) ]]
 |Ustaw bazowy sprite zgodnie z blokiem sprite'ów
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#setfeature | setfeature(<Feature>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#setfeature | setfeature(<nowiki><</nowiki>Feature>) ]]
 |Przypisz <span title="feature">"funkcję"</span> TTD
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#setgrfversion | setgrfversion(<version>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#setgrfversion | setgrfversion(<nowiki><</nowiki>version>) ]]
 |Ustawia wersję GRF do użycia
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#setpath | setpath(<String>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#setpath | setpath(<nowiki><</nowiki>String>) ]]
 |Przypisz ścieżkę do katalogu graficznych 'sprites'
 |-
 |style=background:lightgray | [[m4nfoInternalFunctions#textmode | textmode_on()/textmode_off() ]]
 |Tymczasowo wyłącz przetwarzanie makr
 |-
-|style=background:lightgray | [[m4nfoInternalFunctions#word | word(<Byte>) ]]
+|style=background:lightgray | [[m4nfoInternalFunctions#word | word(<nowiki><</nowiki>Byte>) ]]
 |Wymuś wartość rozmiaru WORD
 |-
 |zoom32_on()/zoom32_off()	||specjalna obsługa dla sprite'ów 32 bpp i/lub powiększonych, zobacz [[realSprites#format-info-version32 | tutaj ]] i [[infoVersion32Tut | tutorial ]]
@@ -66,7 +68,7 @@ W przeciwieństwie do setfeature(), te funkcje mogą być używane wielokrotnie.
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='export-import' style=color:gray>export(m4_<String>)/import(m4_<String>) - Interfejs między plikami źródłowymi</span>--><!--</h3>--><!--===-->
 <a id=export-import></a>
-=== export(m4_<String>)/import(m4_<String>) - Interfejs między plikami źródłowymi ===
+=== export(m4_<nowiki><String>)/import(m4_<</nowiki>String>) - Interfejs między plikami źródłowymi ===
 	 
 Aby skrócić czas kompilacji i poprawić przejrzystość kodera, m4nfo obsługuje rozproszone pliki źródłowe, a nawet łączenie wstępnie skompilowanych plików części grf. Dlatego potrzebny jest interfejs między plikami źródłowymi, który zapewniają funkcje export() i import().
 
@@ -137,11 +139,12 @@ W tej chwili dostępne są cztery moduły:
  ...
  
  export(m4_text, {warn_water}, {warn_coast}, {moles}, {molelight}, {specialquaytiles})
-Należy pamiętać, że <span title=string-IDs>ID-ciągów</span> w funkcji export() muszą być cytowane! Zobacz też [[textHandling#deftxt | deftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt deftxt() ]--> .
+
+Należy pamiętać, że <span title=string-IDs>ID-ciągów</span> w funkcji export() muszą być cytowane! Zobacz też [[textHandling#deftxt | deftxt() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#deftxt deftxt() ]--> . 
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='forloop' style=color:gray>forloop(<variable>, <m4nfo-expression>, <List> | <Range>)</span>--><!--</h3>--><!--===-->
 <a id=forloop> </a>
-=== forloop(<variable>, <m4nfo-expression>, <List> | <Range>) ===
+=== forloop(<nowiki><variable>, <m4nfo-expression>, <List> | <</nowiki>Range>) ===
 	 
 Ta funkcja wypisuje <m4nfo-expression> dla każdego ze swoich argumentów, podanych jako zakres (1 .. 3) lub lista (1,2,3). <variable> określa symbol używany w <m4nfo-expression>, który ma być zastąpiony przez bieżące argumenty, przy czym sama <variable> może zostać użyta wewnątrz wyrażenia algebraicznego. Zobacz [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating przykłady tutaj ] .
 
@@ -168,13 +171,13 @@ Ta funkcja importuje ID-ładunku wcześniej zdefiniowane przez funkcję [http://
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='include' style=color:gray>include(<String>)</span>--><!--</h3>--><!--===-->
 <a id=include> </a>
-=== include(<String>) ===
+=== include(<nowiki><</nowiki>String>) ===
 	 
 To makro M4 zawiera plik <String> w bieżącej pozycji. Plik może zawierać dowolny prawidłowy kod m4nfo, prywatne stałe i/lub definicje makr.
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='setbaselabel' style=color:gray>setbaselabel(<Word>)</span>--><!--</h3>--><!--===-->
 <a id=setbaselabel> </a>
-=== setbaselabel(<Word>) ===
+=== setbaselabel(<nowiki><</nowiki>Word>) ===
 	 
 Ta funkcja ustawia 'sprite bazowe' jako odniesienie dla etykiet, które mają być zdefiniowane w bloku sprite o [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#ExtendedFormat rozszerzonym formacie ] . Jego parametr musi zgadzać się z parametrem podanym w następnym bloku 'sprites', identyfikującym pierwszy zestaw w bloku. Zobacz przykład:
 
@@ -191,7 +194,7 @@ Ta funkcja ustawia 'sprite bazowe' jako odniesienie dla etykiet, które mają by
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='setfeature' style=color:gray>setfeature(<Feature>)</span>--><!--</h3>--><!--===-->
 <a id=setfeature> </a>
-=== setfeature(<Feature>) ===
+=== setfeature(<nowiki><</nowiki>Feature>) ===
 	 
 Ta funkcja ustawia [[basiConcepts#features | <span title= "feature">"funkcję"</span> TTD ]] (pojazd, stacja, dom, przemysł, ...), która ma być używana dla wszystkich funkcji w tym konkretnym pliku źródłowym. Musi być ustawiony na początku pliku (patrz przykład powyżej), przed użyciem którejkolwiek z funkcji m4nfo. Podczas pracy z rozproszonymi plikami źródłowymi należy to ustawić w każdym pliku. Listę zaimplementowanych funkcji można [[basiConcepts#features | znaleźć tutaj ]] .
 
@@ -199,7 +202,7 @@ Pamiętaj, że możesz ustawić (i używać) tylko jedną funkcję na plik. W pr
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='setgrfversion' style=color:gray>setgrfversion(<version>)</span>--><!--</h3>--><!--===-->
 <a id=setgrfversion> </a>
-=== setgrfversion(<version>) ===
+=== setgrfversion(<nowiki><</nowiki>version>) ===
 	 
 Ta funkcja ustawia wersję GRF, która ma być używana dla nowego GRF. Parametr <version> musi mieć wartość  '7' lub '8' , w zależności od używanej wersji GRF. Wersja 7 to ostatnia wersja GRF TTDPatch, a wersja 8 to aktualna wersja GRF OpenTTD.
 
