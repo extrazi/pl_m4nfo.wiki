@@ -3,9 +3,294 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/TR_stations <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->
-== Raport techniczny ==
-'''Właściwości stacji, funkcje i wywołania zwrotne''' <!--
+--><!--'''Właściwości stacji, funkcje i wywołania zwrotne''' --><!--
 
---><br>
-. . 
+-->
+<H4 ><div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual &nbsp;<!--użytkownika--> m4nfo &nbsp;i&nbsp; Raport &nbsp;Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/tR stations | en = www.ttdpatch.de/grfspecs/m4nfoManual/TR_stations.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='TR_stations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Raport Techniczny''' </H1></span><!--
+-->Właściwości, funkcje i wywołania zwrotne stacji</div><!--
+--><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}<br>-->
+{|
+| Content
+|}
+
+* [[ tR_stations#definitionfunctions | Funkcje definicji ]] 
+* [[tR_stations#propertyfunctions | Funkcje właściwości ]] 
+* [[tR_stations#performancefunctions | Funkcje wydajności ]] 
+* [[tR_stations#callbacks | Callbacks ]] 
+* [[tR_stations#callbackhelper | Funkcje pomocnicze callback ]] 
+* [[tR_stations#randomfunctions | Random functions ]] 
+* [[tR_stations#globalfunctions | Funkcje globalne ]] 
+* [[tR_stations#auxiliaryfunctions | Funkcje pomocnicze ]] 
+* [[tR_stations#miscfunctions | Różne funkcje ]] 
+
+<!--===={{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=PropertyFunctions title="Station property functions">Funkcje właściwości stacji</span>}}====-->
+<a id=PropertyFunctions title="Station property functions">
+==== Funkcje właściwości stacji ====
+</a>
+Właściwości stacji m4nfo są oparte na właściwościach [http://www.ttdpatch.de/grfspecs/Action0.html action0 ] <small>''(pl link <!--[[pl/Extrazi/specs.tt/Action0 | action0 ]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/Action0/  action0] )''</small> zwykłego nfo. Większość z nich jest odwzorowana w prosty sposób, ale niektóre funkcje właściwości stacji m4nfo są oparte na niestandardowych obliczeniach lub na użyciu więcej niż jednej właściwości nfo.
+
+{|
+!funkcja m4nfo	!!nfo właściwość	!!<span title='zwyczaj , niestandardowo'>'custom'</span>
+|-
+|anim_info	||0x16	 ||rowspan=3  border=none | &nbsp;
+|-
+|anim_speed	||0x17
+|-
+|anim_triggers	||0x18
+|-
+|bridge_height	||0x1B	||rowspan=2 valign=middle |<span title=yes>' [[tR_stations#callbacks|tak]]'</span>
+|-
+|callbacks	||0x0B
+|-
+|classlabel	||0x08	 ||rowspan=15 border=none|
+|-
+|exclude_lengths	||0x0D
+|-
+|exclude_widths	||0x0C
+|-
+|flags	||0x13
+|-
+|include_lengths	||0x0D
+|-
+|include_widths	||0x0C
+|-
+|layout	||0x09
+|-
+|nontrack	||0x15
+|-
+|nopylons	||0x11
+|-
+|nowires	||0x14
+|-
+|pylons	||0x11
+|-
+|setcargotriggers	||0x12
+|-
+|threshold	||0x10
+|-
+|tiletypelayout	||0x0E
+|-
+|wires	||0x14
+|}
+
+{| id="FlagLabel" border=1
+!Etykieta flagi	!!Bit	!!Wartość
+|-
+|GROUNDSPRITES	||0	||0x01
+|-
+|DIVAMOUNT	||1	||0x02
+|-
+|RANDOMBITS	||2	||0x04
+|-
+|FOUNDATIONS	||3	||0x08
+|-
+|EXTENDED	||4	||0x10
+|}
+
+<!--===={{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=PerformanceFunctions title="Station performance functions">Funkcje wydajności stacji</span>}}====-->
+<a id=PerformanceFunctions title="Station performance functions">
+==== Funkcje wydajności stacji ====
+</a>
+Funkcje wydajności stacji m4nfo są oparte na zmiennych [http://www.ttdpatch.de/grfspecs/VariationalAction2.html Variational Action2 ] <small>''(pl link <!--[[pl/Extrazi/specs.tt/VariationalAction2 | VariationalAction2 ]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/VariationalAction2/  VariationalAction2 ]  )''</small> zwykłego nfo. Ponownie, większość z nich jest odwzorowywana w prosty sposób, ale niektóre funkcje wydajności stacji m4nfo są oparte na niestandardowych obliczeniach lub na wykorzystaniu więcej niż jednej zmiennej nfo.
+
+Pamiętaj, że funkcje zwracają wartości Byte, Word lub Dword, w zależności od kontekstu, w którym są używane.
+
+{|
+!funkcja m4nfo	!!nfo var	!!<span title=Byte>Bajt</span>	!!<span title=Word>'Słowo'</span>
+|-
+|anim_frame	||0x4A/0x66	||81 (4A | (66 $1)) 00 FF	||rowspan=2 border=none | 
+|-
+|anim_trigger	||0x18	||81 10 00 FF
+|-
+|callback	||0x0C	||81 0C 00 FF	||85 0C 00 FF FF
+|-
+|cargo_trigger	||0x18	||81 18 08 FF	 ||rowspan=40 border=none|
+|-
+|else	||n/a	 ||
+|-
+|pbsinfo	||0x44	||81 44 00 07
+|-
+|plt_axis	||rowspan=5 valign=middle|0x40/0x41	||81 40/41 18 01
+|-
+|plt_edges	||<span title='zwyczaj , niestandardowo'>'custom'</span>
+|-
+|plt_even	||81 40/41 08 01
+|-
+|plt_index/indexrev	||<span title='zwyczaj , niestandardowo'>'custom'</span>
+|-
+|plt_length	||81 40/41 10 0F
+|-
+|plt_midnum	||rowspan=2 valign=middle|0x46/0x47	||81 46/47 04 0F
+|-
+|plt_midpos	||81 46/47 00 0F
+|-
+|plt_num	||rowspan=6 valign=middle|0x40/0x41	||81 40/41 08 0F
+|-
+|plt_numrev	||81 40/41 0C 0F
+|-
+|plt_pos	||81 40/41 00 0F
+|-
+|plt_posrev	||81 40/41 04 0F
+|-
+|plt_tiletype	||81 40/41 18 0F
+|-
+|plt_total	||81 40/41 14 0F
+|-
+|randombits	||rowspan=2 valign=middle|0x10	||rowspan=2 valign=middle|81 10 00 FF
+|-
+|spritetype
+|-
+|stationage	||0x00/0xFA	||<span title='zwyczaj , niestandardowo'>'custom'</span>
+|-
+|test_axis	||0x10	||81 10 18 01
+|-
+|test_pltlength	||rowspan=4 valign=middle|0x18	||81 18 10 FF
+|-
+|test_pltnum	||81 18 08 FF
+|-
+|test_pltpos	||81 18 00 FF
+|-
+|test_plttotal	||81 18 18 FF
+|-
+|test_position	||rowspan=3 valign=middle|0x10	||81 10 00 0F
+|-
+|test_slope	||81 10 00 0F
+|-
+|test_tiletype	||rowspan=2 valign=middle|<span title='zwyczaj , niestandardowo'>'custom'</span>
+|-
+|tinfo_flatwater	||0x67
+|-
+|tinfo_height	||0x62	||81 62 $1 10 FF
+|-
+|tinfo_lclass	||rowspan=2 valign=middle|0x67	||81 67 $1 18 0F
+|-
+|tinfo_slope	||81 67 $1 00 $2
+|-
+|tinfo_statid	||0x68	||81 68 $1 00 ff
+|-
+|tinfo_terrain	||0x42/0x67	||81 42 00 0F / 81 67 $1 0A 07
+|-
+|tinfo_trackconnect	||rowspan=2 valign=middle|0x45	||81 45 00
+|-
+|tinfo_trackexist	||81 45 08
+|-
+|tinfo_tracktype	||0x42	||81 42 08
+|-
+|tinfo_water	||rowspan=2 valign=middle|0x67	||81 67 $1 09 01
+|-
+|tinfo_waterclass	||81 67 $1 0D 03
+|-
+|testslope	||0x10	||81 10 00 0F
+|-
+|yearbuilt	||0xFA	||81 FA 08 FF
+|}
+
+<!--====<span id=callbacks></span>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=Callbacks title="Station callbacks">Callbacks stacji</span>}}====-->
+<a id=callbacks></a><a id=Callbacks title="Station callbacks">
+==== Callbacks stacji ====
+</a>
+Wywołania zwrotne stacji m4nfo są oparte na [http://www.ttdpatch.de/grfspecs/Callbacks.html wywołaniach zwrotnych ] <small>''(lub <!--[[pl////specs.tt/Callbacks | callbacks ]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/Callback/ callbacks ] )''</small> zwykłego nfo. Wszystkie są naniesione na mapę w prosty sposób. Callbacks z pierwszej sekcji poniższej tabeli muszą być włączone przez funkcję właściwości [http://www.ttdpatch.de/grfspecs/m4nfoManual/rvsProperties.html#callbacks callbacks() ] , ale te z drugiej sekcji nie muszą być: są zawsze aktywne i zostaną użyte automatycznie w razie potrzeby.
+
+{|
+!m4nfo callback	!!nfo callback
+|-
+|CB_AFRAME	||0x141
+|-
+|CB_ASPEED	||0x142
+|-
+|CB_AVAILABLE	||0x13
+|-
+|CB_LAYOUT	||0x14
+|-
+|CB_SLOPE	||0x149
+|-
+|style=border:0;background:white|
+|-
+|CB_ACONTROL	||0x140
+|-
+|CB_AISELECT	||0x18
+|-
+|CB_TILETYPE	||0x24
+|}
+
+<!--===={{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=CallbackHelper title="Callback helper functions">Funkcje pomocnicze callback</span>}}====-->
+<a id=CallbackHelper title="Callback helper functions">
+==== Funkcje pomocnicze callback ====
+</a>
+L
+Funkcje pomocnicze wywołania zwrotnego są oparte na funkcji <!--[[pl///tR stations | cbr() ]]-->[[tR_stations | cbr() ]] m4nfo, która zwraca parametr jako wartość zwracaną przez wywołanie zwrotne.
+
+{|
+!funkcja m4nfo	!!definicja
+|-
+|animcontrol	||cbr($1)
+|-
+|animframe	||cbr($1)
+|-
+|grftext	||cbr($1)
+|-
+|reftile	||rowspan=2 valign=middle|<span title='zwyczaj , niestandardowo'>('custom')</span>
+|-
+|reftxtcb
+|}
+
+<!--===={{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=RandomFunctions title="Random functions">Funkcje losowe</span>}}====-->
+<a id=RandomFunctions title="Random functions">
+==== Funkcje losowe ====
+</a>
+W nfo, <span title=randomized>'losowe'</span> Action2 są używane do randomizacji stacji (0x80).
+
+{|
+!funkcja m4nfo	!!nfo <span title=random>'losowy'</span> typ Action2
+|-
+|random	||0x80
+|-
+|randomcb	||0x80
+|-
+|rerandom	||<span title='zwyczaj , niestandardowo'>('custom')</span>
+|}
+
+{| class=wikitable
+!rowspan=2 valign=middle |<span title=trigger>'wyzwalacz'</span> m4nfo	!!colspan=2 border=none |<span title=trigger>'wyzwalacz'</span>nfo
+|-
+!bit	!!wartość
+|-
+|NEWCARGO	||0	||1
+|-
+|NOCARGO	||1	||2
+|-
+|ARRIVE	||2	||4
+|-
+|LEAVE	||3	||8
+|-
+|LOADING	||4	||16
+|-
+|PBSRESERVE	||5	||32
+|-
+|ALLTRIGGERS	||7	||128
+|}
+
+<!--===={{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span id=AuxiliaryFunctions title="Auxiliary functions">Funkcje pomocnicze</span>}}====-->
+<a id=AuxiliaryFunctions title="Auxiliary functions">
+==== Funkcje pomocnicze ====
+</a>
+{|
+!funkcja m4nfo!!definicja
+|-
+|little	 ||
+|-
+|lots	 ||
+|-
+|pos	||__nibble($2){}__nibble($1)
+|-
+|self	 ||
+|}
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
