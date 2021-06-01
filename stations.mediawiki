@@ -10,7 +10,7 @@
 <H4 ><div style=" background: #E9EFEC;  
  font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
- clear: both; ">Manual użytkownika m4nfo i Raport Techniczny </div></H4><!--
+ clear: both; "><tt>Manual użytkownika m4nfo </tt><!--i Raport Techniczny--> </div></H4><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/stations | en = www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html |sub=menu}}--><!--
 --><!--__TOC__--><!--
 --><div class='wikitext' > <span name='Stations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Stacje''' </h1></span><!--
@@ -43,16 +43,16 @@ Aktywacja stacji powoduje utworzenie instancji stacji poprzez ostateczne przypis
 {| border=1
 !Funkcja	!!Znaczenie
 |-
-|style=background:lightgray | [[ stations#classnames | classnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>) ]] 
+|style=background:lightgray | [[ stations#classnames | classnames(<nowiki><</nowiki>Station-ID>, {<nowiki><</nowiki>Language-ID>, {<nowiki><</nowiki>String>}}) ]] 
 |Definicja nazw klas stacji
 |-
-|style=background:lightgray | [[ stations#definestation| definestation(<nowiki><Station-ID>, {<String>}, <block></nowiki>) ]] 
+|style=background:lightgray | [[ stations#definestation| definestation(<nowiki><</nowiki>Station-ID>, {<nowiki><</nowiki>String>}, <nowiki><</nowiki>block>) ]] 
 |Definicja stacji
 |-
-|style=background:lightgray | [[ stations#makestation | makestation(<nowiki><Station-ID>, <block></nowiki>) ]] 
+|style=background:lightgray | [[ stations#makestation | makestation(<nowiki><</nowiki>Station-ID>, <nowiki><</nowiki>block>) ]] 
 |Aktywacja stacji
 |-
-|style=background:lightgray | [[ stations#stationnames | stationnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>) ]] 
+|style=background:lightgray | [[ stations#stationnames | stationnames(<nowiki><</nowiki>Station-ID>, {<nowiki><</nowiki>Language-ID>, {<nowiki><</nowiki>String>}}) ]] 
 |Definicja nazwy (nazw) stacji
 |}
 
