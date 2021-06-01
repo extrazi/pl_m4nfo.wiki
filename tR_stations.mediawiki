@@ -9,11 +9,11 @@
 <H4 ><div style=" background: #E9EFEC;  
  font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
- clear: both; ">Manual &nbsp;<!--użytkownika--> m4nfo &nbsp;i&nbsp; Raport &nbsp;Techniczny </div></H4><!--
+ clear: both; "><tt>Manual <!--&nbsp;--><!--użytkownika--> m4nfo <!--&nbsp;--><!--i--><!--&nbsp;--><!-- Raport --><!--&nbsp;--><!--Techniczny--></tt></div></H4><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/tR stations | en = www.ttdpatch.de/grfspecs/m4nfoManual/TR_stations.html |sub=menu}}--><!--
 --><!--__TOC__--><!--
 --><div class='wikitext' > <span name='TR_stations'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Raport Techniczny''' </H1></span><!--
--->Właściwości, funkcje i wywołania zwrotne stacji</div><!--
+-->''' Właściwości, funkcje i wywołania zwrotne stacji '''</div><!--
 --><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}}<br>-->
 {|
 | Content
