@@ -146,7 +146,7 @@ Należy pamiętać, że <span title=string-IDs>ID-ciągów</span> w funkcji expo
 <a id=forloop> </a>
 === forloop(<nowiki><variable>, <m4nfo-expression>, <List> | <</nowiki>Range>) ===
 	 
-Ta funkcja wypisuje <m4nfo-expression> dla każdego ze swoich argumentów, podanych jako zakres (1 .. 3) lub lista (1,2,3). <variable> określa symbol używany w <m4nfo-expression>, który ma być zastąpiony przez bieżące argumenty, przy czym sama <variable> może zostać użyta wewnątrz wyrażenia algebraicznego. Zobacz [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating przykłady tutaj ] .
+Ta funkcja wypisuje <nowiki><</nowiki>m4nfo-expression> dla każdego ze swoich argumentów, podanych jako zakres (1 .. 3) lub lista (1,2,3). <nowiki><</nowiki>variable> określa symbol używany w <nowiki><<nowiki>m4nfo-expression>, który ma być zastąpiony przez bieżące argumenty, przy czym sama <nowiki><</nowiki>variable> może zostać użyta wewnątrz wyrażenia algebraicznego. Zobacz [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating przykłady tutaj ] .
 
 <!--===--><!--<h3 style=color:gray>--><!--<span id='import' style=color:gray>import()</span>--><!--</h3>--><!--===-->
 <a id=import> </a>
@@ -204,7 +204,7 @@ Pamiętaj, że możesz ustawić (i używać) tylko jedną funkcję na plik. W pr
 <a id=setgrfversion> </a>
 === setgrfversion(<nowiki><</nowiki>version>) ===
 	 
-Ta funkcja ustawia wersję GRF, która ma być używana dla nowego GRF. Parametr <version> musi mieć wartość  '7' lub '8' , w zależności od używanej wersji GRF. Wersja 7 to ostatnia wersja GRF TTDPatch, a wersja 8 to aktualna wersja GRF OpenTTD.
+Ta funkcja ustawia wersję GRF, która ma być używana dla nowego GRF. Parametr <nowiki><</nowiki>version> musi mieć wartość  '7' lub '8' , w zależności od używanej wersji GRF. Wersja 7 to ostatnia wersja GRF TTDPatch, a wersja 8 to aktualna wersja GRF OpenTTD.
 
 Główne różnice między tymi wersjami to:
 
