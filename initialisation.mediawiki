@@ -49,59 +49,59 @@ Ta funkcja inicjalizacji '''musi''' być uwzględniona raz na newGRF (tj. Nie na
 {|
 !Element	!![[dataTypes | Rozmiar ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html Rozmiar ]-->	!!Opis
 |-
-|<grf-ID>	||Label	||ID tego nowego pliku GRF
+|<nowiki><grf-ID></nowiki>	||Label	||ID tego nowego pliku GRF
 |-
-|<language-ID>	||String	|| [[textHandling#defgrftext | ID języka  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext language ID]--> tego konkretnego ciągu tekstowego
+|<nowiki><language-ID></nowiki>	||String	|| [[textHandling#defgrftext | ID języka  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html#defgrftext language ID]--> tego konkretnego ciągu tekstowego
 |-
-|<grf-parameter>	||Byte	||Parametr grf (tj. Zwykle ustawiany jako opcja w pliku newgrf.cfg)
+|<nowiki><grf-parameter></nowiki>	||Byte	||Parametr grf (tj. Zwykle ustawiany jako opcja w pliku newgrf.cfg)
 |}
 
-{| align=left
-!colspan=5|Funkcja	!!Opis
+{| align=left 
+!colspan=5 border=none|Funkcja	!!Opis
 |-
-|colspan=5 style=background:lightblue| [[initialisation#grfinit |  grfinit(<grf-ID>,<block>) ]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfinit grfinit(<grf-ID>,<block>) ]--> 
+| colspan=5 style=background:lightblue border=none | [[initialisation#grfinit |  grfinit(<nowiki><</nowiki>grf-ID<nowiki>></nowiki>,<nowiki><</nowiki>block<nowiki>></nowiki>) ]] <!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfinit grfinit(<grf-ID>,<block>) ]--> 
 |newGRF initialisation
 |-
-|rowspan=16 |  	||colspan=4|grfblitter(BPP8 | BPP32)	||Preferowany blitter
+|rowspan=16 border=none | &nbsp;   	||colspan=4 border=none |  grfblitter(BPP8 <nowiki>|</nowiki> BPP32)	||Preferowany blitter
 |-
-|colspan=4|grfdescription({<language-ID>,<String>})	||Opis newGRF
+|colspan=4 border=none |grfdescription({<nowiki><language-ID>,<String></nowiki>})	||Opis newGRF
 |-
-|colspan=4 style=background:lightblue| [[initialisation#grfminversion |  grfminversion(<Dword>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfminversion grfminversion(<Dword>) ]--> 
+|colspan=4 style=background:lightblue border=none |   [[initialisation#grfminversion |  grfminversion(<nowiki><</nowiki>Dword<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfminversion grfminversion(<Dword>) ]--> 
 |wersja minimalna newGRF
 |-
-|colspan=4 |grfname({<language-ID>,<String>})	||Nazwa newGRF
+|colspan=4 border=none |grfname({<nowiki><language-ID>,<String></nowiki>})	||Nazwa newGRF
 |-
-|colspan=4 style=background:lightblue| [[initialisation#grfpalette |  grfpalette]](DOS <nowiki>| WINDOWS |</nowiki> ANY) <!--]] --><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfpalette grfpalette(DOS | WINDOWS | ANY) ]--> 
+|colspan=4 style=background:lightblue border=none | [[initialisation#grfpalette |  grfpalette]](DOS <nowiki>| WINDOWS |</nowiki> ANY) <!--]] --><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfpalette grfpalette(DOS | WINDOWS | ANY) ]--> 
 |Paleta do wykorzystania
 |-
-|colspan=4|grfurl(<language-ID>,"{"<String>"}")	||Dołączanie adresu URL do opisu newGRF
+|colspan=4 border=none |grfurl(<nowiki><language-ID>,"{"<String></nowiki>"}")	||Dołączanie adresu URL do opisu newGRF
 |-
-|colspan=4 style=background:lightblue| [[initialisation#grfversion |  grfversion(<Dword>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfversion grfversion(<Dword>) ]--> 
+|colspan=4 style=background:lightblue border=none | [[initialisation#grfversion |  grfversion(<nowiki><</nowiki>Dword<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfversion grfversion(<Dword>) ]--> 
 |Ustawienie wersji newGRF
 |-
-|colspan=4 style=background:lightblue| [[initialisation#grfparameter |  grfparameter(<param-block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfparameter grfparameter(<param-block>) ]--> 
+|colspan=4 style=background:lightblue border=none | [[initialisation#grfparameter |  grfparameter(<nowiki><</nowiki>param-block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfparameter grfparameter(<param-block>) ]--> 
 |Ustawianie parametrów dla tego nowego GRF	
 |-
-|rowspan=8 | ||colspan=3 style=background:lightblue| [[initialisation#grfsetting | grfsetting(<set-block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfsetting grfsetting(<set-block>) ]--> 
+|rowspan=8 border=none | &nbsp; ||colspan=3 style=background:lightblue border=none | [[initialisation#grfsetting | grfsetting(<nowiki><</nowiki>set-block<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfsetting grfsetting(<set-block>) ]--> 
 |Definiowanie <span title"setting">"ustawienia"</span> parametru	
 |-
-|rowspan=7| ||colspan=2 style=background:lightblue| [[initialisation#setdescription | setdescription({<language-ID>,<String>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setdescription setdescription({<language-ID>,<String>}) ]--> 
+|rowspan=7 border=none | &nbsp; ||colspan=2 style=background:lightblue| [[initialisation#setdescription | setdescription({<nowiki><</nowiki>language-ID<nowiki>></nowiki>,<nowiki><</nowiki>String<nowiki>></nowiki>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setdescription setdescription({<language-ID>,<String>}) ]--> 
 |Definiowanie tekstu opisu ustawienia
 |-
-|colspan=2 style=background:lightblue| [[initialisation#setname | setname({<language-ID>,<String>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setname setname({<language-ID>,<String>}) ]--> 
+|colspan=2 style=background:lightblue border=none | [[initialisation#setname | setname({<nowiki><</nowiki>language-ID<nowiki>></nowiki>,<nowiki><</nowiki>String<nowiki>></nowiki>}) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setname setname({<language-ID>,<String>}) ]--> 
 |Definiowanie nazwy ustawienia
 |-
-|colspan=2 style=background:lightblue| [[initialisation#settype |  settype]](BOOL <nowiki>|</nowiki> ENUM, <nowiki><</nowiki>grf-parameter<nowiki>></nowiki>,<nowiki><</nowiki>bit<nowiki>></nowiki>,<nowiki><</nowiki>num-bits<nowiki>></nowiki>) <!--]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#settype settype(BOOL | ENUM, <grf-parameter>,<bit>,<num-bits>) ]--> 
+|colspan=2 style=background:lightblue border=none | [[initialisation#settype |  settype]](BOOL <nowiki>|</nowiki> ENUM, <nowiki><</nowiki>grf-parameter<nowiki>></nowiki>,<nowiki><</nowiki>bit<nowiki>></nowiki>,<nowiki><</nowiki>num-bits<nowiki>></nowiki>) <!--]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#settype settype(BOOL | ENUM, <grf-parameter>,<bit>,<num-bits>) ]--> 
 |Definiowanie typu i mapowania parametrów dla ustawienia
 |-
-|colspan=2|setlimits(<Dword>,<Dword>)	||Min and max allowed value for integer/enumeration settings
+|colspan=2 border=none |setlimits(<nowiki><Dword>,<Dword></nowiki>)	||Min and max allowed value for integer/enumeration settings
 |-
-|colspan=2 style=background:lightblue| [[initialisation#setdefault |  setdefault(<Dword>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setdefault setdefault(<Dword>) ]--> 
+|colspan=2 style=background:lightblue border=none | [[initialisation#setdefault |  setdefault(<nowiki><</nowiki>Dword<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#setdefault setdefault(<Dword>) ]--> 
 |Wartość domyślna ustawienia
 |-
-|colspan=2|setvalues(<menuvalue-block>)	||Definiuje blok ustawień "menuvalue", patrz poniżej.	
+|colspan=2 border=none |setvalues(<nowiki><menuvalue-block></nowiki>)	||Definiuje blok ustawień "menuvalue", patrz poniżej.	
 |-
-| ||style=background:lightblue| [[initialisation#menuvalue |  menuvalue({<Dword>,<language-ID>,<String>} ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#menuvalue menuvalue({<Dword>,<language-ID>,<String>}) ]--> 
+| &nbsp; ||style=background:lightblue| [[initialisation#menuvalue |  menuvalue({<nowiki><</nowiki>Dword<nowiki>></nowiki>,<nowiki><</nowiki>language-ID<nowiki>></nowiki>,<nowiki><</nowiki>String<nowiki>></nowiki>} ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#menuvalue menuvalue({<Dword>,<language-ID>,<String>}) ]--> 
 |Definiuje tekst(y) wyświetlane zamiast wartości
 |}
 
@@ -125,7 +125,7 @@ Dodatkowy plik newGRF, część podstawowych zestawów OpenTTD, musi mieć nowy 
 <!--===--><!--<h5><font color=white>--><!--<span id='grfminversion'--><!--></span></h5></font>--><!--
 --><!--<font size=4--><!-- style=color:gray> grfminversion(<Dword>) </span>--><!--</font> <br/>--><!--===-->
 <a id=grfminversion> </a>
-=====  grfminversion(<nowiki><Dword></nowiki>) =====
+====  grfminversion(<nowiki><Dword></nowiki>) ====
 
 Ta funkcja określa minimalną wersję newGRF z tym samym newGRF-ID, z którym ten newGRF jest nadal kompatybilny. Wersja minimalna musi być ustawiona po [[initialisation#grfversion | bierzącej wersji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Initialisation.html#grfversion bierzącej wersji ]--> newGRF, a wersja minimalna musi być mniejsza lub równa aktualnej wersji newGRF.
 
@@ -176,7 +176,7 @@ Aby uzyskać liczbę użytych parametrów, można się odwołać do zmiennej "__
 <!--===--><!--<h5><font color=white>--><!--<span id='grfversion' --><!--</font></h5>--><!--
 --><!--<font size=4--><!-- style=color:gray> grfversion(<Dword>) </span>--><!--</font> <br/>--><!--===-->
 <a id=grfversion> </a>
-===== grfversion(<nowiki><Dword></nowiki>) =====
+==== grfversion(<nowiki><Dword></nowiki>) ====
 
 Ta funkcja określa wersję newGRF. Jest następnie używany (przez OpenTTD) do wewnętrznego zamawiania newGRF z tym samym newGRF-ID. Ta kolejność określi, który newGRF jest ładowany jako "kompatybilny" newGRF, a który nowyGRF ma się pokazać na liście newGRF. Domyślnie każdy newGRF ma wersję 0, jeśli nie podano grfversion ().
 
