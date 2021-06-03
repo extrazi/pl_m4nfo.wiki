@@ -150,7 +150,10 @@ Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez s
 
 <!--<span--><a id='nosprites'>[*]</a><!--</span>--> Te 'sprites' muszą być zapewnione, inne mogą zostać pominięte, jeśli nie są potrzebne.
 
-====<span id='crossing' title="Level crossing sprites" style=color:gray>Sprite'y do przejazdów kolejowych:</span>====
+<!--====<span id='crossing' title="Level crossing sprites" style=color:gray>Sprite'y do przejazdów kolejowych:</span>====-->
+<a id='crossing' title="Level crossing sprites" style=color:gray>
+==== Sprite'y do przejazdów kolejowych: ====
+</a>
 {| class=wikitable
 !colspan=2 bordee=none|Numer sprite'a	!!rowspan=2 valign=middle|Usage
 |-
@@ -166,7 +169,10 @@ Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez s
 |-
 |8	||9	||Southern light
 |}
-====<span id='depot' style=color:gray>Depot sprites:</span>====
+<!--====<span id='depot' style=color:gray>Depot sprites:</span>====-->
+<a id='depot' style=color:gray>
+==== Depot sprites: ====
+</a>
 {|
 !Numer sprite'a	!!Stosowanie
 |-
@@ -183,7 +189,7 @@ Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez s
 |5	||Budynek zajezdni dla wejścia NW
 |}
 <!--====<span id='tunnel_portal' title="Tunnel portal overlay" style=color:gray>Nakładka na portal tunelu:</span>====-->
-<a id=tunnel_portal title="Tunnel portal overlay" style=color:gray>
+<a id='tunnel_portal' title="Tunnel portal overlay" style=color:gray>
 ==== Nakładka na portal tunelu: ====
 </a>
 Jeśli ten element zostanie zdefiniowany, tunele dla tego typu szyny będą rysowane inaczej, co pozwoli na tworzenie niestandardowych 'portali' tuneli:
@@ -195,7 +201,7 @@ Podczas stawiania tunelu, gra najpierw rysuje [http://www.ttdpatch.de/grfspecs/m
 Funkcji [[railTypeFunctions|tuneltype()]] można użyć do rozróżnienia kilku żądanych odmian tunelu. Jeśli zwróci '0', tunel używa zwykłego portalu bez żadnych dodatkowych funkcji (takich jak ścieżki powyżej). Wszystkie inne wartości są zarezerwowane dla przyszłych rozszerzeń (np. Tunele bazowe).
 
 <!--====<span id='signal_sprites' title="Signal sprites" style=color:gray>'Sprites' sygnalizacyjne:</span>====-->
-<a id=signal_sprites title="Signal sprites" style=color:gray>
+<a id='signal_sprites' title="Signal sprites" style=color:gray>
 ==== 'Sprites' sygnalizacyjne: ====
 </a>
 Element dostarczający niestandardową grafikę sygnałową dla tego typu szyn. Powiązane zestawy 'sprites' dla różnych wariantów sygnału, typów i stanów muszą składać się z 8 'sprites', odpowiadających następującym kierunkom sygnału, tj. Skierowanym na południowy zachód, północny wschód, północny zachód, południowy wschód, wschód, zachód, południe i północ. Warianty sygnału to sygnał świetlny lub semafor, typy sygnałów to sygnał blokowy, sygnały wstępne (wejście, wyjście, kombi) i sygnały PBS (1-drożne, 2-drożne). Stan sygnału jest "czerwony" lub "zielony", więc łącznie 24 zestawy po 8 'sprites' sygnałowych każdy.
