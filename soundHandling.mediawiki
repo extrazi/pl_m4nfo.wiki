@@ -8,7 +8,7 @@
 |<tt>Manual  M4nfo & Raport Techniczny</tt>
 |}<!--
 
---><!--
+-->__NOTOC__<!--
 {{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html | pl = pl/m4nfo/Extrazi/database/soundHandling |sub=menu}} --><!--{{-}}-->
 <!--<h4>--><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}} --><!--<br/>--><!--</h4>-->
 =<span name=ShipProperties style=color:#437669><!--big-->'''Obsługa dźwięku'''<!--</big> <br/>--></span>=
@@ -26,11 +26,16 @@ m4nfo umożliwia użycie dźwięków na trzy różne sposoby:
 * Definicja sampli <!--[[pl/m4nfo/Extrazi/database/soundHandling#sound-definition | dołączonego dźwięku binarnego ]]-->[[soundHandling#sound-definition | dołączonego dźwięku binarnego ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#sound+definition dołączonego dźwięku binarnego ]--> ,
 * Definicja [[soundHandling#sound-properties | właściwości ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#sound+properties właściwości ]--> dla nowych efektów dźwiękowych,
 * Wywołania zwrotne do [[soundHandling#callbacks | obsługi efektów dźwiękowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#callbacks obsługi efektów dźwiękowych ]--> .
-==<span id='Definition of binary included sound samples'></span><span id="sound+definition" title='Definition of binary included sound samples' style=color:gray><!--<font size=--><!--2--><!--3>-->'''Definicja binarnych sampli dźwiękowych'''<!--</font>--></span>==
+<!--
+==<span id='Definition of binary included sound samples'></span><span id="sound+definition" title='Definition of binary included sound samples' style=color:gray>--><!--<font size=--><!--2--><!--3>--><!--'''Definicja binarnych sampli dźwiękowych'''--><!--</font>--><!--</span>==-->
+<a id='Definition of binary included sound samples'></a><a id=sound+definition title='Definition of binary included sound samples' style=color:gray>
+=='''Definicja binarnych sampli dźwiękowych'''==
+</a>
+
 Podczas definiowania niestandardowych próbek dźwięków dołączonych binarnie, nowo zdefiniowanym dźwiękom zostaną przypisane identyfikatory dźwięków ponumerowane kolejno, począwszy od 73 (0x49). <span title=Identyfikatory>'ID'</span>-dźwięków 0 ... 72 reprezentują oryginalne dźwięki TTD.
-<p><div id="sound+properties" ></div></p> <span title=Properties><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}--></span> 
+<p><!--<div id="sound+properties" ></div></p> <span title=Properties><{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}</span>--><a id=sound+properties></a> 
 {|
-| Właściwości
+| <span title=Properties>Właściwości</span>
 |}
 {| class=wikitable
 !Funkcja	!!Opis
@@ -130,10 +135,17 @@ Ta funkcja ustawia właściwości określonego dźwięku, jak wyjaśniono powyż
  	override(23) // override given old sound
  )
 
-==<span id='callbacks' style=color:gray><!--<font size=4>-->'''Callbacks for handling sound effects '''<!--</font><br/>--></span>==
+<!--==<span id='callbacks' style=color:gray>--><!--<font size=4>--><!--'''Callbacks for handling sound effects '''--><!--</font><br/>--><!--</span>==-->
+<a id=callbacks style=color:gray>
+=='''Callbacks for handling sound effects '''==
+</a><!--
+
+-->
 Istnieją dwa rodzaje wywołań zwrotnych do obsługi efektów dźwiękowych, jeden do obsługi efektów dźwiękowych pojazdów i mostów (CB_SOUND), a drugi do obsługi efektów dźwiękowych otoczenia.
 ===<span id='CB_SOUND' title='Sound callback for vehicles' style=color:gray>Dźwiękowe wywołanie zwrotne dla pojazdów</span>===
-Callback CB_SOUND jest udokumentowany odpowiednimi pojazdami, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_SOUND dla trains ] . Tutorial m4nfo zawiera pełny przykład [http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html#example1 dźwięku dla trains ] .
+Callback CB_SOUND jest udokumentowany odpowiednimi pojazdami, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_SOUND dla trains ] . Tutorial m4nfo zawiera pełny przykład [http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html#example1 dźwięku dla trains ] .<!--
+
+-->
 ===<span id='CB_ASOUND' title='Ambient sound callback' style=color:gray>Callback z dźwiękiem otoczenia</span>===
 To wywołanie zwrotne to ogólne wywołanie zwrotne używane do odtwarzania efektów dźwiękowych otoczenia.
 
