@@ -3,6 +3,224 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/Railtypes <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Określanie właściwości i obchodzenie się z typami szyn <!--
+--><!--Określanie właściwości i obchodzenie się z typami szyn -->
+==== <tt>Manuał M4nfo </tt> ====
+<!--
 
--->. . 
+--><!--
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}}--><!--
+--><!--
+--><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/Railtypes.html | pl = pl/m4nfo/Extrazi/database/railTypes |sub=menu}} --><!--
+-->__TOC__<!--
+--><h1 id='Objects' title="Rail types" style="font-size: 24px; color:#437669; margin: 6px 0 2px 0;">'''Rodzaje szyn'''</h1>
+Definiowanie właściwości i obsługa typów szyn<br><br>
+
+<p>
+<!--<span > --><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--><!-- </span>--><!--
+</p>-->
+{|
+| Introduction
+|}
+
+Kod typów szyn składa się z trzech części:
+
+* ''definicja'' typu szyny
+* <span title='chain'>'łańcuch' ''funkcji'' wydajnościowych dla typu szyny, z uwzględnieniem zmiennych związanych z grą, w tym grafiki
+* ''aktywacja'' typu szyny
+
+[[ railTypes#definerailtype |''Definicja'' ]] określa [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html właściwości] 'features' typu szyny, takie jak etykieta, powiązane teksty, ograniczenie prędkości itp. Należy pamiętać, że definicja typu szyny może wystąpić tylko po wcześniejszym wywołaniu <!--[[pl///initialisation#grfinit|funkcji grfinit()]]-->[[initialisation#grfinit|funkcji grfinit()]] dla pliku newGRF.
+
+[[railTypeFunctions |Funkcje]] wydajności typu szyny są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji typu szyny.
+
+[[railTypes#makerailtype |Aktywacja ]] typu szyny tworzy instancję typu szyny poprzez ostateczne przypisanie zestawów graficznych do określonego elementu typu szyny (ikona, podkład toru, tunel, sieć trakcyjna, ...). Odbywa się to poprzez dostarczenie <!--[[pl/m4nfo/Extrazi/database/railTypes| bloku ]]-->[[railTypes| bloku ]] funkcji specjalnych obsługujących [[railTypes|odniesienia]] i [[railTypes#railtypeelements|elementy ]] typu szyna do aktywacji typu szyny. Zobacz poniżej.
+
+<p><!--
+<span title=Functions> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje}} </span>
+</p>--><span title=Functions> 
+{|
+| Funkcje 
+|}</span>
+
+{|
+!Funkcje	!!Znaczenie
+|-
+| style=background:lightgray | [[railTypes#definerailtype | definerailtype(<nowiki><</nowiki>Label>, <nowiki><</nowiki>block>) ]] 
+|Definicja typu szyny
+|-
+| style=background:lightgray | [[railTypes#makerailtype | makerailtype(<nowiki><</nowiki>Label>, <nowiki><</nowiki>block>) ]]
+|Aktywacja typu szyny
+|}
+
+<!--<p>--><!--
+<span title=Description> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}} </span>
+</p>-->
+<span title=Description>
+{|
+| Opis
+|}
+</span>
+
+<!--===<span id='definerailtype' style=color:gray>definerailtype(<Label>, <block>)</span>===-->
+<a id=definerailtype style=color:gray>
+=== definerailtype(<nowiki><Label>, <</nowiki>block>) ===
+</a>
+Ta funkcja definiuje typ szyny. Jego parametrami są [[dataTypes#structureddatatypes|etykieta]] typu szyny i blok [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html funkcji definiujących właściwości ] , gdzie względne położenie funkcji właściwości jest nieistotne.
+
+Należy pamiętać, że etykieta musi być cytowana w ten sposób: {SABE}.
+
+Identyfikatory typu szyny są nowe, lokalne GRF, z ID do mapowania etykiet. Dlatego, aby zmodyfikować istniejący typ <span title='rail'>'szyny'</span>, należy określić jego etykietę w definerailtype(). Aby utworzyć nowy typ <span title='rail'>'szyny'</span>, ponownie po prostu określ jego etykietę w definerailtype(). Jeśli etykieta koliduje z innym newGRF, to jeden newGRF zakończy modyfikację właściwości zamiast tworzenia nowego typu szyny.
+
+Zarezerwowane etykiety dla domyślnych typów szyn to: RAIL (normalna kolej), ELRL (zelektryfikowana kolej), MONO (jednoszynowa), MGLV (maglev).
+
+Zestawy typów szyn mogą wykorzystywać do 16 typów szyn i powinny używać jednej ze [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeScheme.html standardowych etykiet ] , zamiast wymyślać własne.
+
+ 
+ Przykład (defining new rail type 'DBHE'):
+ 
+ deftxt(rt_tool,
+ 	US, "Electrified main line construction",
+ 	UK, "Electrified main line construction",
+ 	D, "Bau elektrifizierter Hauptbahnen",
+ 	F, UTF8 "Construction de voie ferré (voie principale, électrifié)",
+ 	E, UTF8 "Construccíon de ferrocarril (vía primera, electrificado)",
+ )
+ 
+ ...
+ 
+ definerailtype({DBHE},
+ 	toolbartext(rt_tool)
+ 	menutext(rt_menu)
+ 	vehwindowtext(rt_window)
+ 	autoreplacetext(rt_autoreplace)
+ 	newenginetext(rt_engine)
+ 	compatible_list({"RAIL"}, {"ELRL"}, {"SACE"}) 
+ 	powered_list({"ELRL"})
+ 	railtypeflags(RT_CATY)
+ 	stationtype(RAIL)
+ 	costfactor(15)
+ 	speedlimit(160 km/h)
+ 	acceleration(RAIL)
+ 	mapcolour(176)
+ )
+
+<!--===<span id='makerailtype' style=color:gray>makerailtype(<Label>, <block>)</span>===-->
+<a id=makerailtype style=color:gray>
+=== makerailtype(<nowiki><Label>, <</nowiki>block>) ===
+</a>
+
+Ta funkcja aktywuje zdefiniowany wcześniej typ szyny. Jego parametry to etykieta typu szyny i blok funkcji związanych ze specjalnym typem szyny:
+
+{|
+!Funkcja	!!Znaczenie
+|-
+|ink(<nowiki><ref()>, <</nowiki>rail_type_element>)	||Łączenie łańcucha grafik lub zmiennych zależności z określonym elementem typu szyny
+|-
+|default(<nowiki><</nowiki>ref()>)	||Domyślny łańcuch do użycia z tym typem szyny
+|}
+
+Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez skojarzone z nimi łańcuchy:
+
+{| border=1
+!Element typu szyna	!!Typ sprite'a	!!Num sprites	!!Stosowanie
+|-
+| valign=middle | RT_ICON	||Ikony i kursory[[railTypes#nosprites|[*] ]]	|| valign=middle | 16	||4 kierunki kolejowe, autorail, depot, tunel i konwersja kolei. Najpierw wszystkie ikony, potem wszystkie kursory.
+|-
+| valign=middle | RT_OLAY	||Nakładki torowe dla rozjazdów i PBS[[railTypes#nosprites|[*] ]]	|| valign=middle | 10	|| valign=middle | 6 płaskich i 4 nachylone elementy. 'Sprites' powinny zawierać tylko ścieżkę, bez krajobrazu.
+|-
+| valign=middle | RT_ULAY	|| valign=middle | Podkład[[railTypes#nosprites|[*] ]]	|| valign=middle | 16	|| 6 płaskich i 4 nachylone oraz 1 X skrzyżowań z torem i 5 skrzyżowań bez toru. Sprite powinny zawierać ścieżkę i 'balast' pod nią. Nie należy rysować krajobrazu.
+|-
+| valign=middle | RT_TNNL	|| valign=middle | Tunel[[railTypes#nosprites|[*] ]]	|| valign=middle | 4	||1 'sprite' w każdym kierunku. Sprite jest nakładką na ścieżkę w istniejącej grafice tunelu. Rysowany jest pierwotny sprite naziemny, następnie nakładka, następnie prawdopodobnie pociąg i oryginalna głowica tunelu jest rysowana na górze. Zapewnia to zgodność z różnymi typami krajobrazu. Kolejność spriteów: SW, NW, NE, SE. Jeśli zdefiniowano również RT_TUPO, zachowanie jest nieco inne, patrz [[railTypes#tunnel-portal | tunel portal overlay ]] .
+|-
+|RT_WIRE	||Drut linowy	||28	||Ma taki sam układ drutów pierwszych 28 'sprites', jak [http://www.ttdpatch.de/grfspecs/Action5.html Action5 type 5 ] <small>''(lub link <!--[[pl/Extrazi/specs.tt/Action5|akcja 5]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO20%Specs/Action5/|akcja 5] )''</small> .
+|-
+| valign=middle | RT_PYLN	||Słupy trakcyjne	|| valign=middle | 8	||Ma ten sam układ dla pylonów 8 'sprites' za drutami, jak w Action5 typu 5.
+|-
+| valign=middle | RT_BRDG	||Powierzchnie mostów[[railTypes#nosprites|[*] ]]	|| valign=middle | 6	|| valign=middle | 10 sprite'ów, jeśli kiedykolwiek uwzględnimy ukośne mosty.
+|-
+| valign=middle | [[railTypes#crossing|RT_XING]]	||Nakładka na przejazd kolejowy[[railTypes#nosprites|[*] ]]	|| valign=middle | 10	|| valign=middle | 1 nakładka na szynę i 4 lekkie sprite'y dla X i Y.
+|-
+| [[railTypes#depot|RT_DEPO]]	||Depoty	||6	||2 'sprites' dla każdego widoku południowego, 1 'sprite' dla każdego widoku północnego, zgodnie z oryginalnym układem 'sprites' depotu.
+|-
+| valign=middle | RT_FNCE	||Ogrodzenia	|| valign=middle | 8	||X, y, pionowe, poziome, nachylenie SW, nachylenie SE, nachylenie NE i nachylenie NW. Ma ten sam układ, co oryginalne sprite'y ogrodzenia (zaczynając od # 1301).
+|-
+| valign=middle | [[railTypes#tunnel-portal|RT_TUPO]]	||Nakładka na 'portal' tunelu	|| valign=middle | 4	|| valign=middle | 1 'sprite' na każdy kierunek, kolejność to SW, NW, NE, SE. (Od r23952)
+|-
+| valign=middle | [[railTypes#signal-sprites|RT_SGNL]]	||Sprites sygnałowe	|| valign=middle | 8	|| valign=middle | 1 sprite dla każdego kierunku, kolejność to SW, NE, SE, NW, E, W, S, N. (od r24367)
+|}
+
+<span id='nosprites'>[*]</span> Te 'sprites' muszą być zapewnione, inne mogą zostać pominięte, jeśli nie są potrzebne.
+
+====<span id='crossing' title="Level crossing sprites" style=color:gray>Sprite'y do przejazdów kolejowych:</span>====
+{| class=wikitable
+!colspan=2 bordee=none|Numer sprite'a	!!rowspan=2 valign=middle|Usage
+|-
+|dla x	||dla y
+|-
+|0	||1	||Nakładka na szynę
+|-
+|2	||3	||Północne światło
+|-
+|4	||5	||Eastern light
+|-
+|6	||7	||Western light
+|-
+|8	||9	||Southern light
+|}
+====<span id='depot' style=color:gray>Depot sprites:</span>====
+{|
+!Numer sprite'a	!!Stosowanie
+|-
+|0	||NE wall for SE-entry depot
+|-
+|1	||Depot building for SE-entry
+|-
+|2	||NW wall for SW-entry depot
+|-
+|3	||Depot building for SW-entry
+|-
+|4	||Depot building for NE-entry
+|-
+|5	||Budynek zajezdni dla wejścia NW
+|}
+====<span id='tunnel_portal' title="Tunnel portal overlay" style=color:gray>Nakładka na portal tunelu:</span>====
+Jeśli ten element zostanie zdefiniowany, tunele dla tego typu szyny będą rysowane inaczej, co pozwoli na tworzenie niestandardowych 'portali' tuneli:
+
+Podczas stawiania tunelu, gra najpierw rysuje [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#basesprites 'sprite' bazowego] z trawy (1), a następnie 'sprite' wraca z RT_TNNL (2). Następnie rysowane są sprite'y z pociągu (jeśli dotyczy), potem kolejna nakładka z trawy (3), a na końcu sprite z RT_TUPO (4). Wymagane sprite'y trawy (1, 3) są dostarczane przez podstawowy zestaw sprite'ów (lub przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#basesprites niestandardowe podstawowe sprite'y] ), który nie zawiera żadnych sprite'ów dla toru lub portalu, więc muszą być dostarczone przez zestaw sprite'ów typu rail.
+
+<!-- <span title="obraz w linku">http://www.ttdpatch.de/grfspecs/m4nfoManual/img/portals.png</span>-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/portals.png  [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/portals.png | link w obrazie ]] ]
+
+Funkcji [[railTypeFunctions|tuneltype()]] można użyć do rozróżnienia kilku żądanych odmian tunelu. Jeśli zwróci '0', tunel używa zwykłego portalu bez żadnych dodatkowych funkcji (takich jak ścieżki powyżej). Wszystkie inne wartości są zarezerwowane dla przyszłych rozszerzeń (np. Tunele bazowe).
+
+====<span id='signal_sprites' title="Signal sprites" style=color:gray>'Sprites' sygnalizacyjne:</span>====
+Element dostarczający niestandardową grafikę sygnałową dla tego typu szyn. Powiązane zestawy 'sprites' dla różnych wariantów sygnału, typów i stanów muszą składać się z 8 'sprites', odpowiadających następującym kierunkom sygnału, tj. Skierowanym na południowy zachód, północny wschód, północny zachód, południowy wschód, wschód, zachód, południe i północ. Warianty sygnału to sygnał świetlny lub semafor, typy sygnałów to sygnał blokowy, sygnały wstępne (wejście, wyjście, kombi) i sygnały PBS (1-drożne, 2-drożne). Stan sygnału jest "czerwony" lub "zielony", więc łącznie 24 zestawy po 8 'sprites' sygnałowych każdy.
+
+Funkcje [[railTypeFunctions#signaltype|signaltype()]], [[railTypeFunctions#signaltype|signalvariant()]] i [[railTypeFunctions#signaltype|signalstate()]] zwracają dodatkowe informacje o sygnale, który ma zostać narysowany, dla typu, wariantu lub stanu sygnału. Funkcja [[railTypeFunctions#signaltype | signal() ]] zwraca połączone informacje o sygnale. Zobacz przykład.
+
+Jeśli rozstrzygnięcie nie powiedzie się lub zakończy się pustym zestawem 'sprites', zamiast tego zostaną użyte pasujące 'sprites' z podstawowego zestawu. 
+
+<!--<span title=Examples>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykłady}}</span>-->
+<span title=Examples>
+{|
+| Przykłady 
+|}</span>
+
+ makerailtype(DBHE,
+ 	link(ref(7), RT_ICON)  // icons and cursors
+ 	link(ref(11), RT_OLAY) // track overlays for junctions and PBS
+ 	link(ref(2), RT_ULAY)  // track underlays
+ 	link(ref(3), RT_TNNL)  // tunnels
+ 	link(ref(4), RT_BRDG)  // bridge surfaces
+ 	link(ref(5), RT_XING)  // level crossing overlays
+ 	link(ref(8), RT_DEPO)  // depot sprites
+ 	link(ref(10), RT_PYLN) // catenary pylons
+ 	link(ref(9), RT_WIRE)  // catenary wires
+ 	link(ref(12), RT_FNCE) // track fences
+ 	link(ref(13), RT_TUPO) // tunnel portal
+ 	link(ref(15), RT_SGNL) // custom signals
+ 	default(cbfail())      // s.b.
+ )
+
+Wartość domyślna będzie używana do wywołań zwrotnych typu kolejowego. Jednakże, ponieważ obecnie nie ma wywołań zwrotnych dla typów szyn, zawsze powinno to skutkować niepowodzeniem wywołania zwrotnego.
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
+--><!--<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
