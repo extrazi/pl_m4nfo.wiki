@@ -45,7 +45,7 @@ Ze względu na dość skomplikowaną obsługę tekstów w TTD jest to również 
 |style=background:lightgray | [[textHandling#makettdtext | makettdtext(<nowiki><</nowiki>Text-ID>,<nowiki><</nowiki>Language-ID>,{<nowiki><</nowiki>String>}) ]] 
 |Ustawia oryginalne teksty TTD
 |-
-|style=background:lightgray | [[textHandling#subtext <nowiki>|</nowiki> subtext(<nowiki><</nowiki>Text-ID>) ]] 
+|style=background:lightgray | [[textHandling#subtext | subtext(<nowiki><</nowiki>Text-ID>) ]] 
 |Użycie przydzielonego tekstu jako podtekstu w innym tekście
 |}
 
@@ -63,45 +63,14 @@ Ta funkcja definiuje i przypisuje teksty związane-z-newGRF, takie jak teksty po
 
 Drugi parametr to ID-języka. W chwili obecnej można używać następujących ID-języków:
 
-<!--{| id='language-ID'
-| [[File:pl/Community/NewGRF/800px-Flag of the United States.png|22x16px]] 	||'''US'''	||US English	||rowspan=3| || [[File:en/Flag.png ]]		||'''UK'''	||British English	||rowspan=3| ||	[[File:de/Flag.png ]]	||'''D'''	||German	||rowspan=3| 	|| [[File:fr/Flag.png ]]	||'''F'''	||French	||rowspan=3| ||	[[File:es/Flag.png ]]	||'''E'''	||Spanish
+{| id='language-ID'
+| <!--[[File:pl/Community/NewGRF/800px-Flag of the United States.png|22x16px]]-->[[http://ttdpatch.de/grfspecs/img/USA.png | flaga ]]&nbsp; 	||'''US'''	||US English	||rowspan=3 border=none|&nbsp; || <!--[[File:en/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/GB.png | flaga ]]&nbsp;		||'''UK'''	||<!--style=padding-right:20px-->|British English	||rowspan=3 border=none|&nbsp; ||	<!--[[File:de/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/D.png | flaga ]]&nbsp;	||'''D'''	||German	||rowspan=3 border=none|&nbsp; 	|| <!--[[File:fr/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/F.png | flaga ]]&nbsp;	||'''F'''	||French	||rowspan=3| ||	<!--[[File:es/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/E.png | flaga ]]&nbsp;	||'''E'''	||Spanish
+|- <!--style=padding-right:50px-->
+| <!--[[File:ru/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/RUS.png | flaga ]]&nbsp;	||'''RUS'''	||Russian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 	|| <!--[[File:sr/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/SRB.png | flaga ]]&nbsp;	||'''SRB'''	||Serbian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	|| <!--[[File:nl/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/NL.png | flag ]]&nbsp;	||'''NL'''	||Dutch	|| <!--[[File:hu/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/H.png | flag ]]&nbsp;	||'''H'''	||Hungarian	|| <!--[[File:it/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/I.png | flag ]]&nbsp;	||'''I'''	||Italian
 |-
-| [[File:ru/Flag.png ]]	||'''RUS'''	||Russian	|| [[File:sr/Flag.png ]]	||'''SRB'''	||Serbian	|| [[File:nl/Flag.png ]]	||'''NL'''	||Dutch	|| [[File:hu/Flag.png ]]	||'''H'''	||Hungarian	|| [[File:it/Flag.png ]]	||'''I'''	||Italian
+| <!--[[File:sv/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/S.png | flag ]]&nbsp;	||'''S'''	||Swedish	|| <!--[[File:pl/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/PL.png | flag ]]&nbsp;	||'''PL'''	||Polish	|| <!--[[File:hr/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/HR.png | flag ]]&nbsp;	||'''HR'''	||Croatian	|| <!--[[File:no/Flag.png ]]-->[[http://ttdpatch.de/grfspecs/img/N.png | flag ]]&nbsp;	||'''N'''	||Norwegian	|| <!--[[File:cs/Flag.png]]-->[[http://ttdpatch.de/grfspecs/img/CZ.png | flag ]]&nbsp;	||'''CZ'''	||Czech
 |-
-| [[File:sv/Flag.png ]]	||'''S'''	||Swedish	|| [[File:pl/Flag.png ]]	||'''PL'''	||Polish	|| [[File:hr/Flag.png ]]	||'''HR'''	||Croatian	|| [[File:no/Flag.png ]]	||'''N'''	||Norwegian	|| [[File:cs/Flag.png]]	||'''CZ'''	||Czech
-|-
-| 	||'''ALL'''	||colspan=17|default (usually English)	--><!--||colspan=13|--><!--
-|}
-
--->
-{| id=language-ID
-|[[http://ttdpatch.de/grfspecs/img/USA.png | flaga ]]&nbsp;||'''US'''
-|US English
-|rowspan=3 border=none| 
-|[[http://ttdpatch.de/grfspecs/img/GB.png | flaga ]]&nbsp;||'''UK'''
-|British English
-|rowspan=3 border=none|
-|[[http://ttdpatch.de/grfspecs/img/D.png | flaga ]]&nbsp;||'''D'''	||German	
-|rowspan=3 border=none | 
-|[[http://ttdpatch.de/grfspecs/img/F.png | flaga ]]&nbsp;||'''F'''	||French
-|rowspan=3 border=none | 
-|[[http://ttdpatch.de/grfspecs/img/E.png | flaga ]]&nbsp;||'''E'''	||Spanish
-|-
-| [[http://ttdpatch.de/grfspecs/img/RUS.png | flaga ]]&nbsp;||'''RUS'''	||Russian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-|[[http://ttdpatch.de/grfspecs/img/SRB.png | flaga ]]&nbsp;||'''SRB'''	||Serbian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-|[[http://ttdpatch.de/grfspecs/img/NL.png | flag ]]&nbsp;||'''NL'''	||Dutch
-|[[http://ttdpatch.de/grfspecs/img/H.png | flag ]]&nbsp;||'''H'''	||Hungarian
-|[[http://ttdpatch.de/grfspecs/img/I.png | flag ]]&nbsp;||'''I'''	||Italian
-|-
-|[[http://ttdpatch.de/grfspecs/img/S.png | flag ]]&nbsp;||'''S'''||Swedish
-|[[http://ttdpatch.de/grfspecs/img/PL.png | flag ]]&nbsp;||'''PL'''	||Polish
-|[[http://ttdpatch.de/grfspecs/img/HR.png | flag ]]&nbsp;||'''HR'''	||Croatian
-|[[http://ttdpatch.de/grfspecs/img/N.png | flag ]]&nbsp;||'''N'''	||Norwegian
-|[[http://ttdpatch.de/grfspecs/img/CZ.png | flag ]]&nbsp;||'''CZ'''	||Czech
-|-
-| 
-|'''ALL'''
-|colspan=17 border=none |default (usually English)	<!--||colspan=13 border=none |-->
+| &nbsp;	||'''ALL'''	||colspan=17 border=none | default (usually English)	<!--||colspan=13|-->
 |}
 
 Należy odnotować, że ta funkcja może używać tylko jednego języka, ale więcej niż jednego <span title=string>ciągu</span> tekstowego. W rzeczywistości będziesz musiał użyć jednej funkcji defgrftext() na język.
