@@ -3,6 +3,309 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/TextHandling <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Określanie i obsługa tekstów dotyczących właściwości i wywołań zwrotnych <!--
+--><!--Określanie i obsługa tekstów dotyczących właściwości i wywołań zwrotnych --><!--
 
--->. . 
+-->
+<H4 ><div style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual &nbsp;<!--użytkownika--> m4nfo & Raport Techniczny </div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/textHandling | en = www.ttdpatch.de/grfspecs/m4nfoManual/TextHandling.html |sub=menu}}--><!--
+--><!--__TOC__--><!--
+--><div class='wikitext' > <span name='ShipProperties'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Obsługa tekstu''' </H1></span><!--
+-->Definiowanie i obsługa tekstów dla właściwości i wywołań zwrotnych</div><!--
+--><!--<br />{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}<br>-->
+{|
+| Introduction
+|}
+
+Ze względu na dość skomplikowaną obsługę tekstów w TTD jest to również nieco skomplikowane w m4nfo. W TTD, a co za tym idzie w m4nfo, teksty mogą pojawiać się w wielu różnych miejscach i w wielu różnych kontekstach. Po pierwsze, istnieją teksty pojawiające się w funkcjach własności, jak nazwy pojazdów, domów, stacji, obiektów, ... Po drugie, są teksty <span title=newGRF-related>związane-z-newGRF</span>, zarówno tymczasowe, jak i trwałe, i wreszcie są oryginalne teksty TTD, które mogą być zmieniony przez newGRF w TTDPatch.
+
+<!--<span title=Properties>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}</span>-->
+<a title=Properties>
+{|
+| Właściwości
+|}</a>
+
+{|
+!Funkcja tekstowa	!!Opis
+|-
+|style=background:lightgray | [[ textHandling#defgrftext | defgrftext(<nowiki><</nowiki>Text-ID>,<nowiki><</nowiki>Language-ID>,{<nowiki><</nowiki>String>}) ]] 
+|Definiuje teksty związane-z-newGRF
+|-
+|style=background:lightgray| [[textHandling#grftext | grftext(<nowiki><</nowiki>Text-ID>) ]] 
+|Tekst odniesienia jako wynik wywołania zwrotnego
+|-
+|style=background:lightgray | [[textHandling#deftxt | deftxt(<nowiki><</nowiki>String>,{<nowiki><</nowiki>Language-ID>,<nowiki><</nowiki>String>}) ]] 
+|Przydziela tekst do użycia w funkcjach właściwości
+|-
+|style=background:lightgray | [[textHandling#reftxt | reftxt(<nowiki><</nowiki>String>) / reftxtcb(<nowiki><</nowiki>String>) ]] 
+|Odwołanie do przydzielonego tekstu jako text-ID lub callback
+|-
+|style=background:lightgray | [[textHandling#makettdtext | makettdtext(<nowiki><</nowiki>Text-ID>,<nowiki><</nowiki>Language-ID>,{<nowiki><</nowiki>String>}) ]] 
+|Ustawia oryginalne teksty TTD
+|-
+|style=background:lightgray | [[textHandling#subtext <nowiki>|</nowiki> subtext(<nowiki><</nowiki>Text-ID>) ]] 
+|Użycie przydzielonego tekstu jako podtekstu w innym tekście
+|}
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title=Description>Opis</span>}}-->
+<a title=Description>
+{|
+| Opis
+|}</a>
+
+<!--===--><!--<h3>--><!--<span id='defgrftext' style=color:gray>defgrftext(<Text-ID>,<Language-ID>,{<String>})</span>--><!--</h3>--><!--===-->
+<a id=defgrftext> </a>
+=== defgrftext(<nowiki><Text-ID>,<Language-ID>,{<String></nowiki>}) ===
+	 
+Ta funkcja definiuje i przypisuje teksty związane-z-newGRF, takie jak teksty podtypów ładunków, teksty pomocy lokomotywy, komunikaty o błędach itp. Jej pierwszym parametrem musi być <!--[[pl/m4nfo/Extrazi/database/dataTypes#simpledatatypes | ID-tekstu ]]-->[[dataTypes#simpledatatypes | ID-tekstu ]] , zaczynając od "0" , aby pierwszy zdefiniowany tekst był zdefiniowany. Więcej tekstów powinno zawierać kolejne <span title=identyfikatory>ID</span>.
+
+Drugi parametr to ID-języka. W chwili obecnej można używać następujących ID-języków:
+
+<!--{| id='language-ID'
+| [[File:pl/Community/NewGRF/800px-Flag of the United States.png|22x16px]] 	||'''US'''	||US English	||rowspan=3| || [[File:en/Flag.png ]]		||'''UK'''	||British English	||rowspan=3| ||	[[File:de/Flag.png ]]	||'''D'''	||German	||rowspan=3| 	|| [[File:fr/Flag.png ]]	||'''F'''	||French	||rowspan=3| ||	[[File:es/Flag.png ]]	||'''E'''	||Spanish
+|-
+| [[File:ru/Flag.png ]]	||'''RUS'''	||Russian	|| [[File:sr/Flag.png ]]	||'''SRB'''	||Serbian	|| [[File:nl/Flag.png ]]	||'''NL'''	||Dutch	|| [[File:hu/Flag.png ]]	||'''H'''	||Hungarian	|| [[File:it/Flag.png ]]	||'''I'''	||Italian
+|-
+| [[File:sv/Flag.png ]]	||'''S'''	||Swedish	|| [[File:pl/Flag.png ]]	||'''PL'''	||Polish	|| [[File:hr/Flag.png ]]	||'''HR'''	||Croatian	|| [[File:no/Flag.png ]]	||'''N'''	||Norwegian	|| [[File:cs/Flag.png]]	||'''CZ'''	||Czech
+|-
+| 	||'''ALL'''	||colspan=17|default (usually English)	--><!--||colspan=13|--><!--
+|}
+
+-->
+{| id=language-ID
+|[[http://ttdpatch.de/grfspecs/img/USA.png | flaga ]]&nbsp;||'''US'''
+|US English
+|rowspan=3 border=none| 
+|[[http://ttdpatch.de/grfspecs/img/GB.png | flaga ]]&nbsp;||'''UK'''
+|British English
+|rowspan=3 border=none|
+|[[http://ttdpatch.de/grfspecs/img/D.png | flaga ]]&nbsp;||'''D'''	||German	
+|rowspan=3 border=none | 
+|[[http://ttdpatch.de/grfspecs/img/F.png | flaga ]]&nbsp;||'''F'''	||French
+|rowspan=3 border=none | 
+|[[http://ttdpatch.de/grfspecs/img/E.png | flaga ]]&nbsp;||'''E'''	||Spanish
+|-
+| [[http://ttdpatch.de/grfspecs/img/RUS.png | flaga ]]&nbsp;||'''RUS'''	||Russian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+|[[http://ttdpatch.de/grfspecs/img/SRB.png | flaga ]]&nbsp;||'''SRB'''	||Serbian&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+|[[http://ttdpatch.de/grfspecs/img/NL.png | flag ]]&nbsp;||'''NL'''	||Dutch
+|[[http://ttdpatch.de/grfspecs/img/H.png | flag ]]&nbsp;||'''H'''	||Hungarian
+|[[http://ttdpatch.de/grfspecs/img/I.png | flag ]]&nbsp;||'''I'''	||Italian
+|-
+|[[http://ttdpatch.de/grfspecs/img/S.png | flag ]]&nbsp;||'''S'''||Swedish
+|[[http://ttdpatch.de/grfspecs/img/PL.png | flag ]]&nbsp;||'''PL'''	||Polish
+|[[http://ttdpatch.de/grfspecs/img/HR.png | flag ]]&nbsp;||'''HR'''	||Croatian
+|[[http://ttdpatch.de/grfspecs/img/N.png | flag ]]&nbsp;||'''N'''	||Norwegian
+|[[http://ttdpatch.de/grfspecs/img/CZ.png | flag ]]&nbsp;||'''CZ'''	||Czech
+|-
+| 
+|'''ALL'''
+|colspan=17 border=none |default (usually English)	<!--||colspan=13 border=none |-->
+|}
+
+Należy odnotować, że ta funkcja może używać tylko jednego języka, ale więcej niż jednego <span title=string>ciągu</span> tekstowego. W rzeczywistości będziesz musiał użyć jednej funkcji defgrftext() na język.
+
+Ta funkcja jest używana w połączeniu z [[ textHandling#grftext | grftext() ]] i callbackami [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_TEXT CB_TEXT ] (dodatkowy tekst w menu zakupu) i [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_TSFX CB_TSFX ]  (tekst pod-typu ładunku).
+
+ 
+ Przykład 1 (cargo sub-texts for piece goods):
+ 
+ defgrftext(TSF_PGOOD,I,
+ 	" (imballati)"," (container)",
+ 	" (compensato)"," (liquido)",
+ 	" (macchinari)"," (frigorifero)",
+ 	" (automobili)"," (pallettizzata)",
+ 	" (paglia)"," (birra)", " (vino)"
+ )
+
+ 
+ Przykład 2 (error messages):
+ 
+ define(ATT_OK,0x400)
+ define(ATT_VAN,0x60)
+ define(ATT_CAR,0x61)
+ define(ATT_REQLDCAR,0x62)
+ ...
+ 
+ defgrftext(ATT_VAN,ALL,
+ 	" (freight car cannot be attached)",
+ 	" (coach cannot be attached)",
+ 	" (long-distance cars required)",
+ 	...
+ )
+
+<!--===--><!--<h3 >--><!--<span id='grftext' style=color:gray>grftext(<Text-ID>)</span>--><!--</h3>--><!--===-->
+<a id=grftext> </a>
+=== grftext(<nowiki><</nowiki>Text-ID>) ===	  
+Ta funkcja odwołuje się do text-ID, zdefiniowanego przez [[textHandling#defgrftext | defgrftext() ]] i zwraca wynik wywołania zwrotnego. Powinien być używany w połączeniu z callbackami CB_TEXT i CB_TSFX (patrz wyżej). W [[basiConcepts#newgrf-files | wersji GRF 8 ]] można zwrócić NONE, aby w ogóle nie wyświetlać tekstu.
+
+ 
+ Przykład (cargo sub-texts for piece goods):
+ 
+ def(3) refitted(
+ 	grftext(TSF_BRCK) if(0) // "bricks"
+ 	grftext(TSF_PLYW) if(1) // "plywood"
+ 	grftext(NONE) else	// no text
+ )
+ 
+ def(4) callback(
+ 	ref(3) if(CB_TSFX) // cargo sub-texts
+ 	ref(2) else	   // graphics
+ )
+
+<!--===--><!--<h3 >--><!--<span id='deftxt' style=color:gray>deftxt(<String>,{<Language-ID>,<String>})</span>--><!--</h3>--><!--===-->
+<a id=deftxt> </a>
+=== deftxt(<nowiki><String>,{<Language-ID>,<String></nowiki>}) ===	  
+Ta funkcja przydziela tekst do właściwości obiektów, takich jak 'nazwy' ( [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html#classname nazwa klasy ] , [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html#objectname nazwa obiektu ] ) dla 'features' , takich jak obiekty i domy. Służy do zdefiniowania jednego ciągu tekstowego w wielu językach w połączeniu z [[textHandling#reftxt | reftxt() ]] w celu zwrócenia text-ID lub [[textHandling#reftxtcb | reftxtcb() ]] w celu zwrócenia wyniku wywołania zwrotnego w połączeniu z CB_TEXT.
+
+Pierwszym parametrem tej funkcji jest etykieta, która jest używana wzajemnie przez jej inne funkcje reftxt() i reftxtcb(). Etykieta jest początkowo definiowana przez deftxt() i niezdefiniowana na końcu pliku źródłowego.
+
+ 
+ Przykład (object class and name):
+ 
+ deftxt(molelight,
+ 	US, "Mole lights",
+ 	UK, "Mole lights",
+ 	D, "Molenbefeuerung",
+ 	F, UTF8 "Feux de jetée",
+ 	E, "Luces de muelle",
+ 	I, "Luci del molo"
+ )
+ 
+ defineobject(_LIGHTS,
+ 	...
+ 	objectname(molelight)
+ 	climate(TEMPERATE, ARCTIC, TROPIC)
+ 	size(1,1)
+ 	price(80)
+ 	timeframe(1.1.1880 .. 1.1.2050)
+ 	...
+ )
+W przypadku, gdy chcesz używać etykiet w rozproszonych plikach źródłowych, jest to możliwe w ograniczony sposób. Najpierw musisz zdefiniować wszystkie etykiety, do których chcesz uzyskać dostęp z kolejnego pliku, w poprzednim pliku. Po drugie, nie możesz już zdefiniować żadnych etykiet w jednym z następnych plików, z wyjątkiem wcześniejszego wywołania funkcji import() (raz na plik), w przeciwnym razie wszystkie nowo zdefiniowane ID-tekstowe pomieszałyby się z tymi już zdefiniowanymi w poprzednie pliki.
+
+ 
+ Przykład (preparing labels to be used in successive files):
+ 
+ deftxt(molelight,
+ 	US, "Mole lights",
+ 	UK, "Mole lights",
+ 	D, "Molenbefeuerung",
+ 	F, UTF8 "Feux de jetée",
+ 	E, "Luces de muelle",
+ 	I, "Luci del molo"
+ )
+ 
+ export({molelight})
+ 
+ 
+ Przykład (using labels in successive file):
+ 
+ import()
+ 
+ defineobject(_LIGHTS,
+ 	...
+ 	objectname(molelight)
+ 	climate(TEMPERATE, ARCTIC, TROPIC)
+ 	size(1,1)
+ 	price(80)
+ 	timeframe(1.1.1880 .. 1.1.2050)
+ 	...
+ )
+
+<!--===--><!--<h3 >--><!--<span id='reftxt' style=color:gray>reftxt(<String>) / reftxtcb(<String>)</span>--><!--</h3>--><!--===-->
+<a id=reftxt> </a>
+=== reftxt(<nowiki><String>) / reftxtcb(<</nowiki>String>) ===	  
+Obie funkcje odwołują się do wcześniej zdefiniowanych ciągów tekstowych za pomocą etykiety. Pierwsza zwraca Text-ID, a druga zwraca wynik wywołania zwrotnego. W większości przypadków reftxt() jest używana tylko wewnętrznie. Np. W powyższym przykładzie jest używana przez funkcję [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectProperties.html#objectname objectname() ] .
+
+Funkcja reftxtcb() jest bardzo podobna do grftext(), ale w przeciwieństwie do defgrftext()/grftext(), pojedynczy ciąg tekstowy zdefiniowany przez poprzednią deftxt() może składać się z wielu języków.
+
+ 
+ Przykład (error messages):
+ 
+ deftxt(warn_coast,
+ 	US, T_BLACK "Mole with stairs cannot be built on coast tiles.",
+ 	UK, T_BLACK "Mole with stairs cannot be built on coast tiles.",
+ 	D, UTF8 T_BLACK "Mole mit Treppe kann nicht auf Küstenfeldern gebaut werden.",
+ 	F, UTF8 T_BLACK "Une jetée avec des escaliers ne peut pas être construite sur la côte.",
+ 	E, T_BLACK "Muelle con las escaleras no se puede construir en la costa.",
+ 	I, UTF8 T_BLACK "Non si puó costruire un molo con scale sulla costa."
+ )
+ 
+ def(62) callback(
+ 	reftxtcb(warn_coast) if(CB_TEXT)
+ 	ref(61) else
+ )
+
+<!--===--><!--<h3 >--><!--<span id='makettdtext' style=color:gray>makettdtext(<Text-ID>,<Language-ID>,{<String>})</span>--><!--</h3>--><!--===-->
+<a id=makettdtext> </a>
+=== makettdtext(<nowiki><Text-ID>,<Language-ID>,{<</nowiki>String>}) ===	  
+Ta funkcja służy do modyfikowania lub tłumaczenia oryginalnych ciągów tekstowych TTD podanych przez ich ID-tekstowe. Zobacz [http://www.ttdpatch.de/grfspecs/TextIDs.html listę ID-tekstowych ] <small>''(lub link <!--[[pl/Extrazi/specs.tt/TextIDs | Text IDs ]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/TextIDs  Text IDs ] )''</small> w nfo/grf Technical Reference, aby uzyskać listę dostępnych ciągów. Należy odnotować, że modyfikowanie oryginalnych ciągów tekstowych nie działa w OpenTTD.
+
+ 
+ Przykład (modifying TTD strings, renaming "ship depot"):
+ 
+ makettdtext(0x3806,ALL,"Floating dock")
+ makettdtext(0x3806,D,"Schwimmdock")
+ makettdtext(0x3806,F,"Dock flottante")
+ makettdtext(0x3806,E,"Dique flotante")
+
+<!--===--><!--<h3 >--><!--<span id='subtext' style=color:gray>subtext(<Text-ID>)</span>--><!--</h3>--><!--===-->
+<a id=subtext> </a>
+=== subtext(<nowiki><</nowiki>Text-ID>) ===	  
+Ta funkcja odwołuje się do ciągu tekstowego z poprzedniej [[textHandling#defgrftext | defgrftext() ]] i pozwala wstawić go do innej defgrftext(). Oszczędza to pamięć i <span title=identyfikatory>ID-</span>tekstowe, jeśli są odpowiednio rozmieszczone.
+
+ 
+ Przykład (use of sub-strings):
+ 
+ defgrftext(0xAC,ALL,
+ 	"Track class: ",
+ 	" (branch line)",
+ 	"ank locomotive",
+ 	"freight service", 
+ 	"Axle scheme: ", 
+ 	"Builder: "
+ )
+ 
+ define(_TRACK,subtext(0xAC)) // track class
+ define(_DBNN,subtext(0xAD)) // (branch line)
+ define(_TANK,subtext(0xAE)) // (t)ank engine
+ define(_FRS,subtext(0xAF)) // freight service
+ define(_AXLE,subtext(0xB0)) // Axle scheme:
+ define(_BUILDER,subtext(0xB1)) // Builder
+ 
+ defgrftext(TLH_BR92,ALL,
+ 	T_BLACK _AXLE T_LORANGE "E   "
+ 	T_BLACK _BUILDER T_LORANGE "Union" CRLF
+ 	T_BLACK _TRACK T_LORANGE "A/B" _DBNN CRLF
+ 	CRLF T_LGREEN
+ 	"Universal t" _TANK " for basic passenger and " _FRS "."
+ )
+
+Należy odnotować, jak użyto tutaj zwykłego makra, aby uniknąć wielokrotnego wstawiania prawidłowego wywołania funkcji subtext() i parametru do długich źródeł.
+
+Oczywiście możliwe jest również wprowadzenie lokalnych makr do definiowania i odwoływania się do ciągów tekstowych:
+
+ 
+ Przykład (use of sub-strings):
+ 
+ define(moreinfo,0xAC)
+ ...
+ defgrftext(moreinfo,ALL,
+ 	"Track class: ",
+ 	" (branch line)",
+ 	"ank locomotive",
+ 	"freight service", 
+ 	"Axle scheme: ", 
+ 	"Builder: "
+ )
+ 
+ define(_TRACK,subtext(moreinfo)) // track class
+ define(_DBNN,subtext(moreinfo + 1)) // (branch line)
+ define(_TANK,subtext(moreinfo + 2)) // (t)ank engine
+ define(_FRS,subtext(moreinfo + 3)) // freight service
+ define(_AXLE,subtext(moreinfo + 4)) // Axle scheme:
+ define(_BUILDER,subtext(moreinfo + 5)) // Builder
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
