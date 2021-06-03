@@ -11,7 +11,7 @@
 {{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}}--><!--
 --><!--
 --><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/Railtypes.html | pl = pl/m4nfo/Extrazi/database/railTypes |sub=menu}} --><!--
--->__TOC__<!--
+--><!--__TOC__--><!--
 --><h1 id='Objects' title="Rail types" style="font-size: 24px; color:#437669; margin: 6px 0 2px 0;">'''Rodzaje szyn'''</h1>
 Definiowanie właściwości i obsługa typów szyn<br><br>
 
