@@ -32,20 +32,20 @@
 <p>
 <!--<span id="introduction"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} </span>
 </p>-->
-<a id="introduction">  </a>
+<a id="introduction">
 {|
 |Introduction
-|}
+|}</a>
 
 Od TTDPatch 2.0.1 alpha 11, możliwe jest użycie 'callbacków', w których newGRF mogą wpływać na działanie funkcji TTDPatch. Jest to o wiele bardziej wyrafinowane niż zwykłe używanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html <span title="feature property functions">'funkcji właściwości'</span> ] do wybierania różnych ustawień, ponieważ wywołania zwrotne mogą wykorzystywać pełne możliwości różnych [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#PerformanceFunctions funkcji wydajnościowych ] , w tym randomizacji.
 
 <p>
 <!--<span id="how+it+works" title="How it works"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Jak to działa}} </span>
 </p>-->
-<a id="how+it+works" title="How it works">  </a>
+<a id="how+it+works" title="How it works"> 
 {|
 |Jak to działa
-|}
+|}</a>
 
 Kiedy TTDPatch chce użyć wartości pewnych właściwości, może zapytać newGRF, jakiej wartości użyć, zamiast po prostu szukać jej w funkcji właściwości. Dzieje się tak, jeśli odpowiedni typ wywołania zwrotnego został ustawiony w funkcji [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html#callbacks callbacks() ] właściwości pojazdu. Następnie dzieje się co następuje:
 
@@ -96,11 +96,8 @@ Pierwszy przykład to bardzo prosta aplikacja. Ustawi nowe dźwięki dla lokomot
 <!-- Przykład (używanie <span title=callbacks>wywołań zwrotnych</span> dźwięku):-->
 
 {|
-|
- 
+| 
 Przykład (używanie wywołań zwrotnych dźwięku): 
- 
-
  
  setfeature(_TRAIN)
  
@@ -170,8 +167,6 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
 |
  
  Przykład (używanie 'callbacks' dla ilości ładunku, 'refitted' pojemności i sufiksów tekstowych):
- 
-
  
  setfeature(_TRAIN)
  
@@ -252,27 +247,27 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  makevehicle(27,
  	default(ref(6))
  )
-
-
 |}
 
 <p>
 <!--<span id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 3: użycie wywołań zwrotnych 11 (długość wagonu) i 16 (silnik przegubowy)}} </span>
 </p>-->
-<a id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)">  </a>
+<a id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)">
 {|
 |Przykład 3: użycie wywołań zwrotnych 11 (długość wagonu) i 16 (silnik przegubowy)
-|}
+|}</a>
 
-Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] do projektowania "pojazdów przegubowych", np. lokomotywy z przetargami. Skonfigurujemy dwie lokomotywy przy użyciu dwóch różnych ofert: <engine1> użyje standardowej krótkiej <tender1>, a <engine2> użyje jeszcze krótszej <tender2> poprzez zastosowanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_WLEN CB_WLEN ] .
+Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] do projektowania "pojazdów przegubowych", np. lokomotywy z przetargami. Skonfigurujemy dwie lokomotywy przy użyciu dwóch różnych ofert: <nowiki><</nowiki>engine1> użyje standardowej krótkiej <nowiki><</nowiki>tender1>, a <nowiki><</nowiki>engine2> użyje jeszcze krótszej <nowiki><</nowiki>tender2> poprzez zastosowanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_WLEN CB_WLEN ] .
 
 <!-- Przykład (używanie <span title="wywołań zwrotnych">'callbacks'</span> w przypadku pojazdów przegubowych i długości pojazdu):-->
-
 {|
-| 
+|
  
  Przykład (używanie 'callbacks' w przypadku pojazdów przegubowych i długości pojazdu):
-
+ 
+|}
+{|
+|
  
  setfeature(_TRAIN)
  
@@ -335,7 +330,10 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  def(0) spriteset(move(0),load(0)) // engine1
  def(1) spriteset(move(1),load(1)) // engine2
  
- // <engine1> używa standardowego <tender1>
+|}
+{|
+|
+// <nowiki><</nowiki>engine1> używa standardowego <nowiki><</nowiki>tender1>
  // silnik jest przegubowy, więc pokaż silnik (0) lub tender (240)
  // w zależności od pozycji w składzie.
  // Ponieważ "multihead" jest dozwolone, potrzebujemy tutaj operacji modulo.
@@ -360,7 +358,12 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  )
  
  
- // <engine2> używa krótszego <tender2>
+|}
+{|
+|
+// <nowiki><</nowiki>engine2> używa krótszego <nowiki><</nowiki>tender2>
+
+ 
  // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
  def(2) veh_posrel(MOD2, 
  	ref(1) if(0)  // engine1
@@ -369,7 +372,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  
  // przełączać się między callback i grafiką
  def(4) callback(
- 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <engine1>
+ 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
  	ref(2) else        // graphics
  )
  
@@ -378,21 +381,22 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	override(45,ref(241)) // zastąp z tender2
  
  )
+
 |}
 
 <p>
 <!--<span id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 4: używanie wywołań zwrotnych dla wagonów z napędem, pojazdów przegubowych, mocowania silnika i dodatkowego tekstu menu}} </span>
 </p>-->
-<a id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> </a>
+<a id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> 
 {|
 |Przykład 4: używanie wywołań zwrotnych dla wagonów z napędem, pojazdów przegubowych, mocowania silnika i dodatkowego tekstu menu
-|}
+|}</a>
 
 Ten przykład wyjaśnia, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_POWR CB_POWR ] (wagon z napędem), [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] (pojazd przegubowy), [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ATAC CB_ATAC ] (mocowanie silnika) i [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_TEXT CB_TEXT ] (dodatkowy tekst w menu) do budowy czteroczęściowego EMU.
 
 EMU składa się z tego samego bloku konstrukcyjnego, elektrycznego wagonu szynowego (<span title=veh-ID>poj-ID</span> = 62). Ponadto należy zezwolić na połączenie trzech z tych czteroczęściowych EZT, tj. Pełny skład może zawierać łącznie 12 wagonów.
 
-Ze względu na realizm, żadne „zagraniczne” pojazdy nie powinny być przyłączane do UGW. Uzyskuje się to poprzez sprawdzenie <span title="identyfikatora pojazdu">veh-ID</span> przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#veh_id veh_id(). ] . Odpowiednie komunikaty o błędach zostaną wygenerowane, jeśli coś jest nie tak z liczbą lub typem dodanych pojazdów.
+Ze względu na realizm, żadne „zagraniczne” pojazdy nie powinny być przyłączane do UGW. Uzyskuje się to poprzez sprawdzenie <span title="identyfikatora pojazdu">veh-ID</span> przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#veh_id veh_id() ] . Odpowiednie komunikaty o błędach zostaną wygenerowane, jeśli coś jest nie tak z liczbą lub typem dodanych pojazdów.
 
 Prośba odnotowania, że CB_ATAC i CB_TEXT nie potrzebują być wprowadzane w właściwości funkcji [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html#callbacks callbacks() ] .
 
@@ -403,10 +407,12 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
 <!-- Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika <br>i dodatkowego tekstu menu):-->
 
 {|
-| 
- 
- Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika <br>i dodatkowego tekstu menu):
-
+| Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika |}
+{| 
+| i dodatkowego tekstu menu):
+|}
+{|
+|
  
  setfeature(_TRAIN)
  
@@ -530,16 +536,15 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  	link(ref(1),MENU) // menu entry
  	default(ref(9))   // vehicle
  )
-
 |}
 
 <p>
 <!--<span id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 5: użycie ogólnego wywołania zwrotnego, aby umożliwić AI zbudowanie odpowiednich stacji}} </span>
 </p>-->
-<a id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations"> </a>
+<a id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations">
 {|
 |Przykład 5: użycie ogólnego wywołania zwrotnego, aby umożliwić AI zbudowanie odpowiednich stacji
-|}
+|}</a>
 
 W oryginalnym TTD AI była zakodowana na stałe. W przypadku pojazdów miał stałą listę dla każdego rodzaju ładunku, a dla stacji używał po prostu jednego z 4 możliwych typów stacji TTD.
 
@@ -556,10 +561,10 @@ Prośba odnotowania również , że ten przykład kodu jest częścią zestawu [
 Również prośba odnotowania, że w OpenTTD SI jest implementowana przez niezależne moduły, więc potrzebujesz takiego, który implementuje również stacje budowlane, a nie tylko pojazdy.
 
 {|
-| 
- 
- Przykład (niech SI buduje stacje):
-
+| Przykład (niech SI buduje stacje):
+|} 
+{|
+|
  
  //------------------------------------------------------------------
  // AI platforms                   
@@ -569,7 +574,11 @@ Również prośba odnotowania, że w OpenTTD SI jest implementowana przez niezal
  // trzeba przesunąć w prawo o 3 bity, ponieważ jeden gracz jest przetwarzany
  // każdy tik, więc mod 8 będzie zawsze taki sam dla każdego gracza
  
- // Pick n*1 station, <1950
+|}
+
+<!-- -->// Pick n*1 station, <nowiki><</nowiki>1950
+{|
+|
  def(1) anim_counter(shiftmask(3,7),
  	cbr(ROOFS) if(0 .. 2)	// roofs
  	cbr(BENCHES) if(3 .. 4) // ławki
@@ -587,18 +596,31 @@ Również prośba odnotowania, że w OpenTTD SI jest implementowana przez niezal
  
  // Wybierz stację n*1 w zależności od roku
  def(3) year(
- 	ref(1) if(<1950)
+|}
+
+<!-- 	-->ref(1) if(<nowiki><</nowiki>1950)
+{|
+|
  	ref(2) else
  )
  
  def(1) townpopulation(
- 	cbr(FLATROOF) if(<800) // budował "płaskie dachy" w małych miejscowościach
+|}
+
+<!-- 	-->cbr(FLATROOF) if(<nowiki><</nowiki>800) // budował "płaskie dachy" w małych miejscowościach
+{|
+|
  	cbr(GLASS)	       // built modern "glass roofs" for larger towns
  )
  
  // Pick n*2 station depending on year
  def(4) year(
- 	cbr(ROOFS) if(<1960)	       // build "roofs"
+|}
+
+<!-- 	-->cbr(ROOFS) if(<nowiki><</nowiki>1960)	       // build "roofs"
+
+{|
+|
  	cbr(FLATROOF) if(1960 .. 1979) // build "flat roofs"
  	ref(1) else		       // check town population
  )
