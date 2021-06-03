@@ -27,8 +27,9 @@ m4nfo umożliwia użycie dźwięków na trzy różne sposoby:
 * Definicja [[soundHandling#sound-properties | właściwości ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#sound+properties właściwości ]--> dla nowych efektów dźwiękowych,
 * Wywołania zwrotne do [[soundHandling#callbacks | obsługi efektów dźwiękowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#callbacks obsługi efektów dźwiękowych ]--> .
 <!--
+
 ==<span id='Definition of binary included sound samples'></span><span id="sound+definition" title='Definition of binary included sound samples' style=color:gray>--><!--<font size=--><!--2--><!--3>--><!--'''Definicja binarnych sampli dźwiękowych'''--><!--</font>--><!--</span>==-->
-<a id='Definition of binary included sound samples'></a><a id=sound+definition title='Definition of binary included sound samples' style=color:gray>
+<a id='Definition of binary included sound samples'></a><a id="sound+definition" title='Definition of binary included sound samples' style=color:gray>
 =='''Definicja binarnych sampli dźwiękowych'''==
 </a>
 
@@ -85,13 +86,20 @@ Ta funkcja definiuje zestaw dźwięków. Jest to po prostu 'opakowanie' <small>'
  	defsnd(SND_VT11, vt11.wav)
  	defsnd(SND_V100, v100.wav)
  )
-==<span id='Definition of properties for new sound effects'></span><span id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>'''Definicja właściwości nowych efektów dźwiękowych'''</span>==
+<!--
+
+==<span id='Definition of properties for new sound effects'></span><span id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>'''Definicja właściwości nowych efektów dźwiękowych'''</span>==-->
+<a id='Definition of properties for new sound effects'></a><a id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>
+=='''Definicja właściwości nowych efektów dźwiękowych'''==
+</a>
+
 Funkcje te umożliwiają dostosowanie właściwości już zdefiniowanych dźwięków (patrz wyżej).
 
-<!--== --><div id=Properties></div><span title=Properties><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}--></span> <!--==-->
+<!--== --><div id=Properties></div><!--<span title=Properties>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}</span> ==-->
+<span title=Properties>
 {|
 | Właściwości 
-|}
+|}</span>
 {| border=1
 !Funkcja	!!Opis
 |-
@@ -102,11 +110,12 @@ Funkcje te umożliwiają dostosowanie właściwości już zdefiniowanych dźwię
 |override([0 .. 72])	||zastąpienie starego dźwięku
 |}
 <p>
-<!--==--><div id=Description></div><span title=Description><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}--></span><!--==--><!--
+<!--==--><div id=Description></div><!--<span title=Description>{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}</span>==
 </p>-->
+<span title=Description>
 {|
 | Opis 
-|}
+|}</span>
 ===<span id='volume'><font size=3 color=gray>'''volume([0 .. 128]) '''</font></span><!--<br/>-->===
 Ta funkcja określa głośność efektu dźwiękowego w stosunku do głównej głośności. Maksymalna wartość to "128" (0dB), minimalna to "0" (-24dB). Jeśli nie jest ustawiony, głośność wynosi domyślnie 80 godzin.
 
