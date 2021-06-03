@@ -29,7 +29,7 @@ m4nfo umożliwia użycie dźwięków na trzy różne sposoby:
 <!--
 
 ==<span id='Definition of binary included sound samples'></span><span id="sound+definition" title='Definition of binary included sound samples' style=color:gray>--><!--<font size=--><!--2--><!--3>--><!--'''Definicja binarnych sampli dźwiękowych'''--><!--</font>--><!--</span>==-->
-<a id='Definition of binary included sound samples'></a><a id="sound+definition" title='Definition of binary included sound samples' style=color:gray>
+<a id='Definition of binary included sound samples'></a><a id=sound-definition></a><a id="sound+definition" title='Definition of binary included sound samples' style=color:gray>
 =='''Definicja binarnych sampli dźwiękowych'''==
 </a>
 
@@ -89,7 +89,7 @@ Ta funkcja definiuje zestaw dźwięków. Jest to po prostu 'opakowanie' <small>'
 <!--
 
 ==<span id='Definition of properties for new sound effects'></span><span id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>'''Definicja właściwości nowych efektów dźwiękowych'''</span>==-->
-<a id='Definition of properties for new sound effects'></a><a id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>
+<a id='Definition of properties for new sound effects'></a><a id=sound-properties></a><a id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>
 =='''Definicja właściwości nowych efektów dźwiękowych'''==
 </a>
 
