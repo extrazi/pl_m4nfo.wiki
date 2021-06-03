@@ -334,6 +334,9 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
 {|
 |
 // <nowiki><</nowiki>engine1> używa standardowego <nowiki><</nowiki>tender1>
+|}
+{|
+| 
  // silnik jest przegubowy, więc pokaż silnik (0) lub tender (240)
  // w zależności od pozycji w składzie.
  // Ponieważ "multihead" jest dozwolone, potrzebujemy tutaj operacji modulo.
@@ -362,7 +365,9 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
 {|
 |
 // <nowiki><</nowiki>engine2> używa krótszego <nowiki><</nowiki>tender2>
-
+|}
+{|
+|
  
  // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
  def(2) veh_posrel(MOD2, 
@@ -372,7 +377,13 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  
  // przełączać się między callback i grafiką
  def(4) callback(
- 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
+|}
+{|
+|
+<!-- 	-->ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
+|}
+{|
+| 
  	ref(2) else        // graphics
  )
  
