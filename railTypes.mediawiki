@@ -131,7 +131,7 @@ Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez s
 |-
 | valign=middle | RT_TNNL	|| valign=middle | Tunel[[railTypes#nosprites|[*] ]]	|| valign=middle | 4	||1 'sprite' w każdym kierunku. Sprite jest nakładką na ścieżkę w istniejącej grafice tunelu. Rysowany jest pierwotny sprite naziemny, następnie nakładka, następnie prawdopodobnie pociąg i oryginalna głowica tunelu jest rysowana na górze. Zapewnia to zgodność z różnymi typami krajobrazu. Kolejność spriteów: SW, NW, NE, SE. Jeśli zdefiniowano również RT_TUPO, zachowanie jest nieco inne, patrz [[railTypes#tunnel-portal | tunel portal overlay ]] .
 |-
-|RT_WIRE	||Drut linowy	||28	||Ma taki sam układ drutów pierwszych 28 'sprites', jak [http://www.ttdpatch.de/grfspecs/Action5.html Action5 type 5 ] <small>''(lub link <!--[[pl/Extrazi/specs.tt/Action5|akcja 5]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO20%Specs/Action5/|akcja 5] )''</small> .
+|RT_WIRE	||Drut linowy	||28	||Ma taki sam układ drutów pierwszych 28 'sprites', jak [http://www.ttdpatch.de/grfspecs/Action5.html Action5 type 5 ] <small>''(lub link <!--[[pl/Extrazi/specs.tt/Action5|akcja 5]]-->[https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/Action5 akcja 5] )''</small> .
 |-
 | valign=middle | RT_PYLN	||Słupy trakcyjne	|| valign=middle | 8	||Ma ten sam układ dla pylonów 8 'sprites' za drutami, jak w Action5 typu 5.
 |-
@@ -148,7 +148,7 @@ Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez s
 | valign=middle | [[railTypes#signal-sprites|RT_SGNL]]	||Sprites sygnałowe	|| valign=middle | 8	|| valign=middle | 1 sprite dla każdego kierunku, kolejność to SW, NE, SE, NW, E, W, S, N. (od r24367)
 |}
 
-<span id='nosprites'>[*]</span> Te 'sprites' muszą być zapewnione, inne mogą zostać pominięte, jeśli nie są potrzebne.
+<!--<span--><a id='nosprites'>[*]</a><!--</span>--> Te 'sprites' muszą być zapewnione, inne mogą zostać pominięte, jeśli nie są potrzebne.
 
 ====<span id='crossing' title="Level crossing sprites" style=color:gray>Sprite'y do przejazdów kolejowych:</span>====
 {| class=wikitable
