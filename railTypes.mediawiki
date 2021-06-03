@@ -119,6 +119,7 @@ Ta funkcja aktywuje zdefiniowany wcześniej typ szyny. Jego parametry to etykiet
 |}
 
 Elementy typu szynowego przypisują określone typy grafiki zdefiniowane przez skojarzone z nimi łańcuchy:
+
 <a id=railtypeelements></a>
 {| border=1
 !Element typu szyna	!!Typ sprite'a	!!Num sprites	!!Stosowanie
