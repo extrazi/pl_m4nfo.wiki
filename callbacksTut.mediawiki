@@ -260,21 +260,24 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
 Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] do projektowania "pojazdów przegubowych", np. lokomotywy z przetargami. Skonfigurujemy dwie lokomotywy przy użyciu dwóch różnych ofert: <nowiki><</nowiki>engine1> użyje standardowej krótkiej <nowiki><</nowiki>tender1>, a <nowiki><</nowiki>engine2> użyje jeszcze krótszej <nowiki><</nowiki>tender2> poprzez zastosowanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_WLEN CB_WLEN ] .
 
 <!-- Przykład (używanie <span title="wywołań zwrotnych">'callbacks'</span> w przypadku pojazdów przegubowych i długości pojazdu):-->
+
 {|
-|
+|Przykład (używanie callbacks w przypadku pojazdów przegubowych i długości pojazdu):
+|}
+{|
+| setfeature(_TRAIN)
  
- Przykład (używanie 'callbacks' w przypadku pojazdów przegubowych i długości pojazdu):
+|}
+{|
+|  grf_init(GRF_TUT3, ... )
  
 |}
 {|
 |
- 
- setfeature(_TRAIN)
- 
- grf_init(GRF_TUT3, ... )
- 
- // ustaw przetarg ogólny (veh-ID 45) na używanie nowych 'spriyes',
- // włącz callback CB_WLEN
+<!-- -->// ustaw przetarg ogólny (veh-ID 45) na używanie nowych 'sprites',
+|}
+{|
+| // włącz callback CB_WLEN
  definevehicle(45,{},
  	climate(INACTIVE)  // nie pojawiają się w menu zakupów
  	newgraphics()      // użyj nowych sprites 
@@ -305,9 +308,18 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	default(ref(240)) // standard tender
  )
  
- // ustawić dwa silniki (00 i 01) na używanie nowych 'sprites',
- // włącz callback CB_ARTI
- definevehicle(0,{},
+|}
+{|
+| // ustawić dwa silniki (00 i 01) na używanie nowych 'sprites',
+|}
+{|
+| // włącz callback CB_ARTI
+|}
+{|
+| definevehicle(0,{},
+|}
+{|
+| 
  	newgraphics()      // użyj nowych sprites 
  	callbacks(CB_ARTI) // włączyć callback do pojazdu przegubowego
  )
@@ -337,6 +349,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
 |}
 {|
 | 
+ 
  // silnik jest przegubowy, więc pokaż silnik (0) lub tender (240)
  // w zależności od pozycji w składzie.
  // Ponieważ "multihead" jest dozwolone, potrzebujemy tutaj operacji modulo.
@@ -346,30 +359,44 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  )
  
  def(3) articulated(
- 	addveh(45) if(1) // dodanie tender (veh-ID 45)
+|}
+{|
+| 	addveh(45) if(1) // dodanie tender (veh-ID 45)
+|}
+{|
+| 
+ 
  	ENDLIST else     // koniec pojazdu przegubowego
  )
  
+|}
+{|
+| 
+ 
  // Przełączanie się między callback a grafiką
  def(4) callback(
- 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne
- 	ref(2) else        // graphics
+|}
+{|
+| 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne
+|}
+{|
+| 	ref(2) else        // graphics
  )
+|}
+{|
+|
  
  makevehicle(0,
  	default(ref(4)) // engine1 z tender1
  )
- 
- 
+  
 |}
 {|
-|
-// <nowiki><</nowiki>engine2> używa krótszego <nowiki><</nowiki>tender2>
+|// <nowiki><</nowiki>engine2> używa krótszego <nowiki><</nowiki>tender2>
 |}
+
 {|
-|
- 
- // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
+| // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
  def(2) veh_posrel(MOD2, 
  	ref(1) if(0)  // engine1
  	ref(241) else // tender1
@@ -378,12 +405,14 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  // przełączać się między callback i grafiką
  def(4) callback(
 |}
+
 {|
-|
-<!-- 	-->ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
+|<!-- 	-->ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
 |}
+
 {|
 | 
+ 
  	ref(2) else        // graphics
  )
  
@@ -392,7 +421,6 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	override(45,ref(241)) // zastąp z tender2
  
  )
-
 |}
 
 <p>
@@ -401,7 +429,8 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
 <a id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> 
 {|
 |Przykład 4: używanie wywołań zwrotnych dla wagonów z napędem, pojazdów przegubowych, mocowania silnika i dodatkowego tekstu menu
-|}</a>
+|}
+</a>
 
 Ten przykład wyjaśnia, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_POWR CB_POWR ] (wagon z napędem), [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] (pojazd przegubowy), [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ATAC CB_ATAC ] (mocowanie silnika) i [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_TEXT CB_TEXT ] (dodatkowy tekst w menu) do budowy czteroczęściowego EMU.
 
@@ -418,7 +447,8 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
 <!-- Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika <br>i dodatkowego tekstu menu):-->
 
 {|
-| Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika |}
+| Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika 
+|}
 {| 
 | i dodatkowego tekstu menu):
 |}
@@ -429,15 +459,26 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  
  grf_init(GRF_TUT4, ... )
  
- // komunikaty o błędach 'załączenie silnika'
+|}
+{|
+|<!-- -->// komunikaty o błędach 'załączenie silnika'
+|}
+{|
+| 
+ 
  define(ATT_CARBADNUM,0x00)
  define(ATT_CARBADTYPE,0x01)
  
  defgrftext(ATT_CARBADNUM,ALL,
- 	" (wrong number of cars)",
- 	" (wrong type of car)"
+|}
+{|
+|<!-- 	-->" (wrong number of cars)",
+<!-- 	-->" (wrong type of car)"
  )
  
+|}
+{|
+| 
  // dodatkowy tekst do menu
  define(TLH_4PARTEMU,0x02)
  defgrftext(TLH_4PARTEMU,ALL,
@@ -445,7 +486,12 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  	" (Links max 12 parts)"
  )
  
- // ustawić wagon (veh-ID 98) na używanie nowych 'sprites',
+|}
+{|
+| // ustawić wagon (veh-ID 98) na używanie nowych 'sprites',
+|}
+{|
+|
  // umożliwia oddzwanianie do wagonów z napędem i pojazdów przegubowych
  define(_BR425,98)
  definevehicle(_BR425,{},
@@ -555,7 +601,8 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
 <a id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations">
 {|
 |Przykład 5: użycie ogólnego wywołania zwrotnego, aby umożliwić AI zbudowanie odpowiednich stacji
-|}</a>
+|}
+</a>
 
 W oryginalnym TTD AI była zakodowana na stałe. W przypadku pojazdów miał stałą listę dla każdego rodzaju ładunku, a dla stacji używał po prostu jednego z 4 możliwych typów stacji TTD.
 
