@@ -3,6 +3,145 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/SoundHandling <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Określanie dźwięków, właściwości dźwięku i obsługi dźwięków <!--
+--><!--Określanie dźwięków, właściwości dźwięku i obsługi dźwięków -->
+{|
+|<tt>Manual  M4nfo & Raport Techniczny</tt>
+|}<!--
 
--->. . 
+--><!--
+{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html | pl = pl/m4nfo/Extrazi/database/soundHandling |sub=menu}} --><!--{{-}}-->
+<!--<h4>--><!--{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}} --><!--<br/>--><!--</h4>-->
+=<span name=ShipProperties style=color:#437669><!--big-->'''Obsługa dźwięku'''<!--</big> <br/>--></span>=
+<!--<small>-->Definiowanie dźwięków, właściwości dźwięku i obsługa dźwięków<!--</small>-->
+
+
+<p>
+<!--==--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}--><!--==--><!--
+</p>-->
+{|
+|Introduction
+|}
+m4nfo umożliwia użycie dźwięków na trzy różne sposoby:
+
+* Definicja sampli <!--[[pl/m4nfo/Extrazi/database/soundHandling#sound-definition | dołączonego dźwięku binarnego ]]-->[[soundHandling#sound-definition | dołączonego dźwięku binarnego ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#sound+definition dołączonego dźwięku binarnego ]--> ,
+* Definicja [[soundHandling#sound-properties | właściwości ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#sound+properties właściwości ]--> dla nowych efektów dźwiękowych,
+* Wywołania zwrotne do [[soundHandling#callbacks | obsługi efektów dźwiękowych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#callbacks obsługi efektów dźwiękowych ]--> .
+==<span id='Definition of binary included sound samples'></span><span id="sound+definition" title='Definition of binary included sound samples' style=color:gray><!--<font size=--><!--2--><!--3>-->'''Definicja binarnych sampli dźwiękowych'''<!--</font>--></span>==
+Podczas definiowania niestandardowych próbek dźwięków dołączonych binarnie, nowo zdefiniowanym dźwiękom zostaną przypisane identyfikatory dźwięków ponumerowane kolejno, począwszy od 73 (0x49). <span title=Identyfikatory>'ID'</span>-dźwięków 0 ... 72 reprezentują oryginalne dźwięki TTD.
+<p><div id="sound+properties" ></div></p> <span title=Properties><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}--></span> 
+{|
+| Właściwości
+|}
+{| class=wikitable
+!Funkcja	!!Opis
+|-
+|style=background:lightblue| [[soundHandling#defsnd | defsnd( <nowiki><</nowiki>String>, <nowiki><</nowiki>String>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#defsnd defsnd( <String>, <String>) ]-->
+|Definiuje binarny plik dźwiękowy
+|-
+|style=background:lightblue| [[soundHandling#refsnd | refsnd(<nowiki><</nowiki>String>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#refsnd refsnd(<String>) ]-->
+|Zwraca ID-dźwięku wcześniej zdefiniowanego dźwięku
+|-
+|style=background:lightblue| [[soundHandling#soundtable |  soundtable({defsnd()})  ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/SoundHandling.html#soundtable soundtable({defsnd()}) ]-->
+|Definiuje tabelę <span title='identyfikatorów'>'ID' dźwięku
+|}
+<p></p>
+<!--==--><span title=Description><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}--></span><!--==-->
+{|
+| Opis
+|}
+<!--===--><!--<h4><font color=white>defsnd</font></h4>--><!--<span id='defsnd' style=color:gray>--><!--<font size=3 color=gray>--><!--'''defsnd(<String>, <String>) '''--><!--</font> <br/>--><!--</span>===-->
+<a id=defsnd style=color:gray>
+==='''defsnd(<nowiki><String>, <</nowiki>String>) '''===
+</a>
+Ta funkcja definiuje nową próbkę dźwięku, łącząc nazwę pliku próbki (drugi parametr) z dowolnie nazwaną etykietą (pierwszy parametr). Etykieta służy do uzyskiwania dostępu do określonej próbki z różnych funkcji efektów dźwiękowych i jest wewnętrznie połączona z identyfikatorem dźwięku powyżej 73.
+
+Przykładowe pliki dźwiękowe muszą być w formacie WAV, 8-bitowe mono, kodowanie PCM. Istnieją dwie dozwolone częstotliwości: 11025 Hz i 22050 Hz. Ze względu na ograniczenia formatu GRF TTD rozmiar pliku nie może przekraczać 64 kB.
+
+<!--===--><!--<h4><font color=white>refsnd</font></h4>
+<font size=3 color=gray>--><!--<span id='refsnd' style=color:gray>'''refsnd(<String>) '''--><!--</font> <br/>--><!--</span>===-->
+<a id=refsnd style=color:gray>
+==='''refsnd(<nowiki><</nowiki>String>) '''===
+</a>
+Ta funkcja odwołuje się do wcześniej zdefiniowanej nowej próbki dźwiękowej za pomocą wartości zwracanej przez wywołanie zwrotne w [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_SOUND CB_SOUND ] . Aby zapoznać się z przykładem aplikacji, zobacz [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#soundevent soundevent() ] .
+
+===<!--<h4><font color=white>soundtable</font></h4>
+<font size=3 color=gray>--><span id='soundtable' style=color:gray>'''soundtable({defsnd()}) '''<!--</font> <br/>--></span>===
+Ta funkcja definiuje zestaw dźwięków. Jest to po prostu 'opakowanie' <small>''(wrapper)''</small> dla wszystkich nowo zdefiniowanych próbek dźwiękowych, aw nowym pliku GRF może znajdować się tylko jedna soundtable() <small>''(tablica dźwiękowa)''</small> .
+
+ 
+ Przykład (definiowanie dźwięków lokomotywy):
+ 
+ soundtable(
+ 	defsnd(SND_SVT137, svt137.wav)
+ 	defsnd(SND_V140, v140.wav)
+ 	defsnd(SND_VT08, vt08k.wav)
+ 	defsnd(SND_VT08TUN, vt08l.wav)
+ 	defsnd(SND_VT95, vt95.wav)
+ 	defsnd(SND_VT11, vt11.wav)
+ 	defsnd(SND_V100, v100.wav)
+ )
+==<span id='Definition of properties for new sound effects'></span><span id='sound+properties' title='Definition of properties for new sound effects' style=color:gray>'''Definicja właściwości nowych efektów dźwiękowych'''</span>==
+Funkcje te umożliwiają dostosowanie właściwości już zdefiniowanych dźwięków (patrz wyżej).
+
+<!--== --><div id=Properties></div><span title=Properties><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}--></span> <!--==-->
+{|
+| Właściwości 
+|}
+{| border=1
+!Funkcja	!!Opis
+|-
+|volume([0 .. 128])	||głosność <span title='relative'>'względna'</span>
+|-
+|priority(<nowiki><</nowiki>Byte>)	||priorytet
+|-
+|override([0 .. 72])	||zastąpienie starego dźwięku
+|}
+<p>
+<!--==--><div id=Description></div><span title=Description><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}--></span><!--==--><!--
+</p>-->
+{|
+| Opis 
+|}
+===<span id='volume'><font size=3 color=gray>'''volume([0 .. 128]) '''</font></span><!--<br/>-->===
+Ta funkcja określa głośność efektu dźwiękowego w stosunku do głównej głośności. Maksymalna wartość to "128" (0dB), minimalna to "0" (-24dB). Jeśli nie jest ustawiony, głośność wynosi domyślnie 80 godzin.
+
+<!--===<span id='priority'><font size=3 color=gray>'''priority(<Byte>) '''</font></span>--><!--<br/>--><!--===-->
+<a id=priority><font size=3 color=gray>
+==='''priority(<nowiki><</nowiki>Byte>) '''===
+</font></a>
+
+Ta wartość ma znaczenie tylko w wersji TTDPatch DOS, w której jest ograniczona liczba kanałów miksowania. Im mniejszy jest ten bajt, tym wyższy priorytet dźwięku. Jeśli dźwięk ma być odtwarzany, gdy wszystkie kanały miksujące są zajęte, mikser zatrzyma jeden z dźwięków o niższym priorytecie. Mniej ważne dźwięki powinny mieć ten bajt wyższy. Jeśli nie jest ustawiony, priorytet przyjmuje wartość domyślną "0" .
+
+===<span id='override'><font size=3 color=gray>'''override([0 .. 72]) '''</font></span><!--<br/>-->===
+Zastępuje dany stary dźwięk (tj. ID-dźwięków 0 .. 72) bieżącym. Spowoduje to również zmianę efektu dźwiękowego, aby używał względnej głośności i priorytetu skojarzonego z bieżącym.
+
+<!--===<span id='definesound'><font size=3 color=gray>'''definesound(<String>,<block>) '''</font></span>--><!-- <br/>--><!--===-->
+<a id=definesound><font size=3 color=gray>
+==='''definesound(<nowiki><String>,<</nowiki>block>) '''===
+</font></a>
+Ta funkcja ustawia właściwości określonego dźwięku, jak wyjaśniono powyżej (głośność, priorytet, nadpisanie). Jego parametrami są etykieta dźwięku i blok funkcji definiujących właściwości, gdzie względne położenie funkcji właściwości nie ma znaczenia.
+
+ 
+ Przykład (ustawianie właściwości dźwięku pracy VT95):
+ 
+ definesound(SND_VT95,
+ 	volume(100)  // 0 .. 80h
+ 	priority(0)  // highest
+ 	override(23) // override given old sound
+ )
+
+==<span id='callbacks' style=color:gray><!--<font size=4>-->'''Callbacks for handling sound effects '''<!--</font><br/>--></span>==
+Istnieją dwa rodzaje wywołań zwrotnych do obsługi efektów dźwiękowych, jeden do obsługi efektów dźwiękowych pojazdów i mostów (CB_SOUND), a drugi do obsługi efektów dźwiękowych otoczenia.
+===<span id='CB_SOUND' title='Sound callback for vehicles' style=color:gray>Dźwiękowe wywołanie zwrotne dla pojazdów</span>===
+Callback CB_SOUND jest udokumentowany odpowiednimi pojazdami, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_SOUND dla trains ] . Tutorial m4nfo zawiera pełny przykład [http://www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html#example1 dźwięku dla trains ] .
+===<span id='CB_ASOUND' title='Ambient sound callback' style=color:gray>Callback z dźwiękiem otoczenia</span>===
+To wywołanie zwrotne to ogólne wywołanie zwrotne używane do odtwarzania efektów dźwiękowych otoczenia.
+
+Wartość zwracana to liczba efektu dźwiękowego. Wartości 0… 72 to wbudowane efekty dźwiękowe TTD, poza tym wartości odnoszą się do niestandardowych dźwięków zdefiniowanych powyżej.
+
+Aby zdecydować, czy odtwarzać dźwięk i jaki dźwięk odtwarzać, używana jest funkcja ambientsound() .
+
+Należy pamiętać, że ta funkcja nie została obecnie zaimplementowana w m4nfo.
+
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|bottom|text=Manual użytkownika m4nfo i Raport Techniczny|link2=#top|Obsługa dźwięku|link1= user:extrazi/database/conceptFunctions/Pl|Pojęcie funkcji}}-->
