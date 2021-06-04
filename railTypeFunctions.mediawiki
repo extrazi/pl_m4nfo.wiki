@@ -28,7 +28,7 @@ W m4nfo typy szyn używają tylko dwóch typów funkcji:
 * funkcje do definiowania układu sprite'ów na podstawie ich grafiki, współrzędnych i informacji 3D, zobacz [[railTypeFunctions#spritefunctions|funkcje dotyczące definicji układu 'sprites']]
 * funkcje, aby uzyskać informacje o właściwościach bieżącego kafla, takie jak typ terenu, wysokość, właściciel itp., a także funkcje dostępu do zmiennych związanych z grą, takich jak aktualna data, klimat itp. Zobacz [[railTypeFunctions#performancefunctions | funkcje dotyczące wydajności typu szyny ]]
 
-<!-==<span id='SpriteFunctions' title="Functions for sprite layout definition" style=color:gray>'''Funkcje do definiowania układu sprite'ów'''</span>==-->
+<!--==<span id='SpriteFunctions' title="Functions for sprite layout definition" style=color:gray>'''Funkcje do definiowania układu sprite'ów'''</span>==-->
 <a id=SpriteFunctions title="Functions for sprite layout definition" style=color:gray>
 =='''Funkcje do definiowania układu sprite'ów'''==
 </a>
