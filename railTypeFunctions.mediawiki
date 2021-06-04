@@ -11,7 +11,7 @@
 {{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}}--><!--
 --><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation">Pokaż pełny zestaw ramek, aby ułatwić nawigację<span> ] <small>''(en.)''</small>--><!--
 --><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeFunctions.html | pl = pl/m4nfo/Extrazi/database/railTypeFunctions |sub=menu}} --><!--
--->__TOC__<!--
+--><!--__TOC__--><!--
 --><h1 id='RailtypeFunctions' title="Functions for Rail types" style="font-size: 24px; color:#437669; margin: 6px 0 2px 0;">'''Funkcje dla typów kolei'''</h1>
 Korzystanie z funkcji dla typów kolei<br><br>
 
@@ -99,13 +99,15 @@ Te dwie funkcje służą do sprawdzania wieku zajezdni w latach i / lub daty bud
  
 |}
 {|
-| Example 2 (check a depot's building date):
+| Przykład 2 (check a depot's building date):
  
 |}
 {|
 |
  def(2) depotdate(
- 	ref(7) if(<date(1-1-1970)) // built before 1970
+|}
+{|
+|<!-- 	-->ref(7) if(<nowiki><<nowiki>date(1-1-1970)) // built before 1970
  	ref(6) else
  )
 |}
@@ -152,16 +154,16 @@ Należy pamiętać, że mniejsze miasta mogą mieć mniej stref.
 
 <!--===<span id='signaltype' style=color:gray>signaltype(<block>), signalvariant(<block>), signalstate(<block>), signal(<block>)</span>===-->
 <a id=signaltype></a>
-===signaltype(<nowiki><block>), signalvariant(<block>), signalstate(<block>), signal(<</nowiki>block>)===
+===signaltype(<nowiki><</nowiki>block>), signalvariant(<nowiki><</nowiki>block>), signalstate(<nowiki><</nowiki>block>), signal(<nowiki><</nowiki>block>)===
 
 Te funkcje zwracają dodatkowe informacje o niestandardowych ikonkach sygnałów.
 
 {| border=1
-! colspan=2 | Funkcja
+! colspan=2 border=none | Funkcja
 |-
 !Wartość	!!Opis
 |-
-| colspan=2 | ''signaltype(<nowiki><</nowiki>block>)''
+| colspan=2 border=none| ''signaltype(<nowiki><</nowiki>block>)''
 |-
 |0	||Normal block signal
 |-
@@ -175,13 +177,13 @@ Te funkcje zwracają dodatkowe informacje o niestandardowych ikonkach sygnałów
 |-
 |5	||One-way path signal
 |-
-| colspan=2 | ''signalvariant(<nowiki><</nowiki>block>)''
+| colspan=2 border=none | ''signalvariant(<nowiki><</nowiki>block>)''
 |-
 |0	||Light signal
 |-
 |1	||Semaphore signal
 |-
-| colspan=2 | ''signalstate(<nowiki><</nowiki>block>)''
+| colspan=2 border=none | ''signalstate(<nowiki><</nowiki>block>)''
 |-
 |0	||Red signal
 |-
@@ -193,7 +195,7 @@ Wszystkie inne wartości są zastrzeżone i nie wolno ich używać.
 Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu sygnału:
 
 {| <!--class=wikitable-->
-! 	!!colspan=2|Light signals	!!colspan=2|Semaphore signals
+! 	!!colspan=2 border=none |Light signals	!!colspan=2 border=none |Semaphore signals
 |-
 |''opis''	||''etykieta''	||''wartość''	||''etykieta''	||''wartość''
 |-
@@ -232,13 +234,17 @@ Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu 
 {|
 | Przykład 1 (handling level crossings):
  
-
- 
+|}
+{|
+| 
  def(1) gatesclosed(
  	ref(7) if(1) // closed
  	ref(6) else  // open
  )
  
+|}
+{|
+| 
  Przykład 2 (town zones):
  
  def(2) townzone(
@@ -293,6 +299,9 @@ Liczba przywoływanych zestawów do wyboru musi być potęgą 2, czyli 2, 4, 8, 
 {|
 | Przykład (old/modern level crossing transition in-game):
  
+|}
+{|
+| 
  define(_YEAR,1959) // Rok przejściowy
  
  def(12) randomrel(0,1,ref(10),ref(10),ref(10),ref(11)) // 25%
