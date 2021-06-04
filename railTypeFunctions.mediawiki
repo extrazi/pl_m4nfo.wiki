@@ -42,11 +42,12 @@ Układ ikonek dla typów szyn jest bardzo prosty:
 {|
 | <small>spriteset(<nowiki><</nowiki>number>)</small>
 |}
- 
- Przykład 1 (defining rail type features):
+{|
+| Przykład 1 (defining rail type features):
  
  def(6) spriteset(0) // level crossing open
  def(7) spriteset(1) // level crossing closed
+|}
 
 ==<span id='PerformanceFunctions' title="Functions for rail type performance" style=color:gray>'''Funkcje dla wykonania typu szynowego'''</span>==
 Funkcje te służą do oceny zmiennych związanych z grą i udostępniania ich <!--[[pl///railTypes#makerailtype | funkcji aktywacji ]]-->[[railTypes#makerailtype | funkcji aktywacji ]] typu szyny.
@@ -91,8 +92,7 @@ Te dwie funkcje służą do sprawdzania wieku zajezdni w latach i / lub daty bud
  
 |}
 {|
-| 
- def(1) depotage(
+| def(1) depotage(
  	ref(7) if(>20) // older than 20 years
  	ref(6) else
  )
@@ -107,8 +107,10 @@ Te dwie funkcje służą do sprawdzania wieku zajezdni w latach i / lub daty bud
  def(2) depotdate(
 |}
 {|
-|<!-- 	-->ref(7) if(<nowiki><<nowiki>date(1-1-1970)) // built before 1970
- 	ref(6) else
+|<!-- 	-->ref(7) if(<nowiki><</nowiki>date(1-1-1970)) // built before 1970
+|}
+{|
+| 	ref(6) else
  )
 |}
 
@@ -275,7 +277,7 @@ Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu 
 
 <!--===<span id='random' style=color:gray>randomrel(<trigger>, <randombit> <List::ref()>)</span>===-->
 <a id=random style=color:gray>
-=== randomrel(<nowiki><trigger>, <randombit> <</nowiki>List::ref()>) ===
+=== randomrel(<nowiki><</nowiki>trigger>, <nowiki><</nowiki>randombit> <nowiki><</nowiki>List::ref()>) ===
 </a>
 W przeciwieństwie do powyższych funkcji wydajnościowych, których wyniki są zawsze określane przez przewidywalną decyzję, można również użyć funkcji losowych, aby wybrać jeden z kilku zestawów graficznych lub wyników wywołania zwrotnego.
 
