@@ -3,6 +3,310 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Korzystanie z funkcji dla typów kolei <!--
+--><!--Korzystanie z funkcji dla typów kolei -->
+==== <tt> Manual M4nfo </tt> ====
+<!--
 
--->. . 
+--><!--
+{{pl/m4nfo/ExtraZi/sztaluga|top|text=Manual użytkownika m4nfo i Raport Techniczny}}--><!--
+--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/index.html <span title="Show full frameset for easy navigation">Pokaż pełny zestaw ramek, aby ułatwić nawigację<span> ] <small>''(en.)''</small>--><!--
+--><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeFunctions.html | pl = pl/m4nfo/Extrazi/database/railTypeFunctions |sub=menu}} --><!--
+-->__TOC__<!--
+--><h1 id='RailtypeFunctions' title="Functions for Rail types" style="font-size: 24px; color:#437669; margin: 6px 0 2px 0;">'''Funkcje dla typów kolei'''</h1>
+Korzystanie z funkcji dla typów kolei<br><br>
+
+<p>
+<!--<span id="introduction"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} </span>
+</p>-->
+<a id=introduction> 
+{|
+| Introduction
+|}</a>
+
+W m4nfo typy szyn używają tylko dwóch typów funkcji:
+
+* funkcje do definiowania układu sprite'ów na podstawie ich grafiki, współrzędnych i informacji 3D, zobacz [[railTypeFunctions#spritefunctions|funkcje dotyczące definicji układu 'sprites']]
+* funkcje, aby uzyskać informacje o właściwościach bieżącego kafla, takie jak typ terenu, wysokość, właściciel itp., a także funkcje dostępu do zmiennych związanych z grą, takich jak aktualna data, klimat itp. Zobacz [[railTypeFunctions#performancefunctions | funkcje dotyczące wydajności typu szyny ]]
+
+==<span id='SpriteFunctions' title="Functions for sprite layout definition" style=color:gray>'''Funkcje do definiowania układu sprite'ów'''</span>==
+
+<p>
+<!--<span > {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}} </span>
+</p>--><a id=format>
+{|
+| Format
+|}</a>
+
+Układ ikonek dla typów szyn jest bardzo prosty:
+
+{|
+| <small>spriteset(<nowiki><</nowiki>number>)</small>
+|}
+ 
+ Przykład 1 (defining rail type features):
+ 
+ def(6) spriteset(0) // level crossing open
+ def(7) spriteset(1) // level crossing closed
+
+==<span id='PerformanceFunctions' title="Functions for rail type performance" style=color:gray>'''Funkcje dla wykonania typu szynowego'''</span>==
+Funkcje te służą do oceny zmiennych związanych z grą i udostępniania ich <!--[[pl///railTypes#makerailtype | funkcji aktywacji ]]-->[[railTypes#makerailtype | funkcji aktywacji ]] typu szyny.
+
+{|
+!Funkcja	!!Opis
+|-
+| style=background:lightblue | [[railTypeFunctions#depotagedate|depotage(<nowiki></nowiki>block>)]]
+|Wiek zajezdni w latach
+|-
+| style=background:lightblue | [[railTypeFunctions#depotagedate|depotdate(<nowiki><</nowiki>block>)]]
+|Data budowy zajezdni
+|-
+| style=background:lightblue | [[railTypeFunctions#displaymode|displaymode(<nowiki><</nowiki>block>)]]
+|Ustaw tryb wyświetlania dla niestandardowych 'sprites' sygnałowych
+|-
+|gatesclosed(<nowiki><</nowiki>block>)	||Stan przejazdu kolejowego: "0" = otwarte (lub nie przejazd), "1" = zamknięte.
+|-
+| valign=middle | terrain(<nowiki><</nowiki>block>)	||Typ terenu: NORMAL (0), DESERT (1), RAINFOREST (2), SNOW (4, na lub powyżej linii śniegu).
+|-
+| style=background:lightblue | [[railTypeFunctions#townzone|townzone(<nowiki><</nowiki>block>)]]
+| [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html#townzone Town zone ] przejazdu kolejowego lub zajezdni (od OTTD r23866)
+|-
+| tunneltype(<nowiki><</nowiki>block>)	||Typ tunelu (0 = zwykły portal) (od OTTD r23952)
+|-
+| style=background:lightblue | [[railTypeFunctions#signaltype|signaltype(<nowiki><</nowiki>block>), signalvariant(<nowiki><</nowiki>block>), signalstate(<nowiki><</nowiki>block>), signal(<nowiki><</nowiki>block>)]]
+| valign=middle  | Informacje o sprite'ach sygnału niestandardowego (od OTTD r24367)
+|-
+| style=border:0 |
+|-
+| style=background:lightblue | [[railTypeFunctions#random|randomrel(0, <nowiki><</nowiki>randombit> <nowiki><</nowiki>List::ref()>)]]
+|Uzyskaj losowe odniesienie
+|}
+<!--===<span id='depotagedate' style=color:gray>depotage(<block>) / depotdate(<block>)</span>===-->
+<a id=depotagedate style=color:gray>
+=== depotage(<nowiki><block>) / depotdate(<</nowiki>block>) ===
+</a>
+Te dwie funkcje służą do sprawdzania wieku zajezdni w latach i / lub daty budowy zajezdni:
+
+{|
+| Przykład 1 (check a depot's age):
+ 
+|}
+{|
+| 
+ def(1) depotage(
+ 	ref(7) if(>20) // older than 20 years
+ 	ref(6) else
+ )
+ 
+|}
+{|
+| Example 2 (check a depot's building date):
+ 
+|}
+{|
+|
+ def(2) depotdate(
+ 	ref(7) if(<date(1-1-1970)) // built before 1970
+ 	ref(6) else
+ )
+|}
+
+<!--===<span id='displaymode' style=color:gray>displaymode(<block>)</span>===-->
+<a id=displaymode> </a>
+===displaymode(<nowiki><</nowiki>block>)===
+
+Ta funkcja zwraca rzeczywisty tryb wyświetlania skojarzony z niestandardowymi sprite'ami sygnału. W ten sposób możliwe jest użycie różnych 'sprites' dla danego sygnału, w zależności od trybu wyświetlania (na mapie lub w oknie GUI).
+
+{|
+!Wartość	!!Znaczenie
+|-
+|DP_VIEWPORT	||Sygnał jest rysowany w rzutni, czyli na mapie
+|-
+| valign=middle | DP_SIGNALGUI	||Sygnał jest pobierany w graficznym interfejsie użytkownika sygnału. Zwrócony zestaw 'sprites' musi nadal zawierać 8 'sprites', ale OpenTTD będzie używać tylko siódmego 'sprite', więc wszystkie inne ''sprites mogą być puste.
+|}
+
+Wszystkie inne wartości są zastrzeżone i nie wolno ich używać.
+
+Ta funkcja jest dostępna tylko w OTTD od r24367.
+
+<!--===<span id='townzone' style=color:gray>townzone(<block>)</span>===-->
+<a id=townzone>
+===townzone(<nowiki><</nowiki>block>)===
+</a>
+Ta funkcja zwraca strefę miasta, od centrum do najbardziej oddalonej, gdzie znajduje się aktualny przejazd kolejowy lub zajezdnia. Zwracane wartości są następujące:
+
+{|
+!Wartość	!!Etykieta	!!Znaczenie
+|-
+|4	||TZ_CENTRE	||Strefa najbardziej wewnętrzna, światła uliczne
+|-
+|3	||TZ_COMMERCIAL	||Drzewa
+|-
+|2	||TZ_RESIDENTIAL	||Drogi utwardzone
+|-
+|1	||TZ_PERIPHERY	|| rowspan=2 valign=middle | Strefy zewnętrzne, zwykłe drogi
+|-
+|0	||TZ_OUTSKIRTS
+|}
+
+Należy pamiętać, że mniejsze miasta mogą mieć mniej stref.
+
+<!--===<span id='signaltype' style=color:gray>signaltype(<block>), signalvariant(<block>), signalstate(<block>), signal(<block>)</span>===-->
+<a id=signaltype></a>
+===signaltype(<nowiki><block>), signalvariant(<block>), signalstate(<block>), signal(<</nowiki>block>)===
+
+Te funkcje zwracają dodatkowe informacje o niestandardowych ikonkach sygnałów.
+
+{| border=1
+! colspan=2 | Funkcja
+|-
+!Wartość	!!Opis
+|-
+| colspan=2 | ''signaltype(<nowiki><</nowiki>block>)''
+|-
+|0	||Normal block signal
+|-
+|1	||Entry pre-signal
+|-
+|2	||Exit pre-signal
+|-
+|3	||Combo pre-signal
+|-
+|4	||Two-way path signal
+|-
+|5	||One-way path signal
+|-
+| colspan=2 | ''signalvariant(<nowiki><</nowiki>block>)''
+|-
+|0	||Light signal
+|-
+|1	||Semaphore signal
+|-
+| colspan=2 | ''signalstate(<nowiki><</nowiki>block>)''
+|-
+|0	||Red signal
+|-
+|1	||Green signal
+|}
+
+Wszystkie inne wartości są zastrzeżone i nie wolno ich używać.
+
+Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu sygnału:
+
+{| <!--class=wikitable-->
+! 	!!colspan=2|Light signals	!!colspan=2|Semaphore signals
+|-
+|''opis''	||''etykieta''	||''wartość''	||''etykieta''	||''wartość''
+|-
+|rowspan=2 valign=middle|block	||BLK_LIT_RED	||0	||BLK_SEM_RED	||64
+|-
+|BLK_LIT_GRN	||128	||BLK_SEM_GRN	||192
+|-
+|rowspan=2 valign=middle|entry	||ENT_LIT_RED	||1	||ENT_SEM_RED	||65
+|-
+|ENT_LIT_GRN	||129	||ENT_SEM_GRN	||193
+|-
+|rowspan=2 valign=middle|exit	||EXT_LIT_RED	||2	||EXT_SEM_RED	||66
+|-
+|EXT_LIT_GRN	||130	||EXT_SEM_GRN	||194
+|-
+|rowspan=2 valign=middle|combo	||CMB_LIT_RED	||3	||CMB_SEM_RED	||67
+|-
+|CMB_LIT_GRN	||131	||CMB_SEM_GRN	||195
+|-
+|rowspan=2 valign=middle|PBS 2-way	||PBS2_LIT_RED	||4	||PBS2_SEM_RED	||68
+|-
+|PBS2_LIT_GRN	||132	||PBS2_SEM_GRN	||196
+|-
+|rowspan=2 valign=middle|PBS 1-way	||PBS1_LIT_RED	||5	||PBS1_SEM_RED	||69
+|-
+|PBS1_LIT_GRN	||133	||PBS1_SEM_GRN	||197
+|}
+
+<p>
+<!--<span title="Examples"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykłady}} </span>
+</p>--><a title="Examples">
+{|
+| Przykłady
+|}</a>
+
+{|
+| Przykład 1 (handling level crossings):
+ 
+
+ 
+ def(1) gatesclosed(
+ 	ref(7) if(1) // closed
+ 	ref(6) else  // open
+ )
+ 
+ Przykład 2 (town zones):
+ 
+ def(2) townzone(
+ 	ref(4) if(TZ_PERIPHERY)
+ 	ref(5) if(TZ_RESIDENTIAL)
+ 	ref(6) if(TZ_COMMERCIAL)
+ 	ref(7) if(TZ_CENTRE)
+ 	ref(8) else  // TZ_OUTSKIRTS
+ )
+ 
+ Przykład 3 (custom signals):
+ 
+ def(3) signalvariant(
+ 	ref(5) if(1) // semaphores
+ 	ref(6) else  // light signals
+ )
+ 
+ Przykład 4 (custom signals):
+ 
+ def(4) signal(
+ 	ref(0) if(PBS2_SEM_RED) // PBS german semaphores 2-way RED
+ 	ref(2) if(PBS1_SEM_RED) // PBS german semaphores 1-way RED
+ 	ref(1) if(PBS2_SEM_GRN) // PBS german semaphores 2-way GREEN
+ 	ref(3) if(PBS2_SEM_GRN) // PBS german semaphores 1-way GREEN
+ 	ref(0) else
+ )
+|}
+
+<!--===<span id='random' style=color:gray>randomrel(<trigger>, <randombit> <List::ref()>)</span>===-->
+<a id=random style=color:gray>
+=== randomrel(<nowiki><trigger>, <randombit> <</nowiki>List::ref()>) ===
+</a>
+W przeciwieństwie do powyższych funkcji wydajnościowych, których wyniki są zawsze określane przez przewidywalną decyzję, można również użyć funkcji losowych, aby wybrać jeden z kilku zestawów graficznych lub wyników wywołania zwrotnego.
+
+<p><!--
+<span title="Description"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}} </span>
+</p>--><span title=Description> 
+{|
+| Opis
+|} </span>
+===trigger===
+Nie ma wyzwalaczy dla obiektów, dlatego zawsze należy zdefiniować 0 (lub CONSTRUCT).
+
+===randombit===
+Ustawienie randombit określa pierwszy bit do <span title=re-randomized'>'ponownego losowania'</span>, a także oparcie losowej grafiki. Całkowita liczba użytych bitów to 2-logarytm liczby użytych odniesień, np. W przypadku 16 odniesień używane są 4 bity.
+
+<span title=tiles>'Kafle'</span> kolejowe mają 2 pseudolosowe bity, w zależności od położenia kafla.
+
+===List::ref()===
+Liczba przywoływanych zestawów do wyboru musi być potęgą 2, czyli 2, 4, 8, 16 etc.
+
+{|
+| Przykład (old/modern level crossing transition in-game):
+ 
+ define(_YEAR,1959) // Rok przejściowy
+ 
+ def(12) randomrel(0,1,ref(10),ref(10),ref(10),ref(11)) // 25%
+ def(13) randomrel(0,1,ref(10),ref(10),ref(11),ref(11)) // 50%
+ def(14) randomrel(0,1,ref(10),ref(11),ref(11),ref(11)) // 75%
+ 
+ def(5) year(
+ 	ref(10) if(<_YEAR)               // wszystko stare
+ 	ref(12) if(_YEAR .. _YEAR+4)     // 25% modern
+ 	ref(13) if(_YEAR+5 .. _YEAR+9)   // 50% modern
+ 	ref(14) if(_YEAR+10 .. _YEAR+14) // 75% modern
+ 	ref(11) else                     // wszystko nowoczesne
+ )
+|}
+
+<!--{{pl/m4nfo/ExtraZi/sztaluga|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
+--><!--<span style=float:right; title='przewijanie na początek'>[[#top|⁭]]</span>-->
