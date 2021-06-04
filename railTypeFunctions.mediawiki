@@ -30,7 +30,7 @@ W m4nfo typy szyn używają tylko dwóch typów funkcji:
 
 <!-==<span id='SpriteFunctions' title="Functions for sprite layout definition" style=color:gray>'''Funkcje do definiowania układu sprite'ów'''</span>==-->
 <a id=SpriteFunctions title="Functions for sprite layout definition" style=color:gray>
-==='''Funkcje do definiowania układu sprite'ów'''==
+=='''Funkcje do definiowania układu sprite'ów'''==
 </a>
 <p>
 <!--<span > {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}} </span>
@@ -51,7 +51,10 @@ Układ ikonek dla typów szyn jest bardzo prosty:
  def(7) spriteset(1) // level crossing closed
 |}
 
-==<span id='PerformanceFunctions' title="Functions for rail type performance" style=color:gray>'''Funkcje dla wykonania typu szynowego'''</span>==
+<!--==<span id='PerformanceFunctions' title="Functions for rail type performance" style=color:gray>'''Funkcje dla wykonania typu szynowego'''</span>==-->
+<a id=PerformanceFunctions title="Functions for rail type performance" style=color:gray>
+=='''Funkcje dla wykonania typu szynowego'''==
+</a>
 Funkcje te służą do oceny zmiennych związanych z grą i udostępniania ich <!--[[pl///railTypes#makerailtype | funkcji aktywacji ]]-->[[railTypes#makerailtype | funkcji aktywacji ]] typu szyny.
 
 {|
