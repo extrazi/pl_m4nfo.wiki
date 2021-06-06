@@ -192,7 +192,7 @@ Kolumna <span title="happens on">"dzieje się"</span> informuje, które kafle [[
 W przypadku wyzwalaczy NEWCARGO i NOCARGO funkcja [[stationFunctions#cargo-trigger| cargo_trigger() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_trigger cargo_trigger() ]-->  zwraca dany [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typ ładunku ] .
 
 <!--===<span--><!--<h3--><!-- id='bridge_height' style=color:gray>bridge_height(<Byte>, <Byte>, <Byte>, <Byte>)   	</--><!--h3--><!--span>===--><!--<br>-->
-<a id='bridge_height' style=color:gray>
+<a id=bridge-height></a><a id='bridge_height' style=color:gray>
 === bridge_height(<nowiki><Byte>, <Byte>, <Byte>, <</nowiki>Byte>) ===  	
 </a>
 Ta funkcja jest dostępna tylko dla <span title=fork>rozwidlenia</span> "Nowe funkcje mapy" [http://repo.or.cz/w/openttd/fttd.git (NMF) OTTD ] , które umożliwia budowanie mostów nad stacjami. Funkcja określa minimalne odstępy wymagane dla mostu dla każdego typu <span title=tile>kafla</span> tej stacji (lub zero, aby nie dopuszczać żadnego mostu). Wartości są podawane w jednostkach „poziom wysokości” (1 level == 8px) i muszą być takie same dla rozpatrywanych typów kafli zarówno w kierunku x, jak i y.
