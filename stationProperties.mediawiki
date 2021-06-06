@@ -94,7 +94,7 @@ display: table;
 {| 
 !Funkcja właściwości	!!Opis
 |-
-|style=background:lightblue|[[#animationinfo |anim_info(<nowiki><</nowiki>Byte>, LOOP <nowiki>|</nowiki> NOLOOP)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationinfo anim_info(<nowiki><</nowiki>Byte>, LOOP | NOLOOP) ]--> 
+|style=background:lightblue|[[#animationinfo |anim_info(<nowiki><</nowiki>Byte>, LOOP <nowiki>|</nowiki> NOLOOP)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationinfo anim_info(<Byte>, LOOP | NOLOOP) ]--> 
 |Informacje o animacji
 |-
 |style=background:lightblue|[[#animationspeed |anim_speed(<nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationspeed anim_speed(<Byte>) ]--> 
@@ -378,7 +378,7 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 <small>
  <platform-layout> ::= "{" <platform-length> * <nowiki><</nowiki>TileType> "}"
  tiletypelayout(
-    {tiletypes({ "{" <number-of-platforms> * <platform-layout>, "}" })}
+    {tiletypes({ "{" <nowiki><number-of-platforms> * <</nowiki>platform-layout>, "}" })}
  )
 </small>
 
@@ -422,8 +422,8 @@ Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pie
  Przykład (set tile types for 2 station IDs):
  
  tiletypelayout(
- 	tiletypes({{0,0,0},{2,2,2},{4,4,4}}, {{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
- 	tiletypes({{0,0,0,0},{0,0,0,0},{0,0,0,0}})
+ 	tiletypes(<nowiki>{</nowiki>{0,0,0},{2,2,2},{4,4,4}}, {{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
+ 	tiletypes(<nowiki>{</nowiki>{0,0,0,0},{0,0,0,0},{0,0,0,0}})
  )
 
 Przypadki użycia przy ustawianiu układów typu kafli mogą być rzadkie. Jedyne, jakie kiedykolwiek widziałem, to parowozownie w NewStations.
@@ -444,6 +444,6 @@ Te funkcje ustawiają typy kafli, na których powinny znajdować się przewody l
 
 Podobnie jak pylons/nopylons() powyżej, te typy kafli nie uwzględniają wywołania zwrotnego CB_LAYOUT, ale raczej typ domyślny, gdy został zbudowany. I znowu, te funkcje właściwości powinny być używane tylko wtedy, gdy przewody powodują problemy z sorterem sprite'ów.
 
-<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}-->
-<!--<span title='przewijanie do góry'>[[#top|⁭]]</span>-->
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}--><!--
+<span title='przewijanie do góry'>[[#top|⁭]]</span>-->
 __TOC__
