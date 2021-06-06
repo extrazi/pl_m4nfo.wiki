@@ -5,4 +5,445 @@
 
 -->Określanie własciwości dla stacji kolejowych <!--
 
--->. . 
+--><!--{{ extraZi/inne strony/Pl | pl = user:extrazi/database/stationProperties | en = www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties |sub=menu}}--><!----><!--{{-}}--><!----><!--<br/>--><!--
+--><H4 <!--style="font-size: 12px; color : #033629; margin: 1px 0;-->" ><!--
+--><!--body--><!--
+--><!--<div style="background-color: #E9EFEC; /* #E9ECEF; */ font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; margin: 0px; padding: 0px; " >--><!--
+--><<!--span-->div style=" background: #E9EFEC; <!--#E0E8E6;--> 
+ <!--color: black;-->font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; margin: 1px 0; padding: 0px;
+ border: 1px solid #8CBBAC; 
+ <!--padding-left: 1px;
+ padding-right: 1px; 
+ padding-top: 1px;
+ padding-bottom: 1px;
+ margin: 1px 1px; display: table;-->
+ clear: both; "> Manual Użytkownika m4nfo i Raport Techniczny <!--</span>--></div></H4><!--
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/stationProperties | en = www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html |sub=menu}}--><!--
+--><div class='wikitext' <!-- 
+--><!-- box --><!--
+--><!--style="background-color: white; margin: 4px; border: 1px solid #8CBBAC; /* 8CACBB */ overflow: hidden; width: 170px;"--><!--
+--><!--style="background: white; font-size: 12px; border: 1px solid #99c6be; /*99bec6  */ width: auto; /*xen fixes IE formating.  i.e. Middle column sliding under right*/ clear: both; padding : 1ex 2ex;"--><!--
+--><!--titlebar--><!--
+--><!--style="background: #C7D9D0; /* C7D0D9 */ color: black; border: 1px solid #8CBBAC; /* 8CACBB */ padding-left: 1px; padding-right: 1px; padding-top: 1px; padding-bottom: 1px; margin: 1px 1px; clear: both;"--><!--
+--><!--noteblock--><!--
+--><!--style"background: #E0E8E6; color: black; border: 1px solid #8CBBAC; padding-left: 1px; padding-right: 1px; padding-top: 1px; padding-bottom: 1px; margin: 1px 1px;"--><!--
+--><!--a--><!--
+--><!--style="color: #437669; /* 436976 */ padding: 0px; text-decoration:none;"--><!--
+--><!--hover--><!--
+--><!--style="color: #000000; background-color: #E9EFEC; /* E9ECEF */ padding: 0px; text-decoration:none;"--> > <span name='TrainProperties'><H1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Właściwości dla stacji''' </H1><!--<big>--><!--</big>--></span><!--
+--><!--<small>-->Definiowanie właściwości dla stacji kolejowych<!--</small>--></div><!--
+--><!--<br />--><!--==--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} --><!--==--><!--<br>-->
+{|
+| Introduction
+|}
+
+W przeciwieństwie do pojazdów stacje nie mają predefiniowanych ID w TTD. W związku z tym ID można dowolnie wybierać i w rzeczywistości będą one przydzielane automatycznie przez TTDPatch. W definicji stacji określa się tylko ID w odniesieniu do zestawu, tj. ID pierwszego typu stacji to 0, drugiego typu stacji to 1 i tak dalej. W sumie każda gra może mieć tylko 255 ID stacji dla wszystkich aktywnych plików newGRF.
+
+Właściwością, którą <span title=must>'''należy'''</span> ustawić dla każdego ID stacji, jest etykieta [[#class | klasy]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#class klasy]--> , cokolwiek innego można pozostawić domyślnie. Musi to być pierwsza właściwość ustawiana dla każdego ID stacji, ponieważ ID stacji jest w rzeczywistości niezdefiniowany, dopóki nie zostanie przypisana mu klasa. Ponadto wszystkie ID stacji muszą mieć swoje klasy we właściwej kolejności, począwszy od ID 0.
+
+Właściwości są zdefiniowane w bloku funkcyjnym <!--[[pl///stations#definestation | definestation()]]-->[[stations#definestation | definestation()]] . Wszystkie właściwości stacji są objęte poniższymi [[#properties | funkcjami właściwości]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#properties funkcjami właściwości ]--> .
+
+Aby uprościć definicję szeregu stacji z kolejnymi ID-stacji, funkcje właściwości wewnątrz funkcji definestation() mogą być dostarczane <span title='property data for multiple stations'>'''dane właściwości dla wielu stacji'''</span> jednocześnie. Odbywa się to po prostu poprzez oddzielenie właściwości przecinkami (",") , z wyjątkiem przypadków, w których parametrem funkcji właściwości dla pojedynczej stacji byłaby lista, tj. Już zawierająca przecinki. Muszą one być zawsze <span title='"quoted"'>"cytowane"</span> , nawet jeśli definiujesz tylko jeden ID-stacji:
+
+<div class="noteblock" style="background: #E0E8E6;
+  color: black;
+  border: 1px solid #8CBBAC;
+  padding-left: 1px; 
+  padding-right: 1px; 
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin: 1px 1px;
+display: table;
+  clear: both;" >
+ Przykład 1 (defining single station):
+<pre>
+ definestation(STAIRS,"Stairs", 
+ 	class(PLATFORMS) 
+ 	callbacks({CB_LAYOUT, CB_SLOPE}) // <nowiki><</nowiki>-- this is a list, quote!                      
+ 	include_widths(1)
+ 	include_lengths(1)
+ 	threshold(36)
+ 	nopylons(0)
+ 	nowires(0)
+ 	flags({GROUNDSPRITES, DIVAMOUNT, FOUNDATIONS}) // <nowiki><</nowiki>-- a list, quote! 
+ )
+ 
+ 
+ Przykład 2 (defining two stations (IDs 0x36 and 0x37):
+ 
+ definestation(0x36,{"3rd track","3rd track"},
+ 	class(THIRD_TRACK, THIRD_TRACK)
+ 	callbacks(CB_LAYOUT, CB_LAYOUT) // <nowiki><</nowiki>-- this is not a list, no quoting
+ 	include_widths(2, 2)
+ 	include_lengths(1, 1)
+ 	threshold(128, 128)
+ 	nopylons(0, 0)
+ 	nowires(0, 0)
+ 	nontrack({0,1}, {0,1}) // <nowiki><</nowiki>-- these are two lists, quote!
+ 	flags(GROUNDSPRITES, GROUNDSPRITES)
+ )
+</pre></div><br>
+
+<p><!--<span --><!--name--><!--id='properties'></span>--><a id=properties></a>
+<div class="titlebar"><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Właściwości}}-->
+{|
+| Właściwości
+|} </div>
+<!--</p><br>-->
+
+{| 
+!Funkcja właściwości	!!Opis
+|-
+|style=background:lightblue|[[#animationinfo |anim_info(<nowiki><</nowiki>Byte>, LOOP <nowiki>|</nowiki> NOLOOP)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationinfo anim_info(<nowiki><</nowiki>Byte>, LOOP | NOLOOP) ]--> 
+|Informacje o animacji
+|-
+|style=background:lightblue|[[#animationspeed |anim_speed(<nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationspeed anim_speed(<Byte>) ]--> 
+|Prędkość animacji
+|-
+|style=background:lightblue|[[#animationtriggers |anim_triggers(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationtriggers anim_triggers(<List>) ]--> 
+|Wyzwalacze animacji
+|-
+|style=background:lightblue|[[#bridge-height |bridge_height(<nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#bridge_height bridge_height(<Byte>, <Byte>, <Byte>, <Byte>) ]--> 
+|Wysokość płytek stacji
+|-
+|style=background:lightblue|[[#callbacks |callbacks(<nowiki><</nowiki>List::Callback>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#callbacks callbacks(<List::Callback>) ]--> 
+|'callbacks' stacji
+|-
+|style=background:lightblue|[[#classlabel |class(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#classlabel class(<Label>) ]--> 
+|Klasa stacji
+|-
+|style=background:lightblue|[[#flags |flags(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#flags flags(<List>) ]--> 
+|Flagi ogólne
+|-
+|style=background:lightblue|[[#include |include_lengths/exclude_lengths(<nowiki><</nowiki>List::Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_lengths/exclude_lengths(<List::Byte>) ]--> 
+|Dobór długości platform
+|-
+|style=background:lightblue|[[#include |include_widths/exclude_widths(<nowiki><</nowiki>List::Byte>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_widths/exclude_widths(<List::Byte>) ]--> 
+|Wybór liczby platform
+|-
+|style=background:lightblue|[[#nontrack |nontrack(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack nontrack(<Label>) ]--> 
+|Ustaw kafle bez-toru
+|-
+|style=background:lightblue|[[#pylons |pylons/nopylons(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons pylons/nopylons(<Label>) ]--> 
+|Umieszczenie 'pylonu'
+|-
+|style=background:lightblue|[[#setcargotriggers |setcargotriggers(<nowiki><</nowiki>List::CargoType>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#setcargotriggers setcargotriggers(<List::CargoType>) ]--> 
+|Typy ładunków dla losowych wyzwalaczy
+|-
+|style=background:lightblue|[[#tiletypelayout |tiletypelayout({<nowiki><</nowiki>tiletypes>,})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout tiletypelayout({<tiletypes>,}) ]--> 
+|Definiuje <span title='custom tile type layout'>niestandardowy układ typu kafli</span>
+|-
+|style=background:lightblue|[[#threshold |threshold(<nowiki><</nowiki>Word>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#threshold threshold(<Word>) ]--> 
+|Próg mały/dużo
+|-
+|style=background:lightblue|[[#wires |wires/nowires(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires wires/nowires(<Label>) ]--> 
+|<span title='Wire placement'>Umieszczenie drutu</span>
+|}<br>
+
+<p>
+<div class="titlebar"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
+{|
+| Opis
+|}</div>
+<!--</p>-->
+<!--===<span --><!--name--><!--id='animationinfo' --><!-- ><h3--><!-- style="color:gray;">anim_info(&lt;Byte&gt;, LOOP | NOLOOP)--><!--</h3>--><!--</span> 	===--><!--<br>-->
+<a id=animationinfo style="color:gray;">
+=== anim_info(&lt;Byte&gt;, LOOP | NOLOOP) ===
+</a> 
+Ta funkcja definiuje sposób działania animacji dla kafli stacji. Jego parametr określa liczbę używanych klatek animacji. Maksymalna liczba klatek to 255, chociaż mogą wystąpić pewne problemy, jeśli animacja przekracza 253 klatki. Drugi parametr ustawia typ animacji, zapętlony lub niepętlowy.
+
+Ponieważ nie można mieć właściwości dla poszczególnych kafli stacji, ta właściwość ma zastosowanie do każdego pola stacji. Jeśli nie chcesz animować niektórych kafli , powinieneś sprawdzić aktualną pozycję kafla podczas wywołania zwrotnego <!--[[pl/m4nfo/Extrazi/database/stationCallbacks#cb-acontrol |CB_ACONTROL]]-->[[stationCallbacks#cb-acontrol |CB_ACONTROL]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ACONTROL CB_ACONTROL ]--> i zwrócić wartość "A_NOP" (253), jeśli bieżący kafel nie musi być animowany. Jeśli potrzebujesz również animacji o różnej długości na kafel, będziesz musiał użyć do tego wywołania zwrotnego [[stationCallbacks#cb-aframe | CB_AFRAME ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_AFRAME CB_AFRAME ]--> .
+
+<!--===<span--><!--h3--><!-- id='animationspeed' style=color:gray>anim_speed(<Byte>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=animationspeed style=color:gray>
+=== anim_speed(<nowiki><</nowiki>Byte>)  ===	
+</a>
+Znaczenie jest takie samo jak w przypadku [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseProperties.html#animationspeed szybkości animacji domu ] , ale dolna granica wynosi 0 zamiast 2, więc najszybsza możliwa animacja zmienia klatki co tik gry (27 ms). Wartość domyślna to 0.
+
+<!--===<span--><!--h3--><!-- id='animationtriggers' style=color:gray>anim_triggers(<List>)   	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=animationtriggers style=color:gray>
+=== anim_triggers(<nowiki><</nowiki>List>) ===  	
+</a>
+Parametr to lista zdarzeń, które powinny wywołać callback [[stationCallbacks#cb-acontrol | CB_ACONTROL ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ACONTROL CB_ACONTROL ]--> , pozwalająca na zmianę stanu animacji:
+
+<!--<br>-->
+
+{|
+!<span title=Trigger>Wyzwalacz</span>	!!Znaczenie	!!<span title='Happens on'>To się dzieje</span>
+|-
+|BUILT	||Budowa części stacji	||nowo wybudowane kafle
+|-
+|NEWCARGO	||Na stację przybywa nowy ładunek	||rowspan=3 valign=middle|cała stacja
+|-
+|NOCARGO	||Typ ładunku zostaje całkowicie usunięty ze stacji
+|-
+|PERIODIC	||Co 250 'ticks'
+|-
+|ARRIVE	||Pociąg wjeżdża na stację (rozpoczyna załadunek/rozładunek)	||rowspan=3 valign=middle|peron tego pociągu
+|-
+|LEAVE	||Pociąg odjeżdża ze stacji (zakończony załadunek/rozładunek)
+|-
+|LOADING	||Pociąg ładuje/rozładowuje ładunek
+|}
+
+Kolumna <span title="happens on">"dzieje się"</span> informuje, które kafle [[stationCallbacks#cb-acontrol | CB_ACONTROL ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ACONTROL CB_ACONTROL ]-->  zostaną wywołane.
+
+W przypadku wyzwalaczy NEWCARGO i NOCARGO funkcja [[stationFunctions#cargo-trigger| cargo_trigger() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_trigger cargo_trigger() ]-->  zwraca dany [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typ ładunku ] .
+
+<!--===<span--><!--<h3--><!-- id='bridge_height' style=color:gray>bridge_height(<Byte>, <Byte>, <Byte>, <Byte>)   	</--><!--h3--><!--span>===--><!--<br>-->
+<a id='bridge_height' style=color:gray>
+=== bridge_height(<nowiki><Byte>, <Byte>, <Byte>, <</nowiki>Byte>) ===  	
+</a>
+Ta funkcja jest dostępna tylko dla <span title=fork>rozwidlenia</span> "Nowe funkcje mapy" [http://repo.or.cz/w/openttd/fttd.git (NMF) OTTD ] , które umożliwia budowanie mostów nad stacjami. Funkcja określa minimalne odstępy wymagane dla mostu dla każdego typu <span title=tile>kafla</span> tej stacji (lub zero, aby nie dopuszczać żadnego mostu). Wartości są podawane w jednostkach „poziom wysokości” (1 level == 8px) i muszą być takie same dla rozpatrywanych typów kafli zarówno w kierunku x, jak i y.
+
+<!--===--><!--<h3--><!--<span id='callbacks' style=color:gray>callbacks(<List::Callback>)   	</span>--><!--</h3>--><!--<br>--><!--===-->
+<a id=callbacks style=color:gray>
+=== callbacks(<nowiki><</nowiki>List::Callback>) ===  	
+</a>
+Ta właściwość przyjmuje jako parametr listę [[handlingCallbacks | wywołań zwrotnych ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html wywołań zwrotnych ]--> do użycia z tą stacją. Ta funkcja może włączyć następujące wywołania zwrotne:
+
+<!--<br>-->
+{|
+!Callback	!!Opis
+|-
+|[[stationCallbacks#cb-aframe | CB_AFRAME ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_AFRAME CB_AFRAME ]--> 	||Wybiera następną klatkę animacji
+|-
+| [[ stationCallbacks#cb-aspeed | CB_ASPEED ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ASPEED CB_ASPEED ]--> 	||Decyduje o szybkości animacji
+|-
+|[[stationCallbacks#cb-available | CB_AVAILABLE ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_AVAILABLE CB_AVAILABLE ]--> 	||Czy udostępnić stację w oknie konstrukcyjnym (niezerowy zwrot 'callback')
+lub nie (callback zwraca zero)
+|-
+|[[stationCallbacks#cb-layout | CB_LAYOUT ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_LAYOUT CB_LAYOUT ]--> 	||Użyj <span title=callback>'cb'</span> , aby wybrać <span title=layout>układ</span> sprite'a
+|-
+|[[stationCallbacks#cb-slope | CB_SLOPE ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_SLOPE CB_SLOPE ]--> 	||<span title='Custom slope check'>'Niestandardowa kontrola nachylenia'</span>
+|}
+<!--<br>-->
+
+ Przykład (set callbacks for layout and custom slope):
+ 
+ callbacks(CB_LAYOUT, CB_SLOPE)
+
+<!--===<span--><!--<h3--><!-- id='classlabel' style=color:gray>class(<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=classlabel style=color:gray>
+=== class(<nowiki><</nowiki>Label>) === 	
+</a>
+TTDPatch/OpenTTD grupuje zestawy nowych grafik stacji w różne klasy. Klasy można wybrać z górnej listy rozwijanej w oknie konstrukcji, a poszczególne stacje w klasie z dolnej listy rozwijanej. Ponadto każda stacja może zmienić swój wygląd za pomocą funkcji wydajności i/lub funkcji losowych.
+
+Etykiety klas to unikalne identyfikatory złożone z czterech bajtów (lub znaków). Wstępnie zdefiniowano tylko dwie etykiety [[dataTypes#structureddatatypes | klas ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html#StructuredDataTypes class ]--> :
+
+<!--<br>-->
+{|
+!<span title='Class label'>Etykieta klasy</span>	!!<span title=Representation>Reprezentowanie</span>	!!Przeznaczenie do stacji
+|-
+|DFLT	||44 46 4c 54	||Domyślnie brak specjalnego typu stacji
+|-
+|WAYP	||57 41 59 50	||Stacje non-cargo, waypointy, sygnalizatory etc.
+|}
+<!--<br>-->
+
+Możesz po prostu użyć innych klas niż powyższe, o ile w dowolnym momencie jest używanych nie więcej niż (w tej chwili) 16 klas spośród wszystkich aktywnych plików newGRF.
+
+Kiedy zbudowana zostanie stacja WAYP, nie przyjmie ona ładunku ani nie pojawi się żaden ładunek z pobliskich gałęzi przemysłu lub miast. Pociągi nie zatrzymują się na stacjach WAYP, bez względu na kolejność non-stop i/lub przesiadkę 'nonstop' .
+
+<!--===--><!--<h3--><!--<span id=flags style=color:gray>flags (<List>)  	</span>--><!--</h3>--><!--===--><!--<br>-->
+<a id=flags style=color:gray>
+=== flags (<nowiki><</nowiki>List>) === 	
+</a>
+Parametrem tej funkcji jest lista zawierająca co najmniej jedną z następujących flag:
+
+<!--<br>-->
+{|
+!Flaga	!!Znaczenie
+|-
+|DIVAMOUNT	||przy obliczaniu ilości ładunku do wyświetlenia należy podzielić ilość przez rozmiar stacji (aby zasymulować ładunek rozłożony na obszarze stacji)
+|-
+|EXTENDED	||Po ustawieniu <span title=FOUNDATIONS>'FUNDAMENTÓW'</span> użyj rozszerzonego bloku <span title=foundation>fundamentowego</span> zamiast prostego
+|-
+|FOUNDATIONS	||Użyj niestandardowych fundamentów na pochyłych kaflach (funkcja [[stationFunctions#tiletype |tiletype() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tiletype tiletype() ]--> zwraca "2" dla 'sprites' <span title=foundation>'fundamentów'</span>)
+|-
+|GROUNDSPRITES	||użyj innego zestawu 'sprites' dla 'sprites' naziemnych (funkcja [[stationFunctions#tiletype |tiletype() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tiletype tiletype() ]--> zwraca "1" dla 'sprites' naziemnych)
+|-
+|RANDOMBITS	||dostępność losowych bitów według funkcji [[stationProperties|randombits()]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html randombits() ]--> 
+|}
+<!--<br>-->
+
+FOUNDATIONS działa trochę podobnie do GROUNDSPRITES: twój wybór 'sprite' zostanie wywołany ponownie, a tiletype() zwróci "2" . Jeśli łańcuch zakończy się wynikiem wywołania zwrotnego, TTDPatch przyjmie, że wybór podstawy nie powiódł się i użyje domyślnych sprite'ów fundaton. Funkcja tiletype() zwróci typ kafla bieżącego kafla; jeśli masz włączone wywołanie zwrotne CB_LAYOUT, będzie to wartość zwracana przez 'callbacki' - w przeciwnym razie domyślne typy TTD (0/1 - zwykła platforma, 2/3 - platforma z budynkiem, 4/5 - platforma z lewą stroną <span title=roof>'dachu'</span>, 6/7 - platforma z 'dachem' po prawej stronie). W obu przypadkach dla orientacji NW-SE dodawane jest '1' , na wypadek gdyby stacja wymagała różnych fundamentów w zależności od jej orientacji. W wynikowej wartości bity 16 i 17 są ustawione, jeśli fundamenty NW i NE mają zostać scalone z odpowiednim sąsiadującym kaflem , więc nie należy rysować odpowiedniej krawędzi w spricie fundamentu.
+
+Twój kod wyboru 'sprite' powinien wskazywać podstawowy blok 'sprite' . Zawartość tego bloku zależy od tego, czy ustawiono EXTENDED, czy nie.
+
+* EXTENDED nieustawiony (proste fundamenty; zalecane):
+TTDPatch połączy potrzebne podstawy z tych 8 'sprites' w zależności od bieżącego nachylenia. Nie musisz martwić się o scalanie danych w bitach 16..17, TTDPatch zajmie się tym automatycznie, dodając 7. i 8. sprite tylko wtedy, gdy będzie to konieczne.
+
+* EXTENDED set (fundamenty rozszerzone; niezalecane):
+Musisz mieć jednego 'sprite' na każde możliwe nachylenie poniżej stacji kolejowej. TTDPatch wybierze właściwy w zależności od aktualnego nachylenia. Nie radzi sobie jednak z samym scalaniem, więc potrzebujesz czterech bloków fundamentowych: jednego bez usuniętych krawędzi, jednego z usuniętą krawędzią NW, jednego z usuniętą krawędzią NE i jednego z usuniętymi obydwoma krawędziami północnymi. Twój kod wyboru sprite'a jest odpowiedzialny za wybranie właściwego z tych bloków zgodnie z informacją o scaleniu zwróconą przez funkcję tiletype().
+
+W obu przypadkach do rejestru 0x100 można wstawić dodatkową wartość, która posłuży jako przesunięcie w wybranym bloku. Jeśli nie zmodyfikujesz rejestru 0x100 podczas łańcucha, przesunięcie będzie domyślnie wynosić 0.
+
+Ważne jest, aby wymiary 'sprites' pozostały takie same - tzn. Musisz użyć [[realSprites | bitu 6 w real sprites ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html bit 6 in the real sprites ]--> , aby zapobiec przycinaniu przez GRFCodec 'pustych niebieskich' obszarów. Odsunięcie tych 'sprites' fundamentu musi wynosić -31 w kierunku X i -9 w kierunku Y.
+
+<!--===<span--><!--h3--><!-- id='include' style=color:gray>include_lengths/exclude_lengths(<List::Byte>), include_widths/exclude_widths(<List::Byte>)   	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=include style=color:gray>
+=== include_lengths/exclude_lengths(<nowiki><List::Byte>), include_widths/exclude_widths(<</nowiki>List::Byte>) ===  	
+</a>
+Domyślnie dla stacji niestandardowych dostępne są wszystkie długości peronów i dowolna liczba platform. Korzystając z tych funkcji właściwości, możesz wybrać, które platformy lub długości powinny być niedostępne, podając odpowiednie liczby jako parametry.
+<!--<br>-->
+
+ Przykład (set platform numbers and lengths):
+ 
+ // platform "roofs" w platforms <nowiki><8 and lengths <</nowiki> 8
+ 
+ exclude_widths(8)
+ exclude_lengths(8)
+ 
+ // glass roofs for "double" platforms and lengths <nowiki><</nowiki> 8
+ 
+ exclude_widths({1,8})
+ exclude_lengths(8)
+ 
+ // "waypoints" w max 4 "platforms" and length == 1
+ 
+ include_widths({1,2,3,4})
+ include_lengths(1)
+ 
+ // a small station hall w max 4 platforms and lengths <nowiki><</nowiki> 8
+ 
+ include_widths({1,2,3,4})
+ exclude_lengths(8)
+ 
+ // a large station hall w 2 or 4 platforms and lengths <nowiki><</nowiki>8
+ 
+ include_widths({2,4})
+ exclude_lengths(8)
+
+<!--===<--><!--h3--><!--span id='nontrack' style=color:gray>nontrack (<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=nontrack style=color:gray>
+=== nontrack (<nowiki><</nowiki>Label>)  	
+</a>
+Ta funkcja umożliwia ustawienie typów pól, na których pociągi nie mogą przejeżdżać przez lub wjeżdżać na dowolny kafel tego typu.
+
+TTD obsługuje 4 "typy kafli" stacji (każdy w kierunku X i Y), które zostaną umieszczone w zależności od rozmiaru stacji, np. typy kafli 2/3 (TTD_BUILDING) dla jednej stacji kafli (1*1) lub 4/5 (TTD_ROOFLEFT) dla dwóch lewych kafli stacji 2*2 itp.
+
+Należy pamiętać, że TTDPatch/OpenTTD modyfikuje tylko kafle stacji pod względem graficznym, ale nie zmienia podstawowego typu kafla TTD. To znaczy, aby umieścić pylony i przewody lub zapobiec wjeżdżaniu do kafli przez pojazdy, musisz ustawić typy kafli TTD w funkcjach pylons()/nopylons(), wires()/nowires() i nontrack() , jak pokazano poniżej :
+
+{|
+!Typ kafla	!!Etykieta	!!Opis	!!Default(s)
+|-
+|n/a	||TTD_NONE	||wszystkie typy kafli	||default
+|-
+|0/1	||TTD_PLATFORM	||zwykła platforma	||rowspan=3 valign=middle|bez pylonów, przewodów
+|-
+|2/3	||TTD_BUILDING	||platforma z zabudową
+|-
+|0/1, 2/3	||TTD_PLATFORMBUILDING	||platforma zwykła lub platforma z zabudową
+|-
+|4/5	||TTD_ROOFLEFT	||platforma z <span title=roof>'daszkiem<'/span> po lewej stronie	||rowspan=3 valign=middle|pylony, przewody
+|-
+|6/7	||TTD_ROOFRIGHT	||platforma z daszkiem po prawej stronie
+|-
+|4/5, 6/7	||TTD_ROOFBOTH	||platform with roof either left or right
+|-
+|0/1 .. 6/7	||TTD_ALLTILES	||wszystkie powyższe	||podobnie
+|}
+
+Funkcje nontrack(), pylons(), nopylons(), wires() i nowires()  muszą ustawić jedną z tych etykiet, albo używane są wartości domyślne. Ponadto możesz jawnie ustawić każdą kombinację typów kafli, używając cudzysłowów. Oznacza to, że nontrack ({0,1,2,3,4,5,6,7}) to to samo co nontrack (TTD_ALLTILES) itd.
+
+Podczas określania więcej niż jednego ID-stacji w funkcji definestation() może być konieczne jawne określenie wartości domyślnej dla pylonów, przewodów lub bez ścieżki dla podzbioru tych ID-stacji. Można to zrobić za pomocą TTD_NONE (tj. Bez pylonów, bez przewodów lub bez kafli <span title=non-track>'bez-torów'</span> dla funkcji pylons(), wires() lub nontrack(); odpowiednio wszystkie pylony i wszystkie przewody dla funkcji nopylons() lub nowires() ) .
+
+<!--===<span--><!---h3--><!-- id='pylons' style=color:gray>pylons/nopylons(<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=pylons style=color:gray>
+=== pylons/nopylons(<nowiki><</nowiki>Label>) === 	
+</a>
+Podobnie jak funkcja nontrack() , funkcje te ustawiają typy kafli , na których powinny znajdować się pylony, a nie pylony wyświetlane.
+
+Ta właściwość funkcji powinna być używana tylko wtedy, gdy pylony powodują problemy z sortowaniem sprite'ów, ponieważ nawet gdy pylony są zasłonięte przez halę stacji lub podobne, powinny nadal pojawiać się w trybie przezroczystym, aby każdy kafel mógł być łatwo zweryfikowany jako zelektryfikowany .
+
+<!--===<span--><!--h3--><!-- id='setcargotriggers' style=color:gray>setcargotriggers(<List::CargoType>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=setcargotriggers style=color:gray>
+=== setcargotriggers(<nowiki><</nowiki>List::CargoType>) === 	
+</a>
+Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typy ładunków ] powinny wyzwalać <span title=re-randomizing>[[stationFunctions#random |ponowne losowanie]]</span><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#random ponowne losowanie ]--> . Typy ładunków są podane w formie listy. Jeśli nic nie jest ustawione (ustawienie domyślne), nie wystąpią żadne losowe wyzwalacze, aby zaoszczędzić czas procesora.
+
+<!--<h3 id=tiletypelayout style=color:gray>tiletypelayout({<tiletypes>,})  	</h3>--><!--<br>-->
+<a id=tiletypelayout style=color:gray>
+=== tiletypelayout({<nowiki><</nowiki>tiletypes>,}) === 	
+</a>
+
+<p>
+<div class="titlebar"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}}-->
+{|
+| Format
+|}</div>
+<!--</p>-->
+
+<small>
+ <platform-layout> ::= "{" <platform-length> * <nowiki><</nowiki>TileType> "}"
+ tiletypelayout(
+    {tiletypes({ "{" <number-of-platforms> * <platform-layout>, "}" })}
+ )
+</small>
+
+Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[ #pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[ #wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[ #nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
+
+Istnieją cztery różne typy kafli , które TTD zwykle definiuje jako
+
+<!--<br>-->
+{|
+!Typ kafla	!!Wygląd
+|-
+|0/1	||zwykła platforma
+|-
+|2/3	||platforma z zabudową
+|-
+|4/5	||platforma z <span title=roof>'daszkiem'</span>, lewa strona
+|-
+|6/7	||platforma z daszkiem, prawa strona
+|}
+<!--<br>-->
+
+Numery parzyste są używane dla stacji na kierunku północno-zachodnim (x), liczby nieparzyste są używane dla stacji na kierunku północno-wschodnim (y).
+
+Aby zdefiniować niestandardowy układ, typy kafli dla każdej platformy, zaczynając od 0, muszą być wymienione, jedna platforma po drugiej, zaczynając od platformy numer 0. Tylko dozwolone wartości to 0, 2, 4 lub 6.
+
+Ta właściwość jest przydatna tylko do definiowania typów kafli dla stacji wielokaflowych z tylko jednym lub kilkoma układami (tj. Różnymi numerami i długościami platform), ponieważ konieczne jest zdefiniowanie układów dla '''wszystkich''' obsługiwanych kombinacji długości i numerów. Wszelkie kombinacje, które nie są zdefiniowane, zostaną zbudowane przy użyciu domyślnego układu TTD.
+
+Należy odnotować, że zwykle łatwiej jest rysować różne zestawy 'sprites' za pomocą [[stationFunctions#plt |funkcji plt_*() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt funkcji plt_*() ]--> , niż przedefiniować układ typu kafli . Ponadto wywołanie zwrotne [[stationCallbacks#cb-tiletype | CB_TILETYPE ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_TILETYPE CB_TILETYPE ]--> zostanie użyte do dalszego dostosowania układu zgodnie z definicją w tej funkcji właściwości. Może to być również łatwiejsze niż zdefiniowanie układu dla każdej kombinacji długości i liczby platform.
+
+Układ typu kafla można skopiować do użycia z innymi ID-stacji za pomocą funkcji [[stationFunctions#copylayout |copytilelayout() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#copylayout copytilelayout() ]--> .
+
+<p>
+<div class="titlebar"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Examples}}-->
+{|
+| Examples
+|}</div>
+</p>
+
+Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pierwszego ID definiowane są dwa układy: pierwszy dla stacji 3*3, ustawiający pierwszą platformę na typ kafla 0, drugą platformę na typ 2, a trzecią na 4; a drugi układ dla stacji 3*5. Dla drugiego ID-stacji zdefiniowany jest pojedynczy układ 4*3 ze wszystkimi kaflami ustawionymi na typ 0.
+
+ Przykład (set tile types for 2 station IDs):
+ 
+ tiletypelayout(
+ 	tiletypes({{0,0,0},{2,2,2},{4,4,4}}, {{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
+ 	tiletypes({{0,0,0,0},{0,0,0,0},{0,0,0,0}})
+ )
+
+Przypadki użycia przy ustawianiu układów typu kafli mogą być rzadkie. Jedyne, jakie kiedykolwiek widziałem, to parowozownie w NewStations.
+
+<!--===<span--><!--h3--><!-- id='threshold' style=color:gray>threshold(<Word>)  	</--><1--h3--><!--span>===--><!--<br>-->
+<a id=threshold style=color:gray>
+=== threshold(<nowiki><</nowiki>Word>) === 	
+</a>
+TTDPatch rozdziela pełen zakres ilości ładunków (0 ... 4095) na dwa oddzielne podzakresy, "małe" i  <span title=lots>"duże"</span> partie ładunków. Ta funkcja definiuje ilość ładunku do zmiany ładunku z "małego" na "dużo" , umożliwiając lepszą kontrolę grafiki opartej na ilości ładunku (w razie potrzeby).
+
+Jeśli na przykład ustawisz próg na "200", wówczas zakres 0 ... 199 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_littlesets> ] , a pozostały zakres 200 .. 4095 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_lotssets> ] . Odnotuj, że gdy ustawiasz próg na zero, „małe” zestawy nigdy nie są używane, więc <num_littlesets> może wynosić zero. Jednak <num_lotssets> nigdy nie może wynosić zero.
+
+<!--===<span--><!--h3--><!-- id='wires' style=color:gray>wires/nowires(<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
+<a id=wires style=color:gray>
+=== wires/nowires(<nowiki><</nowiki>Label>) === 	
+</a>
+Te funkcje ustawiają typy kafli, na których powinny znajdować się przewody lub nie powinny być wyświetlane. Domyślnie wszystkie typy kafli mają przewody.
+
+Podobnie jak pylons/nopylons() powyżej, te typy kafli nie uwzględniają wywołania zwrotnego CB_LAYOUT, ale raczej typ domyślny, gdy został zbudowany. I znowu, te funkcje właściwości powinny być używane tylko wtedy, gdy przewody powodują problemy z sorterem sprite'ów.
+
+<!--{{ambox|text=<span title='ta strona'>w trakcie edycji</span> [[#top|‎↑]]}}-->
+<!--<span title='przewijanie do góry'>[[#top|⁭]]</span>-->
+__TOC__
