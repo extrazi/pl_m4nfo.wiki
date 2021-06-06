@@ -3,7 +3,7 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/StationProperties <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
--->Określanie własciwości dla stacji kolejowych <!--
+--><!--Określanie własciwości dla stacji kolejowych --><!--
 
 --><!--{{ extraZi/inne strony/Pl | pl = user:extrazi/database/stationProperties | en = www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties |sub=menu}}--><!----><!--{{-}}--><!----><!--<br/>--><!--
 --><H4 <!--style="font-size: 12px; color : #033629; margin: 1px 0;-->" ><!--
@@ -17,7 +17,7 @@
  padding-top: 1px;
  padding-bottom: 1px;
  margin: 1px 1px; display: table;-->
- clear: both; "> Manual Użytkownika m4nfo i Raport Techniczny <!--</span>--></div></H4><!--
+ clear: both; "> Manual <!--Użytkownika--> m4nfo i Raport Techniczny <!--</span>--></div></H4><!--
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/stationProperties | en = www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html |sub=menu}}--><!--
 --><div class='wikitext' <!-- 
 --><!-- box --><!--
@@ -39,9 +39,9 @@
 
 W przeciwieństwie do pojazdów stacje nie mają predefiniowanych ID w TTD. W związku z tym ID można dowolnie wybierać i w rzeczywistości będą one przydzielane automatycznie przez TTDPatch. W definicji stacji określa się tylko ID w odniesieniu do zestawu, tj. ID pierwszego typu stacji to 0, drugiego typu stacji to 1 i tak dalej. W sumie każda gra może mieć tylko 255 ID stacji dla wszystkich aktywnych plików newGRF.
 
-Właściwością, którą <span title=must>'''należy'''</span> ustawić dla każdego ID stacji, jest etykieta [[#class | klasy]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#class klasy]--> , cokolwiek innego można pozostawić domyślnie. Musi to być pierwsza właściwość ustawiana dla każdego ID stacji, ponieważ ID stacji jest w rzeczywistości niezdefiniowany, dopóki nie zostanie przypisana mu klasa. Ponadto wszystkie ID stacji muszą mieć swoje klasy we właściwej kolejności, począwszy od ID 0.
+Właściwością, którą <span title=must>'''należy'''</span> ustawić dla każdego ID stacji, jest etykieta [[stationProperties#class | klasy]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#class klasy]--> , cokolwiek innego można pozostawić domyślnie. Musi to być pierwsza właściwość ustawiana dla każdego ID stacji, ponieważ ID stacji jest w rzeczywistości niezdefiniowany, dopóki nie zostanie przypisana mu klasa. Ponadto wszystkie ID stacji muszą mieć swoje klasy we właściwej kolejności, począwszy od ID 0.
 
-Właściwości są zdefiniowane w bloku funkcyjnym <!--[[pl///stations#definestation | definestation()]]-->[[stations#definestation | definestation()]] . Wszystkie właściwości stacji są objęte poniższymi [[#properties | funkcjami właściwości]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#properties funkcjami właściwości ]--> .
+Właściwości są zdefiniowane w bloku funkcyjnym <!--[[pl///stations#definestation | definestation()]]-->[[stations#definestation | definestation()]] . Wszystkie właściwości stacji są objęte poniższymi [[stationProperties#properties | funkcjami właściwości]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#properties funkcjami właściwości ]--> .
 
 Aby uprościć definicję szeregu stacji z kolejnymi ID-stacji, funkcje właściwości wewnątrz funkcji definestation() mogą być dostarczane <span title='property data for multiple stations'>'''dane właściwości dla wielu stacji'''</span> jednocześnie. Odbywa się to po prostu poprzez oddzielenie właściwości przecinkami (",") , z wyjątkiem przypadków, w których parametrem funkcji właściwości dla pojedynczej stacji byłaby lista, tj. Już zawierająca przecinki. Muszą one być zawsze <span title='"quoted"'>"cytowane"</span> , nawet jeśli definiujesz tylko jeden ID-stacji:
 
@@ -55,6 +55,7 @@ Aby uprościć definicję szeregu stacji z kolejnymi ID-stacji, funkcje właści
   margin: 1px 1px;
 display: table;
   clear: both;" >
+ 
  Przykład 1 (defining single station):
 <pre>
  definestation(STAIRS,"Stairs", 
@@ -94,49 +95,49 @@ display: table;
 {| 
 !Funkcja właściwości	!!Opis
 |-
-|style=background:lightblue|[[#animationinfo |anim_info(<nowiki><</nowiki>Byte>, LOOP <nowiki>|</nowiki> NOLOOP)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationinfo anim_info(<Byte>, LOOP | NOLOOP) ]--> 
+|style=background:lightblue|[[stationProperties#animationinfo |anim_info]](<nowiki><</nowiki>Byte>, LOOP <nowiki>|</nowiki> NOLOOP)<!--]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationinfo anim_info(<Byte>, LOOP | NOLOOP) ]--> 
 |Informacje o animacji
 |-
-|style=background:lightblue|[[#animationspeed |anim_speed(<nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationspeed anim_speed(<Byte>) ]--> 
+|style=background:lightblue|[[stationProperties#animationspeed |anim_speed(<nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationspeed anim_speed(<Byte>) ]--> 
 |Prędkość animacji
 |-
-|style=background:lightblue|[[#animationtriggers |anim_triggers(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationtriggers anim_triggers(<List>) ]--> 
+|style=background:lightblue|[[stationProperties#animationtriggers |anim_triggers(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationtriggers anim_triggers(<List>) ]--> 
 |Wyzwalacze animacji
 |-
-|style=background:lightblue|[[#bridge-height |bridge_height(<nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#bridge_height bridge_height(<Byte>, <Byte>, <Byte>, <Byte>) ]--> 
+|style=background:lightblue|[[stationProperties#bridge-height |bridge_height(<nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>, <nowiki><</nowiki>Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#bridge_height bridge_height(<Byte>, <Byte>, <Byte>, <Byte>) ]--> 
 |Wysokość płytek stacji
 |-
-|style=background:lightblue|[[#callbacks |callbacks(<nowiki><</nowiki>List::Callback>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#callbacks callbacks(<List::Callback>) ]--> 
+|style=background:lightblue|[[stationProperties#callbacks |callbacks(<nowiki><</nowiki>List::Callback>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#callbacks callbacks(<List::Callback>) ]--> 
 |'callbacks' stacji
 |-
-|style=background:lightblue|[[#classlabel |class(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#classlabel class(<Label>) ]--> 
+|style=background:lightblue|[[stationProperties#classlabel |class(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#classlabel class(<Label>) ]--> 
 |Klasa stacji
 |-
-|style=background:lightblue|[[#flags |flags(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#flags flags(<List>) ]--> 
+|style=background:lightblue|[[stationProperties#flags |flags(<nowiki><</nowiki>List>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#flags flags(<List>) ]--> 
 |Flagi ogólne
 |-
-|style=background:lightblue|[[#include |include_lengths/exclude_lengths(<nowiki><</nowiki>List::Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_lengths/exclude_lengths(<List::Byte>) ]--> 
+|style=background:lightblue|[[stationProperties#include |include_lengths/exclude_lengths(<nowiki><</nowiki>List::Byte>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_lengths/exclude_lengths(<List::Byte>) ]--> 
 |Dobór długości platform
 |-
-|style=background:lightblue|[[#include |include_widths/exclude_widths(<nowiki><</nowiki>List::Byte>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_widths/exclude_widths(<List::Byte>) ]--> 
+|style=background:lightblue|[[stationProperties#include |include_widths/exclude_widths(<nowiki><</nowiki>List::Byte>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#include include_widths/exclude_widths(<List::Byte>) ]--> 
 |Wybór liczby platform
 |-
-|style=background:lightblue|[[#nontrack |nontrack(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack nontrack(<Label>) ]--> 
+|style=background:lightblue|[[stationProperties#nontrack |nontrack(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack nontrack(<Label>) ]--> 
 |Ustaw kafle bez-toru
 |-
-|style=background:lightblue|[[#pylons |pylons/nopylons(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons pylons/nopylons(<Label>) ]--> 
+|style=background:lightblue|[[stationProperties#pylons |pylons/nopylons(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons pylons/nopylons(<Label>) ]--> 
 |Umieszczenie 'pylonu'
 |-
-|style=background:lightblue|[[#setcargotriggers |setcargotriggers(<nowiki><</nowiki>List::CargoType>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#setcargotriggers setcargotriggers(<List::CargoType>) ]--> 
+|style=background:lightblue|[[stationProperties#setcargotriggers |setcargotriggers(<nowiki><</nowiki>List::CargoType>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#setcargotriggers setcargotriggers(<List::CargoType>) ]--> 
 |Typy ładunków dla losowych wyzwalaczy
 |-
-|style=background:lightblue|[[#tiletypelayout |tiletypelayout({<nowiki><</nowiki>tiletypes>,})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout tiletypelayout({<tiletypes>,}) ]--> 
+|style=background:lightblue|[[stationProperties#tiletypelayout |tiletypelayout({<nowiki><</nowiki>tiletypes>,})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout tiletypelayout({<tiletypes>,}) ]--> 
 |Definiuje <span title='custom tile type layout'>niestandardowy układ typu kafli</span>
 |-
-|style=background:lightblue|[[#threshold |threshold(<nowiki><</nowiki>Word>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#threshold threshold(<Word>) ]--> 
+|style=background:lightblue|[[stationProperties#threshold |threshold(<nowiki><</nowiki>Word>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#threshold threshold(<Word>) ]--> 
 |Próg mały/dużo
 |-
-|style=background:lightblue|[[#wires |wires/nowires(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires wires/nowires(<Label>) ]--> 
+|style=background:lightblue|[[stationProperties#wires |wires/nowires(<nowiki><</nowiki>Label>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires wires/nowires(<Label>) ]--> 
 |<span title='Wire placement'>Umieszczenie drutu</span>
 |}<br>
 
@@ -288,6 +289,9 @@ Ważne jest, aby wymiary 'sprites' pozostały takie same - tzn. Musisz użyć [[
 Domyślnie dla stacji niestandardowych dostępne są wszystkie długości peronów i dowolna liczba platform. Korzystając z tych funkcji właściwości, możesz wybrać, które platformy lub długości powinny być niedostępne, podając odpowiednie liczby jako parametry.
 <!--<br>-->
 
+{|
+|
+ 
  Przykład (set platform numbers and lengths):
  
  // platform "roofs" w platforms <nowiki><8 and lengths <</nowiki> 8
@@ -314,6 +318,7 @@ Domyślnie dla stacji niestandardowych dostępne są wszystkie długości peron�
  
  include_widths({2,4})
  exclude_lengths(8)
+|}
 
 <!--===<--><!--h3--><!--span id='nontrack' style=color:gray>nontrack (<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
 <a id=nontrack style=color:gray>
@@ -382,7 +387,7 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
  )
 </small>
 
-Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[ #pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[ #wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[ #nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
+Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[stationProperties#pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[stationProperties#wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[stationProperties#nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
 
 Istnieją cztery różne typy kafli , które TTD zwykle definiuje jako
 
@@ -419,10 +424,11 @@ Układ typu kafla można skopiować do użycia z innymi ID-stacji za pomocą fun
 
 Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pierwszego ID definiowane są dwa układy: pierwszy dla stacji 3*3, ustawiający pierwszą platformę na typ kafla 0, drugą platformę na typ 2, a trzecią na 4; a drugi układ dla stacji 3*5. Dla drugiego ID-stacji zdefiniowany jest pojedynczy układ 4*3 ze wszystkimi kaflami ustawionymi na typ 0.
 
+ 
  Przykład (set tile types for 2 station IDs):
  
  tiletypelayout(
- 	tiletypes(<nowiki>{</nowiki>{0,0,0},{2,2,2},{4,4,4}}, {{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
+ 	tiletypes(<nowiki>{</nowiki>{0,0,0},{2,2,2},{4,4,4}}, <nowiki>{</nowiki>{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
  	tiletypes(<nowiki>{</nowiki>{0,0,0,0},{0,0,0,0},{0,0,0,0}})
  )
 
@@ -434,7 +440,7 @@ Przypadki użycia przy ustawianiu układów typu kafli mogą być rzadkie. Jedyn
 </a>
 TTDPatch rozdziela pełen zakres ilości ładunków (0 ... 4095) na dwa oddzielne podzakresy, "małe" i  <span title=lots>"duże"</span> partie ładunków. Ta funkcja definiuje ilość ładunku do zmiany ładunku z "małego" na "dużo" , umożliwiając lepszą kontrolę grafiki opartej na ilości ładunku (w razie potrzeby).
 
-Jeśli na przykład ustawisz próg na "200", wówczas zakres 0 ... 199 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_littlesets> ] , a pozostały zakres 200 .. 4095 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_lotssets> ] . Odnotuj, że gdy ustawiasz próg na zero, „małe” zestawy nigdy nie są używane, więc <num_littlesets> może wynosić zero. Jednak <num_lotssets> nigdy nie może wynosić zero.
+Jeśli na przykład ustawisz próg na "200", wówczas zakres 0 ... 199 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_littlesets> ] , a pozostały zakres 200 .. 4095 jest dzielony przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations <nowiki><</nowiki>num_lotssets> ] . Odnotuj, że gdy ustawiasz próg na zero, „małe” zestawy nigdy nie są używane, więc <nowiki><</nowiki>num_littlesets> może wynosić zero. Jednak <nowiki><</nowiki>num_lotssets> nigdy nie może wynosić zero.
 
 <!--===<span--><!--h3--><!-- id='wires' style=color:gray>wires/nowires(<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
 <a id=wires style=color:gray>
