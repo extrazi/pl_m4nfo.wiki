@@ -434,7 +434,7 @@ Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pie
 
 Przypadki użycia przy ustawianiu układów typu kafli mogą być rzadkie. Jedyne, jakie kiedykolwiek widziałem, to parowozownie w NewStations.
 
-<!--===<span--><!--h3--><!-- id='threshold' style=color:gray>threshold(<Word>)  	</--><1--h3--><!--span>===--><!--<br>-->
+<!--===<span--><!--h3--><!-- id='threshold' style=color:gray>threshold(<Word>)  	</--><!--h3--><!--span>===--><!--<br>-->
 <a id=threshold style=color:gray>
 === threshold(<nowiki><</nowiki>Word>) === 	
 </a>
