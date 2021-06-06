@@ -67,7 +67,10 @@ Należy również odnotować, że CB_SLOPE musi być używane w [[stations#makes
 |}</div>
 </p>
 
-<h3 id=CB_ACONTROL style=color:gray>CB_ACONTROL - ustawienie klatki, do której ma przeskoczyć animacja 	</h3><!--<br>-->
+<!--<h3 id=CB_ACONTROL style=color:gray>CB_ACONTROL - ustawienie klatki, do której ma przeskoczyć animacja 	</h3>--><!--<br>-->
+<a id='cb_acontrol'></a><a id=CB_ACONTROL style=color:gray>
+=== CB_ACONTROL - ustawienie klatki, do której ma przeskoczyć animacja ===	
+</a>
 To wywołanie zwrotne jest wywoływane okresowo lub po [[stationProperties#animationtriggers | wyzwoleniu animacji ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#animationtriggers wyzwoleniu animacji ]--> . Zwraca numer klatki, do której animacja ma przejść, lub jedną z następujących wartości specjalnych:
 
 {|
@@ -87,7 +90,7 @@ Od TTDPatch 2.5 beta 2 możesz poprosić o losowe bity za pomocą funkcji [[stat
 To wywołanie zwrotne jest zawsze dostępne, nie trzeba go definiować w funkcji właściwości [[stationProperties#callbacks | callbacks() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#callbacks callbacks() ]--> stacji .
 
 <!--===<span--><!--h3--><!-- id='CB_AFRAME' style=color:gray>CB_AFRAME - ustaw kolejną klatkę animacji 	</--><!--h3--><!--span>===--><!--<br>-->
-<a id='CB_AFRAME' style=color:gray>
+<a id='cb_aframe'></a><a id='CB_AFRAME' style=color:gray>
 === CB_AFRAME - ustaw kolejną klatkę animacji ===	
 </a>
 Wywołane w każdej klatce animacji, to wywołanie zwrotne zwraca numer następnej klatki do wyświetlenia. Dodatkowo może zwrócić te specjalne wartości:
@@ -104,7 +107,7 @@ Wartości wywołania zwrotnego muszą być określone jak zwykle przez cbr() lub
 Od TTDPatch 2.5 beta 2 możesz poprosić o losowe bity za pomocą funkcji [[stationFunctions#randombits |randombits() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#randombits randombits() ]--> . Aby to włączyć, ustaw RANDOMBITS we [[stationProperties#flags | flags() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stationproperties.html#flags flags() ]--> funkcji właściwości stacji .
 
 <!--===<span--><!--h3--><!-- id='CB_AISELECT' style=color:gray>CB_AISELECT - Wybór budowy/zakupu AI 	--></<!--h3--><!--span>===--><!--<br>-->
-<a id='CB_AISELECT' style=color:gray>
+<a id='cb_aiselect'><><a id='CB_AISELECT' style=color:gray>
 === CB_AISELECT - Wybór budowy/zakupu AI ===	
 </a>
 Jest to tak zwana funkcja zwrotna "funkcji ogólnej" . Jest to wymagane do podejmowania różnych decyzji, gdy sztuczna inteligencja konstruuje nową trasę, a to wywołanie zwrotne może być wykorzystane do tego, aby wybór zależał między innymi od branży źródłowej i docelowej, a także odległości usługi.
@@ -133,7 +136,7 @@ W przypadku stacji można zastosować szereg specjalnych funkcji wykonawczych:
 W przypadku stacji wywołanie zwrotne zostanie wywołane tylko podczas budowania stacji, a wartość zwracana przez funkcję AI_event() będzie ID-stacji.
 
 <!--<h3 id=CB_ASPEED style=color:gray>CB_ASPEED - ustaw prędkość animacji 	</h3>--><!--<br>-->
-<a id=CB_ASPEED style=color:gray>
+<a id='cb_aspeed'></a><a id=CB_ASPEED style=color:gray>
 === CB_ASPEED - ustaw prędkość animacji ===	
 </a>
 Wywoływane, aby zdecydować, jak długo powinna trwać bieżąca klatka animacji. Wartość opóźnienia należy podać w taki sam sposób, jak w przypadku właściwości [[stationProperties#anim-speed | anim_speed() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#anim_speed anim_speed() ]--> . Zmniejszenie wartości zwracanej natychmiast przyspiesza animację. Z drugiej strony zwiększenie nie spowalnia go natychmiast: rzeczywisty czas trwania bieżącej klatki będzie gdzieś pomiędzy starymi i nowymi opóźnieniami. Nowe opóźnienie jest stosowane poprawnie dla późniejszych klatek.
@@ -141,13 +144,13 @@ Wywoływane, aby zdecydować, jak długo powinna trwać bieżąca klatka animacj
 <span title=Note>Uwaga</span>: jest to jedno z najbardziej czasochłonnych wywołań zwrotnych, ponieważ jest wywoływane dla każdego animowanego kafla co ~30 milisekund. Aby uzyskać lepszą wydajność, staraj się unikać używania go tam, gdzie jest to uzasadnione, np. Spróbuj użyć tylko właściwości i umieść kilka identycznie wyglądających klatek animacji jeden po drugim.
 
 <!--===<span--><!--h3--><!-- id='CB_AVAILABLE' style=color:gray>CB_AVAILABLE - Dostępność stacji w oknie konstrukcyjnym 	</--><!--h3--><!--span>===-->
-<a id='CB_AVAILABLE' style=color:gray>
+<a id='cb_available'></a><a id='CB_AVAILABLE' style=color:gray>
 === CB_AVAILABLE - Dostępność stacji w oknie konstrukcyjnym ===	
 </a>
 To wywołanie zwrotne określa, czy stacja może zostać zbudowana, czy nie, tj. Czy można ją wybrać w oknie budowy stacji (np. W zależności od roku). Niezerowy zwrot wywołania zwrotnego wskazuje, że stacja może zostać zbudowana, a zerowy kod <span title=return>'powrotu'</span> usuwa stację z wyboru zakupu.
 
 <!--===<span--><!--h3--><!-- id='CB_LAYOUT' style=color:gray>CB_LAYOUT - użyj wywołania zwrotnego, aby wybrać układ sprite 	</--><!--h3--><!--span>===--><!--<br>-->
-<a id='CB_LAYOUT' style=color:gray>
+<a id='cb_layout'></a><a id='CB_LAYOUT' style=color:gray>
 === CB_LAYOUT - użyj wywołania zwrotnego, aby wybrać układ sprite ===	
 </a>
 To wywołanie zwrotne wybiera wpis z [[stationFunctions#layout |układu sprite ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#layout układu sprite]--> stacji ustawionego przez [[stationFunctions#tile |tile() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tile tile()]--> funkcji . Jeśli wartość zwracana jest niepoprawna, zostanie użyty układ sprite podany z domyślnego typu kafla. To jedyny sposób, aby mieć do wyboru więcej niż domyślne 4 różne zestawy 'sprites' TTD.
@@ -215,7 +218,7 @@ Funkcji [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#cbset cbs
  )
 
 <!--===<span--><!--h3--><!-- id='CB_SLOPE' style=color:gray>CB_SLOPE - kontrola niestandardowego nachylenia 	</--><!--h3--><!--span>===--><!--<br>-->
-<a id='CB_SLOPE' style=color:gray>
+<a id='cb_slope'></a><a id='CB_SLOPE' style=color:gray>
 === CB_SLOPE - kontrola niestandardowego nachylenia ===	
 </a>
 To wywołanie zwrotne jest wywoływane dla każdego kafla, w którym zostanie zbudowana nowa część stacji. Zwróć cbr(0) (lub 400 w wersji grf 8), aby zaakceptować bieżący kafel lub cbr(1) (lub 401 w wersji 8 grf), aby budowa stacji zakończyła się niepowodzeniem i wyświetleniem komunikatu o błędzie  "Teren nachylony w złym kierunku" . Inne wartości zwracane są zarezerwowane do użytku w przyszłości, nie używaj ich na razie.
@@ -243,7 +246,7 @@ Należy pamiętać, że callback musi być używany w menu zakupu. Użyj do tego
  )
 
 <!--===<span--><!--h3--><!-- id='CB_TILETYPE' style=color:gray>CB_TILETYPE - wybiera typ kafla TTD 	</--><!--h3--><!--span>===--><!--<br>-->
-<a id='CB_TILETYPE' style=color:gray>
+<a id='cb_tiletype'></a><a id='CB_TILETYPE' style=color:gray>
 === CB_TILETYPE - wybiera typ kafla TTD ===	
 </a>
 To wywołanie zwrotne może posłużyć do dalszego dostosowania układu kafli stacji. Jest wywoływana raz dla każdego budowanego kafla i wybiera typ kafla TTD dla kafla do zbudowania lub pozostawia kafel jako domyślny TTD, jeśli wywołanie zwrotne nie powiedzie się. Jedyne możliwe wartości tego wywołania zwrotnego to 0, 2, 4 i 6 (zobacz [[stationProperties#tiletypelayout | tiletypelayout() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#tiletypelayout tiletypelayout() ]-->  ).
