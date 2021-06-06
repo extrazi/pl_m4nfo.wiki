@@ -30,7 +30,7 @@
 --><!--a--><!--
 --><!--style="color: #437669; /* 436976 */ padding: 0px; text-decoration:none;"--><!--
 --><!--hover--><!--
---><!--style="color: #000000; background-color: #E9EFEC; /* E9ECEF */ padding: 0px; text-decoration:none;"--> > <span name='TrainProperties'><H1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Właściwości dla stacji''' </H1><!--<big>--><!--</big>--></span><!--
+--><!--style="color: #000000; background-color: #E9EFEC; /* E9ECEF */ padding: 0px; text-decoration:none;"--> > <span name='TrainProperties'><h1 style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Właściwości dla stacji''' </H1><!--<big>--><!--</big>--></span><!--
 --><!--<small>-->Definiowanie właściwości dla stacji kolejowych<!--</small>--></div><!--
 --><!--<br />--><!--==--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} --><!--==--><!--<br>-->
 {|
@@ -317,7 +317,7 @@ Domyślnie dla stacji niestandardowych dostępne są wszystkie długości peron�
 
 <!--===<--><!--h3--><!--span id='nontrack' style=color:gray>nontrack (<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
 <a id=nontrack style=color:gray>
-=== nontrack (<nowiki><</nowiki>Label>)  	
+=== nontrack (<nowiki><</nowiki>Label>) === 	
 </a>
 Ta funkcja umożliwia ustawienie typów pól, na których pociągi nie mogą przejeżdżać przez lub wjeżdżać na dowolny kafel tego typu.
 
@@ -369,7 +369,7 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 </a>
 
 <p>
-<div class="titlebar"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}}-->
+<!--<div class="titlebar">{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format}}--><div>
 {|
 | Format
 |}</div>
@@ -378,7 +378,7 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 <small>
  <platform-layout> ::= "{" <platform-length> * <nowiki><</nowiki>TileType> "}"
  tiletypelayout(
-    {tiletypes({ "{" <nowiki><number-of-platforms> * <</nowiki>platform-layout>, "}" })}
+    {tiletypes({ "{" <nowiki><</nowiki>number-of-platforms> * <nowiki><</nowiki>platform-layout>, "}" })}
  )
 </small>
 
@@ -411,11 +411,11 @@ Należy odnotować, że zwykle łatwiej jest rysować różne zestawy 'sprites' 
 Układ typu kafla można skopiować do użycia z innymi ID-stacji za pomocą funkcji [[stationFunctions#copylayout |copytilelayout() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#copylayout copytilelayout() ]--> .
 
 <p>
-<div class="titlebar"><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Examples}}-->
+<!--<div class="titlebar">{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Examples}}--><div>
 {|
 | Examples
 |}</div>
-</p>
+<!--</p>-->
 
 Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pierwszego ID definiowane są dwa układy: pierwszy dla stacji 3*3, ustawiający pierwszą platformę na typ kafla 0, drugą platformę na typ 2, a trzecią na 4; a drugi układ dla stacji 3*5. Dla drugiego ID-stacji zdefiniowany jest pojedynczy układ 4*3 ze wszystkimi kaflami ustawionymi na typ 0.
 
