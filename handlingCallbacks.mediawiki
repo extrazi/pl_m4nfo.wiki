@@ -68,7 +68,7 @@ Prośba odnotowania, że w m4nfo, oprócz zwykłej funkcji cbr(), jest więcej m
 Inne funkcje wbudowane w m4nfo zwracające prawidłowe wyniki wywołania zwrotnego to:
 
 <!--<span id="Callback+helper+functions"></span>-->
-<a id="Callback+helper+functions"></a>
+<a id="Callback+helper+functions"></a><a id="Callback-helper-functions"></a>
 {|
 !Funkcja pomocnika 'Callback'	<!--&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-->  
 !Callback <!--&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;--> 
