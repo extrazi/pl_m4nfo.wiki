@@ -999,8 +999,10 @@ Prośba odnotowania, że pierwszy parametr tej funkcji musi być podany przez fu
  	cbr(2) if(0xFFFF)         // niet stacja
  	cbr(0) else		  // inne station-ID
  )
+
 Czasami trzeba również sprawdzić <span title="tile type">"typ kafla"</span> stacji (ponieważ <span title=identyfikatory>ID</span> mogą być takie same). Można to również zrobić:
 
+ 
  Przykład (sprawdź również typy kafli stacji):
  
  define(ROOFS,0x0E)
@@ -1075,13 +1077,13 @@ Funkcja ta zwraca bitowo zakodowane informacje o tym, czy na kaflu znajdują si�
 tinfo_tracktype(<nowiki><</nowiki>block>)
 </a>
 
-Funkcja ta zwraca typ toru kolejowego, z 0 = regularną szyną, 1 = elektryczna szyna, 2 = jednoszyna, 3 = maglev, i dowolną dodatkową szyną zgodnie z jego liczbą slotów.
+Funkcja ta zwraca typ toru kolejowego, z 0 = regularną szyną, 1 = elektryczna szyna, 2 = jednoszyna, 3 = maglev, i dowolną dodatkową szyną zgodnie z jego [http://ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html liczbą slotów] .
 
 <a id=tinfo-water>
 tinfo_water(<nowiki><Coordinate> | REGISTER, <</nowiki>block>)
 </a>
 
-Funkcja ta zwraca wartość "1", jeśli płytka podana przez <nowiki><</nowiki>coordinate> jest pełną wodą lub płytką wybrzeża, inaczej zwracana jest "0".Ponownie, parametr współrzędnych musi by ć podany przez funkcję pomocniczą pos(<nowiki><x>, <</nowiki>y>,)
+Funkcja ta zwraca wartość "1", jeśli płytka podana przez <nowiki><</nowiki>coordinate> jest pełną wodą lub płytką wybrzeża, inaczej zwracana jest "0".Ponownie, parametr współrzędnych musi być podany przez funkcję pomocniczą [[stationFunctions#pos |pos(<nowiki><x>, <</nowiki>y>,) ]]
 
  
  Przykład (sprawdzenie wody w pobliżu stacji):
@@ -1111,7 +1113,7 @@ Funkcja ta zwraca "klasę wody" kafla podanej przez współrzędne. Wartości kl
 
 W przeciwieństwie do klasy krajobrazu "woda", "water class" nie zmienia się, gdy kafle wodne są budowane, np. przez obiekt pokazujący statek. Użycie tinfo_waterclass() może być przydatne w tym przypadku.
 
-Ponownie, parametr współrzędnych musi być podany przez funkcję pomocniczą pos(<nowiki><x>, <</nowiki>y>)
+Ponownie, parametr współrzędnych musi być podany przez funkcję pomocniczą [[stationFunctions#pos |pos(<nowiki><x>, <</nowiki>y>) ]]
 
 <a id=yearbuilt>
 yearbuilt(<nowiki><</nowiki>block>)
@@ -1165,7 +1167,7 @@ W przeciwieństwie do wyżej wymienionych funkcji, których wyniki są zawsze ok
 |ALLTRIGGERS	||re-randomize only if all triggers have occurred
 |}
 
-Nota również, że żaden z powyższych wyzwalaczy nie uruchomi się, chyba że funkcja właściwości setcargotriggers() ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla każdego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie typy ładunku nie będą już czekać. <span title=Triggers>'Wyzwalacze'</span> ARRIVE, LEVE i PBSRESERVE są uruchamiane bez względu na to, jakie typy ładunków transportują pociągi, o ile co najmniej jeden wyzwalacz został ustawiony.
+Nota również, że żaden z powyższych wyzwalaczy nie uruchomi się, chyba że funkcja właściwości [[stationProperties#setcargotriggers |setcargotriggers()]] ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla każdego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie typy ładunku nie będą już czekać. <span title=Triggers>'Wyzwalacze'</span> ARRIVE, LEVE i PBSRESERVE są uruchamiane bez względu na to, jakie typy ładunków transportują pociągi, o ile co najmniej jeden wyzwalacz został ustawiony.
 
 Wyzwalacze 'Triggers' ARRIVE, LEVE, LOADING i PBSERVE mają wpływ tylko na platform ę, na której występują, jak również losowe bity stacji, ale nie na inne platformy.
 
