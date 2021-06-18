@@ -1017,18 +1017,18 @@ station-ID is 0x0E
 tinfo_terrain([<nowiki><Coordinate> | REGISTER,] <</nowiki>block>)
 </a>
 
-This function returns the terrain type for the current tile of the station (s.a.). Return values are NORMAL, DESERT, RAINFOREST, and SNOW (on or above snowline).
+Funkcja ta zwraca typ terenu dla bieżącej płytki stacji (s.a.). Wartości powrotu to NORMAL, DESERT, RAINFOREST i SNOW (na lub powyżej linii śniegu).
 
-If an additional coordinate parameter is given, the terrain type of the given tile is returned. Please note that coordinates must be given by the auxiliary function pos(<nowiki><x>, <</nowiki>y>,)
+Jeśli podano dodatkowy parametr współrzędnych, zwraca się typ terenu danego kafla. Proszę odnotować, że współrzędne muszą być podane przez funkcję pomocniczą pos(<nowiki><x>, <</nowiki>y>,)
 
 <a id=tinfo-trackconnect>
 tinfo_trackconnect([<nowiki><shift-mask>,] <</nowiki>block>)
 </a>
 
-This function returns bit-coded information whether the rail tracks continue in the eight tiles adjacent to the station tile.
+Funkcja ta zwraca bitowo zakodowane informacje o tym, czy tory kolejowe kontynuują w ośmiu kaflach przylegających do kafla stacji.
 
 {|
-!Bit	!!Value	!!Set if rail continues in direction of:
+!Bit	!!Wartość	!!Ustaw, jeśli kolej kontynuuje w kierunku:
 |-
 |0	||0x01	||+Length
 |-
@@ -1046,16 +1046,17 @@ This function returns bit-coded information whether the rail tracks continue in 
 |-
 |7	||0x80	|| -Length, -Platforms
 |}
-The following picture illustrates which bits represent which tile for the two possible station orientations:
+
+Poniższe zdjęcie ilustruje, jakie bity reprezentują kafle dla dwóch możliwych kierunków stacji:
 
 [[http://ttdpatch.de/grfspecs/img/directions.png | [http://ttdpatch.de/grfspecs/img/directions.png  link w obrazie] ]]
 
-Bits 0 to 3 are set if there is track on the given tile, and it has a connection to the station tile. For bits 2, 3, the station of course has itself no connection to those tiles, but this doesn't matter for this variable. Bits 4 to 7 check connections to the neighbouring platform tile, i.e. bits 4 and 5 resp. 6 and 7 indicate a connection from that tile to tile 2 resp. 3.
+Bits 0 do 3 jest ustawiony, jeśli jest utwór na danym kaflu i ma połączenie z kaflem stacji.Dla bitów 2, 3, stacja oczywiście nie ma połączenia z tymi kaflami, ale to nie ma znaczenia dla tej zmiennej. Bity 4 do 7 sprawdza połączenia z sąsiadującymi kaflami platform, tj. bity 4 i 5 lub <span title=resp.>p.</span>6 i 7 wskazują połączenie z tego kafla do kafla 2 lub 3.
 
-Extra parameter <nowiki><<nowiki>shift-mask> might be applied to further refine the function's result bits. For this to work, the first parameter of function shiftmask() (the <nowiki><</nowiki>shift> parameter) has to be set to zero (0), i.e. no shifting at all. The <nowiki><</nowiki>mask> parameter should be set to a reasonable value, depending on the aim to achieve with bit masking.
+Dodatkowy parametr <nowiki><<nowiki>shift-mask> może być stosowany w celu dalszego udoskonalania bitów wynikowych funkcji.Aby to zadziałało, pierwszy parametr funkcji shiftmes() (parametr <nowiki><</nowiki>shift>) musi być ustawiony na zero (0), tzn. nie ma żadnego przesunięcia. Parametr <nowiki><</nowiki>mask> powinien być ustawiony na rozsądną wartość, w zależności od celu osiągnięcia przy masce bitu.
 
  
- Example (determine buffer direction):
+ Przykład (określenie kierunku buffer'a):
  
  def(24) tinfo_trackconnect(
 	ref(21) if(1)   // top
@@ -1068,22 +1069,22 @@ Extra parameter <nowiki><<nowiki>shift-mask> might be applied to further refine 
 tinfo_trackexist([<nowiki><shift-mask>,] <</nowiki>block>)
 </a>
 
-This function returns bit-coded information whether there are rail tracks on the tile and disregard whether the track is connected to the station or not entirely. Bit-coded results are handled in the same way as for tinfo_trackconnect().
+Funkcja ta zwraca bitowo zakodowane informacje o tym, czy na kaflu znajdują się szyny i pomija, czy szyna jest połączona ze stacją, czy też nie. Bit-zakodowane wyniki są obsługiwane w taki sam sposób, jak w przypadku tinfo_trackconnect().
 
 <a id=tinfo-tracktype>
 tinfo_tracktype(<nowiki><</nowiki>block>)
 </a>
 
-This function returns the railway track type, with 0 = regular rail, 1 = electrified rail, 2 = monorail, 3 = maglev, and any additional rail according to its slot number.
+Funkcja ta zwraca typ toru kolejowego, z 0 = regularną szyną, 1 = elektryczna szyna, 2 = jednoszyna, 3 = maglev, i dowolną dodatkową szyną zgodnie z jego liczbą slotów.
 
 <a id=tinfo-water>
 tinfo_water(<nowiki><Coordinate> | REGISTER, <</nowiki>block>)
 </a>
 
-This function returns a value of "1" if the tile given by <nowiki><</nowiki>coordinate> is a full water or a coast tile, else "0" is returned. Again, the coordinate parameter needs to be given by the auxiliary function pos(<nowiki><x>, <</nowiki>y>,)
+Funkcja ta zwraca wartość "1", jeśli płytka podana przez <nowiki><</nowiki>coordinate> jest pełną wodą lub płytką wybrzeża, inaczej zwracana jest "0".Ponownie, parametr współrzędnych musi by ć podany przez funkcję pomocniczą pos(<nowiki><x>, <</nowiki>y>,)
 
  
- Example (check for water near station):
+ Przykład (sprawdzenie wody w pobliżu stacji):
  
  def(47) tinfo_water(pos(-1,0), // back
 	ref(2) if(1)           // is water
@@ -1094,10 +1095,10 @@ This function returns a value of "1" if the tile given by <nowiki><</nowiki>coor
 tinfo_waterclass(<nowiki><Coordinate> | REGISTER, <block</nowiki>>)
 </a>
 
-This function returns the "water class" of the tile given by <coordinate>. Water class values are as follows:
+Funkcja ta zwraca "klasę wody" kafla podanej przez współrzędne. Wartości klasy wody są następujące::
 
 {|
-! colspan=2 | Value	!!Meaning
+! colspan=2 | Wartość	!!Znaczenie
 |-
 |0	||WC_LAND	||Undefined / land
 |-
@@ -1107,18 +1108,19 @@ This function returns the "water class" of the tile given by <coordinate>. Water
 |-
 |3	||WC_RIVER	||River
 |}
-Unlike the landscape class "water", the "water class" is not changed when a water tile is built over, e.g. by an object showing a ship. Using tinfo_waterclass() might come in handy in this case.
 
-Again, the coordinate parameter needs to be given by the auxiliary function pos(<nowiki><x>, <</nowiki>y>)
+W przeciwieństwie do klasy krajobrazu "woda", "water class" nie zmienia się, gdy kafle wodne są budowane, np. przez obiekt pokazujący statek. Użycie tinfo_waterclass() może być przydatne w tym przypadku.
+
+Ponownie, parametr współrzędnych musi być podany przez funkcję pomocniczą pos(<nowiki><x>, <</nowiki>y>)
 
 <a id=yearbuilt>
 yearbuilt(<nowiki><</nowiki>block>)
 </a>
 
-This function returns the year the station was built. The base year is 1920.
+Ta funkcja zwraca rok, w którym zbudowano stację. Podstawowy rok to 1920.
 
  
- Example (check waypoint building years):
+ Przykład (sprawdzanie lat budowania punktów trasy):
  
  def(4) yearbuilt(
 	cbr(2) if(<1940)
@@ -1132,49 +1134,61 @@ This function returns the year the station was built. The base year is 1920.
 random(<nowiki><list::trigger>, <randombit>, <</nowiki>list::reference>)
 </a>
 
-Unlike the performance functions above, whose results are always determined by a predictable decision, one can also use random functions to pick one of several graphics sets or callback results.
+W przeciwieństwie do wyżej wymienionych funkcji, których wyniki są zawsze określane przez przewidywalną decyzję, można również użyć funkcji losowych do wybrania jednego z kilku zestawów graficznych lub wyników wywołania.
 
+<a id=Description>
 {|
-|Description
-|}
+| Opis 
+|}</a>
 
 <a id=list-trigger>
-<list::trigger>
+<nowiki><</nowiki>list::trigger>
 </a>
 
-Trigger	Meaning
-BUILT	when constructed (no trigger)
-NEWCARGO	new cargo waiting
-NOCARGO	no more cargo
-ARRIVE	train arrives (starts unloading/loading)
-LEAVE	train leaves (done unloading & loading)
-LOADING	train loads or unloads cargo
-PBSRESERVE	train reserves platform (using PBS)
-ALLTRIGGERS	re-randomize only if all triggers have occurred
-Also note that none of the above triggers will actually trigger unless property function setcargotriggers() has at least one trigger set. NEWCARGO will be triggered for any of the cargo types set in setcargotriggers(), but NOCARGO will only be triggered if all of those cargo types have no more cargo waiting. Triggers ARRIVE, LEAVE and PBSRESERVE are triggered no matter what cargo types the train transports, as long as at least one trigger has been set.
+{|
+!<span title=Trigger>'Uruchamianie'</span>	!!Znaczenie
+|-
+|BUILT	||when constructed (no trigger)
+|-
+|NEWCARGO	||new cargo waiting
+|-
+|NOCARGO	||no more cargo
+|-
+|ARRIVE	||train arrives (starts unloading/loading)
+|-
+|LEAVE	||train leaves (done unloading & loading)
+|-
+|LOADING	||train loads or unloads cargo
+|-
+|PBSRESERVE	||train reserves platform (using PBS)
+|-
+|ALLTRIGGERS	||re-randomize only if all triggers have occurred
+|}
 
-Triggers ARRIVE, LEAVE, LOADING and PBSRESERVE only affect the platform on which they occur, as well as the random bits of the station, but not other platforms.
+Nota również, że żaden z powyższych wyzwalaczy nie uruchomi się, chyba że funkcja właściwości setcargotriggers() ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla każdego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie typy ładunku nie będą już czekać. <span title=Triggers>'Wyzwalacze'</span> ARRIVE, LEVE i PBSRESERVE są uruchamiane bez względu na to, jakie typy ładunków transportują pociągi, o ile co najmniej jeden wyzwalacz został ustawiony.
 
-Because already occured triggers are only stored once per station (not distinguishing tiles or cargo types), adding ALLTRIGGERS to random triggers does not make much sense for stations.
+Wyzwalacze 'Triggers' ARRIVE, LEVE, LOADING i PBSERVE mają wpływ tylko na platform ę, na której występują, jak również losowe bity stacji, ale nie na inne platformy.
+
+Ponieważ już występujące <span title=triggers>'wyzwalacze'</span> są przechowywane tylko raz na stację (bez rozróżniania kafli lub typów ładunków), dodanie ALLTRIGGERS do losowych <spam title=triggers>'wyzwalaczy'</span> nie ma większego sensu dla stacji.
 
 <a id=randombit>
-<randombit>
+<nowiki><</nowiki>randombit>
 </a>
 
-Stations have 16 random bits (bits 0 .. 15) shared for the whole station, and 4 random bits (bits 16 .. 19) per station tile. TTDPatch actually only implements 8 shared random bits, i.e. bits 8 .. 15 are always zero.
+Stacje mają 16-losowe bity (bits 0 .. 15) dzielone dla całej stacji, i 4 losowe bity (bits 16 .. 19) na kafel stacji. TTDPatch wprowadza tylko 8 shared random bits, tj. bits 8 .. 15-tki zawsze zero.
 
-Setting randombit determines the first bit to be re-randomized, as well as basing the random graphics on. Only those bits that actually get triggered will be re-randomized. This will make it possible to have independent sets of bits for independent triggers. The total number of bits used is the 2-logarithm of the number of references used, e.g., for 16 references, 4 bits are used.
+Ustawianie randombitu określa pierwszy bit, który zostanie ponownie randomizowany, a także opiera się na losowej grafiki. Tylko te bity, które się uruchomią, zostaną ponownie randomizowane. Dzięki temu możliwe będzie posiadanie niezależnych zestawów bitów dla niezależnych wyzwalaczy.Łączna liczba użytych bitów to 2-logarytm liczby użytych odniesień, np. w przypadku odniesień 16, używa się 4-bitów.
 
-To get tile-based randomness, therefore one has to use randombit=16 and a number of references of no more than 16 (since only 4 random bits are available per tile).
+Aby uzyskać losowość opartą na kaflach, należy użyć randombit=16 i kilku odniesień nie więcej niż 16 (ponieważ tylko cztery losowe bity są dostępne na kafla).
 
 <a id=list-reference>
-<list::reference>
+<nowiki><</nowiki>list::reference>
 </a>
 
-The number of referenced sets to choose from must be a power of 2, i.e. 2, 4, 8, 16 etc.
+Liczba referencyjnych zestawów do wyboru musi być mocą 2, tj. 2, 4, 8, 16 itp.
 
  
- Example (4 different cargo states):
+ Przykład (4 różne stany ładunkowe):
  
  def(13) 
  random(ARRIVE,16,ref(1),ref(2),ref(2),ref(3))
@@ -1185,24 +1199,24 @@ The number of referenced sets to choose from must be a power of 2, i.e. 2, 4, 8,
 re-randomisation
 </a>
 
-Note that re-randomisation, both in TTDPatch and in OpenTTD, only takes place in the graphics chain, but not for callbacks. I.e., if a random action is used inside a callback chain and it should re-randomise the trigger bits, there has to be added a "dummy" random action into the graphics chain as well, for the only purpose to re-randomise the bits.
+Należy odnotować, że powtórna randomizacja, zarówno w TTDPatch, jak i w OpenTTD, ma miejsce tylko w łańcuchu graficznym, ale nie w przypadku połączeń zwrotnych.Oznacza to, że jeżeli w ła ńcuchu Callbacka stosuje się losowe działanie i powinno ono ponownie randomizować bity wyzwalające, w łańcuchu graficznym musi być dodane "dummy" losowe działanie, tylko po to, by ponownie losować bity.
 
-Therefore, for using random functions in callback chains, m4nfo supplies two special functions:
+W związku z tym, do wykorzystania funkcji losowych w łańcuchach 'Callbacku', m4nfo zapewnia dwie specjalne funkcje:
 
 <a id=randomcb>
 randomcb(<nowiki><label>, <list::trigger>, <randombit>, <</nowiki>list::reference>)
 </a>
 
-This function is used in callback chains like the normal random() function is used in the graphics chain, except that it won't ever re-randomize the specified trigger(s). Instead, this is done by function
+Funkcja ta jest używana w łańcuchach Callback, podobnie jak normalna funkcja random() jest używana w łańcuchu graficznym, z wyjątkiem tego, że nigdy nie zmieni 'randomizy' określonego(nych) wyzwalacza(czy).Zamiast tego, jest to wykonywane przez funkcję
 
 <a id=rerandom>
 rerandom(<nowiki><label>, <</nowiki>block>)
 </a>
 
-which has to be placed in the graphics chain. By specifying different labels, different randomisations can be used in parallel. See example.
+który musi być umieszczony w łańcuchu graficznym. Poprzez określenie różnych etykiet, różne randomizacje mogą być stosowane równolegle. Patrz przykład.
 
  
- Example (2 different re-randomisations):
+ Przykład (2 różne re-randomizacje):
  
  // top platform
  def(6) randomcb(_TOP, ARRIVE, 16, ref(1), ref(2), ref(2), ref(3))
@@ -1241,19 +1255,19 @@ which has to be placed in the graphics chain. By specifying different labels, di
  )
 
 <a id=Auxiliary-functions>
-Auxiliary functions
+==== Auxiliary functions =====
 </a>
 
-Auxiliary functions are used in the context of some of the functions above. As such, they don't get a def() nor do they ref() anything else. They're mainly used to evaluate special parameters for performance functions.
+Funkcje pomocnicze są używane w kontekście niektórych z powyższych funkcji.Jako takie, nie dostają def() ani nie mają ref() niczego innego. Są one wykorzystywane głównie do oceny specjalnych parametrów dla funkcji wydajności.
 
 <a id=addmodulo>
 addmodulo(<nowiki><add>,<</nowiki>modulo>)
 </a>
 
-This function adjusts a performance function result to a more useful range. The first parameter defines the value to add to the result, and the second parameter specifies the modulo (remainder of division by) on the sum of the performance function result and the first parameter.
+Funkcja ta dostosowuje wynik funkcji do bardziej użytecznego zakresu.Pierwszy parametr określa wartość dodaną do wyniku, a drugi parametr określa moduł (reszta podziału według) na sumę wyników funkcji i pierwszego parametru.
 
  
- Example (checking platform number):
+ Przykład (checking platform number):
  
  def(10) plt_midnum(addmodulo(1,2),
     self(
@@ -1266,30 +1280,30 @@ This function adjusts a performance function result to a more useful range. The 
 nibble(<nowiki><</nowiki>Coordinate>)
 </a>
 
-This function is used to check a returned byte-packed coordinate value in the usual form (<nowiki><x>, <</nowiki>y>). Parameter range is [-8 ... +7], both for x- and y-offsets. For an example see here.
+Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych spakowanych w bajtach w zwykłej formie (<nowiki><x>, <</nowiki>y>). Zakres parametrów to [-8 ... +7], zarówno dla przesunięć x, jak i y. Na przykład zobacz tutaj.
 
 <a id=pos>
 pos(<nowiki><</nowiki>Coordinate>)
 </a>
 
-This function supplies the given coordinates in a byte-packed form to another function. Parameter range is [-8 ... +7], both for x- and y-coordinates. Please note that the coordinate (0,0) refers to the current tile itself. For an example see below.
+Ta funkcja dostarcza podane współrzędne w postaci upakowane bajtami do innej funkcji. Zakres parametrów to [-8 ... +7], zarówno dla współrzędnych x, jak i y. Prośba odnotowania, że współrzędna (0,0) odnosi się do samego kafa. Przykład patrz poniżej.
 
 <a id=self>
 self(<nowiki><</nowiki>Block>)
 </a>
 
-This function defines a hierarchy level. Instead of the whole station, only the section of station tiles being built in association with the current tile are addressed by the appropriate performance function, see here for examples.
+Funkcja ta definiuje poziom hierarchii.Zamiast całej stacji, tylko część kafli stacji budowana w połączeniu z bieżącym kaflem jest adresowana przez odpowiednią funkcję działania, zob. tutaj przykłady.
 
 <a id=shiftmask>
 shiftmask(<nowiki><shift>,<</nowiki>mask>)
 </a>
 
-This function adjusts a performance function result to a more useful range. The first parameter defines the value to right-shift the result, and the second parameter gives the value with which to AND the result after shifting.
+Funkcja ta dostosowuje wynik funkcji do bardziej użytecznego zakresu.Pierwszy parametr definiuje wartość przesunięcia w prawo wyniku, a drugi parametr podaje wartość, z którą do <spam title=AND>I</span> wynik po przesunięciu.
 
-Please note that parameter <nowiki><</nowiki>mask> might be of WORD-size in a given context.
+Prośba odnotowania, że w danym kontekście parametr <nowiki><</nowiki>mask> może mieć rozmiar WORD.
 
  
- Example (checking tile's own slope):
+ Przykład (sprawdzanie nachylenia kafla):
  
  //  (middle)
 def(8) 
@@ -1298,4 +1312,3 @@ def(8)
 	ref(6) if(SOUTH)
 	ref(7) else
  )   
-
