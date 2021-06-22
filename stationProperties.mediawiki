@@ -430,7 +430,7 @@ Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pie
 | Przykład (zestaw typów kafli dla ID 2 stacji):
  
  tiletypelayout(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	tiletypes({<nowiki>{</nowiki>0,0,0},{2,2,2},{4,4,4}}, {<nowiki>{</nowiki>0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	tiletypes({<nowiki>{</nowiki>0,0,0},{2,2,2},{4,4,4}}, {<nowiki>{</nowiki>0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),  <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	tiletypes(<nowiki>{</nowiki>{0,0,0,0},{0,0,0,0},{0,0,0,0}})
  )
 |}
