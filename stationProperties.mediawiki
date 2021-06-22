@@ -380,12 +380,14 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 |}</div>
 <!--</p>-->
 
-<small>
+{|
+|<small>
  <nowiki><</nowiki>platform-layout> ::= "{" <nowiki><</nowiki>platform-length> * <nowiki><</nowiki>TileType> "}"
  tiletypelayout(
     {tiletypes({ "{" <nowiki><</nowiki>number-of-platforms> * <nowiki><</nowiki>platform-layout>, "}" })}
  )
-</small><br>
+</small>
+|}
 
 Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[stationProperties#pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[stationProperties#wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[stationProperties#nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
 
@@ -424,13 +426,14 @@ Układ typu kafla można skopiować do użycia z innymi ID-stacji za pomocą fun
 
 Poniższy przykład definiuje układy typów kafli dla dwóch ID-stacji. Dla pierwszego ID definiowane są dwa układy: pierwszy dla stacji 3*3, ustawiający pierwszą platformę na typ kafla 0, drugą platformę na typ 2, a trzecią na 4; a drugi układ dla stacji 3*5. Dla drugiego ID-stacji zdefiniowany jest pojedynczy układ 4*3 ze wszystkimi kaflami ustawionymi na typ 0.
 
- 
- Przykład (set tile types for 2 station IDs):
+{|
+| Przykład (zestaw typów kafli dla ID 2 stacji):
  
  tiletypelayout(
- 	tiletypes(<nowiki>{</nowiki>{0,0,0},{2,2,2},{4,4,4}}, <nowiki>{</nowiki>{0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
- 	tiletypes(<nowiki>{</nowiki>{0,0,0,0},{0,0,0,0},{0,0,0,0}})
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	tiletypes({<nowiki>{</nowiki>0,0,0},{2,2,2},{4,4,4}}, {<nowiki>{</nowiki>0,2,4},{0,2,4},{0,0,0},{0,2,4},{0,2,4}}),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	tiletypes(<nowiki>{</nowiki>{0,0,0,0},{0,0,0,0},{0,0,0,0}})
  )
+|}
 
 Przypadki użycia przy ustawianiu układów typu kafli mogą być rzadkie. Jedyne, jakie kiedykolwiek widziałem, to parowozownie w NewStations.
 
