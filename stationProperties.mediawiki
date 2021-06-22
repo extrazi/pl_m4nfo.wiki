@@ -381,11 +381,11 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 <!--</p>-->
 
 <small>
- <platform-layout> ::= "{" <platform-length> * <nowiki><</nowiki>TileType> "}"
+ <nowiki><</nowiki>platform-layout> ::= "{" <nowiki><</nowiki>platform-length> * <nowiki><</nowiki>TileType> "}"
  tiletypelayout(
     {tiletypes({ "{" <nowiki><</nowiki>number-of-platforms> * <nowiki><</nowiki>platform-layout>, "}" })}
  )
-</small>
+</small><br>
 
 Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[stationProperties#pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[stationProperties#wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[stationProperties#nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
 
