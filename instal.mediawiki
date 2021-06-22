@@ -36,15 +36,15 @@ aby wygenerować newGRF ''test.grf'' zarówno z pliku ''test.nfo'' , jak i wszel
 Zaleca się umieszczenie potrzebnych poleceń w pliku wsadowym i tym samym możliwość wygenerowania nowego GRF przy użyciu tylko jednego polecenia:
 
 {| class="wikitable" style="border: none; background: none;"
-| scope="col" | Przykład (DOS/Windows): <br /><br />m4.exe <sprites\%1.nfx >sprites\%1.nfo <br />copy count.m4 + sprites\%1.nfo test.tt <br />m4.exe <test.tt >sprites\%1.nfo <br />grfcodec.exe -e %1.grf
+| scope="col" | Przykład (DOS/Windows): <br /><br />m4.exe <nowiki><</nowiki>sprites\%1.nfx >sprites\%1.nfo <br />copy count.m4 + sprites\%1.nfo test.tt <br />m4.exe <nowiki><</nowiki>test.tt >sprites\%1.nfo <br />grfcodec.exe -e %1.grf
 | rowspan="2" style="border: none; background: none;"|
-| scope="col" | Przykład (Unix/OSX): <br /><br />#!/bin/bash <br />m4 -Dunix <sprites/$1.nfx >sprites/$1.nfo <br />cat count.m4 sprites/$1.nfo >test.tt <br />m4 <test.tt >sprites/$1.nfo <br />grfcodec -e $1.grf
+| scope="col" | Przykład (Unix/OSX): <br /><br />#!/bin/bash <br />m4 -Dunix <nowiki><</nowiki>sprites/$1.nfx >sprites/$1.nfo <br />cat count.m4 sprites/$1.nfo >test.tt <br />m4 <nowiki><</nowiki>test.tt >sprites/$1.nfo <br />grfcodec -e $1.grf
 |-
 |}
 
  Prośba zanotowania:
  Pliki źródłowe m4nfo są zwykłymi plikami tekstowymi i mają rozszerzenie .nfx. 
- Pliki nagłówkowe m4nfo (jeśli istnieją) są również zwykłymi plikami tekstowymi, ale są oznaczone<br> .m4 suffix.
+ Pliki nagłówkowe m4nfo (jeśli istnieją) są również zwykłymi plikami tekstowymi, ale są oznaczone<!--<br>--> .m4 suffix.
 
 === Advanced installation ===
 Po zainstalowaniu ''M4'' , ''make'' , ''grfcodec'' , ''irfanview'' i ''pspad'' , powinieneś ustawić odpowiednią strukturę katalogów dla swojego projektu.
