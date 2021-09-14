@@ -3,7 +3,7 @@
 |align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
 |}</div><!--
 
---><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->
+--><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->__NOTOC__
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
 == Introduction ==<!--<div class="titlebar">Introduction</div>-->
 Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi informacjami, przydatne może być krótkie wprowadzenie do terminologii:
@@ -11,15 +11,19 @@ Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
 == Opis ==
 <span id="GRF+files"> </span>
-<h3 name="GRF+files"> Transport Tycoon's GRF<!--<font color=white>+</font>--> files </h3>
+<a id="GRF+files"></a>
+<!--<h3 name="GRF+files"> Transport Tycoon's GRF--><!--<font color=white>+</font>--><!-- files </h3>-->
+===Transport Tycoon's GRF files===
 Transport Tycoon (TTD) wykorzystuje tak zwane 'Pliki Zasobów Gry' , które są zbiorem 'sprite'ów', z których większość to prostokątne obiekty graficzne, które są wyświetlane na ekranie przez silnik gry. Przykładami są grafika pojazdu, kafle krajobrazu i prawie wszystko, co można zobaczyć na ekranie w grze.
 
 Te pliki GRF składają się po prostu z jednego sprite'a po drugim, aż do końca pliku bez dołączonych metainformacji. Istnieją jednak sprite'y, które nie przedstawiają grafiki do wyświetlenia, ale służą do innych celów, np. tak zwane 'sprite'y recolour' , które są odwzorowaniami sprite'ów graficznych 'recolouring' lub mapami wysokości TTD.
 
 Zobacz [http://www.ttdpatch.de/grfspecs/GRFFileFormat.html tutaj] <small>''(lub [http://www.ttdpatch.net/grfcodec/grf.html ang.] , [[formatGRF|format .GRF]])''</small> szczegółowy format plików GRF. 
 
-<span id="newGRF+files"> </span>
-<h3 name='newGRF+files'>TTDPatch's newGRF<!--<font color=white>+</font>--> files</h3>
+<a id="newGRF+files"></a>
+<!--<span id="newGRF+files"> </span>
+<h3 name='newGRF+files'>TTDPatch's newGRF--><!--<font color=white>+</font>--><!-- files</h3>-->
+===TTDPatch's newGRF files===
 Pliki newGRF TTDPatch są bardziej wyrafinowane: w rzeczywistości są 'rozszerzeniami gier' dla TTD. W przeciwieństwie do oryginalnych plików TTD GRF, nowy format zawiera zarówno grafikę ('realne sprite'y'), jak robią to pliki TTD GRF, jak i kod programu nfo ('pseudo sprites').
 
 Tak więc, używając newGRF, można zrobić wiele interesujących rzeczy:
@@ -50,47 +54,51 @@ Głównymi cechami m4nfo są koncepcje ' '''bloków''' ' i ' <span title=chainin
 
 W przypadku, gdy funkcja m4nfo jest częścią <span title='chain'>'łańcucha'</span>, musi zadeklarować odniesienie, aby stała się dostępna i zawierać jedno lub więcej odniesień, aby uzyskać dostęp do innych funkcji m4nfo. To znaczy.:
 
- def(<reference>, <m4nfo-function>({<parameter>},{<reference>}>)
+ def(<nowiki><</nowiki>reference>, <nowiki><</nowiki>m4nfo-function>({<nowiki><</nowiki>parameter>},{<nowiki><</nowiki>reference>}>)
+
 Dla lepszej czytelności, w m4nfo początkowe odniesienie do funkcji jest wizualnie oddzielone od funkcji:
 
- def(<reference>) <m4nfo-function({<parameter>},{<reference>}>
+ def(<nowiki><reference>) <m4nfo-function({<parameter>},{<</nowiki>reference>}>
+
 Więc,
 
+ 
  Format (function chaining):
  
- def(<Byte>[, <Label>]) - defines a reference for a function
- ref(<Byte> | <Label>) - references a function
+ def(<nowiki><</nowiki>Byte>[, <nowiki><Label>]) - defines a reference for a function
+ ref(<Byte> | <</nowiki>Label>) - references a function
 
-W poniższym przykładzie istnieją dwa <span title=chains>'''łańcuchy'''</span>  kontroli, jeden jest podświetlony na niebiesko, a drugi na żółto. Niebieska łączy  <span style="background:lightgray">def(5)</span> <- <span style="background:lightgray">ref(5)</span> <- <span style="background:lightgray">def(6)</span> <- <span style="background:lightgray">ref(6)</span> <- def(8) <- ref(8), a żółta łączy def(7) <- ref(7) <- def(8) <- ref(8).
+W poniższym przykładzie istnieją dwa <span title=chains>'''łańcuchy'''</span>  kontroli, jeden jest podświetlony na niebiesko, a drugi na żółto. Niebieska łączy  <span style="background:lightgray">def(5)</span> <nowiki><</nowiki>- <span style="background:lightgray">ref(5)</span> <nowiki><</nowiki>- <span style="background:lightgray">def(6)</span> <nowiki><</nowiki>- <span style="background:<!--lightgray-->yellow">ref(6)</span> <nowiki><- def(8) <</nowiki>- ref(8), a żółta łączy def(7) <nowiki><- ref(7) <- def(8) <</nowiki>- ref(8).
 
 Należy odnotować, że przepływ kontroli, zarówno w nfo, jak i m4nfo, jest zawsze <span title='upside down'>'do góry nogami'</span> , tj. Jego źródłem (w tym przykładzie) jest funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html#makevehicle makevehicle() ] , łącząca ID-pojazdu z powiązanymi ikonkami graficznymi za pomocą tego zilustrowanego <span title='chain of control'>'łańcucha kontroli'</span> . Potraktuj to jako drzewo <span title=reversed>'odwrócone'</span> , w którym liście muszą być zdefiniowane przed pniem.
 
-W ten sposób w przypadku [[handlingCallbacks | wywołania zwrotnego ]] <span style=background:lightblue>CB_POWR</span> wykonywane są efekty steam w def(7) ('<span style=background:lightblue>effect</span>()' zwraca wynik callback), podczas gdy w gałęzi graphics w def (8) łańcuch punktów kontrolnych do <span style=background:lightgray>def(6)</span> i - poprzez gałąź 'else' - wskazuje na funkcję animacji (<span style=background:lightgray>def(5)</span>).
+W ten sposób w przypadku [[handlingCallbacks | wywołania zwrotnego ]] <span style=background:lightblue> CB_POWR </span> wykonywane są efekty steam w <span style=background:yellow>def(7)</span> ('<span style=background:lightblue>effect</span>()' zwraca wynik callback), podczas gdy w gałęzi graphics w def (8) łańcuch punktów kontrolnych do <span style=background:lightgray>def(6)</span> i - poprzez gałąź 'else' - wskazuje na funkcję animacji (<span style=background:lightgray>def(5)</span>).
 
- Example (chaining):
+ 
+ Przykład (chaining):
  
  // graphics
- def(5) animation(
+ <!--<span style=background:lightblue>-->def(5)<!--</span>--> animation(
       ref(0) if(3) 
       ref(1) if(2)
       ref(2) if(1)
       ref(3) else
  )
  
- def(6) flipped(
+ <!--<span style=background:lightblue>-->def(6)<!--</span>--> flipped(
  	ref(4) if(FORWARD) // offsets, animation and lights "forwards"
- 	ref(5) else	   // offsets, animation and lights "backwards"
+ 	<!--<span style=background:lightblue>-->ref(5)<!--</span>--> else	   // offsets, animation and lights "backwards"
  )
  
  // effect
- <span style=background:<!--#ffff00-->yellow>def(7)</span> flipped(
- 	<span style=background:lightblue>effect</span>(steam(4)) if(FORWARD)
- 	<span style=background:lightblue>effect</span>(steam(8)) else
+ <!--<span style=background:--><!--#ffff00--><!--yellow>-->def(7)<!--</span>--> flipped(
+ 	<!--<span style=background:lightblue>-->effect<!--</span>-->(steam(4)) if(FORWARD)
+ 	<!--<span style=background:lightblue>-->effect<!--</span>-->(steam(8)) else
  )
  
  // callbacks engine
  def(8) callback(
- 	<span style=background:<!--lightyellow-->yellow>ref(7)</span> if(<span style=background:lightblue>CB_POWR</span>)      // steam position
+ 	<!--<span style=background:--><!--lightyellow--><!--yellow>-->ref(7)<!--</span>--> if(<!--<span style=background:lightblue>-->CB_POWR<!--</span>-->)      // steam position
  	ref(LIGHTS) if(CB_RCOL) // switch lights
  	ref(6) else	        // graphics  
  )
@@ -103,7 +111,8 @@ W ten sposób w przypadku [[handlingCallbacks | wywołania zwrotnego ]] <span st
 
 '''Blok''' stanowi wewnętrzną część funkcji, chociaż technicznie rzecz biorąc jest jednym z parametrów funkcji (chociaż nie jest ograniczony do wartości liczbowej, ciągu tekstowego lub funkcji). Blok ( <span title=highlighted>'podświetlony' na żółto) zawiera jedną lub więcej funkcji if() i dokładnie jedną 'else':
 
- Example (block):
+<!-- 
+ Przykład (block):
  
  def(20) veh_cargotype(
  	<span style=background:yellow>ref(1) if(FERT)</span>	      // fertilizer (ECS)
@@ -112,9 +121,24 @@ W ten sposób w przypadku [[handlingCallbacks | wywołania zwrotnego ]] <span st
  	<span style=background:yellow>ref(4) if(IORE)</span>	      // iron ore
  	<span style=background:yellow>ref(5) else</span>
  )
+-->
+{|
+|-
+| 
+ Przykład (block):
+ 
+ def(20) veh_cargotype(
+ 	<!--<span style=background:yellow>-->ref(1) if(FERT)<!--</span>-->	      // fertilizer (ECS)
+ 	<!--<span style=background:yellow>-->ref(2) if(FMSP)<!--</span>-->	      // farm supplies (FIRS)
+ 	<!--<span style=background:yellow>-->ref(3) if(CERE, GRAI)<!--</span>--> // cereals (ECS), grain
+ 	<!--<span style=background:yellow>-->ref(4) if(IORE)<!--</span>-->	      // iron ore
+ 	<!--<span style=background:yellow>-->ref(5) else<!--</span>-->
+ )
+|}
 Nie każda funkcja w m4nfo potrzebuje lub może używać bloku. Blok jest potrzebny tylko dla funkcji zwracających wartość, na podstawie której musi zostać podjęta decyzja, przez większość czasu powodując powiązanie z inną funkcją. Na przykład funkcje losowe lub spriteset nie mają bloku:
 
- Example (functions w/o a block):
+ 
+ Przykład (functions w/o a block):
  
  def(5) randomrel(LOAD,0,ref(1),ref(2),ref(3),ref(4))
  
@@ -129,7 +153,9 @@ W rzeczywistości m4nfo używa całkiem różnych typów funkcji, które zostan�
 * funkcje globalne - funkcje, które mogą być używane przez wiele funkcji, np. funkcje losowe,
 * funkcje ogólne - są niezależne od funkcji, np. obsługa błędów lub rozgałęzianie wewnątrz newGRF.
 
-<h3 id=Features><!--===--> m4nfo Features <!--===--></h3>
+<!--<h3 id=Features>--><!--===--><!-- m4nfo Features --><!--===--><!--</h3>-->
+<a id=Features></a>
+===m4nfo Features===
 Pojęcie 'features' w m4nfo jest [http://www.ttdpatch.de/grfspecs/Action0.html#Feature <span title=inherited>'dziedziczone' z nfo ] <small>''(lub link [https://wiki.openttd.org/pl/Development/NewGRF/NFO%20Specs/Action0/#feature action0 feature ] )''</small>, ponieważ całkiem dobrze pasuje do jego modułowego podejścia. Aby obsłużyć funkcję w m4nfo, należy załadować skojarzony z nią plik biblioteki M4, a odpowiednią funkcję należy wypowiedzieć, wywołując funkcję [[m4nfoInternalFunctions#setfeature | setfeature() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalFunctions.html#setfeature setfeature() ]--> z odpowiednim parametrem (patrz tabela poniżej).
 
 Funkcje obecnie obsługiwane przez m4nfo to:
@@ -138,7 +164,7 @@ Funkcje obecnie obsługiwane przez m4nfo to:
 |-
 !Feature	!!keyword	!!support	!!module
 |-
-|trains	||_TRAIN	 	||rowspan=12 style=background:lightgreen| ||trains.m4
+|trains	||_TRAIN	 	||rowspan=12 style=background:lightgreen|&nbsp; ||trains.m4 
 |-
 |road vehicles	||_ROADVEHICLE	 ||roadvehs.m4
 |-
@@ -152,23 +178,23 @@ Funkcje obecnie obsługiwane przez m4nfo to:
 |-
 |houses	||_HOUSE	 ||houses.m4
 |-
-|global variables	|| 	 ||header.m4
+|global variables	||&nbsp; 	 ||header.m4
 |-
 |cargoes	||_CARGO	 ||cargos.m4
 |-
-|sound effects	||_SOUND	 ||
+|sound effects	||_SOUND	 ||<!--&nbsp;-->
 |-
 |newobjects	||_OBJECT	 ||objects.m4
 |-
 |rail types	||_RAILTYPE	 ||railtypes.m4
 |-
-|aircraft	||_AIRCRAFT	 ||rowspan=3 style=background:yellow| ||rowspan=6|	 
+|aircraft	||_AIRCRAFT	 ||rowspan=3 style=background:yellow|&nbsp; ||rowspan=6 | &nbsp;	 
 |-
 |industry tiles	||_INDUSTRYTILE  
 |-
 |industries	||_INDUSTRY 
 |-
-|airports	||_AIRPORT	||rowspan=3 style=background:red| 
+|airports	||_AIRPORT	||rowspan=3 style=background:red|&nbsp; <!--||&nbsp;-->
 |-
 |signals	||_SIGNAL 
 |-
@@ -176,7 +202,8 @@ Funkcje obecnie obsługiwane przez m4nfo to:
 |}
 Typy danych, stałe i funkcje używane wspólnie przez którąkolwiek z tych funkcji są zawarte w module 'header.m4' . Musi to być zawsze dołączone do modułu określonej funkcji:
 
- Example (setting and using a feature):
+ 
+ Przykład (ustawienie i używanie funkcji):
  
  // start of file
  include(names.m4) // local stuff
