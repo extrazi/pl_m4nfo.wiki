@@ -25,9 +25,9 @@
 <!-- . . . . . . . . . . . . . . . . . instruktaż . . . . . . . . . . . . . . . . . -->
 ##    [[instrukcja |  <b><span title='some of the included'>'Instruktaż obsługi'</span></b> ]]  
 ###   [[basiConcepts | Koncepcje ]]  
-####  [[basiConcepts#grf-files | Pliki GRF ]] 
-####  [[basiConcepts#newgrf-files | pliki newGRF ]] 
-####  [[basiConcepts#m4nfo-language-structure | Struktura języka ]] 
+####  [[basiConcepts#GRF+files | Pliki GRF ]] 
+####  [[basiConcepts#newGRF+files | pliki newGRF ]] 
+####  [[basiConcepts#m4nfo+language+structure | Struktura języka ]] 
 ####  [[basiConcepts#features | Cechy ]] 
 ####  [[basiConcepts#structuring | Strukturyzacja plików źródłowych ]] 
 ###   Słownictwo i notacja
