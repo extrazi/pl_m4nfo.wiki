@@ -11,7 +11,7 @@ Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
 == Opis ==
 <span id="GRF+files"> </span>
-<a id="GRF+files"></a>
+<a id="GRF+files" name="GRF+files"></a>
 <!--<h3 name="GRF+files"> Transport Tycoon's GRF--><!--<font color=white>+</font>--><!-- files </h3>-->
 ===Transport Tycoon's GRF files===
 Transport Tycoon (TTD) wykorzystuje tak zwane 'Pliki Zasobów Gry' , które są zbiorem 'sprite'ów', z których większość to prostokątne obiekty graficzne, które są wyświetlane na ekranie przez silnik gry. Przykładami są grafika pojazdu, kafle krajobrazu i prawie wszystko, co można zobaczyć na ekranie w grze.
@@ -20,7 +20,7 @@ Te pliki GRF składają się po prostu z jednego sprite'a po drugim, aż do koń
 
 Zobacz [http://www.ttdpatch.de/grfspecs/GRFFileFormat.html tutaj] <small>''(lub [http://www.ttdpatch.net/grfcodec/grf.html ang.] , [[formatGRF|format .GRF]])''</small> szczegółowy format plików GRF. 
 
-<a id="newGRF+files"></a>
+<a id="newGRF+files" name="newGRF+files"></a>
 <!--<span id="newGRF+files"> </span>
 <h3 name='newGRF+files'>TTDPatch's newGRF--><!--<font color=white>+</font>--><!-- files</h3>-->
 ===TTDPatch's newGRF files===
@@ -49,7 +49,10 @@ Zarówno w TTDPatch, jak i OpenTTD, '''wersja NFO''' definiuje format plików nf
 
 W m4nfo obsługiwane są wszystkie wersje GRF i NFO. 
 
-===<!--<h3--><span id="m4nfo+language+structure"></span> m4nfo <!--<font color=white>+</font>-->language <!--<font color=white>+</font>-->structure <!--</h3>-->===
+<!--===--><!--<h3--><!--<span id="m4nfo+language+structure"></span> m4nfo --><!--<font color=white>+</font>--><!--language --><!--<font color=white>+</font>--><!--structure --><!--</h3>--><!--===-->
+<a id="m4nfo+language+structure" name="m4nfo+language+structure"></a>
+===m4nfo language structure ===
+
 Głównymi cechami m4nfo są koncepcje ' '''bloków''' ' i ' <span title=chaining>'''łańcuchów'''</span> '  . Obie są dziedziczone z nfo. 'Blok' w m4nfo odpowiada ocenie 'pseudosprite' nfo, a <span title=chaining>'łańcuchowanie'</span> (reprezentujące przepływ kontroli) przez nfo za pomocą tak zwanych 'c-ID' jest realizowane przy użyciu 'referencji' .
 
 W przypadku, gdy funkcja m4nfo jest częścią <span title='chain'>'łańcucha'</span>, musi zadeklarować odniesienie, aby stała się dostępna i zawierać jedno lub więcej odniesień, aby uzyskać dostęp do innych funkcji m4nfo. To znaczy.:
@@ -160,8 +163,8 @@ Pojęcie 'features' w m4nfo jest [http://www.ttdpatch.de/grfspecs/Action0.html#F
 
 Funkcje obecnie obsługiwane przez m4nfo to:
 
-{| class="wikitable"
-|-
+{| <!--border=1--><!--class="wikitable"-->
+|- 
 !Feature	!!keyword	!!support	!!module
 |-
 |trains	||_TRAIN	 	||rowspan=12 style=background:lightgreen|&nbsp; ||trains.m4 
@@ -188,7 +191,7 @@ Funkcje obecnie obsługiwane przez m4nfo to:
 |-
 |rail types	||_RAILTYPE	 ||railtypes.m4
 |-
-|aircraft	||_AIRCRAFT	 ||rowspan=3 style=background:yellow|&nbsp; ||rowspan=6 | &nbsp;	 
+|aircraft	||_AIRCRAFT	 ||rowspan=3 style=background:yellow|&nbsp; ||rowspan=6 border=1|&nbsp;	 
 |-
 |industry tiles	||_INDUSTRYTILE  
 |-
