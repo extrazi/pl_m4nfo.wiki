@@ -5,13 +5,18 @@
 
 --><!--{{pl/Development/NewGRF/inne strony| pl = pl/m4nfo/Extrazi/database/basiConcepts | en = www.ttdpatch.de/grfspecs/m4nfoManual/BasicConcepts.html |sub=menu}} --><!--{{-}}-->__NOTOC__
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}}-->
-== Introduction ==<!--<div class="titlebar">Introduction</div>-->
+{|
+|<!--==--> Introduction <!--==-->
+|}<!--<div class="titlebar">Introduction</div>-->
 Dla tych, którzy nie są zaznajomieni z Transport Tyoon, GRF lub standardowymi informacjami, przydatne może być krótkie wprowadzenie do terminologii:
 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Opis}}-->
-== Opis ==
+<p>
+{|
+|<!--==--> Opis <!--==-->
+|}
 <span id="GRF+files"> </span>
-<a id="GRF+files" name="GRF+files"></a>
+<a id="GRF+files" name="GRF+files"></a><a id="GRF-files"></a>
 <!--<h3 name="GRF+files"> Transport Tycoon's GRF--><!--<font color=white>+</font>--><!-- files </h3>-->
 ===Transport Tycoon's GRF files===
 Transport Tycoon (TTD) wykorzystuje tak zwane 'Pliki Zasobów Gry' , które są zbiorem 'sprite'ów', z których większość to prostokątne obiekty graficzne, które są wyświetlane na ekranie przez silnik gry. Przykładami są grafika pojazdu, kafle krajobrazu i prawie wszystko, co można zobaczyć na ekranie w grze.
@@ -20,7 +25,7 @@ Te pliki GRF składają się po prostu z jednego sprite'a po drugim, aż do koń
 
 Zobacz [http://www.ttdpatch.de/grfspecs/GRFFileFormat.html tutaj] <small>''(lub [http://www.ttdpatch.net/grfcodec/grf.html ang.] , [[formatGRF|format .GRF]])''</small> szczegółowy format plików GRF. 
 
-<a id="newGRF+files" name="newGRF+files"></a>
+<a id="newGRF+files" name="newGRF+files"></a><a id="newGRF-files"></a>
 <!--<span id="newGRF+files"> </span>
 <h3 name='newGRF+files'>TTDPatch's newGRF--><!--<font color=white>+</font>--><!-- files</h3>-->
 ===TTDPatch's newGRF files===
@@ -222,9 +227,13 @@ Typy danych, stałe i funkcje używane wspólnie przez którąkolwiek z tych fun
  makevehicle(...)
 Odnotowując, że gdy używane "prekompilowanego" modułu, np. ''m4nfo_trains.m4'' , nie musisz dołączać ani tego, ani nagłówka m4nfo, ani pliku funkcji, ale tylko  "prywatne" pliki dołączane (np. ''names.m4'' powyżej).
 
-<!--===--><!--<h3--><<!--sp-->a<!--n--> id=Structuring style=color:gray> Structuring m4nfo source files</<!--sp-->a<!--n-->><!--</h3>--><!--===-->
+<!--===--><!--<h3--><<!--sp-->a<!--n--> id=Structuring style=color:gray> <!--Structuring m4nfo source files--></<!--sp-->a<!--n-->><!--</h3>--><!--===-->
+===Structuring m4nfo source files===
 <p><!--====--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} --><!--====--></p>
-=== Introduction ===
+{|
+|-
+| Introduction 
+|}
 W m4nfo, w przeciwieństwie do zwykłego nfo, nie jest możliwe mieszanie 'funkcji' w jednym i tym samym newGRF lub w jednym i tym samym pliku źródłowym. Pierwsze ograniczenie jest słabe, ale chociaż nie jest powszechnie akceptowane projektowanie nowych GRF-ów zawierających różne funkcje ze względu na kompatybilność, możesz to zrobić, zachowując każdą funkcję we własnym pliku źródłowym.
 
 Jednak drugie ograniczenie jest trudne. Istnieje kilka przyczyn tego 'ograniczenia', z których najważniejsze to fakt, że m4nfo nie musi sprawdzać rzeczywistej funkcji dla '''każdej''' funkcji i nie musi sprawdzać poprawności funkcji dla określonej funkcji : moduły funkcji zawierają tylko funkcje, które są gwarantowane dla wstępnie ustawionej funkcji.
