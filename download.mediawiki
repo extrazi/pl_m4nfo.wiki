@@ -26,11 +26,13 @@ Informacje na temat instalacji i użytkowania modułów m4nfo znajdują się na 
 ! style="border: 1px solid bronze; background: lightgreen;" | Revision / Data	
 ! style="border: 1px solid bronze; background: lightgreen;" | md5 sum
 |- 
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_objects.zip m4nfo_objects]	||r31 26.05.2021	||0FFC203999ABD15C371E2FCE29E23488
+|-
+|[http://ttdpatch.de/grfspecs/m4nfoManual/Houses.html houses]	||[http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfo_houses.zip m4nfo_houses]	|| r6 26.05.2021	||A8D2CBB4248CBEE6E51EECA885432B47
+|-
 | <!--[[pl///stations | stacje ]]-->[[stations | stacje ]]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_stations.zip m4nfo_stations]	||r39 23.04.2021	||86B64F0F7126E71E9F0B6F425DCC193C
 |-
 |[http://ttdpatch.de/grfspecs/m4nfoManual/Trains.html trains]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_trains.zip m4nfo_trains]	||r105 23.04.2021	||F7F678470C6E79510F34754097968E31
-|-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Objects.html newobjects]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_objects.zip m4nfo_objects]	||r30 04.01.2021	||3286C8CA2015EDC491AF9D006F1DC28A
 |-
 |[http://ttdpatch.de/grfspecs/m4nfoManual/rvs.html roadvehicles]	||[http://ttdpatch.de/grfspecs/m4nfoManual/m4nfo_roadvehs.zip m4nfo_roadvehs]	||r43 04.01.2021	||6DEE682FC910EF681A43C8F78B312D54
 |-
@@ -46,11 +48,9 @@ Informacje na temat instalacji i użytkowania modułów m4nfo znajdują się na 
 |[http://ttdpatch.de/grfspecs/m4nfoManual/Canals.html canals&rivers]	
 |m4nfo_canals	
 |r10 01.01.2019 	
-|rowspan="3"| 
+|rowspan="2"| 
 |-
 |[http://ttdpatch.de/grfspecs/m4nfoManual/Cargoes.html cargoes]	||m4nfo_cargos	||r3 12.05.2017 
-|-
-|[http://ttdpatch.de/grfspecs/m4nfoManual/Houses.html houses]	||m4nfo_houses	|| 03.09.2011 
 |}
 
 ==== pliki kompilatora ====
