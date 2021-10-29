@@ -131,9 +131,12 @@ Należy odnotować, że ysize*xsize nie może przekraczać 65535.
 
 Przezroczystość i efekt szkła można osiągnąć za pomocą [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html RecolourSprites ]
 
-<!--==--> <p><div id=format-info-version32><!--</div>--><!--format<font color=white>-</font>info<font color=white>-</font>version32 --><!--==--><!--
---><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format info version 32}}-->
-Format info version 32</div><!--</p>-->
+<!--==--> <p><!--<div id=format-info-version32>--><!--</div>--><!--format<font color=white>-</font>info<font color=white>-</font>version32 --><!--==--><!--
+--><!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=Format info version 32}}--><br><br>
+{|
+|<a id=format-info-version32>
+Format info version 32</a>
+|}<!--</div>--><!--</p>-->
 W wersji 32 informacji OpenTTD realny sprite ma następujący format:
 
 <!-- <small>-->
