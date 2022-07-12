@@ -62,20 +62,25 @@ Głównymi cechami m4nfo są koncepcje ' '''bloków''' ' i ' <span title=chainin
 
 W przypadku, gdy funkcja m4nfo jest częścią <span title='chain'>'łańcucha'</span>, musi zadeklarować odniesienie, aby stała się dostępna i zawierać jedno lub więcej odniesień, aby uzyskać dostęp do innych funkcji m4nfo. To znaczy.:
 
+</p>
+<pre>
  def(<nowiki><</nowiki>reference>, <nowiki><</nowiki>m4nfo-function>({<nowiki><</nowiki>parameter>},{<nowiki><</nowiki>reference>}>)
-
+</pre>
+<p>
 Dla lepszej czytelności, w m4nfo początkowe odniesienie do funkcji jest wizualnie oddzielone od funkcji:
-
+</p>
+<pre>
  def(<nowiki><reference>) <m4nfo-function({<parameter>},{<</nowiki>reference>}>
-
+</pre>
+<p>
 Więc,
-
- 
+</p>
+<pre> 
  Format (function chaining):
  
  def(<nowiki><</nowiki>Byte>[, <nowiki><Label>]) - defines a reference for a function
  ref(<Byte> | <</nowiki>Label>) - references a function
-
+</pre>
 W poniższym przykładzie istnieją dwa <span title=chains>'''łańcuchy'''</span>  kontroli, jeden jest podświetlony na niebiesko, a drugi na żółto. Niebieska łączy  <span style="background:lightgray">def(5)</span> <nowiki><</nowiki>- <span style="background:lightgray">ref(5)</span> <nowiki><</nowiki>- <span style="background:lightgray">def(6)</span> <nowiki><</nowiki>- <span style="background:<!--lightgray-->yellow">ref(6)</span> <nowiki><- def(8) <</nowiki>- ref(8), a żółta łączy def(7) <nowiki><- ref(7) <- def(8) <</nowiki>- ref(8).
 
 Należy odnotować, że przepływ kontroli, zarówno w nfo, jak i m4nfo, jest zawsze <span title='upside down'>'do góry nogami'</span> , tj. Jego źródłem (w tym przykładzie) jest funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/Trains.html#makevehicle makevehicle() ] , łącząca ID-pojazdu z powiązanymi ikonkami graficznymi za pomocą tego zilustrowanego <span title='chain of control'>'łańcucha kontroli'</span> . Potraktuj to jako drzewo <span title=reversed>'odwrócone'</span> , w którym liście muszą być zdefiniowane przed pniem.
