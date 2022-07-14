@@ -58,7 +58,7 @@
 ###   [[globalFunctions | Funkcje globalne ]] 
 ###   [[generalFunctions | Funkcje ogólne ]] 
 ###   [[auxFunctions | Funkcje pomocnicze ]]  
-###   {{#ifexist: customFeatures | [[CustomFeatures | Custom Features ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CustomFeaturess.html Custom Features]  }} [http://ttdpatch.de/grfspecs/m4nfoManual/CustomFeaturess Custom Features] <span title=external> « </span>
+###   {{#ifexist: customFeatures | [[CustomFeatures | Custom Features ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/CustomFeatures.html Custom Features]  }} [http://www.ttdpatch.de/grfspecs/m4nfoManual/CustomFeatures Custom Features] <span title=external> « </span>
 ###   [[m4nfoInternalFunctions | Funkcje <span title=internal >'wewnętrzne'</span> m4nfo ]]  
 ###   {{#ifexist: m4nfoInternalErrors | [[m4nfoInternalErrors | m4nfo internal error messages ]] | [http://www.ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors.html m4nfo internal error messages] }} [http://ttdpatch.de/grfspecs/m4nfoManual/m4nfoInternalErrors m4nfo internal error messages] <span title=external> « </span>
 <!-- . . . . . . . . . . . . . . . . . . Koleje . . . . . . . . . . . . . . . . -->
