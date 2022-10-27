@@ -222,7 +222,7 @@ definestation(ENGINESHED,"Engine sheds",
 </pre>
 
 <!--—————————————————————————————-->
-
+----
 ====== szablony ======
 
 [[--#top]]
@@ -235,6 +235,18 @@ definestation(ENGINESHED,"Engine sheds",
 <nowiki>{{#expr: 3 + 2}}</nowiki> = {{#expr: 3 + 2 }}
 
 <!--brak {{#ifexist:--|jest|nie}}--> 
+
+Jeśli num > = tys. <br/>
+{{#expr: 1000>=1000}}
+<br> <!-- ^ 1 -->
+{{#expr: {{#expr:10*2}}>=1000}}
+<br> <!-- ^ 0 -->
+{{#ifexpr: 100>=1000|jeżeli 1|jeżeli 0}}
+<br> <!-- ^ tys -->
+{{#ifexpr:{{#expr:802*6|n}}>=1000|{{#expr:802*6/1000 }} {{#expr:802*6 mod 1000 }}|mniej}}
+<br>
+ <!-- ^ 4.. 812 . nie ma 'round'-->
+----
 
 {{{zmienna}}} 
 
