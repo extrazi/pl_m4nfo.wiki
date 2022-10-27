@@ -246,6 +246,8 @@ Jeśli num > = tys. <br/>
 {{#ifexpr:{{#expr:802*6|n}}>=1000|{{#expr:802*6/1000 }} {{#expr:802*6 mod 1000 }}|mniej}}
 <br>
  <!-- ^ 4.. 812 . nie ma 'round' (zaokraglanie) i trunc (obcinanie ułamka)-->
+<!-- {{#sub:wycinek|3}} -->
+<!-- nie ma funkcji text. -->
 ----
 
 {{{zmienna}}} 
