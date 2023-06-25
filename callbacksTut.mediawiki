@@ -577,13 +577,7 @@ Również prośba odnotowania, że w OpenTTD SI jest implementowana przez niezal
  // trzeba przesunąć w prawo o 3 bity, ponieważ jeden gracz jest przetwarzany
  // każdy tik, więc mod 8 będzie zawsze taki sam dla każdego gracza
  
-
-{|
-|
-// Pick n*1 station, <nowiki><</nowiki>1950
-|}
-
- 
+ // Pick n*1 station, <1950
  def(1) anim_counter(shiftmask(3,7),
  	cbr(ROOFS) if(0 .. 2)	// roofs
  	cbr(BENCHES) if(3 .. 4) // ławki
@@ -643,6 +637,7 @@ Również prośba odnotowania, że w OpenTTD SI jest implementowana przez niezal
  
 <!--
 |}--><!-- ^ --><!--
+// Pick n*1 station, <nowiki><</nowiki>1950--><!--
  	ref(1) if(<nowiki><</nowiki>1950)--><!--
  	cbr(ROOFS) if(<nowiki><</nowiki>1960)	       // build "roofs"--><!--
  	-cbr(FLATROOF) if(<nowiki><</nowiki>800) // budował "płaskie dachy" w małych miejscowościach-->
