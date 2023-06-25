@@ -210,9 +210,11 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  
  // kolejne 4 funkcje sprawdzają możliwości 'refitting'u':
 
+{|
+|
 // <nowiki>[</nowiki>1 klasa, 48 pasażerów, ilość ładunku = 6] i <br>
 // <nowiki>[</nowiki>2 klasa, 56 pasażerów, ilość ładunku = 8]
-
+|}
  
  // ustawić wielkość obciążenia
  def(2) refitted(
