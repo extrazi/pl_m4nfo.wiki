@@ -19,8 +19,8 @@
 | Introduction 
 |}
 Zamiast zwykłego tekstu wprowadzającego, oto jak wyglądałaby implementacja bardzo prostego pociągu (silnika i wagonu) w m4nfo (dzięki uprzejmości Snail: French NG train set):
-
- Example (a very simple train):
+ 
+ Przykład (Bardzo prosty pociąg):
  
  include(fset.m4)               // all local IDs, texts, etc  
  include(fset_templates.m4)     // vehicle templates
