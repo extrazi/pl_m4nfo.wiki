@@ -201,6 +201,6 @@ Oto prototypowy plik ''makefile'' dla wyżej wymienionego projektu:
  all: test.grf
 Nie ma tu ani czasu, ani miejsca na ogólne wyjaśnienie plików makefile, dlatego warto zajrzeć do dokumentacji 'make' .
 
-Teraz najlepsze jest to, że ten plik makefile można aktywować uruchamiając 'make' z edytora, np. w PSPAD-u, klikając przycisk 'uruchom kompilator' !
+Teraz najlepsze jest to, że ten plik makefile można aktywować uruchamiając 'make' z edytora, np. w PSPAD , klikając przycisk 'kompiluj' !
 
 <span title="obraz podlinkowany"><!--[[File:pl/Community/NewGRF/Romtrain/No Pic empty.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_small.png|framed|--><!--thumb--><!--thumbnail--><!--|left--><!--|128px--><!--|upright--><!--|PSPad - [http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png Pełny rozmiar]]]-->[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_full.png [[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/pspad_small.png]] ]</span>
