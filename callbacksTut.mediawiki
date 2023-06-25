@@ -178,7 +178,7 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  	" (2nd class)"
  )
  
- // ustawić <span title='"wagon"'>'coach'</span> (veh-ID 27) na używanie nowych 'sprites',
+ // ustawić <!--<span title='"wagon"'>'coach'</span>--> wagon (veh-ID 27) na używanie nowych 'sprites',
  // i włącz wywołania zwrotne CB_LOAD, CB_RCAP, CB_TSFX 
  definevehicle(27,{},
  	newgraphics()
@@ -209,8 +209,10 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  // funkcje wydajności silnika
  
  // kolejne 4 funkcje sprawdzają możliwości 'refitting'u':
- // [1 klasa, 48 pasażerów, ilość ładunku = 6] i
- // [2 klasa, 56 pasażerów, ilość ładunku = 8]
+
+// <nowiki>[</nowiki>1 klasa, 48 pasażerów, ilość ładunku = 6] i <br>
+// <nowiki>[</nowiki>2 klasa, 56 pasażerów, ilość ładunku = 8]
+
  
  // ustawić wielkość obciążenia
  def(2) refitted(
