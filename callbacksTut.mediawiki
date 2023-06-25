@@ -265,6 +265,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
 {|
 |
  Przykład (używanie callbacks w przypadku pojazdów przegubowych i długości pojazdu):
+ 
  setfeature(_TRAIN)
  
  grf_init(GRF_TUT3, ... )
