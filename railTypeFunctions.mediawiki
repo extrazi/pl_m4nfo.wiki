@@ -93,19 +93,19 @@ Funkcje te służą do oceny zmiennych związanych z grą i udostępniania ich <
 Te dwie funkcje służą do sprawdzania wieku zajezdni w latach i / lub daty budowy zajezdni:
 
 {|
-| Przykład 1 (check a depot's age):
- 
+| 
+ Przykład 1 (check a depot's age): 
 |}
 {|
-| def(1) depotage(
+| 
+ def(1) depotage(
  	ref(7) if(>20) // older than 20 years
  	ref(6) else
- )
- 
+ ) 
 |}
 {|
-| Przykład 2 (check a depot's building date):
- 
+| 
+ Przykład 2 (check a depot's building date): 
 |}
 {|
 |
@@ -239,11 +239,12 @@ Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu 
 |}</a>
 
 {|
-| Przykład 1 (handling level crossings):
- 
+| 
+ Przykład 1 (handling level crossings):
 |}
 {|
 | 
+ 
  def(1) gatesclosed(
  	ref(7) if(1) // closed
  	ref(6) else  // open
@@ -252,6 +253,7 @@ Funkcja '''signal()''' zwraca połączoną wartość dla wariantu, typu i stanu 
 |}
 {|
 | 
+ 
  Przykład 2 (town zones):
  
  def(2) townzone(
@@ -305,8 +307,6 @@ Liczba przywoływanych zestawów do wyboru musi być potęgą 2, czyli 2, 4, 8, 
 
 {|
 | Przykład (old/modern level crossing transition in-game):
- 
-|}
 {|
 | 
  define(_YEAR,1959) // Rok przejściowy
@@ -322,6 +322,7 @@ Liczba przywoływanych zestawów do wyboru musi być potęgą 2, czyli 2, 4, 8, 
  	ref(14) if(_YEAR+10 .. _YEAR+14) // 75% modern
  	ref(11) else                     // wszystko nowoczesne
  )
+|}
 |}
 
 <!--{{pl/m4nfo/ExtraZi/sztaluga|bottom|text=m4nfo Tutorial|link2=../../formatGRF/Pl|Format pliku GRF|link1=#top|Początek}}--><!--
