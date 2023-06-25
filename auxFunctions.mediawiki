@@ -112,8 +112,7 @@ Funkcja ta służy do przekształcenia etykiety 4-char, np. grf ID, w słowo Dwo
  Przykład (sprawdzenie grf ID dla przyległych kafli stacji ):
 
  def(11) tinfo_grfid(pos(1,0),
- 	ref(1) if(label(6D 62 06 01)) // or 6D620601 or 
- GRF_NEWSTATIONS
+ 	ref(1) if(label(6D 62 06 01)) // or 6D620601 or GRF_NEWSTATIONS
  	ref(0) else
  )
 Znaki etykiety muszą być podane jako kody ascii, a nie jako znaki rzeczywiste.
@@ -193,7 +192,10 @@ Jeśli chodzi o drugą kwestię, TTDPatch wprowadza rozróżnienie między ładu
  def(ALL_NORMAL) spriteset(little(0),lots(0))
  
  
- Przykład 2 (wybierz wyniki <span title="wywołania zwrotnego">'callback'</span> reprezentujące losowe sprites):
+
+<!--Przykład 2 (wybierz wyniki <nowiki><span title="wywołania zwrotnego"></nowiki>'callback'<nowiki></span></nowiki> reprezentujące losowe sprites):-->
+ 
+ Przykład 2 (wybierz wyniki 'callback' reprezentujące losowe sprites):
  
  def(1) cbset(little(0,0,8,16,24,32,40,48),lots(56))
  def(2) cbset(little(0,8,16,24,32,40,48,56),lots(64))
@@ -218,6 +220,7 @@ Zwróć uwagę, że parametr <nowiki><mask></nowiki> może mieć rozmiar WORD w 
  
  
  Przykład 2 (sprawdź własne nachylenie kafla):
+ 
  def(8) tinfo_slope(pos(0,0),shiftmask(0,NORTH+SOUTH),
  	ref(5) if(NORTH)
  	ref(6) if(SOUTH)
@@ -228,9 +231,10 @@ Zwróć uwagę, że parametr <nowiki><mask></nowiki> może mieć rozmiar WORD w 
  Przykład 3 (dostosuj wynik licznika animacji, aby losowo wstrzymywać animację):
  
  def(22) anim_counter(shiftmask(0,0x1FF),
- 	animframe(A_NEXT) if(0) // <span title=proceed>'kontynuować'</span>
- 	animframe(1) else // pozostań w pauzy
+ 	animframe(A_NEXT) if(0) // proceed - 'kontynuowanie'
+ 	animframe(1) else // pozostanie w pauzie
  )
+<!-- <span title=proceed>'postąpić'</span> -->
 <!--===<span id='shiftmask_add_div' style=color:gray>shiftmask_add_div(<shift>,<mask>,<add>,<nowiki><div></nowiki>)</span>===-->
 <a id='shiftmask_add_div' > </a>
 === shiftmask_add_div(<nowiki><shift>,<mask>,<add>,<div></nowiki>) ===
