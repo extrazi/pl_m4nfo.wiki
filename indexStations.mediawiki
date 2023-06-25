@@ -41,9 +41,9 @@
 *  <!--[[pl///stations#definestation |definestation(<Station-ID>, <String>, <block>)]]-->[[stations#definestation |definestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>, <nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#definestation definestation(<Station-ID>, <String>, <block>) ]--> 
 *  [[stations#namestation |namestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, {<nowiki><</nowiki>Language-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#namestation namestation(<Station-ID>, {<Language-ID>, <String>}) ]--> 
 *  [[stations#namestationclass |namestationclass(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>, {<nowiki><</nowiki>Language-ID<nowiki>></nowiki>, <nowiki><</nowiki>String<nowiki>></nowiki>})]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#namestationclass namestationclass(<Station-ID>, {<Language-ID>, <String>}) ]--> 
-*  [[stations#makestation |makestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>,<nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#makestation makestation(<Station-ID>,<block>) ] 
-** <!--[[../../stations/Pl#default |default(<ref()>) ]]-->[[stations#default |default(<nowiki><</nowiki>ref()<nowiki>></nowiki>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#default default(<ref()>) ]--> 
-** [[stations#link |link(<nowiki><</nowiki>ref()<nowiki>></nowiki>,<nowiki><</nowiki>CargoType<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#link link(<ref()>,<CargoType>) ]--> 
+*  [[stations#makestation |makestation(<nowiki><</nowiki>Station-ID<nowiki>></nowiki>,<nowiki><</nowiki>block<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#makestation makestation(<Station-ID>,<block>) ]--> 
+** [[stations#default |default(<nowiki><</nowiki>ref()>) ]]<!--[[../../stations/Pl#default |default(<ref()>) ]]--><!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#default default(<ref()>) ]-->
+** [[stations#link |link(<nowiki><</nowiki>ref()<nowiki>></nowiki>,<nowiki><</nowiki>CargoType<nowiki>></nowiki>)]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stations.html#link link(<ref()>,<CargoType>) ]-->
 
 <!--<br>
 <p class="titlebar" id='PropertyFunctions'>
