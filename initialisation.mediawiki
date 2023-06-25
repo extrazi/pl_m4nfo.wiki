@@ -160,7 +160,9 @@ Aby uzyskać liczbę użytych parametrów, można się odwołać do zmiennej "__
  )
  
  export({__parcount})
+ 
  Importing file:
+ 
  import()
  ...
  def(0x50, ET87GREEN) getcolour(0xB6)
