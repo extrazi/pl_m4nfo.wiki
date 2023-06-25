@@ -393,41 +393,40 @@ Ponadto pokazano, jak utworzyć wyraźną pozycję menu dla takiej UGW. Aby to z
 
 Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotnych CB_ARTI i CB_TEXT. Ten ostatni służy do umieszczania tekstu dodatkowych informacji we wpisie menu, a CB_ARTI jest potrzebne, aby pojemność czteroczęściowej EMU była poprawnie wyświetlana w menu zakupów.
 
-<!-- Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika <br>i dodatkowego tekstu menu):-->
-
-{|
-| Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, <span title=attach>'mocowania'</span> silnika 
-|}
-{| 
-| i dodatkowego tekstu menu):
-|}
 {|
 |
  
+ Przykład (używanie callbacks dla wagonów z napędem, pojazdów przegubowych, 'mocowania' silnika, i dodatkowego tekstu menu):
+ 
+|}
+
+{|
+|
+
+ 
  setfeature(_TRAIN)
+ 
+|}
+
+{|
+|
  
  grf_init(GRF_TUT4, ... )
  
 |}
-{|
-|<!-- -->// komunikaty o błędach 'załączenie silnika'
-|}
-{|
-| 
  
+ // komunikaty o błędach 'załączenie silnika'
+ 
+
+  
  define(ATT_CARBADNUM,0x00)
  define(ATT_CARBADTYPE,0x01)
  
  defgrftext(ATT_CARBADNUM,ALL,
-|}
-{|
-|<!-- 	-->" (wrong number of cars)",
-<!-- 	-->" (wrong type of car)"
+ 	" (wrong number of cars)",
+ 	" (wrong type of car)"
  )
  
-|}
-{|
-| 
  // dodatkowy tekst do menu
  define(TLH_4PARTEMU,0x02)
  defgrftext(TLH_4PARTEMU,ALL,
@@ -435,13 +434,8 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  	" (Links max 12 parts)"
  )
  
-|}
-{|
-| // ustawić wagon (veh-ID 98) na używanie nowych 'sprites',
-|}
-{|
-|
- // umożliwia oddzwanianie do wagonów z napędem i pojazdów przegubowych
+ // ustawić wagon (veh-ID 98) na używanie nowych 'sprites', 
+ // umożliwia wywołania zwrotne do wagonów z napędem i pojazdów przegubowych
  define(_BR425,98)
  definevehicle(_BR425,{},
  	newgraphics()
@@ -450,30 +444,30 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  )
  
  //----------------------------------------------------------
- // "train"
+ // the "train"
  //----------------------------------------------------------
  
- // wszystkie sprite'y wagonów są tutaj
+ //  wszystkie sprite'y wagonów są tutaj
  spriteblock(
  	set(
  		sprite( ... ) // 8 sprites dla 1-y wagon
  	)
  	set(
- 		sprite( ... ) // 8 sprites  2nd -"-
+ 		sprite( ... ) // 8 sprites  2-i -"-
  	)
  	set(
- 		sprite( ... ) // 8 sprites  3rd -"-
+ 		sprite( ... ) // 8 sprites  3 -"-
  	)
  	set(
- 		sprite( ... ) // 8 sprites  4th -"-
+ 		sprite( ... ) // 8 sprites  4y -"-
  	)
  )
  
  // użyj powyższych zestawów  sprites
  def(0) spriteset(move(0),load(0)) // 1 wagon
- def(1) spriteset(move(1),load(1)) // 2 -"-
- def(2) spriteset(move(2),load(2)) // 3 -"-
- def(3) spriteset(move(3),load(3)) // 4 -"-
+ def(1) spriteset(move(1),load(1)) // 2  -"-
+ def(2) spriteset(move(2),load(2)) // 3  -"-
+ def(3) spriteset(move(3),load(3)) // 4  -"-
  
  // określić, w jakim samochodzie się znajdujemy. Możemy połączyć maksymalnie cztery
  // EMU w składzie, więc użyj funkcji modulo-4.
@@ -486,11 +480,11 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  
  // ustawić callback dla pojazdu przegubowego
  def(5) articulated(
- 	addveh(_BR425) if(1 .. 3) // 3 dodatkowe części tego ID pojazdu
+ 	addveh(_BR425) if(1 .. 3) // 3 dodatkowe części tego ID-pojazdu
  	ENDLIST else		  // koniec pojazdu przegubowego
  )
  
- // ustawić oddzwanianie do podłączenia silnika
+ // ustawić callback do podłączenia silnika
  // zezwalaj tylko na 3 * EMU (= 12 wagonów)
  def(6) veh_num(
  	engine(
@@ -499,13 +493,13 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  	)
  )
  
- // pozwolić tylko UGW na przyłączenie się, nic więcej
+ // pozwolić tylko EMU na przyłączenie się, nic więcej
  def(7) veh_id(
- 	ref(6) if(_BR425)	    // pozwól, sprawdź całkowitą liczbę samochodów
- 	attach(ATT_CARBADTYPE) else // błąd: "zły typ wagonu"
+ 	ref(6) if(_BR425)	    // allow, check total number of cars
+ 	attach(ATT_CARBADTYPE) else // error: "wrong type of car"
  )
  
- // tylko wagon 1 i jeśli istnieją, 5 i 9 powinny świecić 
+ // tylko wagon 1 i jeśli istnieją, 5 i 9 powinny iskrzeć
  def(8) veh_posabs(FRONT, 
  	effect(electric(4)) if(1,5,9) // iskra
  	ref(0) else		      // brak iskier
@@ -542,7 +536,10 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  	link(ref(1),MENU) // menu entry
  	default(ref(9))   // vehicle
  )
-|}
+ 
+<!--</code>-->
+<!--
+|}-->
 
 <!--<p>-->
 <!--<span id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 5: użycie ogólnego wywołania zwrotnego, aby umożliwić AI zbudowanie odpowiednich stacji}} </span>
