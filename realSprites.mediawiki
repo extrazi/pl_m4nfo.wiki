@@ -102,7 +102,9 @@ W przeciwieństwie do innych liczb jest to bajt szesnastkowy. Obecnie obsługiwa
 |-
 |6	||40	||Sprite nie powinien być przycinany <small>''( cropped)''</small> [*]. (przestrzegane przez GRFCodec r1604 i nowsze)
 |}
-Format danych podzielonych na fragmenty jest przeznaczony do kompresji kafli i przekątnych widoków pojazdów; rzeczy z dużą przezroczystością wokół krawędzi i ciągłym blokiem nieprzezroczystych pikseli pośrodku. Korzystanie z formatu danych porcjowanych może przynieść korzyści w szybkości rysowania.<br/>
+Format danych podzielonych na fragmenty jest przeznaczony do kompresji kafli i przekątnych widoków pojazdów; rzeczy z dużą przezroczystością wokół krawędzi i ciągłym blokiem nieprzezroczystych pikseli pośrodku. Korzystanie z formatu danych porcjowanych może przynieść korzyści w szybkości rysowania.
+
+<p> </p>
 [*] Zwykle grfcodec przycina przezroczyste obramowanie pikseli z 'sprite' do możliwie najmniejszego rozmiaru bez utraty informacji. Można tego uniknąć, ustawiając tę ​​flagę w przypadkach, gdy rzeczywisty rozmiar 'sprite' ma znaczenie, tj. Gdy 'sprites' podrzędne na niej polegają.
 
 Najczęstsze wartości flag to "01" i "09". "03" jest przydatna w przypadku dużych 'sprites' , które są rzadko używane, ponieważ zmniejsza zużycie pamięci kosztem wolniejszej szybkości rysowania. Generalnie złym pomysłem jest używanie jakiejkolwiek innej wartości, ponieważ może to powodować problemy. "255" to szczególnie zły pomysł.
@@ -140,30 +142,37 @@ Format info version 32
 |}</a><!--</div>--><!--</p>-->
 W wersji 32 informacji OpenTTD realny sprite ma następujący format:
 
+<br><br>
 <!-- <small>-->
 <!--<source>-->
 {|
 |
-<!-- --><small><nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags></nowiki><br><nowiki>
-<!-- -->sprite(<sprite_attributes></nowiki>) </small>
+<!-- --><!--<small><nowiki>--><code>
+ <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags><!--</nowiki><br><nowiki>-->
+<!-- --> sprite(<sprite_attributes><!--</nowiki>-->)<!--</small>-->
+</code>
 |}
 <!--</source>-->
 
 <!--</small>-->
 '''Prośba odnotowania''', że parametry <nowiki><xsize> i <ysize></nowiki> zostały zamienione w info version32!
 
+<p></p>
 Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powiększenia. W tym przypadku format jest następujący:
 
 <!-- <small>-->
 {|
 |
-<small><nowiki>
-<!-- --><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags></nowiki><br><nowiki>
- | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
- | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
- | <filename> mask <xsize> <ysize></nowiki><br><nowiki>
- ... </nowiki><br><nowiki>
- sprite(<sprite_attributes></nowiki>) </small>
+<!--<small><nowiki>-->
+<!-- -->
+<code>
+ <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags><!--</nowiki><br><nowiki>-->
+ | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags><!--</nowiki><br><nowiki>-->
+ | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags><!--</nowiki><br><nowiki>-->
+ | <filename> mask <xsize> <ysize><!--</nowiki><br><nowiki>-->
+ ... <!--</nowiki><br><nowiki>-->
+ sprite(<sprite_attributes><!-- </nowiki>-->)
+</code>
 |}
 <!--</small>-->
 Typ pierwszego 'sprite' musi zawsze mieć wartość 8bpp i 'normalny' poziom powiększenia (patrz poniżej). Kolejne wiersze dla alternatywnych 'sprites' mogą być dowolnego typu i poziomu powiększenia. Dostępne typy to:
