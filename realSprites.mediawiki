@@ -54,7 +54,7 @@ TTDPatch i OpenTTD do wersji 1.2 rozumieją tylko informacje GRF w wersji 7.
 <!--<--><!--span--><!--font id='label' --><!--style=--><!--size--><!--:--><!--=3--><!--;--><!-- color--><!--:--><!--=gray>''' <label> '''</font--><!--span--><!--><br/>-->
 <font id='label' size=3 color=gray>''' <nowiki><label></nowiki> '''</font><br/>
 'Sprite' można nadać etykietę. Zwykle nie ma to sensu, ponieważ w bloku 'sprites' mogą znajdować się tysiące 'sprites' , ale mogą wystąpić przypadki, w których byłoby to pomocne w zarządzaniu dużymi, ale ustrukturyzowanymi zestawami 'sprites' . Etykiety te można stosować również w układach kafli na stacjach:
-
+ 
  Example:
  
  spriteblock(
@@ -144,8 +144,8 @@ W wersji 32 informacji OpenTTD realny sprite ma następujący format:
 <!--<source>-->
 {|
 |
-<!-- --><nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags></nowiki><br><nowiki>
-<!-- -->sprite(<sprite_attributes></nowiki>) 
+<!-- --><small><nowiki><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags></nowiki><br><nowiki>
+<!-- -->sprite(<sprite_attributes></nowiki>) </small>
 |}
 <!--</source>-->
 
@@ -157,13 +157,13 @@ Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powi�
 <!-- <small>-->
 {|
 |
-<nowiki>
+<small><nowiki>
 <!-- --><sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel>  <yrel> normal <flags></nowiki><br><nowiki>
  | <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
  | <filename> 32bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> <zoomlevel> <flags></nowiki><br><nowiki>
  | <filename> mask <xsize> <ysize></nowiki><br><nowiki>
  ... </nowiki><br><nowiki>
- sprite(<sprite_attributes></nowiki>) 
+ sprite(<sprite_attributes></nowiki>) </small>
 |}
 <!--</small>-->
 Typ pierwszego 'sprite' musi zawsze mieć wartość 8bpp i 'normalny' poziom powiększenia (patrz poniżej). Kolejne wiersze dla alternatywnych 'sprites' mogą być dowolnego typu i poziomu powiększenia. Dostępne typy to:
@@ -207,6 +207,7 @@ rozmiar
 |}
 Wersja Info 32 obsługuje tylko dwa typy flag: 'nocrop' i 'chunked' . Mają one takie samo znaczenie jak bity 6 i 3 w wersji informacyjnej 7.
 
+<p> </p>
 Dodatkowo powinieneś wywołać funkcję zoom32_on() raz w każdym pliku źródłowym w celu obsługi pełnych nazw ścieżek dla dodatkowych 32 bpp i/lub zoom sprite'ów w funkcji sprite().
 
 '''Prośba odnotowania''', że kompilowanie plików zawierających grafikę 32bpp i/lub grafiki z poziomami powiększenia wymaga pliku "count32.m4" (ustawia to <span title='format info version 32'>'wersję 32 informacji o formacie'</span> dla grfcodec) zamiast "count.m4" .
@@ -215,7 +216,7 @@ Dodatkowo powinieneś wywołać funkcję zoom32_on() raz w każdym pliku źród�
 <a title=Examples> </a>
 == Przykłady ==
 W m4nfo prawdziwe sprite'y są obsługiwane przez funkcję sprite():
-
+ 
  Example (real sprite):
  
  // info version 7
