@@ -275,15 +275,15 @@ Tylko funkcje wydajności z "rzeczywistymi" parametrami (z REGISTER jako alterna
 |-
 |62	||[http://ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#veh_straight veh_straight()]
 |-
-|rowspan=5 valign=middle |stations	||60	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#PerformanceFunctions cargowaiting()]-->[[stationFunctions.html#PerformanceFunctions | cargowaiting()]]
+|rowspan=5 valign=middle |stations	||60	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#PerformanceFunctions cargowaiting()]-->[[stationFunctions#PerformanceFunctions | cargowaiting()]]
 |-
-|66	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#anim_frame anim_frame()]-->[[stationFunctions.html#anim_frame | anim_frame()]]
+|66	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#anim_frame anim_frame()]-->[[stationFunctions#anim_frame | anim_frame()]]
 |-
-|67	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_flatwater tinfo_flatwater()]-->[[stationFunctions.html#tinfo_flatwater | tinfo_flatwater()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_grfid ~grfid()]-->[[StationFunctions.html#tinfo_grfid |  ~grfid()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_height ~height()]-->[[stationFunctions.html#tinfo_height | ~height()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_lclass ~lclass()]-->[[StationFunctions.html#tinfo_lclass | ~lclass()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_slope ~slope()]-->[[stationFunctions.html#tinfo_slope | ~slope()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_terrain ~terrain()]-->[[stationFunctions.html#tinfo_terrain | ~terrain()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_water ~water()]-->[[StationFunctions.html#tinfo_water | ~water()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_waterclass ~waterclass()]-->[[stationFunctions.html#tinfo_waterclass | ~waterclass() ]]
+|67	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_flatwater tinfo_flatwater()]-->[[stationFunctions#tinfo_flatwater | tinfo_flatwater()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_grfid ~grfid()]-->[[StationFunctions#tinfo_grfid |  ~grfid()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_height ~height()]-->[[stationFunctions#tinfo_height | ~height()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_lclass ~lclass()]-->[[StationFunctions#tinfo_lclass | ~lclass()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_slope ~slope()]-->[[stationFunctions#tinfo_slope | ~slope()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_terrain ~terrain()]-->[[stationFunctions#tinfo_terrain | ~terrain()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_water ~water()]-->[[StationFunctions#tinfo_water | ~water()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_waterclass ~waterclass()]-->[[stationFunctions#tinfo_waterclass | ~waterclass() ]]
 |-
-|68	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_statid tinfo_statid()]-->[[stationFunctions.html#tinfo_statid | tinfo_statid()]]
+|68	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_statid tinfo_statid()]-->[[stationFunctions#tinfo_statid | tinfo_statid()]]
 |-
-|69	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_hist cargohist()]-->[[stationFunctions.html#cargo_hist | cargohist()]]
+|69	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_hist cargohist()]-->[[stationFunctions#cargo_hist | cargohist()]]
 |-
 |rowspan=7 valign=middle|houses	||61	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#housecount typecount()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#housecount classcount()]
 |-
