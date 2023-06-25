@@ -268,18 +268,21 @@ Parametrem tej funkcji jest lista zawierająca co najmniej jedną z następując
 |}
 <!--<br>-->
 
-FOUNDATIONS działa trochę podobnie do GROUNDSPRITES: twój wybór 'sprite' zostanie wywołany ponownie, a tiletype() zwróci "2" . Jeśli łańcuch zakończy się wynikiem wywołania zwrotnego, TTDPatch przyjmie, że wybór podstawy nie powiódł się i użyje domyślnych sprite'ów fundaton. Funkcja tiletype() zwróci typ kafla bieżącego kafla; jeśli masz włączone wywołanie zwrotne CB_LAYOUT, będzie to wartość zwracana przez 'callbacki' - w przeciwnym razie domyślne typy TTD (0/1 - zwykła platforma, 2/3 - platforma z budynkiem, 4/5 - platforma z lewą stroną <span title=roof>'dachu'</span>, 6/7 - platforma z 'dachem' po prawej stronie). W obu przypadkach dla orientacji NW-SE dodawane jest '1' , na wypadek gdyby stacja wymagała różnych fundamentów w zależności od jej orientacji. W wynikowej wartości bity 16 i 17 są ustawione, jeśli fundamenty NW i NE mają zostać scalone z odpowiednim sąsiadującym kaflem , więc nie należy rysować odpowiedniej krawędzi w spricie fundamentu.
+FOUNDATIONS działa trochę podobnie do GROUNDSPRITES: twój wybór 'sprite' zostanie wywołany ponownie, a tiletype() zwróci "2" . Jeśli łańcuch zakończy się wynikiem wywołania zwrotnego, TTDPatch przyjmie, że wybór podstawy nie powiódł się i użyje domyślnych sprite'ów fundaton. Funkcja tiletype() zwróci typ kafla bieżącego kafla; jeśli masz włączone wywołanie zwrotne CB_LAYOUT, będzie to wartość zwracana przez 'callbacki' - w przeciwnym razie domyślne typy TTD (0/1 - zwykła platforma, 2/3 - platforma z budynkiem, 4/5 - platforma z lewą stroną <span title=roof>'dachu'</span>, 6/7 - platforma z 'dachem' po prawej stronie). W obu przypadkach dla orientacji NW-SE dodawane jest '1' , na wypadek gdyby stacja wymagała różnych fundamentów w zależności od jej orientacji. W wynikowej wartości bity 16 i 17 są ustawione, jeśli fundamenty NW i NE mają zostać scalone z odpowiednim sąsiadującym kaflem , więc nie należy rysować odpowiedniej krawędzi w spricie fundamentu. 
 
+<p> </p>
 Twój kod wyboru 'sprite' powinien wskazywać podstawowy blok 'sprite' . Zawartość tego bloku zależy od tego, czy ustawiono EXTENDED, czy nie.
 
 * EXTENDED nieustawiony (proste fundamenty; zalecane):
-TTDPatch połączy potrzebne podstawy z tych 8 'sprites' w zależności od bieżącego nachylenia. Nie musisz martwić się o scalanie danych w bitach 16..17, TTDPatch zajmie się tym automatycznie, dodając 7. i 8. sprite tylko wtedy, gdy będzie to konieczne.
+TTDPatch połączy potrzebne podstawy z tych 8 'sprites' w zależności od bieżącego nachylenia. Nie musisz martwić się o scalanie danych w bitach 16..17, TTDPatch zajmie się tym automatycznie, dodając 7. i 8. sprite tylko wtedy, gdy będzie to konieczne. <br><br>
 
 * EXTENDED set (fundamenty rozszerzone; niezalecane):
 Musisz mieć jednego 'sprite' na każde możliwe nachylenie poniżej stacji kolejowej. TTDPatch wybierze właściwy w zależności od aktualnego nachylenia. Nie radzi sobie jednak z samym scalaniem, więc potrzebujesz czterech bloków fundamentowych: jednego bez usuniętych krawędzi, jednego z usuniętą krawędzią NW, jednego z usuniętą krawędzią NE i jednego z usuniętymi obydwoma krawędziami północnymi. Twój kod wyboru sprite'a jest odpowiedzialny za wybranie właściwego z tych bloków zgodnie z informacją o scaleniu zwróconą przez funkcję tiletype().
 
+<p> </p>
 W obu przypadkach do rejestru 0x100 można wstawić dodatkową wartość, która posłuży jako przesunięcie w wybranym bloku. Jeśli nie zmodyfikujesz rejestru 0x100 podczas łańcucha, przesunięcie będzie domyślnie wynosić 0.
 
+<p> </p>
 Ważne jest, aby wymiary 'sprites' pozostały takie same - tzn. Musisz użyć [[realSprites | bitu 6 w real sprites ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/RealSprites.html bit 6 in the real sprites ]--> , aby zapobiec przycinaniu przez GRFCodec 'pustych niebieskich' obszarów. Odsunięcie tych 'sprites' fundamentu musi wynosić -31 w kierunku X i -9 w kierunku Y.
 
 <!--===<span--><!--h3--><!-- id='include' style=color:gray>include_lengths/exclude_lengths(<List::Byte>), include_widths/exclude_widths(<List::Byte>)   	</--><!--h3--><!--span>===--><!--<br>-->
@@ -382,15 +385,16 @@ Ta funkcja określa, które [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTy
 
 {|
 |<small>
- <nowiki><</nowiki>platform-layout> ::= "{" <nowiki><</nowiki>platform-length> * <nowiki><</nowiki>TileType> "}"
- tiletypelayout(
-    {tiletypes({ "{" <nowiki><</nowiki>number-of-platforms> * <nowiki><</nowiki>platform-layout>, "}" })}
+ <nowiki><</nowiki>platform-layout> ::= "{" <nowiki><</nowiki>platform-length> * <nowiki><</nowiki>TileType> "}" <br>
+ tiletypelayout( <br>
+    &nbsp; {tiletypes({ "{" <nowiki><</nowiki>number-of-platforms> * <nowiki><</nowiki>platform-layout>, "}" })} <br>
  )
 </small>
 |}
 
 Ta właściwość pozwala wybrać, który typ kafla TTD zostanie zbudowany na którym kaflu nowo budowanej stacji. Typ kafla TTD nie ma nic wspólnego z grafiką pokazaną dla danego kafla stacji, ale należy go wziąć pod uwagę podczas rysowania [[stationProperties#pylons | słupów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#pylons słupów ]--> , [[stationProperties#wires |  przewodów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#wires przewodów ]--> lub definiowania [[stationProperties#nontrack | kafli bez-torów ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationProperties.html#nontrack kafli non-track ]--> .
 
+<p> </p>
 Istnieją cztery różne typy kafli , które TTD zwykle definiuje jako
 
 <!--<br>-->
