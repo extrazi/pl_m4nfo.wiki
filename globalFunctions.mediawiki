@@ -21,44 +21,51 @@ Funkcje globalne w m4nfo mogą być używane ze wszystkimi funkcjami TTD (pojazd
 {| class=wikitable
 !Funkcja	!!Opis
 |-
-|anim_counter([<shiftmask>,] <block>)	||Ogólny licznik animacji, zwiększany przy każdym takcie gry
+|anim_counter([<nowiki><</nowiki>shiftmask>,] <nowiki><</nowiki>block>)	||Ogólny licznik animacji, zwiększany przy każdym takcie gry
 |-
-|style=background:lightblue| [[globalFunctions#calculate | calculate(<expression>, <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate(<expression>, <block>) ]--> 
+|style=background:lightblue| [[globalFunctions#calculate | calculate(<nowiki><</nowiki>expression>, <nowiki><</nowiki>block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#calculate calculate(<expression>, <block>) ]--> 
 |Szacuje wyrażenia
 |-
-|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable(<List::Label>) ] 
+|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable cargotranslationtable(<nowiki><</nowiki>List::Label>) ] 
 |Tabela translacji ładunków
 |-
-|style=background:lightblue| [[globalFunctions#getparameter | getparameter(<parameter>, [<shiftmask>,] <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter(<parameter>, [<shiftmask>,] <block>) ]--> 
+|style=background:lightblue| [[globalFunctions#getparameter | getparameter(<parameter>, [<nowiki><</nowiki>shiftmask>,] <nowiki><</nowiki>block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#getparameter getparameter(<parameter>, [<shiftmask>,] <block>) ]--> 
 |Odczyt parametru newGRF
 |-
-|current_climate(<block>)	||Current climate (1 == TEMPERATE, 2 == ARCTIC, 4 == TROPIC, 8 == TOYLAND)
+|current_climate(<nowiki><</nowiki>block>)	||Current climate (1 == TEMPERATE, 2 == ARCTIC, 4 == TROPIC, 8 == TOYLAND)
 |-
-|date(<block>)	||Bieżąca data (liczona jako dni od 1920 r.)
+|date(<nowiki><</nowiki>block>)	||Bieżąca data (liczona jako dni od 1920 r.)
 |-
-|dayofmonth(<block>)	||Dzień miesiąca (0 .. 30)
+|dayofmonth(<nowiki><</nowiki>block>)	||Dzień miesiąca (0 .. 30)
 |-
-|dayofyear(<block>)	||Dzień roku (0… 364, <span title="resp.">'odp.'</span> 0… 365)
+|dayofyear(<nowiki><</nowiki>block>)	||Dzień roku (0… 364, <span title="resp.">'odp.'</span> 0… 365)
 |-
-|game_level(<block>)	||Poziom trudności gry (0 == easy, 1 == medium, 2 == hard, 3 == custom)
+|game_level(<nowiki><</nowiki>block>)	||Poziom trudności gry (0 == easy, 1 == medium, 2 == hard, 3 == custom)
 |-
-|game_mode(<block>)	||Tryb gry (0 == title screen, 1 == in game, 2 == in editor)
+|game_mode(<nowiki><</nowiki>block>)	||Tryb gry (0 == title screen, 1 == in game, 2 == in editor)
 |-
-|leapyear(<block>)	||Rok przestępny (1 == YES, 0 == NO)
+|leapyear(<nowiki><</nowiki>block>)	||Rok przestępny (1 == YES, 0 == NO)
 |-
-|month(<block>)	||Obecny miesiąc (jan == 1 .. dec == 12)
+|month(<nowiki><</nowiki>block>)	||Obecny miesiąc (jan == 1 .. dec == 12)
 |-
-|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#railtypetranslationtable railtypetranslationtable(<List::Label>) ] 
+|style=background:lightblue| [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#railtypetranslationtable railtypetranslationtable(<nowiki><</nowiki>List::Label>) ] 
 |Tabela translacji typu szyny
 |-
-|snowline(<block>)	||Wysokość linii śniegu, 0xFF, jeśli śniegu w ogóle nie ma
+|snowline(<nowiki><</nowiki>block>)	||Wysokość linii śniegu, 0xFF, jeśli śniegu w ogóle nie ma
+|-
+|style=background:lightblue|[[globalFunctions#call | call(&lt;reference&gt;, &lt;registers&gt;, &lt;block&gt;) ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#subroutines call(<reference>, <register>, <block>)]-->
+|rowspan=4 valign=middle|Funkcje, procedury, podprogramy
+|-
+|style=background:lightblue|[[globalFunctions#proc | proc(&lt;reference&gt;, &lt;head&gt;, &lt;block&gt;) ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#subroutines proc(<reference>, <head>, <block>)]-->
+|-
+|style=background:lightblue|[[globalFunctions#setregbase | setregbase(&lt;register&gt;) ]]<!-- [http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#subroutines setregbase(<register>)]-->
 |-
 |style=background:lightblue| [[globalFunctions#subroutine |  subroutine(<reference>, <block>) ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions.html#subroutine subroutine(<reference>, <block>) ]--> 
-|Wywołanie <span title=Subroutine>'podprogramu'</span>
+<!--|Wywołanie <span title=Subroutine>'podprogramu'</span>-->
 |-
-|trafficside(<block>)	||Strona ruchu drogowego (1 == right, 0 == left)
+|trafficside(<nowiki><</nowiki>block>)	||Strona ruchu drogowego (1 == right, 0 == left)
 |-
-|year(<block>)	||Bieżący rok liczony od 1920 roku
+|year(<nowiki><</nowiki>block>)	||Bieżący rok liczony od 1920 roku
 |}
 {|
 | === Opis ===
@@ -203,6 +210,12 @@ Należy odnotować, <nowiki><expression></nowiki> musi być zawsze cytowane, a f
 <font size=3 color=gray>'''getparameter(<nowiki><parameter>, [<shiftmask>,] <block></nowiki>) '''</font> <br>
 Ta funkcja odczytuje parametr aktualnego newGRF (jeśli jest podany). Wynikiem może być wartość Byte lub Word i można nim manipulować za pomocą funkcji pomocniczej [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#shiftmask shiftmask() ] . Jest również dostępny na liście zakupów. Zobacz przykład 4 powyżej. 
 
+
+<h3><font color=white><span title="Functions, procedures, subroutines">Funkcje, procedury, podprogramy</span></font></h3>
+
+Ta funkcja odczytuje parametr bieżącego newGRF (jeśli został podany). Wynikiem może być wartość Byte lub Word i może być manipulowana przez funkcję pomocniczą shiftmask(). Jest również dostępny na liście zakupów. Patrz przykład 4 powyżej.
+
+
 <!--<h4><font color=white>subroutine</font></h4>
 <font size=3 color=gray>'''subroutine(<reference>, <block>) '''</font> <br>-->
 <h4><font color=white>subroutine</font></h4>
@@ -246,4 +259,111 @@ Korzystanie z podprogramów jest najbardziej przydatne wewnątrz funkcji calcula
  def(1) subroutine(SLOPE_WATER,
  	cbr(0) if(4) // access to water
  	cbr(58) else // no water access, fence
+ )
+
+<h4><font color=white>'''call</font></h4>
+<font size=3 color=gray>'''call(&lt;reference&gt;, &lt;registers&gt;, &lt;block&gt;) '''</font> <br>
+
+W m4nfo sparametryzowane funkcje/procedury są zbudowane na funkcji [[globalFunction#calculate | calculate() ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#calculate calculate()]--> m4nfo i wykorzystaniu [[GeneralFunctions.html#setregister | rejestrów ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GeneralFunctions.html#setregister registers]-->. W rzeczywistości wszystkie używane parametry są mapowane na rejestry, które muszą być wcześniej określone za pomocą funkcji [[globalFunctions#setregbase | setregbase() ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#setregbase setregbase()]-->, definiującej pierwszy rejestr zakresu rejestrów, który ma być używany.
+
+Tylko funkcje wydajności z "rzeczywistymi" parametrami (z REGISTER jako alternatywnym parametrem; opartym na nfo 60+x vars) mogą być używane w ten sposób w rozsądny sposób, patrz tabela poniżej. Używając funkcji wydajności bez parametrów, funkcja proc() powróci do swojej podstawowej funkcjonalności calculate().
+
+{|
+!TTD Feature	!!nfo var	!!Functions
+|-
+|rowspan=2 valign=middle|vehicles	||60	||[http://ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#idcount idcount()]
+|-
+|62	||[http://ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#veh_straight veh_straight()]
+|-
+|rowspan=5 valign=middle |stations	||60	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#PerformanceFunctions cargowaiting()]-->[[stationFunctions.html#PerformanceFunctions | cargowaiting()]]
+|-
+|66	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#anim_frame anim_frame()]-->[[stationFunctions.html#anim_frame | anim_frame()]]
+|-
+|67	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_flatwater tinfo_flatwater()]-->[[stationFunctions.html#tinfo_flatwater | tinfo_flatwater()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_grfid ~grfid()]-->[[StationFunctions.html#tinfo_grfid |  ~grfid()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_height ~height()]-->[[stationFunctions.html#tinfo_height | ~height()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_lclass ~lclass()]-->[[StationFunctions.html#tinfo_lclass | ~lclass()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_slope ~slope()]-->[[stationFunctions.html#tinfo_slope | ~slope()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_terrain ~terrain()]-->[[stationFunctions.html#tinfo_terrain | ~terrain()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_water ~water()]-->[[StationFunctions.html#tinfo_water | ~water()]], <!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_waterclass ~waterclass()]-->[[stationFunctions.html#tinfo_waterclass | ~waterclass() ]]
+|-
+|68	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#tinfo_statid tinfo_statid()]-->[[stationFunctions.html#tinfo_statid | tinfo_statid()]]
+|-
+|69	||<!--[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_hist cargohist()]-->[[stationFunctions.html#cargo_hist | cargohist()]]
+|-
+|rowspan=7 valign=middle|houses	||61	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#housecount typecount()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#housecount classcount()]
+|-
+|62	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_height houseinfo_height()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_lclass ~lclass()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_slope ~slope()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_terrain ~terrain()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_water ~water()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_waterclass ~waterclass()]
+|-
+|63	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#anim_frame anim_frame()]
+|-
+|64	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#cargohist cargohist()]
+|-
+|65	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#findhouse findhouse()]
+|-
+|66	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_id houseinfo_id()], [http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_class houseinfo_class()]
+|-
+|67	||[http://ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#houseinfo_grfid houseinfo_grfid()]
+|-
+|rowspan=3 valign=middle|objects	||60	||[http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_view 	objinfo_view()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_type ~type()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_typeview ~typeview()]
+|-
+|61	||[http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_randombits objinfo_randombits()]
+|-
+|62	||[http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_height objinfo_height()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_lclass ~lclass()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_slope ~slope()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_terrain ~terrain()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_water ~water()], [http://ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#objinfo_waterclass ~waterclass()]
+|}
+
+<h4><font color=white>'''proc</font></h4>
+<font size=3 color=gray>'''proc(&lt;register&gt;, &lt;head&gt;, &lt;block&gt;) '''</font> <br>
+
+Każda parametryzowana funkcja/procedura jest definiowana przez funkcję proc(), która jest po prostu specjalnym opakowaniem dla metody calculate() i przyjmuje jako swój pierwszy parametr rejestr, który ma być użyty dla parametru funkcji/procedury. Drugi parametr proc() implementuje funkcję/procedurę, tj. '''cytowany''' zestaw instrukcji do wykonania, w taki sam sposób jak w przypadku funkcji calculate(). Zobacz przykłady poniżej. Trzeci parametr proc() jest zwykłym blokiem funkcjonalnym.
+
+Teraz sparametryzowane funkcje/procedury mogą być wywoływane w późniejszym czasie przez function [[globalFunctions#call | call()]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#call call()]-->, którego pierwszym parametrem jest odwołanie/nazwa funkcji/procedur, które mogą być połączone w zwykły sposób. Drugi parametr call() jest listą wartości parametrów, które mają być odwzorowane na danym parametrze (parametrach) w sposób sekwencyjny, patrz przykłady. Trzecim parametrem call() jest zwykły blok funkcyjny.
+
+Podobnie w przypadku podprogramów, sparametryzowane funkcje/procedury muszą zwracać swoje ostateczne wyniki jako wywołania zwrotne, używając funkcji cbr().
+
+
+<h4><font color=white>'''setregbase</font></h4>
+<font size=3 color=gray>'''setregbase(&lt;register&gt;) '''</font> <br>
+
+Ta funkcja definiuje pierwszy z rejestrów, który ma być użyty w kombinacji funkcji proc()/call(). Jeśli ma być użyty więcej niż jeden parametr (zdefiniowany przez wywołanie funkcji [[GlobalFunctions#call() | call() ]]<!--[http://ttdpatch.de/grfspecs/m4nfoManual/GlobalFunctions#call() call()]-->), rejestry będą definiowane jako kolejny zakres, zaczynając od tego właśnie parametru.
+
+ 
+ Przykład (użycie 1 parametru):
+ 
+ setregbase(7) // Rejestry do użycia: 7
+ 
+ def(1) proc(7, {tinfo_statid(REGISTER,) AND 0x800},
+ 	cbr(2) if(0x800)
+ 	cbr(1) else
+ )
+ 
+ def(2) proc(7, {tinfo_statid(REGISTER,) AND 0xFF},
+ 	ref(1) if(MODULAR_LOW .. MODULAR_HIGH)
+ 	cbr(0) else
+ )
+ 
+ def(3, building_nearby) proc(7, {tinfo_grfid(REGISTER,) AND 0xFF},
+ 	ref(2) if(label(GRFID_PART1))
+ 	cbr(0) else
+ )
+ 
+ def(4) call(building_nearby, 0xFF,
+ 	cbr(7) if(1, 2)
+ 	cbr(8) else
+ )
+ 
+
+ 
+ Przykład (użycie 2 parametrów):
+ 
+ setregbase(7) // rejestry do wykorzystania: 7, 8
+ 
+ def(8) proc(7, {anim_frame(REGISTER,)},
+ 	cbr(0) if(0)
+ 	cbr(1) else
+ )
+ 
+ def(9, FRAME) proc(8, {tinfo_tracktype() AND tinfo_terrain(REGISTER,)},
+ 	ref(8) if0)
+ 	cbr(1) else
+ )
+ 
+ def(10) call(FRAME, {pos(-1,1), SNOW},
+ 	ref(1) if(0)
+ 	ref(2) if(1)
+ 	ref(3) else
  )
