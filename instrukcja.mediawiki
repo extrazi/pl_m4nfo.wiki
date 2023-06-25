@@ -19,6 +19,7 @@
 | Introduction 
 |}
 Zamiast zwykłego tekstu wprowadzającego, oto jak wyglądałaby implementacja bardzo prostego pociągu (silnika i wagonu) w m4nfo (dzięki uprzejmości Snail: French NG train set):
+<br><br>
  
  Przykład (Bardzo prosty pociąg):
  
