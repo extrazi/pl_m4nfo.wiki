@@ -29,19 +29,19 @@ Ta funkcja inicjalizacji '''musi''' być uwzględniona raz na newGRF (tj. Nie na
  
  grfinit(<grf-ID>,<block>) 
  
-</code><br/><br><code>
+</code><br/><code>
  
 <block> ::= {grfdescription(<language-ID>,<String>) | grfminversion(<Dword>) | grfblitter(BPP8 |  BPP32) | grfname(<language-ID>,<String>) | grfpalette(DOS | WINDOWS | ANY) | grfparameter(<param- block>) | grfurl(<language-ID>,"{"<String>"}") | grfversion(<Dword>)} 
  
-</code><br/><br><code>
+</code><br/><code>
  
 <param-block> ::= {grfsetting(<set-block>)} 
  
-</code><br/><br><code>
+</code><br/><code>
  
 <set-block> ::= {setdescription({<language-ID>,<String>}) | setname({<language-ID>,<String>}) |  settype(BOOL | ENUM, <grf-parameter>,<bit>,<num-bits>) | setlimits(<Dword>,<Dword>) |  setdefault(<Dword>) | setvalues(<menuvalue-block>)} 
  
-</code><br/><br><code>
+</code><br/><code>
  
 <menuvalue-block> ::= {menuvalue({<Dword>,<language-ID>,<String>})} </code><!--<small>--><!--</div>-->
 |}<!--</p>-->
