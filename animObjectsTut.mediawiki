@@ -78,7 +78,7 @@ Teraz trzeba zdefiniować prawdziwe (graficzne) sprite'y, robi się to w m4nfo w
 
  spriteblock(
      ...
- // 8 lighthouses green (LIGREEN[1 .. 8])
+ // 8 latarni green (LIGREEN[1 .. 8])
   set(
     sprite(mole.pcx 10 175 09 22 8 -1 -16)
   )
