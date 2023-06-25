@@ -261,25 +261,15 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
 
 Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_ARTI CB_ARTI ] do projektowania "pojazdów przegubowych", np. lokomotywy z przetargami. Skonfigurujemy dwie lokomotywy przy użyciu dwóch różnych ofert: <nowiki><</nowiki>engine1> użyje standardowej krótkiej <nowiki><</nowiki>tender1>, a <nowiki><</nowiki>engine2> użyje jeszcze krótszej <nowiki><</nowiki>tender2> poprzez zastosowanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainCallbacks.html#CB_WLEN CB_WLEN ] .
 
-<!-- Przykład (używanie <span title="wywołań zwrotnych">'callbacks'</span> w przypadku pojazdów przegubowych i długości pojazdu):-->
-
-{|
-|Przykład (używanie callbacks w przypadku pojazdów przegubowych i długości pojazdu):
-|}
-{|
-| setfeature(_TRAIN)
- 
-|}
-{|
-|  grf_init(GRF_TUT3, ... )
- 
-|}
 {|
 |
-<!-- -->// ustaw przetarg ogólny (veh-ID 45) na używanie nowych 'sprites',
-|}
-{|
-| // włącz callback CB_WLEN
+ Przykład (używanie callbacks w przypadku pojazdów przegubowych i długości pojazdu):
+ setfeature(_TRAIN)
+ 
+ grf_init(GRF_TUT3, ... )
+ 
+ // ustaw ogólny tender (veh-ID 45) na używanie nowych 'sprites', 
+ // włącz callback CB_WLEN
  definevehicle(45,{},
  	climate(INACTIVE)  // nie pojawiają się w menu zakupów
  	newgraphics()      // użyj nowych sprites 
@@ -287,13 +277,13 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	shortening(2)      // skróć o 25%
  )
  
- // tender sprites idą tu
+ // tender sprites go here
  spriteblock(
  	set(
- 		... // 8 sprites dla tender1
+ 		... // 8 sprites for tender1
  	)
  	set(
- 		... // 8 sprites dla tender2
+ 		... // 8 sprites for tender2
  	)
  )
  
@@ -302,7 +292,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  
  // tender2 (0xF1) is shorter
  def(241) callback(
- 	cbr(3) if(CB_WLEN) // skrócić o 37,5%
+ 	cbr(3) if(CB_WLEN) // skrócić o 37.5%
  	ref(0) else	   // graphics
  )
  
@@ -310,48 +300,32 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	default(ref(240)) // standard tender
  )
  
-|}
-{|
-| // ustawić dwa silniki (00 i 01) na używanie nowych 'sprites',
-|}
-{|
-| // włącz callback CB_ARTI
-|}
-{|
-| definevehicle(0,{},
-|}
-{|
-| 
+ // ustawienie dwóćh lokomotyw (00 and 01) na używanie nowych 'sprites' , 
+ //  włącz callback CB_ARTI
+ definevehicle(0,{},
  	newgraphics()      // użyj nowych sprites 
  	callbacks(CB_ARTI) // włączyć callback do pojazdu przegubowego
  )
  
  definevehicle(1,{},
- 	newgraphics()      // użyj nowych sprites 
- 	callbacks(CB_ARTI) // włączyć callback do pojazdu przegubowego 
+ 	newgraphics()      // use new sprites 
+ 	callbacks(CB_ARTI) // enable callback for articulated vehicle
  )
  
  // engine sprites go here
  spriteblock(
  	set(
- 		... // 8 sprites dla silnika 1
+ 		... // 8 sprites for engine1
  	)
  	set(
- 		... // 8 sprites dla engine2
+ 		... // 8 sprites for engine2
  	)
  )
  
  def(0) spriteset(move(0),load(0)) // engine1
  def(1) spriteset(move(1),load(1)) // engine2
  
-|}
-{|
-|
-// <nowiki><</nowiki>engine1> używa standardowego <nowiki><</nowiki>tender1>
-|}
-{|
-| 
- 
+ // <engine1> używa standardowego <tender1>
  // silnik jest przegubowy, więc pokaż silnik (0) lub tender (240)
  // w zależności od pozycji w składzie.
  // Ponieważ "multihead" jest dozwolone, potrzebujemy tutaj operacji modulo.
@@ -361,44 +335,23 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  )
  
  def(3) articulated(
-|}
-{|
-| 	addveh(45) if(1) // dodanie tender (veh-ID 45)
-|}
-{|
-| 
- 
+ 	addveh(45) if(1) // dodanie tender (veh-ID 45)
  	ENDLIST else     // koniec pojazdu przegubowego
  )
  
-|}
-{|
-| 
- 
  // Przełączanie się między callback a grafiką
  def(4) callback(
-|}
-{|
-| 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne
-|}
-{|
-| 	ref(2) else        // graphics
+ 	ref(3) if(CB_ARTI) // przegubowe callback
+ 	ref(2) else        // graphics
  )
-|}
-{|
-|
  
  makevehicle(0,
  	default(ref(4)) // engine1 z tender1
  )
-  
-|}
-{|
-|// <nowiki><</nowiki>engine2> używa krótszego <nowiki><</nowiki>tender2>
-|}
-
-{|
-| // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
+ 
+ 
+ // <engine2> używa krótszego <tender2>
+ // silnik jest przegubowy, więc pokaż silnik (1) lub tender (241)
  def(2) veh_posrel(MOD2, 
  	ref(1) if(0)  // engine1
  	ref(241) else // tender1
@@ -406,15 +359,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  
  // przełączać się między callback i grafiką
  def(4) callback(
-|}
-
-{|
-|<!-- 	-->ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <nowiki><<nowiki>engine1>
-|}
-
-{|
-| 
- 
+ 	ref(3) if(CB_ARTI) // przegubowe wywołanie zwrotne, takie samo jak dla <engine1>
  	ref(2) else        // graphics
  )
  
@@ -423,6 +368,8 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  	override(45,ref(241)) // zastąp z tender2
  
  )
+ 
+
 |}
 
 <!--<p>-->
