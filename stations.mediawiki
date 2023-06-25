@@ -170,7 +170,7 @@ Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub je�
 {|
 |<br>
  
- Example:
+ Przykład:
  
  makestation(_ROOFS,
  	link(ref(21), MENU)
