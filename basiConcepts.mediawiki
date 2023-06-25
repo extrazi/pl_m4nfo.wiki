@@ -139,7 +139,7 @@ W ten sposób w przypadku [[handlingCallbacks | wywołania zwrotnego ]] <span st
 |-
 | 
  Przykład (block):
- 
+
  def(20) veh_cargotype(
  	<!--<span style=background:yellow>-->ref(1) if(FERT)<!--</span>-->	      // fertilizer (ECS)
  	<!--<span style=background:yellow>-->ref(2) if(FMSP)<!--</span>-->	      // farm supplies (FIRS)
