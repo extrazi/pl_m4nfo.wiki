@@ -209,12 +209,8 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  // funkcje wydajności silnika
  
  // kolejne 4 funkcje sprawdzają możliwości 'refitting'u':
-
-{|
-|
-// <nowiki>[</nowiki>1 klasa, 48 pasażerów, ilość ładunku = 6] i <br>
-// <nowiki>[</nowiki>2 klasa, 56 pasażerów, ilość ładunku = 8]
-|}
+ // <nowiki>[</nowiki> 1 klasa, 48 pasażerów, ilość ładunku = 6] i 
+ // <nowiki>[</nowiki> 2 klasa, 56 pasażerów, ilość ładunku = 8]
  
  // ustawić wielkość obciążenia
  def(2) refitted(
@@ -252,6 +248,9 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  	default(ref(6))
  )
 |}
+<!-- ^
+// <nowiki>[</nowiki>1 klasa, 48 pasażerów, ilość ładunku = 6] i <br>
+// <nowiki>[</nowiki>2 klasa, 56 pasażerów, ilość ładunku = 8]-->
 
 <!--<p>-->
 <!--<span id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 3: użycie wywołań zwrotnych 11 (długość wagonu) i 16 (silnik przegubowy)}} </span>
