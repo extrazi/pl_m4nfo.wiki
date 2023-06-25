@@ -511,6 +511,7 @@ Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy p
 Przykład: obsługa etykiet skoku:
 |}
 
+ 
  deflabel(noDBrails)
  
  // not for TTDPatch!
