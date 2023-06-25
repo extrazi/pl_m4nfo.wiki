@@ -17,7 +17,7 @@
  clear: both; ">Tutorial m4nfo</h4>--><!--
 --><!--{{pl/Development/NewGRF/inne strony| en = www.ttdpatch.de/grfspecs/m4nfoManual/CallbacksTut.html | pl = pl/m4nfo/Extrazi/database/callbacksTut |sub=menu}} --><!--
 --><!--__TOC__
---><--=<--><!--<big>--><!--<h1--><!--<span id='CallbackTutorial' title="Callback tutorial" style=color:#437669>'''Tutorial callback'''</span>=--><!--</h1>--><!--</big>-->
+--><!--=<--><!--<big>--><!--<h1--><!--<span id='CallbackTutorial' title="Callback tutorial" style=color:#437669>'''Tutorial callback'''</span>=--><!--</h1>--><!--</big>-->
 
 *  [[ callbacksTut#introduction | Introduction ]] 
 *  [[ callbacksTut#how-it-works | Jak to działa ]] 
