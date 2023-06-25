@@ -400,25 +400,12 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  
 |}
 
-{|
-|
-
  
  setfeature(_TRAIN)
  
-|}
-
-{|
-|
- 
  grf_init(GRF_TUT4, ... )
  
-|}
- 
- // komunikaty o błędach 'załączenie silnika'
- 
-
-  
+ // komunikaty o błędach 'załączenie silnika' 
  define(ATT_CARBADNUM,0x00)
  define(ATT_CARBADTYPE,0x01)
  
