@@ -505,9 +505,12 @@ Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy p
 |-
 |skipif(EXIT, TRAFFICSIDE, ==, LEFT)	||wznowić nowyGRF, jeśli "jazda po stronie ruchu" jest ustawiona na "lewo"
 |}
-<span name=example></span>
- Przykład: obsługa etykiet skoku:
- 
+
+{|
+|<span name=example></span>
+Przykład: obsługa etykiet skoku:
+|}
+
  deflabel(noDBrails)
  
  // not for TTDPatch!
@@ -532,6 +535,7 @@ Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy p
  )
  
  placelabel(noDBrails)
+
 
 <span id="'xxx'></span><h3 style="color:gray;">Auxiliary functions</h3>
 Te funkcje pomocnicze są używane w kontekście funkcji skipif () do oceny niektórych jej parametrów. Powinny być używane tylko w tym kontekście.
