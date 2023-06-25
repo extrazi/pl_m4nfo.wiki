@@ -29,7 +29,7 @@
 ** [[ callbacksTut#example4 | Przykład 4]]: używanie 'callbacks' dotyczących zasilania, pojazdów przegubowych, <span title="możliwości">'dołączania'</span> i dodatkowy tekst w menu zakupu
 ** [[ callbacksTut#example5 | Przykład 5]]: użycie ogólnego wywołania zwrotnego, aby umożliwić sztucznej inteligencji zbudowanie odpowiednich stacji
 
-<p>
+<!--<p>-->
 <!--<span id="introduction"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Introduction}} </span>
 </p>-->
 <a id="introduction">
@@ -39,7 +39,7 @@
 
 Od TTDPatch 2.0.1 alpha 11, możliwe jest użycie 'callbacków', w których newGRF mogą wpływać na działanie funkcji TTDPatch. Jest to o wiele bardziej wyrafinowane niż zwykłe używanie [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html <span title="feature property functions">'funkcji właściwości'</span> ] do wybierania różnych ustawień, ponieważ wywołania zwrotne mogą wykorzystywać pełne możliwości różnych [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#PerformanceFunctions funkcji wydajnościowych ] , w tym randomizacji.
 
-<p>
+<!--<p>-->
 <!--<span id="how+it+works" title="How it works"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Jak to działa}} </span>
 </p>-->
 <a id="how+it+works" title="How it works"> 
@@ -56,7 +56,7 @@ Kiedy TTDPatch chce użyć wartości pewnych właściwości, może zapytać newG
 
 Ponieważ wywołania zwrotne różnią się od zwykłej grafiki pojazdu, ostatnia funkcja w łańcuchu musi mieć 'wartość zwracaną przez wywołanie zwrotne' (tj. Z ustawionym bitem 15), co jest nieprawidłowe w przypadku zwykłej grafiki. Dlatego co najmniej jedna funkcja w łańcuchu musi być callback(), aby zdecydować, czy jest to wywołanie zwrotne, czy określenie grafiki.
 
-<p>
+<!--<p>-->
 <!--<span id="how+to+define+callbacks" title="How to define callbacks"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Jak zdefiniować callbacki}} </span>
 </p>-->
 <a id="how+to+define+callbacks" title="How to define callbacks">   </a>
@@ -73,7 +73,7 @@ Jest kilka rzeczy, które musisz zrobić, aby wywołania zwrotne działały:
 # Upewnij się, że sprawdzenie "default" bloku funkcyjnego callback() (odpowiadającego nieznanym wywołaniom zwrotnym) wskazuje na zwykłą graficzną ikonkę zamiast funkcji, która zwraca wyniki wywołania zwrotnego, najlepiej używając tej samej funkcji lub sprite'a, co w przypadku nie wywołania zwrotnego . W ten sposób nieznane wywołania zwrotne nie będą zwracać prawidłowych, ale błędnych wyników.
 Jak wyjaśniono w podręczniku użytkownika, wynikiem wywołania zwrotnego jest coś w rodzaju 'cbr(6)' (z "6" używaną jako wartość zwrotna wywołania zwrotnego), zamiast zwykłego odwołania do funkcji, które byłoby na przykład 'ref(4)'.
 
-<p>
+<!--<p>-->
 <!--{{pl/m4nfo/ExtraZi/sztaluga|pas|text=<span title="Examples">Przykłady</span>}} 
 </p>-->
 <a title="Examples"> </a> 
@@ -83,7 +83,7 @@ Jak wyjaśniono w podręczniku użytkownika, wynikiem wywołania zwrotnego jest 
 
 Należy pamiętać, że poniższe przykłady nie prowadzą do 100% kompletnych newGRFów, ale zamiast tego koncentrują się na najważniejszych cechach kodu. Np. W danych [http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainProperties.html funkcjach właściwości pociągu ]  należałoby dodać jeszcze więcej właściwości, aby uzyskać dobrze działający nowy GRF, lub w przypadku, gdy przykład opisuje szczegółowo tylko jeden pojazd, odniesienia do innych pojazdów, np. lokomotywy są podawane w formie symbolicznej ("xx", "nn"), zamiast implementować je szczegółowo i podawać prawidłowe identyfikatory pojazdów lub odniesienia do funkcji.
 
-<p>
+<!--<p>-->
 <!--<span id="example1" title="Example 1: using sound callbacks (CB_SOUND)"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 1: używanie wywołań zwrotnych dźwięku (CB_SOUND)}} </span>
 </p>-->
 <a id="example1" title="Example 1: using sound callbacks (CB_SOUND)"> </a>
@@ -147,7 +147,7 @@ Przykład (używanie wywołań zwrotnych dźwięku):
 
 |}
 
-<p>
+<!--<p>-->
 <!--<span id="example2" title="Example 2: using Callbacks for load amount, capacity and additional text suffixes"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 2: używanie wywołań zwrotnych dla ilości obciążenia, pojemności i dodatkowych sufiksów tekstowych}} </span>
 </p>-->
 <a id="example2" title="Example 2: using Callbacks for load amount, capacity and additional text suffixes">  </a>
@@ -251,7 +251,7 @@ W kodzie źródłowym faktyczna <span title="refitting">"przebudowa"</span> odby
  )
 |}
 
-<p>
+<!--<p>-->
 <!--<span id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 3: użycie wywołań zwrotnych 11 (długość wagonu) i 16 (silnik przegubowy)}} </span>
 </p>-->
 <a id='example3' title="Example3:  using callbacks 11 (wagon length) and 16 (articulated engine)">
@@ -425,7 +425,7 @@ Ten przykład pokaże, jak używać [http://www.ttdpatch.de/grfspecs/m4nfoManual
  )
 |}
 
-<p>
+<!--<p>-->
 <!--<span id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 4: używanie wywołań zwrotnych dla wagonów z napędem, pojazdów przegubowych, mocowania silnika i dodatkowego tekstu menu}} </span>
 </p>-->
 <a id='example4' title="Example4: using callbacks for powered wagons, articulated vehicles, engine attach, and additional menu text"> 
@@ -597,7 +597,7 @@ Ponadto łańcuch funkcji dla pozycji menu wymaga odniesień do wywołań zwrotn
  )
 |}
 
-<p>
+<!--<p>-->
 <!--<span id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Przykład 5: użycie ogólnego wywołania zwrotnego, aby umożliwić AI zbudowanie odpowiednich stacji}} </span>
 </p>-->
 <a id='example5' title="Example5: using the generic callback to allow the AI to build suitable stations">
