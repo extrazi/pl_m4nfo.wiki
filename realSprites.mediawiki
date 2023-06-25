@@ -142,27 +142,28 @@ Format info version 32
 |}</a><!--</div>--><!--</p>-->
 W wersji 32 informacji OpenTTD realny sprite ma następujący format:
 
-<br><br>
+<p> </p>
 <!-- <small>-->
-<!--<source>-->
+<!--<source>--><!--
 {|
-|
+|-->
 <!-- --><!--<small><nowiki>--><code>
  <sprite_attributes> ::= [<label>,] <filename> 8bpp <xpos> <ypos> <xsize> <ysize> <xrel> <yrel> normal <flags><!--</nowiki><br><nowiki>-->
 <!-- --> sprite(<sprite_attributes><!--</nowiki>-->)<!--</small>-->
-</code>
-|}
+</code><!--
+|}-->
 <!--</source>-->
 
 <!--</small>-->
 '''Prośba odnotowania''', że parametry <nowiki><xsize> i <ysize></nowiki> zostały zamienione w info version32!
 
-<p></p>
+<p> </p>
 Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powiększenia. W tym przypadku format jest następujący:
 
-<!-- <small>-->
+<p> </p>
+<!-- <small>--><!--
 {|
-|
+|-->
 <!--<small><nowiki>-->
 <!-- -->
 <code>
@@ -172,8 +173,8 @@ Możliwe jest również zdefiniowanie sprite'ów 32bpp dla wielu poziomów powi�
  | <filename> mask <xsize> <ysize><!--</nowiki><br><nowiki>-->
  ... <!--</nowiki><br><nowiki>-->
  sprite(<sprite_attributes><!-- </nowiki>-->)
-</code>
-|}
+</code><!--
+|}-->
 <!--</small>-->
 Typ pierwszego 'sprite' musi zawsze mieć wartość 8bpp i 'normalny' poziom powiększenia (patrz poniżej). Kolejne wiersze dla alternatywnych 'sprites' mogą być dowolnego typu i poziomu powiększenia. Dostępne typy to:
 
