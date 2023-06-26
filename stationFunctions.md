@@ -168,7 +168,7 @@ Ustawienie opcjonalnego parametru "TTD" umożliwia dostęp do oryginalnych sprit
 <p > 
 Ta funkcja działa tak samo jak regular(), tylko gdy jej sprite jest wyświetlany normalnie nawet w trybie "przezroczystych budynków". </p>
 <p>
-<a name="compcol"></a></p><h3><a name="compcol" _msttexthash="2791555" _msthash="71">compcol(&lt;identyfikator-kafli&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
+<a name="compcol"></a></p><h3><a name="compcol" _msttexthash="2791555" _msthash="71">compcol(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
 <p > 
 Ponownie to samo zachowanie co w przypadku regular(), ale tym razem przy użyciu domyślnej translacji kolorów firmy. </p>
 <p>
@@ -180,12 +180,12 @@ Znowu to samo zachowanie co regular(), ale tym razem z translacją kolorów zdef
 <p > 
 To samo zachowanie co w przypadku metody regular(), ale sprite jest rysowany w trybie 'transparent', albo przy użyciu domyślnego trybu 'glass', albo przy użyciu niestandardowego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html" _istranslated="1">przezroczystego kolorowania</a>, gdy podano dodatkowy parametr. Ten parametr musi być adresem mapy ponownego kolorowania, która ma być użyta do uzyskania efektu szkła. </p>
 <p>
-<a name="xyz"></a></p><h3><a name="xyz" _msttexthash="515307" _msthash="77">xyz(&lt;bajt&gt;, &lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
+<a name="xyz"></a></p><h3><a name="xyz" _msttexthash="515307" _msthash="77">xyz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
 <p > 
 Ta funkcja definiuje przesunięcia x/y/z bieżącego sprite z północnego rogu kafla.
 Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od prawego górnego rogu do lewego dolnego rogu i y biegnie od lewego górnego do prawego dolnego rogu (patrz rysunek poniżej), przy czym wymiary kafli wynoszą 16x16 px dla x i y oraz 8 px dla jednego poziomu wysokości. Oznacza to, że wartości x i y powinny zawsze mieścić się w granicach 0 .. 15. </p>
 <p>
-<a name="dxdydz"></a></p><h3><a name="dxdydz" _msttexthash="629525" _msthash="79">dxdydz(&lt;bajt&gt;, &lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
+<a name="dxdydz"></a></p><h3><a name="dxdydz" _msttexthash="629525" _msthash="79">dxdydz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
 <p > 
 Ta funkcja definiuje rozmiar bieżącego sprite w kierunku x/y/z. Podane współrzędne są równe powyższym współrzędnym. </p><p>
 <a name="stat_dim"></a>
