@@ -9,7 +9,8 @@
 --><span name='info version 32' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
 Korzystanie z funkcji dla stacji kolejowych
 
- . . .
+<div style="text-align:justify;">. . . [[stationFunctions3 | stationFunctions3 ]] </div>
+----
 
 <a id=rerandom>
 rerandom(<nowiki><label>, <</nowiki>block>)
