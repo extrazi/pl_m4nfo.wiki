@@ -4,7 +4,17 @@
 <link rel="StyleSheet" href="./m4nfoStationFunctions_files/manual.css" type="text/css">
 
 </head>
-<body><h4 _msttexthash="1468935" _msthash="1">Instrukcja obsługi m4nfo i raport techniczny</h4>
+<body>
+<!--
+<style>
+div.simplebox {
+  padding: 1ex;
+  color: black;
+  border: 1px solid #8CBBAC; /* 8CACBB */
+	background: white;
+  font-size: 10px;
+</style>-->
+<h4 _msttexthash="1468935" _msthash="1">Instrukcja obsługi m4nfo i raport techniczny</h4>
 	<div class="wikitext">
 		<div align=right>  
 		<table align=center;style=border-bottom:none >
@@ -71,11 +81,23 @@ Zobacz <a href="#PerformanceFunctions" _istranslated="1">funkcje wydajności sta
 </p><div class="titlebar" _msttexthash="77389" _msthash="29">Format</div>
 
 <p _msttexthash="12760774" _msthash="30"> W przypadku kafli stacji układ kafli określa, jakie sprites powinny być wyświetlane, gdzie mają być wyświetlane i w jakiej kolejności. </p><p _msttexthash="101102391" _msthash="31"> Ponieważ w TTD układ kafli dla stacji jest nieco inny niż dla budynków i obiektów, musi to być również odzwierciedlone przez m4nfo.
-Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzielony od prawdziwych <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">sprite'ów zdefiniowanych w spriteblock()</a> i dostępnych za pomocą funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">spriteset(),</a> a w ten sposób układ może łatwo obsługiwać różne zestawy sprites o tej samej strukturze układu. </p><p>
-</p><div class="simplebox"><font _mstmutation="1" _msttexthash="17577209" _msthash="32"> layout(&lt;ID&gt;, {&lt;tile&gt;(<br _mstmutation="1" _istranslated="1"> [label,] &lt;groundsprite&gt; {&lt;buildingsprite&gt;(&lt;xoffset, yoffset, zoffset&gt; &lt;xextent, yextent, zextent&gt;) |<br _mstmutation="1" _istranslated="1"> &lt;buildingsprite&gt;(&lt;xpixeloffset,<br _mstmutation="1" _istranslated="1"> ypixeloffset&gt;)}</font><br>
-&nbsp;&nbsp;}<br>
+Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzielony od prawdziwych <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">sprite'ów zdefiniowanych w spriteblock()</a> i dostępnych za pomocą funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">spriteset(),</a> a w ten sposób układ może łatwo obsługiwać różne zestawy sprites o tej samej strukturze układu. </p>
+
+<p>
+</p>
+
+<!--
+<div class="simplebox" style="padding: 1ex; color: lightgreen; border: 1px solid green; background: white; font-size: 10px;">
+-->
+<table><td>
+<code>layout(&lt;ID&gt;,
+&nbsp;&nbsp; {&lt;tile&gt;(
+&nbsp;&nbsp;&nbsp;&nbsp; [label,] &lt;groundsprite&gt; {&lt;buildingsprite&gt;(&lt;xoffset, yoffset, zoffset&gt &lt;xextent, yextent, zextent&gt;) |
+&nbsp;&nbsp;&nbsp;&nbsp; &lt;buildingsprite&gt;(&lt;xpixeloffset, ypixeloffset&gt;)}
+&nbsp;&nbsp; }
 )
-</div>
+</code></td></table>
+<!--</div>-->
 
 <p>
 <a name="Description"></a>
