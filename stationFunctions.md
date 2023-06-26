@@ -263,7 +263,7 @@ Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafel , 
 
 </p><p>
 <a name="Example2"></a>
-</p><h4 _msttexthash="412412" _msthash="141">przezroczystość</h4>
+</p><h4 title=transparency>przezroczystość</h4>
 
 <p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="3281655" _msthash="142"> Przykład 2 (prosty kafel stacji 2-peronowej z sprites podrzędnymi):</font><br>
@@ -461,87 +461,121 @@ layout(OPASS_LOW,
 </pre>
 </div>
 
-<p _msttexthash="7582003" _msthash="169"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 2 płytek tego układu z 2 sprites budynku każda. </p><p _msttexthash="30491773" _msthash="170"> Zauważ, że nie jest możliwe przekolorowanie ani sprites naziemnych, ani sprites "potomnych" (tj. tych, które dzielą obwiednię z poprzedzającym ją sprite z własną obwiednią). Zobacz opis funkcji <a href="#Description" _istranslated="1"> regular(), compcol() i recolour()</a>. </p><p>
+<p _msttexthash="7582003" _msthash="169"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 2 płytek tego układu z 2 sprites budynku każda. </p><p _msttexthash="30491773" _msthash="170"> Zauważ, że nie jest możliwe przekolorowanie ani sprites naziemnych, ani sprites "potomnych" (tj. tych, które dzielą obwiednię z poprzedzającym ją sprite z własną obwiednią). Zobacz opis funkcji <a href="#Description" _istranslated="1"> regular(), compcol() i recolour()</a>. </p>
+<p>
 <a name="PerformanceFunctions"></a></p><h2><a name="PerformanceFunctions" _msttexthash="635128" _msthash="171">Funkcje wydajności stacji</a></h2>
-<p _msttexthash="41233660" _msthash="172"> Funkcje te służą do oceny zmiennych wewnętrznych gry i udostępniania ich <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">funkcji aktywacji</a> stacji. Typowa aplikacja wykorzystuje wiele tych funkcji połączonych ze sobą w "łańcuch", łącząc sprite'y graficzne stacji z jej funkcją aktywacji. Zobacz <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">tutaj przykład</a>. </p><p>
+<p _msttexthash="41233660" _msthash="172"> Funkcje te służą do oceny zmiennych wewnętrznych gry i udostępniania ich <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">funkcji aktywacji</a> stacji. Typowa aplikacja wykorzystuje wiele tych funkcji połączonych ze sobą w "łańcuch", łącząc sprite'y graficzne stacji z jej funkcją aktywacji. Zobacz <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">tutaj przykład</a>. </p>
+<p>
 <table class="wikitable">
 <tbody><tr>
-<td class="wikicell"><b _msttexthash="92404" _msthash="173">Funkcja</b></td>
-<td class="wikicell"><b _msttexthash="46072" _msthash="174">Opis</b></td></tr>
+<td class="wikicell"><b >Funkcja</b></td>
+<td ><b >Opis</b></td></tr>
 
-<tr><td class="wikicell_OK"><a href="#anim_frame" class="xyz" _msttexthash="1991795" _msthash="175">anim_frame([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="601627" _msthash="176">Pobieranie klatki animacji</td></tr>
+<tr><td class="wikicell_OK"><a href="#anim_frame" class="xyz" >anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td >Pobieranie klatki animacji</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#anim_trigger" class="xyz" _msttexthash="390988" _msthash="177">anim_trigger(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1042509" _msthash="178">Pobierz bieżący wyzwalacz animacji</td></tr>
+<tr><td ><a href="#anim_trigger" >anim_trigger(&lt;blok&gt;)</a></td><td >Pobierz bieżący wyzwalacz animacji</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#callback" class="xyz" _msttexthash="581490" _msthash="179">wywołanie zwrotne(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="580749" _msthash="180">Sprawdź typ oddzwaniania</td></tr>
+<tr><td ><a href="#callback" >callback(&lt;blok&gt;)</a></td><td >Sprawdź typ oddzwaniania</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#cargo_hist" class="xyz" _msttexthash="1526226" _msthash="181">cargohist(&lt;Rodzaj ładunku&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="651534" _msthash="182">Pobierz historię ładunku</td></tr>
+<tr><td ><a href="#cargo_hist" >cargohist(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Pobierz historię ładunku</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#cargo_trigger" class="xyz" _msttexthash="392379" _msthash="183">cargotrigger(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1394055" _msthash="184">Uzyskaj typ ładunku dla wyzwalacza animacji</td></tr>
+<tr><td ><a href="#cargo_trigger" >cargotrigger(&lt;blok&gt;)</a></td><td >Uzyskaj typ ładunku dla wyzwalacza animacji</td></tr>
 
-<tr><td class="wikicell" _msttexthash="1725087" _msthash="185">cargowaiting(&lt;Rodzaj ładunku&gt; | REJESTRACJA, &lt;blok&gt;)</td><td class="wikicell" _msttexthash="755274" _msthash="186">Ilość ładunku oczekującego</td></tr>
+<tr><td >cargowaiting(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</td><td >Ilość ładunku oczekującego</td></tr>
 
-<tr><td class="wikicell" _msttexthash="96330" _msthash="187">inaczej</td><td class="wikicell" _msttexthash="798837" _msthash="188">To naprawdę puste stwierdzenie</td></tr>
+<tr><td >else</td><td >To naprawdę puste stwierdzenie</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#exclusiverights" class="xyz" _msttexthash="544778" _msthash="189">exclusiverights(&lt;block&gt;)</a></td><td class="wikicell" _msttexthash="3158233" _msthash="190">Liczba miesięcy wyłączne prawa do transportu będą obowiązywać</td></tr>
+<tr><td ><a href="#exclusiverights" >exclusiverights(&lt;block&gt;)</a></td><td >Liczba miesięcy wyłączne prawa do transportu będą obowiązywać</td></tr>
 
-<tr><td class="wikicell" _msttexthash="364715" _msthash="191">iswaypoint(&lt;block&gt;)</td><td class="wikicell" _msttexthash="1793831" _msthash="192">Stacja punktu trasy nie otrzyma żadnego ładunku</td></tr>
+<tr><td >iswaypoint(&lt;block&gt;)</td><td >Stacja punktu trasy nie otrzyma żadnego ładunku</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#pbsinfo" class="xyz" _msttexthash="240838" _msthash="193">pbsinfo(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1662128" _msthash="194">Informacje o sygnalizacji opartej na ścieżce</td></tr>
+<tr><td ><a href="#pbsinfo" >pbsinfo(&lt;blok&gt;)</a></td><td >Informacje o sygnalizacji opartej na ścieżce</td></tr>
 
+<tr><td ><a href="#plt" >
+plt_axis([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_edges(&lt;blok&gt;) <br>
+plt_even_length(&lt;blok&gt;) <br>
+plt_even_num(&lt;blok&gt;) <br>
+plt_even_numrev(&lt;blok&gt;) <br>
+plt_even_pos(&lt;blok&gt;) <br>
+plt_even_posrev&lt;blok&gt;) <br>
+plt_index(&lt;blok&gt;) <br>
+plt_indexrev(&lt;blok&gt;)<br > 
+plt_length([&lt;shift-mask&gt;, ] &lt;blok&gt;) <br>
+plt_midnum([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_midpos([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_num([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_numrev([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_pos([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_posrev([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
+plt_size(&lt;blok&gt;) <br>
+plt_tiletype(&lt;blok&gt;)<br >
+plt_total([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td>
+<td >Informacje o bieżących kaflach platformy</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#plt" class="xyz" _msttexthash="205058698" _msthash="195">plt_axis([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_edges(&lt;blok&gt;) plt_even_length(&lt;blok&gt;) plt_even_num(&lt;blok&gt;) plt_even_numrev(&lt;blok&gt;) plt_even_pos(&lt;blok&gt;) plt_even_posrev&lt;blok&gt;) plt_index(&lt;blok&gt;) plt_indexrev(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> plt_length([&lt;maska-przesunięcia&gt;, ] &lt;blok&gt;) plt_midnum([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_midpos([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_num([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_numrev([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_pos([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_posrev([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_size(&lt;blok&gt;) plt_tiletype(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> plt_total([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td>
-<td class="wikicell" _msttexthash="1453686" _msthash="196">Informacje o bieżących kaflach platformy</td></tr>
+<tr><td >RandomBits(&lt;block&gt;)</td><td >Losowe bity z CB_ACONTROL</td></tr>
 
-<tr><td class="wikicell" _msttexthash="351546" _msthash="197">RandomBits(&lt;block&gt;)</td><td class="wikicell" _msttexthash="441493" _msthash="198">Losowe bity z CB_ACONTROL</td></tr>
+<tr><td ><a href="#servicedbytype" >servicedbytype(&lt;block&gt;)</a></td><td >Typ(-y) pojazdu(-ów) obsługującego(-ych) tę stację</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#servicedbytype" class="xyz" _msttexthash="503724" _msthash="199">servicedbytype(&lt;block&gt;)</a></td><td class="wikicell" _msttexthash="2124096" _msthash="200">Typ(-y) pojazdu(-ów) obsługującego(-ych) tę stację</td></tr>
+<tr><td ><a href="#spritetype" >spriteType(&lt;Block&gt;)</a></td><td >Sprawdź typ sprite</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#spritetype" class="xyz" _msttexthash="348140" _msthash="201">SpriteType(&lt;Block&gt;)</a></td><td class="wikicell" _msttexthash="376207" _msthash="202">Sprawdź typ sprite</td></tr>
+<tr><td ><a href="#stationage" >stationage(&lt;blok&gt;)</a></td><td >Wiek stacji w latach od 1920 roku</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#stationage" class="xyz" _msttexthash="520208" _msthash="203">Stacjonarność (&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="671502" _msthash="204">Wiek stacji w latach od 1920 roku</td></tr>
+<tr><td ><a href="#test_axis" >
+test_pos(&lt;blok&gt;) <br>
+test_posrev(&lt;blok&gt;) <br>
+test_num(&lt;blok&gt;) <br>
+test_numrev(&lt;blok&gt;) <br>
+test_length(&lt;blok&gt;) <br>
+test_total(&lt;blok&gt;) <br>
+test_axis(&lt;blok&gt;) <br>
+test_position(&lt;blok&gt;) <br>
+test_size(&lt;blok&gt;) <br>
+test_tiletype([&lt;shift-mask&gt;,] &lt;blok&gt;)<br > </a></td>
+<td >Sprawdzanie typu kafla dla CB_TILETYPE</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#test_axis" class="xyz" _msttexthash="28486393" _msthash="205"> test_pos(&lt;blok&gt;) test_posrev(&lt;blok&gt;) test_num(&lt;blok&gt;) test_numrev(&lt;blok&gt;) test_length(&lt;blok&gt;) test_total(&lt;blok&gt;) test_axis(&lt;blok&gt;) test_position(&lt;blok&gt;) test_size(&lt;blok&gt;) test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> </a></td>
-<td class="wikicell" _msttexthash="1062659" _msthash="206">Sprawdzanie typu kafla dla CB_TILETYPE</td></tr>
+<tr><td ><a href="#test_plt" >
+test_pltlength(&lt;blok&gt;) <br>
+test_plttotal(&lt;blok&gt;) <br>
+test_pltnum(&lt;blok&gt;) <br>
+test_pltpos(&lt;blok&gt;)<br ></a></td>
+<td >Sprawdzanie platformy pod kątem CB_SLOPE</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#test_plt" class="xyz" _msttexthash="4733521" _msthash="207">test_pltlength(&lt;blok&gt;) test_plttotal(&lt;blok&gt;) test_pltnum(&lt;blok&gt;) test_pltpos(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"></a></td>
-<td class="wikicell" _msttexthash="1177761" _msthash="208">Sprawdzanie platformy pod kątem CB_SLOPE</td></tr>
+<tr><td ><a href="#test_slope" >test_slope(&lt;blok&gt;)</a></td><td >Kontrola nachylenia CB_SLOPE</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#test_slope" class="xyz" _msttexthash="329823" _msthash="209">test_slope(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="610389" _msthash="210">Kontrola nachylenia CB_SLOPE</td></tr>
+<tr><td >timesinceload/timesinceunload(&lt;block&gt;)</td><td >Czasy od ostatniej operacji załadunku ładunku miały miejsce na tej stacji, w 185 tickach (~ 2,5 dnia) jednostkach</td></tr>
 
-<tr><td class="wikicell" _msttexthash="1203137" _msthash="211">timesinceload/timesinceunload(&lt;block&gt;)</td><td class="wikicell" _msttexthash="7035795" _msthash="212">Czasy od ostatniej operacji załadunku ładunku miały miejsce na tej stacji, w 185 tickach (~ 2,5 dnia) jednostkach</td></tr>
+<tr><td ><a href="#tinfo_flatwater" >tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Sprawdź, czy kafel jest płaski/pełny kafel wodny</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_flatwater" class="xyz" _msttexthash="1916785" _msthash="213">tinfo_flatwater(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2118129" _msthash="214">Sprawdź, czy kafel jest płaski/pełny kafel wodny</td></tr>
+<tr><td ><a href="#tinfo_grfid" >tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Uzyskaj wysokość najniższego rogu kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_grfid" class="xyz" _msttexthash="1625026" _msthash="215">tinfo_grfid(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1567696" _msthash="216">Uzyskaj wysokość najniższego rogu kafla</td></tr>
+<tr><td ><a href="#tinfo_height" >tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td >Sprawdź identyfikator grf kafla stacji</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_height" class="xyz" _msttexthash="2149303" _msthash="217">tinfo_height([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1259804" _msthash="218">Sprawdź identyfikator grf kafla stacji</td></tr>
+<tr><td ><a href="#tinfo_lclass" >tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Informacje o kafelku: klasa pozioma kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_lclass" class="xyz" _msttexthash="1697566" _msthash="219">tinfo_lclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1311674" _msthash="220">Informacje o kafelku: klasa pozioma kafla</td></tr>
+<tr><td ><a href="#tinfo_slope" >tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kafelku: nachylenie kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_slope" class="xyz" _msttexthash="3253055" _msthash="221">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1255943" _msthash="222">Informacje o kafelku: nachylenie kafla</td></tr>
+<tr><td ><a href="#tinfo_statid" >tinfo_statid(&lt;Coordinate&gt; | REJREGISTERESTR, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach : identyfikator stacji i inne informacje</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_statid" class="xyz" _msttexthash="3349242" _msthash="223">tinfo_statid(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2556385" _msthash="224">Informacje o kaflach : identyfikator stacji i inne informacje</td></tr>
+<tr><td ><a href="#tinfo_terrain" >tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td class="" >Informacje o kafelku: typ terenu</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_terrain" class="xyz" _msttexthash="2230020" _msthash="225">tinfo_terrain([&lt;Współrzędna&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="" _msttexthash="792129" _msthash="226">Informacje o kafelku: typ terenu</td></tr>
+<tr><td ><a href="#tinfo_trackconnect" >tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach: sprawdzanie połączonych ścieżek</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_trackconnect" class="xyz" _msttexthash="1953419" _msthash="227">tinfo_trackconnect([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2707328" _msthash="228">Informacje o kaflach: sprawdzanie połączonych ścieżek</td></tr>
+<tr><td ><a href="#tinfo_trackexist" >tinfo_trackexist([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach: sprawdzanie istniejących ścieżek</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_trackexist" class="xyz" _msttexthash="1816022" _msthash="229">tinfo_trackexist([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2673151" _msthash="230">Informacje o kaflach: sprawdzanie istniejących ścieżek</td></tr>
+<tr><td ><a href="#tinfo_tracktype" >tinfo_tracktype(&lt;blok&gt;)</a></td><td >Informacje o kafelku: sprawdź typ ścieżki</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_tracktype" class="xyz" _msttexthash="503685" _msthash="231">tinfo_tracktype(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1579162" _msthash="232">Informacje o kafelku: sprawdź typ ścieżki</td></tr>
+<tr><td ><a href="#tinfo_water" >tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Sprawdź, czy kafel jest kaflem wody/wybrzeża</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_water" class="xyz" _msttexthash="1629628" _msthash="233">tinfo_water(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1933334" _msthash="234">Sprawdź, czy kafel jest kaflem wody/wybrzeża</td></tr>
+<tr><td ><a href="#tinfo_waterclass" >tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Zwraca "klasę" wody</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_waterclass" class="xyz" _msttexthash="1992445" _msthash="235">tinfo_waterclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="367848" _msthash="236">Zwraca "klasę" wody</td></tr>
-
-<tr><td class="wikicell_OK"><a href="#yearbuilt" class="xyz" _msttexthash="299858" _msthash="237">Rok budowy(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="293540" _msthash="238">Rok budowy stacji</td></tr>
+<tr><td ><a href="#yearbuilt" >Rok budowy(&lt;blok&gt;)</a></td><td >Rok budowy stacji</td></tr>
 
 <tr><td></td></tr>
 
-<tr><td class="wikicell_OK"><a href="#random" class="xyz" _msttexthash="1669915" _msthash="239">random(&lt;list::trigger&gt;, &lt;randombit&gt; &lt;list::ref()&gt;)</a></td><td class="wikicell" _msttexthash="573989" _msthash="240">Uzyskaj losowe referencje</td></tr>
+<tr><td ><a href="#random" >random(&lt;list::trigger&gt;, &lt;randombit&gt; &lt;list::ref()&gt;)</a></td><td >Uzyskaj losowe referencje</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#re-randomisation" class="xyz" _msttexthash="5250895" _msthash="241">randomcb(&lt;label&gt;, &lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)rerandom(&lt;label&gt;, &lt;block&gt;)<br _istranslated="1"></a></td><td class="wikicell" _msttexthash="2311751" _msthash="242">ponowna randomizacja w łańcuchach wywołań zwrotnych</td></tr>
+<tr><td ><a href="#re-randomisation" >randomcb(&lt;label&gt;, &lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)rerandom(&lt;label&gt;, &lt;block&gt;)<br _istranslated="1"></a></td><td >ponowna randomizacja w łańcuchach wywołań zwrotnych</td></tr>
 
 </tbody></table>
 <br>
@@ -551,7 +585,7 @@ layout(OPASS_LOW,
 </p><div class="titlebar" _msttexthash="46072" _msthash="243">Opis</div>
 
 <p>
-<a name="anim_frame"></a></p><h3><a name="anim_frame" _msttexthash="1991795" _msthash="244">anim_frame([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
+<a name="anim_frame"></a></p><h3><a name="anim_frame" _msttexthash="1991795" _msthash="244">anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
 <p _msttexthash="40271270" _msthash="245"> Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafla, aby zdecydować, która klatka ma być wyświetlana. Wartość zwracana mieści się w przedziale od zera do liczby klatek animacji określonej we właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#anim_info" _istranslated="1">anim_info())</a> definicji stacji. </p><p _msttexthash="73452834" _msthash="246"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracana jest rzeczywista wartość licznika animacji danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 W przypadku REGISTER jako pierwszego parametru, współrzędna nie jest wyraźnie podana, ale przyjmuje się jako wynik poprzedniego obliczenia. </p><p>
 <a name="anim_trigger"></a></p><h3><a name="anim_trigger" _msttexthash="390988" _msthash="247">anim_trigger(&lt;blok&gt;)</a></h3>
@@ -573,17 +607,19 @@ def(9)callback(
 <br>
 
 <p>
-<a name="callback"></a></p><h3><a name="callback" _msttexthash="581490" _msthash="250">wywołanie zwrotne(&lt;blok&gt;)</a></h3>
-<p _msttexthash="10263773" _msthash="251"> Ta funkcja sprawdza <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#callbacks" _istranslated="1">występowanie wywołania</a> zwrotnego, a jeśli tak, zwraca typ wywołania zwrotnego. Zobacz przykład powyżej. </p><p>
-<a name="cargo_hist"></a></p><h3><a name="cargo_hist" _msttexthash="1526226" _msthash="252">cargohist(&lt;Rodzaj ładunku&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="9500725" _msthash="253"> Ta funkcja zwraca 4-bitową wartość o historii danego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html" _istranslated="1">typu ładunku</a>, który został zaakceptowany na stacji w przeszłości: </p><p>
+<a name="callback"></a></p><h3><a name="callback" >callback(&lt;blok&gt;)</a></h3>
+<p > Ta funkcja sprawdza <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#callbacks" _istranslated="1">występowanie wywołania</a> zwrotnego, a jeśli tak, zwraca typ wywołania zwrotnego. Zobacz przykład powyżej. </p><p>
+<a name="cargo_hist"></a></p><h3><a name="cargo_hist" _msttexthash="1526226" _msthash="252">cargohist(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<p _msttexthash="9500725" _msthash="253"> Ta funkcja zwraca 4-bitową wartość o historii danego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html" _istranslated="1">typu ładunku</a>, który został zaakceptowany na stacji w przeszłości: </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell"><b _msttexthash="30498" _msthash="254">Bit</b></td><td class="wikicell"><b _msttexthash="160875" _msthash="255">Wartość</b></td><td class="wikicell"><b _msttexthash="46072" _msthash="256">Opis</b></td>
-</tr><tr><td class="wikicell" _msttexthash="23335" _msthash="257">N/a</td><td class="wikicell" _msttexthash="4368" _msthash="258">0</td><td class="wikicell" _msttexthash="1580670" _msthash="259">Ładunek nigdy nie był przyjmowany na tej stacji</td></tr>
-<tr><td class="wikicell" _msttexthash="4368" _msthash="260">0</td><td class="wikicell" _msttexthash="4459" _msthash="261">1</td><td class="wikicell" _msttexthash="1833598" _msthash="262">Ładunek był kiedykolwiek przyjmowany na tej stacji</td></tr>
-<tr><td class="wikicell" _msttexthash="4459" _msthash="263">1</td><td class="wikicell" _msttexthash="4550" _msthash="264">2</td><td class="wikicell" _msttexthash="1638793" _msthash="265">ładunek został przyjęty w zeszłym miesiącu</td></tr>
-<tr><td class="wikicell" _msttexthash="4550" _msthash="266">2</td><td class="wikicell" _msttexthash="4732" _msthash="267">4</td><td class="wikicell" _msttexthash="1297322" _msthash="268">ładunek został przyjęty w tym miesiącu</td></tr>
-<tr><td class="wikicell" _msttexthash="4641" _msthash="269">3</td><td class="wikicell" _msttexthash="5096" _msthash="270">8</td><td class="wikicell" _msttexthash="4303611" _msthash="271">ładunek został przyjęty od ostatniego okresowego przetwarzania (co 250 tyknięć)</td></tr>
+<tbody><tr><td class="wikicell"><b >Bit</b></td><td ><b >Wartość</b></td><td ><b >Opis</b></td>
+
+</tr><tr><td >n/a</td><td >0</td><td >Ładunek nigdy nie był przyjmowany na tej stacji</td></tr>
+<tr><td >0</td><td >1</td><td >Ładunek był kiedykolwiek przyjmowany na tej stacji</td></tr>
+<tr><td >1</td><td >2</td><td >ładunek został przyjęty w zeszłym miesiącu</td></tr>
+<tr><td >2</td><td >4</td><td >ładunek został przyjęty w tym miesiącu</td></tr>
+<tr><td >3</td><td >8</td><td >ładunek został przyjęty od ostatniego okresowego przetwarzania (co 250 <span title=ticks>'tyknięć'</span>)</td></tr>
 </tbody></table>
 
 
