@@ -729,7 +729,7 @@ def(9) plt_midpos(
 <img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/plt_edges.png">
 
 </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2672813" _msthash="336"> Przykład (użycie plt_edges do lokalizowania kafli stacji):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="2672813" _msthash="336"> Przykład (użycie plt_edges do lokalizowania kafli stacji):</font><br>
 <pre>def(2) plt_edges(
 	cbr(0) if(0)
 	cbr(2) if(1)
@@ -748,7 +748,7 @@ def(9) plt_midpos(
 	cbr(28) if(14)
 	cbr(30) else
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p>
@@ -758,12 +758,12 @@ def(9) plt_midpos(
 </p><p>
 <a name="servicedbytype"></a></p><h3><a name="servicedbytype" _msttexthash="503724" _msthash="337">servicedbytype(&lt;block&gt;)</a></h3>
 <p _msttexthash="12418419" _msthash="338"> Ta funkcja zwraca typ(y) pojazdów, które odwiedziły tę stację w przeszłości, POCIĄG, AUTOBUS, CIĘŻARÓWKA, SAMOLOT, STATEK lub dowolna kombinacja: </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1645462" _msthash="339"> Przykład (sprawdzić typy pojazdów po wizycie):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1645462" _msthash="339"> Przykład (sprawdzić typy pojazdów po wizycie):</font><br>
 <pre>def(5) servicedbytype(
 	ref(4) if(BUS + TRUCK) // service by rvs
 	ref(3) else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
  
@@ -771,32 +771,34 @@ def(9) plt_midpos(
 <p>
 <a name="spritetype"></a></p><h3><a name="spritetype" _msttexthash="348140" _msthash="340">SpriteType(&lt;Block&gt;)</a></h3>
 <p _msttexthash="42070600" _msthash="341"> Ta funkcja zwraca informacje o bieżącym typie sprite, tj. czy jest to sprite gruntu (GROUNDSPRITE), niestandardowy sprite fundamentu (FOUNDATION) czy sprite budynku (BUILDING). Aby to zadziałało, odpowiednie flagi muszą być ustawione w funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">właściwości flags()</a> stacji. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1213498" _msthash="342"> Przykład (sprawdź nachylenie budynku):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1213498" _msthash="342"> Przykład (sprawdź nachylenie budynku):</font><br>
 <pre>// ground sprite, foundation or building?
 def(8) spritetype(
 	ref(__groundsprites) if(GROUNDSPRITE) // ground sprite overlays
 	ref(__foundations) if(FOUNDATION)     // custom foundations
 	ref(__buildingsprites) else           // building sprites
 )
-
+</pre><pre>
 def(9) callback(
 	ref(7) if(CB_LAYOUT)
 	ref(8) else
 )
-</pre>
+</pre></td></table>
 </div>
 
-<p _msttexthash="7681310" _msthash="343"> Podczas korzystania z funkcji <a href="#advanced" _istranslated="1">Advanced Sprite Layer</a> oprogramowania OpenTTD dozwolony zakres wartości wynosi 0. 7. </p><p>
-<a name="stationage"></a></p><h3><a name="stationage" _msttexthash="520208" _msthash="344">Stacjonarność (&lt;blok&gt;)</a></h3>
-<p _msttexthash="3635125" _msthash="345"> Ta funkcja zwraca wiek stacji w latach od 1920 roku. Wynik jest zwracany jako WORD: </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="847444" _msthash="346"> Przykład (sprawdź wiek stacji):</font><br>
+<p _msttexthash="7681310" _msthash="343"> Podczas korzystania z funkcji <a href="#advanced" _istranslated="1">Advanced Sprite Layer</a> oprogramowania OpenTTD dozwolony zakres wartości wynosi 0. 7. </p>
+<p>
+<a name="stationage"></a></p><h3><a name="stationage" _msttexthash="520208" _msthash="344">stationage(&lt;blok&gt;)</a></h3>
+<p > 
+Ta funkcja zwraca wiek stacji w latach od 1920 roku. Wynik jest zwracany jako WORD: </p><p>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="847444" _msthash="346"> Przykład (sprawdź wiek stacji):</font><br>
 <pre>def(14) stationage(
 	ref(2) if(&lt;40)
 	ref(4) if(41 .. 59)
 	ref(6) if(60 .. 79)
 	ref(10) else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -810,7 +812,7 @@ test_total(&lt;blok&gt;),
 test_axis(&lt;blok&gt;),
 test_position(&lt;blok&gt;),
 test_size(&lt;blok&gt;),
-test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) </a></h3>
+test_tiletype([&lt;shift-mask&gt;,] &lt;blok&gt;) </a></h3>
 <p _msttexthash="59923175" _msthash="348"> Funkcje te zwracają informacje o poszczególnych budowanych sekcjach stacji podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_TILETYPE" _istranslated="1">wywołania</a> zwrotnego CB_TILETYPE. Ten sam format co <a href="#plt" _istranslated="1">funkcje plt_* powyżej</a>, ale ponieważ funkcje te dotyczą tylko sekcji stacji, która nie została jeszcze zbudowana, nie byłoby potrzebne wywołanie self() dla "indywidualnie budowanych sekcji". </p><p>
 </p><ul>
 <li _msttexthash="6752889" _msthash="349"><b _istranslated="1">test_pos/posrev()</b> zwraca położenie kafli stacji do zbudowania, albo z kierunku NE na SW, albo odwrotnie</li>
@@ -824,7 +826,7 @@ test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) </a></h3>
 </ul>
 
 <p _msttexthash="10943036" _msthash="357"> Funkcje test_position() i test_size() wymagają funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#nibble" _istranslated="1">pomocniczej nibble()</a> w celu wyodrębnienia pojedynczych wartości zwracanych. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2575586" _msthash="358"> Przykład (sprite uchwytu (0,0) jako kafel nieścieżkowy):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="2575586" _msthash="358"> Przykład (sprite uchwytu (0,0) jako kafel nieścieżkowy):</font><br>
 <pre>definestation(
 	...
 	nontrack(TTD_ROOFBOTH) // TTD tile types 4/5 and 6/7
@@ -833,17 +835,17 @@ test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) </a></h3>
 ...
 
 def(3) test_position(
-	cbr(4) if(nibble(0,0)) // make tile x=0/y=0 non-track
-	cbfail() else
+&nbsp;	cbr(4) if(nibble(0,0)) // make tile x=0/y=0 non-track
+&nbsp;	cbfail() else
 )
 
 // menu
 def(13) callback(
-	cbr(18) if(CB_LAYOUT)
-	ref(3) if(CB_TILETYPE)
-	ref(ALL_ICON) else
+&nbsp;	cbr(18) if(CB_LAYOUT)
+&nbsp;	ref(3) if(CB_TILETYPE)
+&nbsp;	ref(ALL_ICON) else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -860,57 +862,64 @@ def(13) callback(
 <p>
 <a name="test_slope"></a></p><h3><a name="test_slope" _msttexthash="329823" _msthash="365">test_slope(&lt;blok&gt;)</a></h3>
 <p _msttexthash="28700425" _msthash="366"> Tak jak powyżej, ale ta funkcja ocenia nachylenie kafla, która ma zostać zbudowana, w połączeniu z wywołaniem zwrotnym "kontroli nachylenia terenu" (CB_SLOPE). Zwrócone wartości nachylenia są takie same jak w <a href="#tinfo_slope" _istranslated="1">tinfo_slope()</a>. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="966043" _msthash="367"> Przykład (stacja budowy na stokach):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="966043" _msthash="367"> Przykład (stacja budowy na stokach):</font><br>
 <pre>def(45) test_slope(
 	ref(44) if(NORTH+WEST, NORTH+EAST) // in x: back + front
 	ref(44) if(SOUTH+WEST, SOUTH+EAST) // in y: back + front
 	DISALLOW else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
 
 <p>
-<a name="tinfo_flatwater"></a></p><h3><a name="tinfo_flatwater" _msttexthash="1916785" _msthash="368">tinfo_flatwater(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
+<a name="tinfo_flatwater"></a></p><h3><a name="tinfo_flatwater" _msttexthash="1916785" _msthash="368">tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
 <p _msttexthash="22452612" _msthash="369"> Ta funkcja zwraca wartość "32", jeśli kafel podany przez &lt;współrzędne&gt; jest kaflem płaskim/pełnym wody, w przeciwnym razie wartość nachylenia dla tego kafla jest zwracana w dolnych 5 bitach. </p><p _msttexthash="195443495" _msthash="370"> Parametr współrzędnych określa przesunięcie względem bieżącego kafla. Oba skubnięcia są uważane za podpisane. Przesunięcia ujemne przesuwają się odpowiednio na północ/zachód, dodatnie na południe/wschód.
 Parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 
 W przypadku REGISTER jako pierwszego parametru, współrzędne nie są jawnie podawane, ale brane jako wynik poprzedniego obliczenia, patrz <a href="https://github.com/extrazi/pl_m4nfo/wiki/globalFunctions#calculate" _istranslated="1">calculate()</a>.
-Oba wymagania wstępne dotyczą również funkcji tinfo_lclass(), tinfo_slope(), tinfo_statid(), tinfo_terrain(), tinfo_water() i tinfo_waterclass(). </p><p>
-<a name="tinfo_grfid"></a></p><h3><a name="tinfo_grfid" _msttexthash="1625026" _msthash="371">tinfo_grfid(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="56186845" _msthash="372"> Ta funkcja zwraca identyfikator grf kafla stacji podany przez &lt;współrzędne&gt; lub "0", jeśli stacja kafla jest stacją domyślną, lub "0xFFFFFFFF", jeśli wybrany kafel nie jest kaflem stacji.
+Oba wymagania wstępne dotyczą również funkcji tinfo_lclass(), tinfo_slope(), tinfo_statid(), tinfo_terrain(), tinfo_water() i tinfo_waterclass(). </p>
+<p>
+<a name="tinfo_grfid"></a></p><h3><a name="tinfo_grfid" _msttexthash="1625026" _msthash="371">tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<p > 
+Ta funkcja zwraca identyfikator grf kafla stacji podany przez &lt;współrzędne&gt; lub "0", jeśli stacja kafla jest stacją domyślną, lub "0xFFFFFFFF", jeśli wybrany kafel nie jest kaflem stacji.
 
 Należy zauważyć, że wynik należy sprawdzić za pomocą funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/auxFunctions#label" _istranslated="1">pomocniczej label()</a> w funkcji if(). Zobacz przykład. </p><p>
-<a name="tinfo_height"></a></p><h3><a name="tinfo_height" _msttexthash="2149303" _msthash="373">tinfo_height([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="16687099" _msthash="374"> Ta funkcja zwraca wysokość najniższego rogu kafla na danej współrzędnej. Jeśli parametr współrzędnych zostanie pominięty, zostanie przyjęty kafel curent. </p><p>
-<a name="tinfo_lclass"></a></p><h3><a name="tinfo_lclass" _msttexthash="1697566" _msthash="375">tinfo_lclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="3475771" _msthash="376"> Ta funkcja zwraca klasę poziomą kafla na podanej współrzędnej (s.a.): </p><p>
+<a name="tinfo_height"></a></p><h3><a name="tinfo_height" _msttexthash="2149303" _msthash="373">tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
+<p > 
+Ta funkcja zwraca wysokość najniższego rogu kafla na danej współrzędnej. Jeśli parametr współrzędnych zostanie pominięty, zostanie przyjęty kafel curent. </p><p>
+<a name="tinfo_lclass"></a></p><h3><a name="tinfo_lclass" _msttexthash="1697566" _msthash="375">tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<p > 
+Ta funkcja zwraca klasę poziomą kafla na podanej współrzędnej (s.a.): </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell"><b _msttexthash="160875" _msthash="377">Wartość</b></td><td class="wikicell"><b _msttexthash="114439" _msthash="378">Etykieta</b></td><td class="wikicell"><b _msttexthash="46072" _msthash="379">Opis</b></td>
-</tr><tr><td class="wikicell" _msttexthash="4368" _msthash="380">0</td><td class="wikicell" _msttexthash="114725" _msthash="381">LC_TERRAIN</td><td class="wikicell" _msttexthash="798265" _msthash="382">goła ziemia, trawa, skały, pola</td></tr>
-<tr><td class="wikicell" _msttexthash="4459" _msthash="383">1</td><td class="wikicell" _msttexthash="69186" _msthash="384">LC_RAIL</td><td class="wikicell" _msttexthash="2372643" _msthash="385">tor kolejowy, z sygnalizacją i bez sygnalizacji, ogrodzenia</td></tr>
-<tr><td class="wikicell" _msttexthash="4550" _msthash="386">2</td><td class="wikicell" _msttexthash="68588" _msthash="387">LC_ROAD</td><td class="wikicell" _msttexthash="1030562" _msthash="388">drogi, przejazdy kolejowe, zajezdnie</td></tr>
-<tr><td class="wikicell" _msttexthash="4641" _msthash="389">3</td><td class="wikicell" _msttexthash="85501" _msthash="390">LC_HOUSE</td><td class="wikicell" _msttexthash="291642" _msthash="391">budynki miejskie</td></tr>
-<tr><td class="wikicell" _msttexthash="4732" _msthash="392">4</td><td class="wikicell" _msttexthash="85176" _msthash="393">LC_TREES</td><td class="wikicell" _msttexthash="598845" _msthash="394">drzewa zależne od klimatu</td></tr>
-<tr><td class="wikicell" _msttexthash="4823" _msthash="395">5</td><td class="wikicell" _msttexthash="189410" _msthash="396">LC_STATIONTILE</td><td class="wikicell" _msttexthash="3952780" _msthash="397">dworzec kolejowy, lotnisko, dworzec samochodowy i autobusowy, dok dla statków</td></tr>
-<tr><td class="wikicell" _msttexthash="4914" _msthash="398">6</td><td class="wikicell" _msttexthash="85293" _msthash="399">LC_WATER</td><td class="wikicell" _msttexthash="1531361" _msthash="400">woda, wybrzeże, brzeg rzeki, magazyn statków</td></tr>
-<tr><td class="wikicell" _msttexthash="5005" _msthash="401">7</td><td class="wikicell" _msttexthash="70356" _msthash="402">LC_VOID</td><td class="wikicell" _msttexthash="1716143" _msthash="403">Niewidoczne obramowanie u dolnych krawędzi mapy</td></tr>
-<tr><td class="wikicell" _msttexthash="5096" _msthash="404">8</td><td class="wikicell" _msttexthash="215111" _msthash="405">LC_INDUSTRYTILE</td><td class="wikicell" _msttexthash="575861" _msthash="406">Typy płytek branżowych</td></tr>
-<tr><td class="wikicell" _msttexthash="5187" _msthash="407">9</td><td class="wikicell" _msttexthash="203827" _msthash="408">LC_TUNNELBRIDGE</td><td class="wikicell" _msttexthash="803452" _msthash="409">tunel kolejowy lub drogowy, most</td></tr>
-<tr><td class="wikicell" _msttexthash="9451" _msthash="410">10</td><td class="wikicell" _msttexthash="96486" _msthash="411">LC_OBJECT</td><td class="wikicell" _msttexthash="4048421" _msthash="412">nadajnik, latarnia morska, posąg, teren należący do firmy, siedziba główna</td></tr>
+<tbody><tr><td class="wikicell"><b >Wartość</b></td><td ><b >Etykieta</b></td><td ><b >Opis</b></td>
+</tr><tr><td >0</td><td >LC_TERRAIN</td><td >goła ziemia, trawa, skały, pola</td></tr>
+<tr><td >1</td><td >LC_RAIL</td><td >tor kolejowy, z sygnalizacją i bez sygnalizacji, ogrodzenia</td></tr>
+<tr><td >2</td><td >LC_ROAD</td><td >drogi, przejazdy kolejowe, zajezdnie</td></tr>
+<tr><td >3</td><td >LC_HOUSE</td><td >budynki miejskie</td></tr>
+<tr><td >4</td><td >LC_TREES</td><td >drzewa zależne od klimatu</td></tr>
+<tr><td >5</td><td >LC_STATIONTILE</td><td >dworzec kolejowy, lotnisko, dworzec samochodowy i autobusowy, dok dla statków</td></tr>
+<tr><td >6</td><td >LC_WATER</td><td ">woda, wybrzeże, brzeg rzeki, magazyn statków</td></tr>
+<tr><td >7</td><td >LC_VOID</td><td >Niewidoczne obramowanie u dolnych krawędzi mapy</td></tr>
+<tr><td >8</td><td >LC_INDUSTRYTILE</td><td >Typy płytek branżowych</td></tr>
+<tr><td >9</td><td >LC_TUNNELBRIDGE</td><td >tunel kolejowy lub drogowy, most</td></tr>
+<tr><td >10</td><td >LC_OBJECT</td><td >nadajnik, latarnia morska, posąg, teren należący do firmy, siedziba główna</td></tr>
 </tbody></table>
 <br>
 
-
 </p><p>
-<a name="tinfo_slope"></a></p><h3><a name="tinfo_slope" _msttexthash="3253055" _msthash="413">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="34148595" _msthash="414"> Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafla danej stacji.
+<a name="tinfo_slope"></a></p><h3><a name="tinfo_slope" _msttexthash="3253055" _msthash="413">tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+<p > 
+Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafla danej stacji.
 Podana informacja jest w odniesieniu do najniższego rogu kafla, tj. ZACHÓD oznacza, że zachodni narożnik znajduje się powyżej najniższego rogu itp. </p><p _msttexthash="5732506" _msthash="415"> Ten rysunek ilustruje, jaki rodzaj nachylenia należy do których podniesionych narożników: </p><p>
 <!--<img src="./m4nfoStationFunctions_files/slopes.png">-->
 <img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/slopes.png">
 
-</p><p _msttexthash="41393846" _msthash="416"> Równie dobrze możesz sprawdzić tak zwane "strome zbocza" (tj. narożnik przeciwny do najniższego jest o dwie jednostki wyższy), używając wartości STEEP wraz z dowolnymi trzema innymi narożnikami, ale pamiętaj, że stacje nie mogą być umieszczone na stromym zboczu. </p><p _msttexthash="85844421" _msthash="417"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia wyniku funkcji. Aby to zadziałało, pierwszy parametr funkcji <a href="#shiftmask" _istranslated="1">shiftmask()</a> (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia.
+</p><p _msttexthash="41393846" _msthash="416"> Równie dobrze możesz sprawdzić tak zwane "strome zbocza" (tj. narożnik przeciwny do najniższego jest o dwie jednostki wyższy), używając wartości STEEP wraz z dowolnymi trzema innymi narożnikami, ale pamiętaj, że stacje nie mogą być umieszczone na stromym zboczu. </p>
+<p > 
+Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia wyniku funkcji. Aby to zadziałało, pierwszy parametr funkcji <a href="#shiftmask" _istranslated="1">shiftmask()</a> (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia.
 Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania wyników. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1548677" _msthash="418"> Przykład (sprawdź nachylenie kafla stacji):</font><br>
 <pre>def(11) tinfo_slope(pos(0,0), shiftmask(0, NORTH+WEST+SOUTH+EAST),
@@ -922,102 +931,113 @@ Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależn
 </pre>
 </div>
 
-<p _msttexthash="18775354" _msthash="419"> W tym przykładzie zbocza do sprawdzenia są ograniczone do dowolnej kombinacji PÓŁNOC, ZACHÓD, POŁUDNIE i WSCHÓD, tj. STROME zbocza zostaną automatycznie wykluczone z gałęzi "inne". </p><p>
-<a name="tinfo_statid"></a></p><h3><a name="tinfo_statid" _msttexthash="3349242" _msthash="420">tinfo_statid(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="20669194" _msthash="421"> Ta funkcja zwraca identyfikator stacji na danej współrzędnej kafla w stosunku do bieżącego kafla stacji w jej dolnym Bajtie. Ponadto zwraca dodatkowe informacje w swoim wysokim Byte (s.a.): </p><p>
+<p _msttexthash="18775354" _msthash="419"> W tym przykładzie zbocza do sprawdzenia są ograniczone do dowolnej kombinacji PÓŁNOC, ZACHÓD, POŁUDNIE i WSCHÓD, tj. STROME zbocza zostaną automatycznie wykluczone z gałęzi "inne". </p>
+<p>
+<a name="tinfo_statid"></a></p><h3><a name="tinfo_statid" _msttexthash="3349242" _msthash="420">tinfo_statid(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+
+<p _msttexthash="20669194" _msthash="421"> Ta funkcja zwraca identyfikator stacji na danej współrzędnej kafla w stosunku do bieżącego kafla stacji w jej dolnym Bajtie. Ponadto zwraca dodatkowe informacje w swoim wysokim Byte (s.a.): </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell"><b _msttexthash="30498" _msthash="422">Bit</b></td><td class="wikicell" colspan="2" align="center"><b _msttexthash="160875" _msthash="423">Wartość</b></td><td class="wikicell"><b _msttexthash="134446" _msthash="424">Znaczenie</b></td></tr>
+<tbody><tr><td class="wikicell"><b >Bit</b></td><td colspan="2" align="center"><b _msttexthash="160875" _msthash="423">Wartość</b></td><td ><b _msttexthash="134446" _msthash="424">Znaczenie</b></td></tr>
 
-<tr><td class="wikicell"><nobr _msttexthash="20904" _msthash="425">0 .. 1</nobr></td><td class="wikicell" _msttexthash="103311" _msthash="426">0x100 / 0x200</td><td class="wikicell" _msttexthash="275652" _msthash="427">_THISGRF / _OTHERGRF</td>
-<td class="wikicell" _msttexthash="6917534" _msthash="428">Członkostwo w kaflach (0: oryginalny TTD, 1: zdefiniowany w bieżącym newGRF, 2: zdefiniowany w obcym newGRF)</td></tr>
+<tr><td ><nobr _msttexthash="20904" _msthash="425">0 .. 1</nobr></td><td >0x100 / 0x200</td><td >_THISGRF / _OTHERGRF</td>
+<td >Członkostwo w kaflach (0: oryginalny TTD, 1: zdefiniowany w bieżącym newGRF, 2: zdefiniowany w obcym newGRF)</td></tr>
 
-<tr><td class="wikicell" _msttexthash="4550" _msthash="429">2</td><td class="wikicell" _msttexthash="36036" _msthash="430">0x400</td><td class="wikicell" _msttexthash="102518" _msthash="431">_THISSTAT</td>
-<td class="wikicell" _msttexthash="2580370" _msthash="432">Kafel należy do bieżącej stacji, jeśli jest ustawiony bit</td></tr>
+<tr><td >2</td><td >0x400</td><td >_THISSTAT</td>
+<td >Kafel należy do bieżącej stacji, jeśli jest ustawiony bit</td></tr>
 
-<tr><td class="wikicell" _msttexthash="4641" _msthash="433">3</td><td class="wikicell" _msttexthash="36504" _msthash="434">0x800</td><td class="wikicell" _msttexthash="208299" _msthash="435">_PROSTOPADŁY</td>
-<td class="wikicell" _msttexthash="3883867" _msthash="436">Kafel jest równoległy (bit clear) lub prostopadły (bit set) do bieżącego</td></tr>
+<tr><td >3</td><td >0x800</td><td >_PROSTOPADŁY</td>
+<td >Kafel jest równoległy (bit clear) lub prostopadły (bit set) do bieżącego</td></tr>
 
-<tr><td class="wikicell"><nobr _msttexthash="21788" _msthash="437">4 .. 5</nobr></td><td class="wikicell"><nobr _msttexthash="249041" _msthash="438">0x1000 / 0x2000 / 0x3000</nobr></td>
-<td class="wikicell"><nobr _msttexthash="696761" _msthash="439">_TILETYPE2 / _TILETYPE4 / _TILETYPE6</nobr></td>
-<td class="wikicell" _msttexthash="11675170" _msthash="440">Informacje o peronie typu TTD (0: platforma gładka; 1: platforma z budynkiem; 2: platforma z dachem, lewa strona; 3: platforma z dachem, prawa strona)</td></tr>
-<tr><td class="wikicell"><nobr _msttexthash="22230" _msthash="441">6 .. 7</nobr></td><td class="wikicell" colspan="2">&nbsp;</td>
-<td class="wikicell" _msttexthash="657033" _msthash="442">Zarezerwowane, nie używaj</td></tr>
+<tr><td ><nobr >4 .. 5</nobr></td><td ><nobr >0x1000 / 0x2000 / 0x3000</nobr></td>
+<td ><nobr >_TILETYPE2 / _TILETYPE4 / _TILETYPE6</nobr></td>
+<td >Informacje o peronie typu TTD (0: platforma gładka; 1: platforma z budynkiem; 2: platforma z dachem, lewa strona; 3: platforma z dachem, prawa strona)</td></tr>
+<tr><td ><nobr >6 .. 7</nobr></td><td colspan="2">&nbsp;</td>
+<td >Zarezerwowane, nie używaj</td></tr>
 </tbody></table>
 
 </p><p _msttexthash="70006378" _msthash="443"> Należy użyć pomocniczej funkcji <a href="#shiftmask" _istranslated="1">shiftmask(),</a> aby uzyskać dostęp do potrzebnych bitów. Np. sprawdzając ID kafla, należy zawsze sprawdzić, czy został on zdefiniowany w bieżącym newGRF, stąd trzeba by sprawdzić nie tylko sam identyfikator, ale także wartość <span class="blue" _istranslated="1">_THISGRF + ID.</span>
 Jeśli chcesz sprawdzić zagraniczny nowy GRF, powinieneś użyć <span class="blue" _istranslated="1">_OTHERGRF + ID.</span> </p><p _msttexthash="7345455" _msthash="444"> Jeśli kafel w ogóle nie jest kaflem stacji, zwracana wartość będzie 0xFFFF, tj. wszystkie bity ustawione. </p><p><font _mstmutation="1" _msttexthash="7371754" _msthash="445"> Należy pamiętać, że pierwszy parametr tej funkcji musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;)</a></font>
 </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1447303" _msthash="446"> Przykład (sprawdź kafle "dachowe" stacji):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1447303" _msthash="446"> Przykład (sprawdź kafle "dachowe" stacji):</font><br>
 <pre>define(ROOFS,0x0E)
 
 def(1) tinfo_statid(pos(0,-1), shiftmask(0,_THISGRF+ROOFS),
-	cbr(1) if(_THISGRF+ROOFS) // station-ID is 0x0E
-	cbr(2) if(0xFFFF)         // not station
-	cbr(0) else		  // other station-ID
+&nbsp;	cbr(1) if(_THISGRF+ROOFS) // station-ID is 0x0E
+&nbsp;	cbr(2) if(0xFFFF)         // not station
+&nbsp;	cbr(0) else		  // other station-ID
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p _msttexthash="13958854" _msthash="447"> Czasami konieczne jest również sprawdzenie "typu kafla" kafla stacji (ponieważ identyfikatory mogą być takie same). Można to również zrobić: </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1934101" _msthash="448"> Przykład (sprawdź również typy kafli stacji):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1934101" _msthash="448"> Przykład (sprawdź również typy kafli stacji):</font><br>
 <pre>define(_THISGRF_TT, 0x3100) // mask "tiletype" and "defined in this GRF"
 
 def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
-	cbr(2) if(0x2100+PTRACK_OPASS) // tiletype for overpass is "4" (2)
-	cbr(6) if(0x3100+PTRACK_OPASS) // tiletype for overpass is "6" (3)
-	cbfail() else
+&nbsp;	cbr(2) if(0x2100+PTRACK_OPASS) // tiletype for overpass is "4" (2)
+&nbsp;	cbr(6) if(0x3100+PTRACK_OPASS) // tiletype for overpass is "6" (3)
+&nbsp;	cbfail() else
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p>
-<a name="tinfo_terrain"></a></p><h3><a name="tinfo_terrain" _msttexthash="2230020" _msthash="449">tinfo_terrain([&lt;Współrzędna&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_terrain"></a></p><h3><a name="tinfo_terrain" _msttexthash="2230020" _msthash="449">tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
+
 <p _msttexthash="12339704" _msthash="450"> Ta funkcja zwraca typ terenu dla bieżącego kafla stacji (s.a.). Zwracane wartości to NORMAL, DESERT, RAINFOREST i SNOW (na lub powyżej linii śniegu). </p><p><font _mstmutation="1" _msttexthash="21253050" _msthash="451"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracany jest typ terenu danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 
 
 </p><p>
-<a name="tinfo_trackconnect"></a></p><h3><a name="tinfo_trackconnect" _msttexthash="1953419" _msthash="452">tinfo_trackconnect([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_trackconnect"></a></p><h3><a name="tinfo_trackconnect" _msttexthash="1953419" _msthash="452">tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+
 <p _msttexthash="10889502" _msthash="453"> Ta funkcja zwraca informacje kodowane bitowo, czy tory kolejowe są kontynuowane na ośmiu kaflach sąsiadujących z kaflem stacji. </p><p>
-<table class="wikitable"><tbody><tr><td class="wikicell"><b _msttexthash="30498" _msthash="454">Bit</b></td><td class="wikicell"><b _msttexthash="160875" _msthash="455">Wartość</b></td><td class="wikicell"><b _msttexthash="1362361" _msthash="456">Ustaw, jeśli szyna biegnie dalej w kierunku:</b>
-</td></tr><tr><td class="wikicell" _msttexthash="4368" _msthash="457">0</td><td class="wikicell" _msttexthash="28834" _msthash="458">0x01</td><td class="wikicell" _msttexthash="202423" _msthash="459">+Długość </td></tr><tr><td class="wikicell" _msttexthash="4459" _msthash="460">1</td><td class="wikicell" _msttexthash="28964" _msthash="461">0x02</td><td class="wikicell" _msttexthash="202605" _msthash="462">-Długość </td></tr><tr><td class="wikicell" _msttexthash="4550" _msthash="463">2</td><td class="wikicell" _msttexthash="29224" _msthash="464">0x04</td><td class="wikicell" _msttexthash="155909" _msthash="465">+Platformy </td></tr><tr><td class="wikicell" _msttexthash="4641" _msthash="466">3</td><td class="wikicell" _msttexthash="29744" _msthash="467">0x08</td><td class="wikicell" _msttexthash="156091" _msthash="468">-Platformy </td></tr><tr><td class="wikicell" _msttexthash="4732" _msthash="469">4</td><td class="wikicell" _msttexthash="28821" _msthash="470">0x10</td><td class="wikicell" _msttexthash="484029" _msthash="471">+Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4823" _msthash="472">5</td><td class="wikicell" _msttexthash="28938" _msthash="473">0x20</td><td class="wikicell" _msttexthash="484211" _msthash="474">-Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4914" _msthash="475">6</td><td class="wikicell" _msttexthash="29172" _msthash="476">0x40</td><td class="wikicell" _msttexthash="484445" _msthash="477">+Długość, -Platformy </td></tr><tr><td class="wikicell" _msttexthash="5005" _msthash="478">7</td><td class="wikicell" _msttexthash="29640" _msthash="479">0x80</td><td class="wikicell" _msttexthash="484627" _msthash="480">-Długość, -Platformy</td></tr></tbody></table>
+<table class="wikitable"><tbody><tr><td class="wikicell"><b >Bit</b></td><td ><b >Wartość</b></td><td ><b >Ustaw, jeśli szyna biegnie dalej w kierunku:</b>
+</td></tr><tr><td >0</td><td >0x01</td><td >+Długość </td></tr><tr><td >1</td><td >0x02</td><td >-Długość </td></tr><tr><td >2</td><td >0x04</td><td >+Platformy </td></tr><tr><td >3</td><td >0x08</td><td >-Platformy </td></tr><tr><td >4</td><td >0x10</td><td >+Długość, +Platformy </td></tr><tr><td >5</td><td >0x20</td><td >-Długość, +Platformy </td></tr><tr><td >6</td><td >0x40</td><td >+Długość, -Platformy </td></tr><tr><td >7</td><td >0x80</td><td >-Długość, -Platformy</td></tr></tbody></table>
 
 </p><p _msttexthash="7257029" _msthash="481"> Na poniższej ilustracji pokazano, które bity reprezentują kafel dla dwóch możliwych orientacji stacji: </p><p>
 <!--<img src="./m4nfoStationFunctions_files/directions.png">-->
 <img src="http://ttdpatch.de/grfspecs/img/directions.png">
 
 </p><p _msttexthash="70348512" _msthash="482"> Bity od 0 do 3 są ustawiane, jeśli na danym kafelku znajduje się ścieżka i ma ona połączenie z kaflem stacji. Dla bitów 2, 3 stacja oczywiście nie ma połączenia z tymi kaflami, ale nie ma to znaczenia dla tej zmiennej. Bity od 4 do 7 sprawdzają połączenia z sąsiednim kaflem platformy, tj. bity 4 i 5 lub 6 i 7 wskazują połączenie z tego kafla z kaflem 2 lub 3. </p><p _msttexthash="89443835" _msthash="483"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia bitów wynikowych funkcji. Aby to zadziałało, pierwszy parametr funkcji shiftmask() (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia. Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania bitów. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1195324" _msthash="484"> Przykład (określenie kierunku bufora):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1195324" _msthash="484"> Przykład (określenie kierunku bufora):</font><br>
 <pre>def(24) tinfo_trackconnect(
 	ref(21) if(1)   // top
 	ref(22) if(2)   // bottom
 	ref(25) if(4,8) // sideways - only on (false) slope
 	ref(23) else    // double buffer
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
 
 <p>
-<a name="tinfo_trackexist"></a></p><h3><a name="tinfo_trackexist" _msttexthash="1816022" _msthash="485">tinfo_trackexist([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="35847045" _msthash="486"> Ta funkcja zwraca bitowo zakodowaną informację, czy na kafelku znajdują się tory szynowe, i pomija to, czy tor jest podłączony do stacji, czy nie całkowicie. Wyniki kodowane bitowo są obsługiwane w taki sam sposób, jak w przypadku tinfo_trackconnect(). </p><p>
+<a name="tinfo_trackexist"></a></p><h3><a name="tinfo_trackexist" _msttexthash="1816022" _msthash="485">tinfo_trackexist([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+
+<p _msttexthash="35847045" _msthash="486"> Ta funkcja zwraca bitowo zakodowaną informację, czy na kafelku znajdują się tory szynowe, i pomija to, czy tor jest podłączony do stacji, czy nie całkowicie. Wyniki kodowane bitowo są obsługiwane w taki sam sposób, jak w przypadku tinfo_trackconnect(). </p>
+<p>
 <a name="tinfo_tracktype"></a></p><h3><a name="tinfo_tracktype" _msttexthash="503685" _msthash="487">tinfo_tracktype(&lt;blok&gt;)</a></h3>
-<p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = szyna regularna, 1 = szyna zelektryfikowana, 2 = szyna jednoszynowa, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p><p>
-<a name="tinfo_water"></a></p><h3><a name="tinfo_water" _msttexthash="1629628" _msthash="489">tinfo_water(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
+
+<p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = szyna regularna, 1 = szyna zelektryfikowana, 2 = szyna jednoszynowa, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p>
+<p>
+<a name="tinfo_water"></a></p><h3><a name="tinfo_water" _msttexthash="1629628" _msthash="489">tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+
 <p><font _mstmutation="1" _msttexthash="38152179" _msthash="490"> Ta funkcja zwraca wartość "1", jeśli kafel podany przez &lt;współrzędna&gt; jest kaflem pełnej wody lub wybrzeża, w przeciwnym razie zwracana jest wartość "0". Ponownie, parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1448993" _msthash="491"> Przykład (sprawdź wodę w pobliżu stacji):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1448993" _msthash="491"> Przykład (sprawdź wodę w pobliżu stacji):</font><br>
 <pre>def(47) tinfo_water(pos(-1,0), // back
 	ref(2) if(1)           // is water
 	ref(46) else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
 
 <p>
-<a name="tinfo_waterclass"></a></p><h3><a name="tinfo_waterclass" _msttexthash="1992445" _msthash="492">tinfo_waterclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
+<a name="tinfo_waterclass"></a></p><h3><a name="tinfo_waterclass" _msttexthash="1992445" _msthash="492">tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+
 <p _msttexthash="7434583" _msthash="493"> Ta funkcja zwraca "klasę wody" kafla podaną przez &lt;współrzędne&gt;.
 Wartości klasy wody są następujące: </p><p>
 <table class="wikitable">
@@ -1032,10 +1052,12 @@ Wartości klasy wody są następujące: </p><p>
 </p><p _msttexthash="27282593" _msthash="508"> W przeciwieństwie do klasy krajobrazu "woda", "klasa wodna" nie zmienia się, gdy dachówka wodna jest zabudowana, np. przez obiekt przedstawiający statek. Użycie tinfo_waterclass() może się w tym przypadku przydać. </p><p><font _mstmutation="1" _msttexthash="5613530" _msthash="509"> Ponownie, parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;)</a></font>
 <br>
 
-</p><p>
-<a name="yearbuilt"></a></p><h3><a name="yearbuilt" _msttexthash="299858" _msthash="510">Rok budowy(&lt;blok&gt;)</a></h3>
+</p>
+<p>
+<a name="yearbuilt"></a></p><h3><a name="yearbuilt" _msttexthash="299858" _msthash="510">yearbuilt(&lt;blok&gt;)</a></h3>
+
 <p _msttexthash="2208869" _msthash="511"> Ta funkcja zwraca rok budowy stacji. Rokiem bazowym jest 1920. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1614301" _msthash="512"> Przykład (sprawdź lata budowy punktów trasy):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1614301" _msthash="512"> Przykład (sprawdź lata budowy punktów trasy):</font><br>
 <pre>def(4) yearbuilt(
 	cbr(2) if(&lt;1940)
 	cbr(4) if(1940 .. 1959)
@@ -1043,7 +1065,7 @@ Wartości klasy wody są następujące: </p><p>
 	cbr(8) if(1980 .. 1999)
 	cbr(10) else
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -1059,44 +1081,47 @@ Wartości klasy wody są następujące: </p><p>
 
 <table class="wikitable">
 <tbody><tr>
-<td class="wikicell"><b _msttexthash="64428" _msthash="517">Spust</b></td>
-<td class="wikicell"><b _msttexthash="134446" _msthash="518">Znaczenie</b></td>
+<td class="wikicell"><b _msttexthash="64428" _msthash="517">Wyzwalacz</b></td>
+<td >Znaczenie</b></td>
 </tr>
 <tr>
-<td class="wikicell" _msttexthash="101244" _msthash="519">ZBUDOWANY</td>
-<td class="wikicell" _msttexthash="921141" _msthash="520">po skonstruowaniu (bez wyzwalacza)</td></tr>
+<td >BUILT</td>
+<td >po skonstruowaniu (bez wyzwalacza)</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="81627" _msthash="521">NEWCARGO</td>
-<td class="wikicell" _msttexthash="353197" _msthash="522">nowy ładunek czeka</td></tr>
+<td >NEWCARGO</td>
+<td >nowy ładunek czeka</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="67756" _msthash="523">NOCARGO</td>
-<td class="wikicell" _msttexthash="357786" _msthash="524">Koniec z ładunkiem</td></tr>
+<td >NOCARGO</td>
+<td >Koniec z ładunkiem</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="105508" _msthash="525">PRZYBYĆ</td>
-<td class="wikicell" _msttexthash="2331355" _msthash="526">przyjeżdża pociąg (rozpoczyna rozładunek/załadunek)</td></tr>
+<td >ARRIVE</td>
+<td >przyjeżdża pociąg (rozpoczyna rozładunek/załadunek)</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="137696" _msthash="527">OPUSZCZAĆ</td>
-<td class="wikicell" _msttexthash="1479881" _msthash="528">odjazdy pociągów (rozładunek i załadunek)</td></tr>
+<td >LEAVE</td>
+<td >odjazdy pociągów (rozładunek i załadunek)</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="115921" _msthash="529">ŁADOWANIA</td>
-<td class="wikicell" _msttexthash="1277523" _msthash="530">pociąg ładuje lub rozładowuje ładunek</td></tr>
+<td >LOADING</td>
+<td >pociąg ładuje lub rozładowuje ładunek</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="159003" _msthash="531">Rezerwa PBSP</td>
-<td class="wikicell" _msttexthash="1244347" _msthash="532">peron rezerw pociągów (przy użyciu PBS)</td></tr>
+<td >PBSRESERVE</td>
+<td >peron rezerw pociągów (przy użyciu PBS)</td></tr>
 <tr>
-<td class="wikicell" _msttexthash="310128" _msthash="533">WSZYSTKIE WYZWALACZE</td>
-<td class="wikicell" _msttexthash="3354377" _msthash="534">Ponownie randomizuj tylko wtedy, gdy wystąpiły wszystkie wyzwalacze</td></tr>
+<td >ALLTRIGGERS</td>
+<td >Ponownie randomizuj tylko wtedy, gdy wystąpiły wszystkie wyzwalacze</td></tr>
 </tbody></table>
 
-</p><p _msttexthash="156955838" _msthash="535"> Należy również zauważyć, że żaden z powyższych wyzwalaczy nie zostanie faktycznie wywołany, chyba że funkcja właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#setcargotriggers" _istranslated="1">setcargotriggers()</a> ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla dowolnego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie te typy ładunków nie będą już oczekiwać. Wyzwalacze ARRIVE, LEAVE i PBSRESERVE są uruchamiane bez względu na rodzaj ładunku przewożonego przez pociąg, o ile ustawiono co najmniej jeden wyzwalacz. </p><p _msttexthash="12275978" _msthash="536"> Wyzwalacze ARRIVE, LEAVE, LOADING i PBSRESERVE wpływają tylko na peron, na którym występują, a także na losowe bity stacji, ale nie na inne perony. </p><p _msttexthash="23319751" _msthash="537"> Ponieważ już zaistniałe wyzwalacze są przechowywane tylko raz na stację (bez rozróżniania płytek lub typów ładunków), dodawanie ALLTRIGGERS do losowych wyzwalaczy nie ma większego sensu dla stacji. </p><h3 _msttexthash="109187" _msthash="538">&lt;bitowy&gt;</h3>
+</p><p _msttexthash="156955838" _msthash="535"> Należy również zauważyć, że żaden z powyższych wyzwalaczy nie zostanie faktycznie wywołany, chyba że funkcja właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#setcargotriggers" _istranslated="1">setcargotriggers()</a> ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla dowolnego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie te typy ładunków nie będą już oczekiwać. Wyzwalacze ARRIVE, LEAVE i PBSRESERVE są uruchamiane bez względu na rodzaj ładunku przewożonego przez pociąg, o ile ustawiono co najmniej jeden wyzwalacz. </p><p _msttexthash="12275978" _msthash="536"> Wyzwalacze ARRIVE, LEAVE, LOADING i PBSRESERVE wpływają tylko na peron, na którym występują, a także na losowe bity stacji, ale nie na inne perony. </p><p _msttexthash="23319751" _msthash="537"> Ponieważ już zaistniałe wyzwalacze są przechowywane tylko raz na stację (bez rozróżniania płytek lub typów ładunków), dodawanie ALLTRIGGERS do losowych wyzwalaczy nie ma większego sensu dla stacji. </p>
+
+<h3 _msttexthash="109187" _msthash="538">&lt;randombit&gt;</h3>
+
 <p _msttexthash="26029679" _msthash="539"> Stacje mają 16 losowych bitów (bity 0 .. 15) wspólnych dla całej stacji i 4 losowe bity (bity 16 .. 19) na kafel stacji. TTDPatch faktycznie implementuje tylko 8 współdzielonych losowych bitów, tj. bity 8 .. 15 to zawsze zero. </p><p _msttexthash="83480293" _msthash="540"> Ustawienie randombit określa pierwszy bit do ponownego losowania, a także opiera losową grafikę. Tylko te bity, które faktycznie zostaną uruchomione, zostaną ponownie losowe. Umożliwi to posiadanie niezależnych zestawów bitów dla niezależnych wyzwalaczy.
 Całkowita liczba użytych bitów jest 2-logarytmem liczby użytych odwołań, np. dla 16 odwołań używane są 4 bity. </p><p _msttexthash="16221062" _msthash="541"> Aby uzyskać losowość opartą na kaflach, należy użyć randombit = 16 i liczby odwołań nie większej niż 16 (ponieważ tylko 4 losowe bity są dostępne na kafel). </p><h3 _msttexthash="318019" _msthash="542">&lt;list::reference&gt;</h3>
 <p _msttexthash="1836978" _msthash="543"> Liczba zbiorów do wyboru musi wynosić 2, tj. 2, 4, 8, 16 itd. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="989664" _msthash="544"> Przykład (4 różne stany ładunku):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="989664" _msthash="544"> Przykład (4 różne stany ładunku):</font><br>
 <pre>def(13) random(ARRIVE,16,ref(1),ref(2),ref(2),ref(3))
 
 def(13) random({ARRIVE, LEAVE},16,ref(1),ref(2),ref(2),ref(3))
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -1105,7 +1130,7 @@ def(13) random({ARRIVE, LEAVE},16,ref(1),ref(2),ref(2),ref(3))
 <p _msttexthash="101843885" _msthash="546"> Należy pamiętać, że ponowna randomizacja, zarówno w TTDPatch, jak i w OpenTTD, odbywa się tylko w łańcuchu graficznym, ale nie w przypadku wywołań zwrotnych. Oznacza to, że jeśli losowa akcja jest używana wewnątrz łańcucha wywołań zwrotnych i powinna ponownie randomizować bity wyzwalające, należy również dodać "fikcyjną" losową akcję do łańcucha graficznego, wyłącznie w celu ponownego losowania bitów. </p><p _msttexthash="8182525" _msthash="547"> Dlatego też, aby używać funkcji losowych w łańcuchach wywołań zwrotnych, m4nfo dostarcza dwie specjalne funkcje: </p><h4 _msttexthash="2862405" _msthash="548">randomcb(&lt;label&gt;, &lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)</h4>
 <p _msttexthash="35356022" _msthash="549"> Ta funkcja jest używana w łańcuchach wywołań zwrotnych, podobnie jak normalna funkcja random() jest używana w łańcuchu graficznym, z tym wyjątkiem, że nigdy nie losowo losuje określonych wyzwalaczy. Zamiast tego odbywa się to za pomocą funkcji </p><h4 _msttexthash="537550" _msthash="550">rerandom(&lt;label&gt;, &lt;block&gt;)</h4>
 <p _msttexthash="13744198" _msthash="551"> który musi być umieszczony w łańcuchu graficznym. Określając różne etykiety, można równolegle stosować różne randomizacje. Zobacz przykład. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1273519" _msthash="552"> Przykład (2 różne ponowne randomizacje):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1273519" _msthash="552"> Przykład (2 różne ponowne randomizacje):</font><br>
 <pre>// top platform
 def(6) randomcb(_TOP, ARRIVE, 16, ref(1), ref(2), ref(2), ref(3))
 
@@ -1113,35 +1138,35 @@ def(6) randomcb(_TOP, ARRIVE, 16, ref(1), ref(2), ref(2), ref(3))
 def(7) randomcb(_BOTTOM, {ARRIVE, NOCARGO}, 16, ref(1), ref(2))
 
 def(8) plt_num(
-	self(
-		ref(6) if(0) // top platform
-		ref(7) else  // bottom
-	)
+&nbsp;	self(
+&nbsp;&nbsp;		ref(6) if(0) // top platform
+&nbsp;&nbsp;		ref(7) else  // bottom
+&nbsp;	)
 )
 
 [...]
 
 def(9) rerandom(_TOP,
-	ref(0) // graphics
+&nbsp;	ref(0) // graphics
 )
 
 def(10) rerandom(_BOTTOM,
-	ref(0) // graphics
+&nbsp;	ref(0) // graphics
 )
 
 def(11) plt_num(
-	self(
-		ref(9) if(0) // top platform
-		ref(10) else // bottom
-	)
+&nbsp;	self(
+&nbsp;&nbsp;		ref(9) if(0) // top platform
+&nbsp;&nbsp;		ref(10) else // bottom
+&nbsp;	)
 )
 
 // check callbacks
 def(12) callback(
-	ref(8) if(CB_LAYOUT) // callback
-	ref(11) else	     // graphics/re-randomisation
+&nbsp;	ref(8) if(CB_LAYOUT) // callback
+&nbsp;	ref(11) else	     // graphics/re-randomisation
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -1151,14 +1176,14 @@ def(12) callback(
 <a name="addmodulo"></a></p><h3><a name="addmodulo" _msttexthash="546884" _msthash="555">addmodulo(&lt;add&gt;,&lt;modulo&gt;)</a></h3>
 <p _msttexthash="46327515" _msthash="556"> Ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. 
 Pierwszy parametr definiuje wartość, którą należy dodać do wyniku, a drugi parametr określa modulo (pozostałą część dzielenia przez) na sumie wyniku funkcji wydajności i pierwszego parametru. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1095549" _msthash="557"> Przykład (sprawdzanie numeru peronu):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1095549" _msthash="557"> Przykład (sprawdzanie numeru peronu):</font><br>
 <pre>def(10) plt_midnum(addmodulo(1,2),
     self(
 	ref(5) if(1)
 	ref(6) else
     )
 )   
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -1172,14 +1197,14 @@ Pierwszy parametr definiuje wartość, którą należy dodać do wyniku, a drugi
 <a name="shiftmask"></a></p><h3><a name="shiftmask" _msttexthash="585832" _msthash="564">shiftmask(&lt;shift&gt;,&lt;maska&gt;)</a></h3>
 <p _msttexthash="28880293" _msthash="565"> Ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. 
 Pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku, a drugi parametr podaje wartość, z którą AND wynik po przesunięciu. </p><p _msttexthash="4292600" _msthash="566"> Należy pamiętać, że parametr &lt;maska&gt; może mieć rozmiar WORD w danym kontekście. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2048293" _msthash="567"> Przykład (sprawdzanie własnego nachylenia kafla ):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="2048293" _msthash="567"> Przykład (sprawdzanie własnego nachylenia kafla ):</font><br>
 <pre>//  (middle)
 def(8) tinfo_slope(pos(0,0),shiftmask(0,NORTH+SOUTH),
 	ref(5) if(NORTH)
 	ref(6) if(SOUTH)
 	ref(7) else
 )   
-</pre>
+</pre></td></table>
 </div>
 <br>
 
