@@ -348,7 +348,7 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
 
 <p _msttexthash="62804755" _msthash="149"> Zauważ, że &lt;xpixeloffset&gt; i &lt;ypixeloffset&gt; w OpenTTD odnoszą się do zwykłego miejsca podłoży, ale są ignorowane w TTDPatch i ustawione na zero. Tak więc, w przypadku opracowywania nowego GRF, który musi być kompatybilny z obydwoma programami, należy zawsze zachować &lt;xpixeloffset&gt; i &lt;ypixeloffset&gt; zero, aby uzyskać ten sam efekt w obu. </p><p _msttexthash="104218153" _msthash="150"> Zauważ jednak, że ze względu na złą specyfikację w zwykłym nfo, obie implementacje nie uwzględniają ustawienia GROUNDSPRITES w flagach funkcji właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">()</a>, stąd te "wielokrotne sprite'y gruntowe" muszą być zawsze częścią zestawu sprite'ów budowlanych i nie mogą być częścią innego zestawu sprite'ów dla sprite'ów gruntowych. W związku z tym nie można sprawdzić wielu sprite'ów gruntu za pomocą funkcji <a href="#spritetype" _istranslated="1">spritetype()</a>. </p><p>
 <a name="Example4"></a>
-</p><h4 _msttexthash="576654" _msthash="151"><span title="custom foundations">fundamenty niestandardowe</span></h4>
+</p><h4 title="custom foundations">fundamenty niestandardowe</h4>
 
 <p _msttexthash="20969481" _msthash="152">W przeciwieństwie do niestandardowych fundamentów domów, płytek przemysłowych i obiektów, fundamenty dla stacji nie wymagają specjalnej obsługi wewnątrz definicji układu płytek. </p><p><font _mstmutation="1" _msttexthash="31589558" _msthash="153"> Zamiast tego potrzebne sprite'y są definiowane w specjalnym sprriteblock i dostępne wewnątrz łańcucha graficznego za pomocą funkcji <a href="#spritetype" _mstmutation="1" _istranslated="1">spritetype().</a> Należy pamiętać, że musi to ustawić flagę NOFOUNDATION w <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _mstmutation="1" _istranslated="1">property function flags()</a>. </font><br><br>
 
@@ -1040,7 +1040,7 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 <p>
 <a name="tinfo_tracktype"></a></p><h3><a name="tinfo_tracktype" _msttexthash="503685" _msthash="487">tinfo_tracktype(&lt;blok&gt;)</a></h3>
 
-<p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = szyna regularna, 1 = szyna zelektryfikowana, 2 = szyna jednoszynowa, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p>
+<p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = kolej regularna, 1 = kolej zelektryfikowana, 2 = tor jednoszynowy, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p>
 <p>
 <a name="tinfo_water"></a></p><h3><a name="tinfo_water" _msttexthash="1629628" _msthash="489">tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
 
@@ -1148,8 +1148,9 @@ def(13) random({ARRIVE, LEAVE},16,ref(1),ref(2),ref(2),ref(3))
 <br>
 
 <a name="re-randomisation"></a>
-<h3 _msttexthash="419692" _msthash="545">ponowna randomizacja</h3>
-<p _msttexthash="101843885" _msthash="546"> Należy pamiętać, że ponowna randomizacja, zarówno w TTDPatch, jak i w OpenTTD, odbywa się tylko w łańcuchu graficznym, ale nie w przypadku wywołań zwrotnych. Oznacza to, że jeśli losowa akcja jest używana wewnątrz łańcucha wywołań zwrotnych i powinna ponownie randomizować bity wyzwalające, należy również dodać "fikcyjną" losową akcję do łańcucha graficznego, wyłącznie w celu ponownego losowania bitów. </p><p _msttexthash="8182525" _msthash="547"> Dlatego też, aby używać funkcji losowych w łańcuchach wywołań zwrotnych, m4nfo dostarcza dwie specjalne funkcje: </p><h4 _msttexthash="2862405" _msthash="548">randomcb(&lt;label&gt;, &lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)</h4>
+<h3 title="re-randomisation">ponowna randomizacja</h3>
+<p > 
+Należy pamiętać, że ponowna randomizacja, zarówno w TTDPatch, jak i w OpenTTD, odbywa się tylko w łańcuchu graficznym, ale nie w przypadku wywołań zwrotnych. Oznacza to, że jeśli losowa akcja jest używana wewnątrz łańcucha wywołań zwrotnych i powinna ponownie randomizować bity wyzwalające, należy również dodać "fikcyjną" losową akcję do łańcucha graficznego, wyłącznie w celu ponownego losowania bitów. </p><p _msttexthash="8182525" _msthash="547"> Dlatego też, aby używać funkcji losowych w łańcuchach wywołań zwrotnych, m4nfo dostarcza dwie specjalne funkcje: </p><h4 _msttexthash="2862405" _msthash="548">randomcb(&lt;label&gt;, &lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)</h4>
 <p _msttexthash="35356022" _msthash="549"> Ta funkcja jest używana w łańcuchach wywołań zwrotnych, podobnie jak normalna funkcja random() jest używana w łańcuchu graficznym, z tym wyjątkiem, że nigdy nie losowo losuje określonych wyzwalaczy. Zamiast tego odbywa się to za pomocą funkcji </p><h4 _msttexthash="537550" _msthash="550">rerandom(&lt;label&gt;, &lt;block&gt;)</h4>
 <p _msttexthash="13744198" _msthash="551"> który musi być umieszczony w łańcuchu graficznym. Określając różne etykiety, można równolegle stosować różne randomizacje. Zobacz przykład. </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1273519" _msthash="552"> Przykład (2 różne ponowne randomizacje):</font><br>
