@@ -1,0 +1,117 @@
+<div align=right>  
+{|  
+|align=center;style=border-bottom:none|[[https://wiki.openttd.org/uploads/en/Flag.png|alt=original]]&nbsp; &nbsp; [[https://wiki.openttd.org/uploads/pl/Flag.png|alt=original]]<br>[http://ttdpatch.de/grfspecs/m4nfoManual/StationFunctions <span title=english>EN </span>] &nbsp; &nbsp;  '''PL'''
+|}</div>
+<H4 style=" background: #E9EFEC;  
+ font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
+ margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
+ clear: both; ">Manual użytkownika m4nfo i Raport Techniczny</H4><!--
+--><span name='info version 32' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
+Korzystanie z funkcji dla stacji kolejowych
+
+<div style="text-align:justify;">. . . [[stationFunctions4 | stationFunctions poprzednie ]] </div>
+----
+
+<a id=rerandom>
+rerandom(<nowiki><label>, <</nowiki>block>)
+</a>
+
+który musi być umieszczony w łańcuchu graficznym. Poprzez określenie różnych etykiet, różne randomizacje mogą być stosowane równolegle. Patrz przykład.
+
+
+ Przykład (2 różne re-randomizacje):
+
+ // top platform
+ def(6) randomcb(_TOP, ARRIVE, 16, ref(1), ref(2), ref(2), ref(3))
+
+ // bottom platform
+ def(7) randomcb(_BOTTOM, {ARRIVE, NOCARGO}, 16, ref(1), ref(2))
+
+ def(8) plt_num(
+	self(
+		ref(6) if(0) // top platform
+		ref(7) else  // bottom
+	)
+ )
+
+ [...]
+
+ def(9) rerandom(_TOP,
+	ref(0) // graphics
+ )
+
+ def(10) rerandom(_BOTTOM,
+	ref(0) // graphics
+ )
+
+ def(11) plt_num(
+	self(
+		ref(9) if(0) // top platform
+		ref(10) else // bottom
+	)
+ )
+
+ // check callbacks
+ def(12) callback(
+	ref(8) if(CB_LAYOUT) // callback
+	ref(11) else	     // graphics/re-randomisation
+ )
+
+<a id=Auxiliary-functions>
+==== Auxiliary functions =====
+</a>
+
+Funkcje pomocnicze są używane w kontekście niektórych z powyższych funkcji.Jako takie, nie dostają def() ani nie mają ref() niczego innego. Są one wykorzystywane głównie do oceny specjalnych parametrów dla funkcji wydajności.
+
+<a id=addmodulo>
+addmodulo(<nowiki><add>,<</nowiki>modulo>)
+</a>
+
+Funkcja ta dostosowuje wynik funkcji do bardziej użytecznego zakresu.Pierwszy parametr określa wartość dodaną do wyniku, a drugi parametr określa moduł (reszta podziału według) na sumę wyników funkcji i pierwszego parametru.
+
+
+ Przykład (checking platform number):
+
+ def(10) plt_midnum(addmodulo(1,2),
+    self(
+	ref(5) if(1)
+	ref(6) else
+    )
+ )
+
+<a id=nibble>
+nibble(<nowiki><</nowiki>Coordinate>)
+</a>
+
+Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych spakowanych w bajtach w zwykłej formie (<nowiki><x>, <</nowiki>y>). Zakres parametrów to [-8 ... +7], zarówno dla przesunięć x, jak i y. Na przykład zobacz tutaj.
+
+<a id=pos>
+pos(<nowiki><</nowiki>Coordinate>)
+</a>
+
+Ta funkcja dostarcza podane współrzędne w postaci upakowane bajtami do innej funkcji. Zakres parametrów to [-8 ... +7], zarówno dla współrzędnych x, jak i y. Prośba odnotowania, że współrzędna (0,0) odnosi się do samego kafa. Przykład patrz poniżej.
+
+<a id=self>
+self(<nowiki><</nowiki>Block>)
+</a>
+
+Funkcja ta definiuje poziom hierarchii.Zamiast całej stacji, tylko część kafli stacji budowana w połączeniu z bieżącym kaflem jest adresowana przez odpowiednią funkcję działania, zob. tutaj przykłady.
+
+<a id=shiftmask>
+shiftmask(<nowiki><shift>,<</nowiki>mask>)
+</a>
+
+Funkcja ta dostosowuje wynik funkcji do bardziej użytecznego zakresu.Pierwszy parametr definiuje wartość przesunięcia w prawo wyniku, a drugi parametr podaje wartość, z którą do <spam title=AND>I</span> wynik po przesunięciu.
+
+Prośba odnotowania, że w danym kontekście parametr <nowiki><</nowiki>mask> może mieć rozmiar WORD.
+
+
+ Przykład (sprawdzanie nachylenia kafla):
+
+ //  (middle)
+def(8)
+ tinfo_slope(pos(0,0),shiftmask(0,NORTH+SOUTH),
+	ref(5) if(NORTH)
+	ref(6) if(SOUTH)
+	ref(7) else
+ )
