@@ -9,7 +9,8 @@
 --><span name='info version 32' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
 Korzystanie z funkcji dla stacji kolejowych
 
- . . .
+<div style="text-align:justify;">. . . [[stationFunctions2 | stationFunctions2 ]] </div>
+----
 
 <a id='anim_trigger' style=color:gray>
 === anim_trigger(<nowiki><</nowiki>block>) ===
@@ -616,6 +617,5 @@ randomcb(<nowiki><label>, <list::trigger>, <randombit>, <</nowiki>list::referenc
 
 Funkcja ta jest używana w łańcuchach Callback, podobnie jak normalna funkcja random() jest używana w łańcuchu graficznym, z wyjątkiem tego, że nigdy nie zmieni 'randomizy' określonego(nych) wyzwalacza(czy).Zamiast tego, jest to wykonywane przez funkcję
 
-
-
- ...
+----
+<div align=center>[[stationFunctions4 | ciąg dalszy ]] . . . </div>
