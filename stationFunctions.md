@@ -129,7 +129,7 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzie
 <p _msttexthash="224266016" _msthash="57"> Ta funkcja konfiguruje układ kafli dla określonego identyfikatora stacji. Potrzebuje co najmniej dwóch wywołań funkcji tile() (lub jednego z xtile()): jednego dla kafla w x- i drugiego dla kierunku y. Wywołania tile()/xtile() są kolejno numerowane wewnętrznie, tzn. pierwszy kafel stacji otrzymuje numery 0/1 (kierunek x/y), drugi otrzymuje 2/3 i tak dalej. Są to numery kafli, do których odwołuje się CB_LAYOUT wywołania zwrotnego z funkcji makestation() podczas rysowania wszystkich kafli stacji we właściwy sposób. (Oczywiście możliwe jest użycie "etykiet" zamiast liczb podanych pośrednio, patrz następny akapit.) </p><p _msttexthash="7941869" _msthash="58"> Struktury układu mogą być używane wielokrotnie, odwołując się do różnych zestawów sprite'ów graficznych. </p><p>
 <a name="tile"></a></p><h3><a name="tile" _msttexthash="461266" _msthash="59">tile([&lt;label&gt;,] &lt;block&gt;)</a></h3>
 <p _msttexthash="28183298" _msthash="60"> Ta funkcja pobiera blok definicji sprite'ów, zarówno dla sprites naziemnych, jak i sprites budynków, patrz poniżej. Kafel może być oznaczony etykietą, aby odwołać się do niego później, np. w łańcuchu CB_LAYOUT: </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="160576" _msthash="61"> Przykład:</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="160576" _msthash="61"> Przykład:</font><br>
 <pre>layout(_ROOFS,
 	...
 	tile(__roofs,
@@ -139,7 +139,7 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzie
    	)
 	...
 )
-
+</pre><pre>
 ...
 def(3) plt_num(
 	self(
@@ -150,7 +150,7 @@ def(3) plt_num(
 		reftile(0) else
 	)
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -241,7 +241,7 @@ Te sprites są ułożone tak, aby zbudować kafel stacji w taki sposób, że poc
 </p><h4 _msttexthash="267345" _msthash="138">Układ sprites</h4>
 
 <p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3444896" _msthash="139"> Przykład 1 (prosty kafel stacji 2-peronowej, patrz <a href="#stat_layout" _mstmutation="1" _istranslated="1">zdjęcie powyżej</a>):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="3444896" _msthash="139"> Przykład 1 (prosty kafel stacji 2-peronowej, patrz <a href="#stat_layout" _mstmutation="1" _istranslated="1">zdjęcie powyżej</a>):</font><br>
 <pre>layout(_ROOFS,
   tile(
     ground(1012) // track x
@@ -255,7 +255,7 @@ Te sprites są ułożone tak, aby zbudować kafel stacji w taki sposób, że poc
   )
   ...
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p><font _mstmutation="1" _msttexthash="141289083" _msthash="140"> W m4nfo można uniknąć konieczności definiowania zarówno x-, jak i y-tile poprzez wymianę funkcji tile() z funkcją xtile(), która automatycznie wygeneruje kafle dla kierunku y, w przypadku, gdy kafle są lustrzanym odbiciem siebie nawzajem, pod względem graficznym.
@@ -266,7 +266,7 @@ Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafel , 
 </p><h4 title=transparency>przezroczystość</h4>
 
 <p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3281655" _msthash="142"> Przykład 2 (prosty kafel stacji 2-peronowej z sprites podrzędnymi):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="3281655" _msthash="142"> Przykład 2 (prosty kafel stacji 2-peronowej z sprites podrzędnymi):</font><br>
 <pre>layout(_GLASS,
 // modern glass 'tinted green'
   tile(
@@ -286,7 +286,7 @@ Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafel , 
 
   ...
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p _msttexthash="83705284" _msthash="143"> Przykład 2 pokazuje układ kafli platformy "nowoczesnego szkła" z <i _istranslated="1">NewStations</i>. Składa się z pięciu sprites: sprite ziemnego, dwóch sprites platformowych rysowanych w "kolorze firmy", każdy z przezroczystym sprite "szklanym", które są zdefiniowane jako "sprites potomne", tj. sprites dzielące swoje pole ograniczające z poprzednimi sprites za pomocą obwiedni (sprites platformowe). </p><p>
@@ -304,7 +304,7 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
 </p><h4 _msttexthash="572221" _msthash="145">Wiele sprites naziemnych</h4>
 
 <p _msttexthash="70915000" _msthash="146"> Przykład 3 pokazuje, jak używać wielu sprite'ów ziemi dla kafla. Jest to przydatne, jeśli chcesz użyć zwykłego sprite z szyny/trawy/betonu, ale nadal musisz dodać do niego funkcje bez użycia nowej obwiedni. W tym celu używana jest składnia sprites współużytkujących poprzednią obwiednię, ale przed zdefiniowaniem pierwszej definicji obwiedni. </p><p _msttexthash="10492742" _msthash="147"> Przykład definiuje dwa typy punktów trasy, pierwszy składa się wyłącznie z sprites naziemnych, a drugi z dodaną sprite budynku. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1580462" _msthash="148"> Przykład 3 (użycie wielu sprites gruntowych):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1580462" _msthash="148"> Przykład 3 (użycie wielu sprites gruntowych):</font><br>
 <pre>layout(_WAYP2,
 // w/o building
   tile(
@@ -312,10 +312,10 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
       regular(0, xyoff(0,0)) // overlay 
   )
   tile(
-      ground(1011) // track
+     ground(1011) // track
       regular(1, xyoff(0,0)) // overlay 
   )
-
+</pre><pre>
 // w building
   tile(
       ground(1012) // track
@@ -328,7 +328,7 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
       regular(3, xyz(0,0,0),dxdydz(5,16,10)) // building
   )
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p _msttexthash="62804755" _msthash="149"> Zauważ, że &lt;xpixeloffset&gt; i &lt;ypixeloffset&gt; w OpenTTD odnoszą się do zwykłego miejsca podłoży, ale są ignorowane w TTDPatch i ustawione na zero. Tak więc, w przypadku opracowywania nowego GRF, który musi być kompatybilny z obydwoma programami, należy zawsze zachować &lt;xpixeloffset&gt; i &lt;ypixeloffset&gt; zero, aby uzyskać ten sam efekt w obu. </p><p _msttexthash="104218153" _msthash="150"> Zauważ jednak, że ze względu na złą specyfikację w zwykłym nfo, obie implementacje nie uwzględniają ustawienia GROUNDSPRITES w flagach funkcji właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">()</a>, stąd te "wielokrotne sprite'y gruntowe" muszą być zawsze częścią zestawu sprite'ów budowlanych i nie mogą być częścią innego zestawu sprite'ów dla sprite'ów gruntowych. W związku z tym nie można sprawdzić wielu sprite'ów gruntu za pomocą funkcji <a href="#spritetype" _istranslated="1">spritetype()</a>. </p><p>
@@ -343,59 +343,61 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
 </p><h4 _msttexthash="741923" _msthash="154">Zaawansowany układ sprites</h4>
 
 <p _msttexthash="144034488" _msthash="155"> Przykład 4 pokazuje, jak skorzystać z "zaawansowanego układu sprites" w przypadku powtarzających się układów stacji. Dobrym przykładem może być układ stacji z koniecznością powtarzania się, tylko dla różnych sprites ładunku, co można przedstawić poprzez ponowne zabarwienie przykładowego sprite'a ładunku. Zaawansowany układ sprite'ów dla stacji daje możliwość po prostu włączenia recolor sprite'ów do ich własnego bloku sprites i łatwego dostępu do nich za pomocą funkcji układu. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2674425" _msthash="156"> Przykład 4 (wykorzystanie rejestrów i zmiana koloru sprites):</font><br>
-<pre>asl_on()
+</p><div class="noteblock"><table><td>
+Przykład 4 (wykorzystanie rejestrów i zmiana koloru sprites):<br>
+<pre>
+asl_on()
 
 layout(ADVTEST,
-  tile(
-    ground(1012) 
-    recolour(0, xyz(8,8,0), dxdydz(8,8,8), 0, aslflags({OFFSET_RCSPRITE,
-	CUSTOM_RCSPRITE, RESOLVE_RCSPRITE}), registers({11,4}))
-  )
-  tile(
-    ...
-  )
+&nbsp;  tile(
+&nbsp;&nbsp;    ground(1012) 
+&nbsp;&nbsp;    recolour(0, xyz(8,8,0), dxdydz(8,8,8), 0, aslflags({OFFSET_RCSPRITE,
+&nbsp;&nbsp;&nbsp;	CUSTOM_RCSPRITE, RESOLVE_RCSPRITE}), registers({11,4}))
+&nbsp;  )
+&nbsp;  tile(
+&nbsp;&nbsp;   ...
+&nbsp;  )
 )
 
 // building sprites
 spriteblock(
-  set(
-    sprite(advtest.pcx 10 10 09 22 32 -14 -16)
-  )
+&nbsp;  set(
+&nbsp;&nbsp;    sprite(advtest.pcx 10 10 09 22 32 -14 -16)
+&nbsp;  )
 )
 
 def(0) spriteset(little(0))
 
 // recolour sprites - orange and blue
 spriteblock(
-  set(
-    colourtable(DOSMAP,
-      62 .. 67, C0 .. C5,
-    )
-    colourtable(DOSMAP,
-      62 .. 67, 92 .. 97,
-    )
-  )
+&nbsp;  set(
+&nbsp;&nbsp;    colourtable(DOSMAP,
+&nbsp;&nbsp;      62 .. 67, C0 .. C5,
+&nbsp;&nbsp;    )
+&nbsp;&nbsp;   colourtable(DOSMAP,
+&nbsp;&nbsp;      62 .. 67, 92 .. 97,
+&nbsp;&nbsp;    )
+&nbsp;  )
 )
 
 def(1) spriteset(little(0))
 
 def(2) spritetype(
-	ref(1) if(4) // recolour sprites
-	ref(0) else  // building sprites
+&nbsp;	ref(1) if(4) // recolour sprites
+&nbsp;	ref(0) else  // building sprites
 )
 
 def(3) setregisters(11,1,ref(2)) // 2nd recolour entry: blue
 
 def(4) callback(
-	cbr(0) if(CB_LAYOUT)
-	ref(3) else // graphics
+&nbsp;	cbr(0) if(CB_LAYOUT)
+&nbsp;	ref(3) else // graphics
 )
 
 makestation(ADVTEST,
-	default(ref(4))
+&nbsp;	default(ref(4))
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p _msttexthash="95575779" _msthash="157"> Należy pamiętać, że rejestry używane w zaawansowanym układzie kształtów muszą być ustawione wewnątrz łańcucha grafiki, a nie w łańcuchu wywołania zwrotnego. Odbywa się to w def(3), gdzie funkcja <a href="https://github.com/extrazi/pl_m4nfo/wiki/generalFunctions#setregister" _istranslated="1">setregisters()</a> ustawia rejestr '11' na wartość '1', tj. drugi wpis recolor sprrite. W def(2) łańcuch grafiki jest podzielony na łańcuch dla sprites budynku, def(0), i dodatkowy łańcuch dla sprites rekolorowych, def(1). </p><p _msttexthash="103597676" _msthash="158"> W układzie sprite jest definiowany do ponownego kolorowania za pomocą funkcji recolour(), przy czym pierwszy parametr ustawia sprite budynku, a 4. parametr ustawia sprite recolor, oba w tym przypadku "0". Parametr 5 określa flagi OFFSET_RCSPRITE, CUSTOM_RCSPRITE i RESOLVE_RCSPRITE, a parametr 6 określa rejestr, który ma być użyty do zdefiniowania przesunięcia sprite recolor oraz łańcuch grafiki do rozpoznawania sprite'ów recolor (4). </p><p>
@@ -407,7 +409,7 @@ makestation(ADVTEST,
 </p><p>
 <a name="patchlayout"></a></p><h3><a name="patchlayout" _msttexthash="2511678" _msthash="163">patchlayout(&lt;parametr&gt;, &lt;liczba-kafli&gt;, &lt;liczba-sprite&gt;)</a></h3>
 <p _msttexthash="144215968" _msthash="164"> Ta funkcja może być używana do modyfikowania dużych układów w odniesieniu do ponownego kolorowania. Odnosi się do górnych 2 bajtów numeru sprite, który zawiera jego translację recolor, patrz przykłady. W ten sposób można zastosować różne niestandardowe zmiany koloryzacji, w zależności od dostarczonego parametru. Ponadto możliwe byłoby przekształcenie sprite używającego koloru firmowego w sprite, który zostanie ponownie pokolorowany przez niestandardowe ponowne kolorowanie lub odwrotnie. </p><p _msttexthash="55182842" _msthash="165"> Pierwszy parametr musi być parametrem grf definiującym liczbę sprites recolor, która ma być użyta, z liczbą płytek do przetworzenia podaną przez parametr 2 i liczbą sprites budynków na kafel podaną przez parametr 3. Funkcja patchlayout() musi bezpośrednio poprzedzać skojarzoną z nią funkcję layout(). </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="170885" _msthash="166"> Przykład 1:</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="170885" _msthash="166"> Przykład 1:</font><br>
 <pre>define(_COLOUR,4)
 
 setparameter(_COLOUR, 0x314) // TTD recolour sprite
@@ -418,24 +420,26 @@ patchlayout(_COLOUR, 90, 1)
 layout(LOW_BLOCK,
 // 0
 //	 F4 03 00 00  00 00 00 10 10 18 45 84 &lt;00 00&gt; 80
-  tile(
-	ground(1012)
-	compcol(24, xyz(0,0,0), dxdydz(16,16,24))
-  )
+&nbsp;  tile(
+&nbsp;&nbsp;	ground(1012)
+&nbsp;&nbsp;	compcol(24, xyz(0,0,0), dxdydz(16,16,24))
+&nbsp;  )
 ...
 // 89
 //	 F3 03 00 00 00 00 00 10 10 18 51 84 &lt;00 00&gt; 80
-  tile(
-	ground(1011)
-	compcol(36, xyz(0,0,0), dxdydz(16,16,24))
-  )
+&nbsp;  tile(
+&nbsp;&nbsp;	ground(1011)
+&nbsp;&nbsp;	compcol(36, xyz(0,0,0), dxdydz(16,16,24))
+&nbsp;  )
 )
-</pre>
+</pre></td></table>
 </div>
 
 <p _msttexthash="4624620" _msthash="167"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 90 płytek tego układu. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="171080" _msthash="168"> Przykład 2:</font><br>
-<pre>define(_COLOUR,4)
+</p><div class="noteblock"><table><td>
+Przykład 2:<br>
+<pre>
+define(_COLOUR,4)
 
 setparameter(_COLOUR, 0x314) // TTD recolour sprite
 ...
@@ -443,23 +447,21 @@ skipif(1, getowngrfparameter(0), BITSET, _COLOUR)
 patchlayout(_COLOUR, 2, 2)
 
 layout(OPASS_LOW,
-// F4 03 00 00 00 00 00 05 05 08 2D 84 &lt;00 00&gt;
-//	     00 00 00 10 10 18 2E 84 &lt;00 00&gt; 80
-// F3 03 00 00 00 00 00 05 05 08 2F 84 &lt;00 00&gt;
-//	     00 00 00 10 10 18 30 84 &lt;00 00&gt; 80
-    tile(
-	ground(1012)
-	compcol(0, xyz(0,0,0), dxdydz(5,5,8))
-	compcol(1, xyz(0,0,0), dxdydz(16,16,24))
-    )
-    tile(
-	ground(1011)
-	compcol(2, xyz(0,0,0), dxdydz(5,5,8))
-	compcol(3, xyz(0,0,0), dxdydz(16,16,24))
-    )
-)
-</pre>
-</div>
+// F4 03 00 00 00 00 00 05 05 08 2D 84 <00 00>
+//	     00 00 00 10 10 18 2E 84 <00 00> 80
+// F3 03 00 00 00 00 00 05 05 08 2F 84 <00 00>
+//	     00 00 00 10 10 18 30 84 <00 00> 80
+&nbsp;	tile(
+&nbsp;&nbsp;		ground(1012)
+&nbsp;&nbsp;		compcol(0, xyz(0,0,0), dxdydz(5,5,8))
+&nbsp;&nbsp;		compcol(1, xyz(0,0,0), dxdydz(16,16,24))
+&nbsp;	)
+&nbsp;	tile(
+&nbsp;&nbsp;		ground(1011)
+&nbsp;&nbsp;		compcol(2, xyz(0,0,0), dxdydz(5,5,8))
+&nbsp;&nbsp;		compcol(3, xyz(0,0,0), dxdydz(16,16,24))
+&nbsp;	)
+)</pre></td></table></div>
 
 <p _msttexthash="7582003" _msthash="169"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 2 płytek tego układu z 2 sprites budynku każda. </p><p _msttexthash="30491773" _msthash="170"> Zauważ, że nie jest możliwe przekolorowanie ani sprites naziemnych, ani sprites "potomnych" (tj. tych, które dzielą obwiednię z poprzedzającym ją sprite z własną obwiednią). Zobacz opis funkcji <a href="#Description" _istranslated="1"> regular(), compcol() i recolour()</a>. </p>
 <p>
@@ -590,19 +592,19 @@ test_pltpos(&lt;blok&gt;)<br ></a></td>
 W przypadku REGISTER jako pierwszego parametru, współrzędna nie jest wyraźnie podana, ale przyjmuje się jako wynik poprzedniego obliczenia. </p><p>
 <a name="anim_trigger"></a></p><h3><a name="anim_trigger" _msttexthash="390988" _msthash="247">anim_trigger(&lt;blok&gt;)</a></h3>
 <p _msttexthash="4654377" _msthash="248"> Ta funkcja zwraca bieżący <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#animationtriggers" _istranslated="1">wyzwalacz animacji</a> podczas wywołania zwrotnego <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_ACONTROL" _istranslated="1">CB_ACONTROL</a>. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="973128" _msthash="249"> Przykład (animacja stacji uchwytu):</font><br>
+</p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="973128" _msthash="249"> Przykład (animacja stacji uchwytu):</font><br>
 <pre>def(8) anim_trigger(
 	animcontrol(0, SND_HORN) if(BUILT) // start animation on construction
 	ref(6) if(NEWCARGO)     // probably start of animation when cargo arrives 
 	animcontrol(A_NOP) else // do nothing
 )
-
+</pre><pre>
 def(9)callback(
 	ref(8) if(CB_ACONTROL) // animation control
 	ref(7) if(CB_AFRAME)   // animation frames
 	ref(1) else	       // graphics
 )	
-</pre>
+</pre></td></table>
 </div>
 <br>
 
@@ -630,12 +632,14 @@ def(9)callback(
 <p _msttexthash="24415924" _msthash="276"> Ta funkcja zwraca liczbę miesięcy, w których wyłączne prawa transportowe, które zostały zakupione w okolicy, będą nadal obowiązywać. Jeśli jest różny od zera, stacja nie otrzyma żadnego ładunku. </p><p>
 <a name="pbsinfo"></a></p><h3><a name="pbsinfo" _msttexthash="240838" _msthash="277">pbsinfo(&lt;blok&gt;)</a></h3>
 <p>
-<font _mstmutation="1" _msttexthash="28310204" _msthash="278"><a href="http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html" class="patchlink" title="Allow multiple trains to share a junction" _mstmutation="1" _istranslated="1">Sygnalizacja oparta na trasie (PBS)</a> to funkcja, która umożliwia wielu pociągom współdzielenie bloku sygnałowego, o ile ich trasy nie kolidują. To znacznie poprawia wejścia i wyjścia ze stacji, a także skrzyżowań. </font></p><p _msttexthash="31258201" _msthash="279"> Gdy pociąg zbliża się do skrzyżowania opartego na trasie, zarezerwuje przez nie trasę. Jeśli pożądana trasa innego pociągu przecina trasę tego pociągu, czeka on na sygnał, aby zarezerwować trasę przed wjazdem na skrzyżowanie. </p><p _msttexthash="1476306" _msthash="280"> Ta funkcja zwraca następującą wartość: </p><p>
+<font _mstmutation="1" _msttexthash="28310204" _msthash="278"><a href="http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html" class="patchlink" title="Allow multiple trains to share a junction" _mstmutation="1" _istranslated="1">Sygnalizacja oparta na trasie (PBS)</a> to funkcja, która umożliwia wielu pociągom współdzielenie bloku sygnałowego, o ile ich trasy nie kolidują. To znacznie poprawia wejścia i wyjścia ze stacji, a także skrzyżowań. </font></p><p _msttexthash="31258201" _msthash="279"> Gdy pociąg zbliża się do skrzyżowania opartego na trasie, zarezerwuje przez nie trasę. Jeśli pożądana trasa innego pociągu przecina trasę tego pociągu, czeka on na sygnał, aby zarezerwować trasę przed wjazdem na skrzyżowanie. </p><p _msttexthash="1476306" _msthash="280"> Ta funkcja zwraca następującą wartość: </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell" colspan="2"><b _msttexthash="160875" _msthash="281">Wartość</b></td><td class="wikicell"><b _msttexthash="114439" _msthash="282">Etykieta</b></td><td class="wikicell"><b _msttexthash="46072" _msthash="283">Opis</b></td>
-</tr><tr><td class="wikicell" _msttexthash="5005" _msthash="284">7</td><td class="wikicell" _msttexthash="15288" _msthash="285">111</td><td class="wikicell" _msttexthash="130065" _msthash="286">PBSRESERVED</td><td class="wikicell" _msttexthash="420979" _msthash="287">Utwór zarezerwowany</td></tr>
-<tr><td class="wikicell" _msttexthash="4732" _msthash="288">4</td><td class="wikicell" _msttexthash="15067" _msthash="289">100</td><td class="wikicell" _msttexthash="168077" _msthash="290">PBSUNRESERVED</td><td class="wikicell" _msttexthash="408356" _msthash="291">Utwór bez rezerwacji</td></tr>
-<tr><td class="wikicell" _msttexthash="4550" _msthash="292">2</td><td class="wikicell" _msttexthash="15080" _msthash="293">010</td><td class="wikicell" _msttexthash="69121" _msthash="294">PBSNONE</td><td class="wikicell" _msttexthash="81796" _msthash="295">brak PBS</td></tr>
+<tbody><tr><td class="wikicell" colspan="2"><b >Wartość</b></td><td ><b >Etykieta</b></td><td ><b >Opis</b></td>
+
+</tr><tr><td >7</td><td >111</td><td >PBSRESERVED</td><td >Tor zarezerwowany</td></tr>
+<tr><td >4</td><td >100</td><td >PBSUNRESERVED</td><td >Tor bez rezerwacji</td></tr>
+<tr><td >2</td><td >010</td><td >PBSNONE</td><td >brak PBS</td></tr>
 </tbody></table>
 
 </p><p _msttexthash="77256218" _msthash="296"> Bity są zdefiniowane w ten sposób, aby umożliwić łatwy powrót do przypadków innych niż PBS. Jeśli potrzebujesz grafiki do pokazania stanu "bez rezerwacji" w przypadkach innych niż PBS, użyj bitu 0, ale jeśli potrzebujesz stanu "zarezerwowany" w przypadkach innych niż PBS, użyj bitu 1. Aby jawnie sprawdzić, czy Usługa książek telefonicznych jest aktywna, użyj bitu 2. </p><p _msttexthash="2616159" _msthash="297"> Wszystkie inne bity są zarezerwowane i nie wolno ich używać. </p><p _msttexthash="27713777" _msthash="298"> W tej chwili włączanie / wyłączanie PBS odnosi się do ustawienia przełącznika, w przyszłej wersji alfa będzie faktycznie odnosić się do tego, czy przełącznik jest włączony, a bieżący blok faktycznie używa PBS. </p><p>
@@ -665,31 +669,35 @@ def(9)callback(
 </ul>
 
 <p _msttexthash="32723561" _msthash="320"> W zależności od rodzaju stacji, powyższe funkcje uwzględniają różne sekcje danej stacji. W przypadku stacji regularnych oceniana jest cała stacja; a dla stacji nieregularnych liczona jest cała długość i wszystkie przyległe perony. </p><p _msttexthash="76338483" _msthash="321"> Termin "liczenie" odnosi się tutaj do rozpoczęcia od danego kafla i liczenia płytek we wszystkich czterech kierunkach. Dwa kierunki wyrównane z kierunkiem stacji będą długością stacji, a pozostałe dwa kierunki podają liczbę peronów, patrz rysunek.
-Dla wszystkich powyższych funkcji liczenie zatrzymuje się na krawędzi stacji, tj. pierwszym kafelku niestacji. </p><p _msttexthash="250249519" _msthash="322"> Jak pokazano na powyższym rysunku, funkcje liczą się albo od najbardziej wysuniętej na północ krawędzi stacji, albo od jej najbardziej wysuniętej na południe krawędzi (plt_numrev(), plt_posrev()). Dla funkcji plt_midpos() i plt_midnum() ich format zwracany to pozycje <b _istranslated="1">liczone od środka</b>, tj. środkowy kafel ma "numer platformy" = 0 i "pozycja wzdłuż platformy" = 0. Dla parzystych długości i liczby peronów środkowa kafel znajduje się w pozycji długość/2 lub liczba peronów/2, np. dla długości = 6, jest to kafel 3 (tj. czwarta kafel ). Liczenie preferuje dodatkową liczbę ujemną dla liczby parzystej (ponieważ dostępnych jest 8 liczb ujemnych, ale tylko 7 dodatnich): </p><p>
+Dla wszystkich powyższych funkcji liczenie zatrzymuje się na krawędzi stacji, tj. pierwszym kafelku niestacji. </p><p _msttexthash="250249519" _msthash="322"> Jak pokazano na powyższym rysunku, funkcje liczą się albo od najbardziej wysuniętej na północ krawędzi stacji, albo od jej najbardziej wysuniętej na południe krawędzi (plt_numrev(), plt_posrev()). Dla funkcji plt_midpos() i plt_midnum() ich format zwracany to pozycje <b _istranslated="1">liczone od środka</b>, tj. środkowy kafel ma "numer platformy" = 0 i "pozycja wzdłuż platformy" = 0. Dla parzystych długości i liczby peronów środkowa kafel znajduje się w pozycji długość/2 lub liczba peronów/2, np. dla długości = 6, jest to kafel 3 (tj. czwarta kafel ). Liczenie preferuje dodatkową liczbę ujemną dla liczby parzystej (ponieważ dostępnych jest 8 liczb ujemnych, ale tylko 7 dodatnich): </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell" <b="" _msttexthash="72644" _msthash="323">Hrabia</td><td class="wikicell"><b _msttexthash="78169" _msthash="324">Liczby</b></td>
-</tr><tr><td class="wikicell" _msttexthash="4459" _msthash="325">1</td><td class="wikicell align=center"><pre>          0</pre></td>
-</tr><tr><td class="wikicell" _msttexthash="4550" _msthash="326">2</td><td class="wikicell align=center"><pre>      -1  0</pre></td>
-</tr><tr><td class="wikicell" _msttexthash="4641" _msthash="327">3</td><td class="wikicell align=center"><pre>      -1  0  1</pre></td>
-</tr><tr><td class="wikicell" _msttexthash="4732" _msthash="328">4</td><td class="wikicell align=center"><pre>   -2 -1  0  1</pre></td>
-</tr><tr><td class="wikicell" _msttexthash="4823" _msthash="329">5</td><td class="wikicell align=center"><pre>   -2 -1  0  1  2</pre></td>
-</tr><tr><td class="wikicell" _msttexthash="4914" _msthash="330">6</td><td class="wikicell align=center"><pre>-3 -2 -1  0  1  2</pre></td>
-</tr></tbody></table>
+<tr><td class="wikicell"<b><span title=Licz>Count</span></b></td><td class="wikicell"><b>Liczby</b></td>
+<tr><td >1</td><td align=center"><pre>          0</pre></td>
+<tr><td >2</td><td align=center"><pre>      -1  0</td>
+<tr><td >3</td><td align=center"><pre>      -1  0  1</pre></td>
+<tr><td >4</td><td align=center"><pre>   -2 -1  0  1</pre></td>
+<tr><td >5</td><td align=center"><pre>   -2 -1  0  1  2</pre></td>
+<tr><td >6</td><td align=center"><pre>-3 -2 -1  0  1  2</pre></td>
+</table>
 
-</p><p _msttexthash="6029738" _msthash="331"> Dostęp do liczb ujemnych uzyskuje się za pomocą funkcji aux signed() w funkcji if(). Zobacz przykład. </p><p _msttexthash="26768079" _msthash="332"> Aby odróżnić liczbę peronów od pozycji na peronach na całej stacji, lub tylko o odcinku kafli stacji budowanych w połączeniu z bieżącym kaflem, m4nfo używa funkcji nawiasu self(). Zobacz przykład poniżej. </p><p _msttexthash="29030131" _msthash="333"> Niektóre z powyższych funkcji umożliwiają użycie funkcji shiftmask(). Ponieważ liczba i długość peronów stacji jest ograniczona do 15, parametr przesunięcia jest ograniczony do zakresu 0 .. 3, a parametr mask do zakresu 1 .. 15 (0x0F). </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1673841" _msthash="334"> Przykład (sprawdź pozycję platformy i numery):</font><br>
-<pre>// single or multi tile?
+</p><p _msttexthash="6029738" _msthash="331"> Dostęp do liczb ujemnych uzyskuje się za pomocą funkcji aux signed() w funkcji if(). Zobacz przykład. </p><p _msttexthash="26768079" _msthash="332"> Aby odróżnić liczbę peronów od pozycji na peronach na całej stacji, lub tylko o odcinku kafli stacji budowanych w połączeniu z bieżącym kaflem, m4nfo używa funkcji nawiasu self(). Zobacz przykład poniżej. </p><p _msttexthash="29030131" _msthash="333"> Niektóre z powyższych funkcji umożliwiają użycie funkcji shiftmask(). Ponieważ liczba i długość peronów stacji jest ograniczona do 15, parametr przesunięcia jest ograniczony do zakresu 0 .. 3, a parametr mask do zakresu 1 .. 15 (0x0F). </p>
+<p>
+</p><div class="noteblock"><table><td>
+Przykład (sprawdź pozycję platformy i numery):<br>
+<pre>
+// single or multi tile?
 def(6) plt_total(
 	ref(24) if(1) // single
 	ref(5) else   // not single
 )
-
+</pre><pre>
 // position at platform
 def(7) plt_pos(
 	ref(6) if(0) // edge back 
 	ref(3) else  // edge front or middle 
 )
-
+</pre><pre>
 // index of station tiles
 def(8) plt_index(
 	self(
@@ -701,7 +709,7 @@ def(8) plt_index(
 		cbr(12) else
  	)
 )
-
+</pre><pre>
 def(9) plt_midpos(
 	self(
 		ref(0x76) if(signed(-2))
@@ -711,7 +719,7 @@ def(9) plt_midpos(
 		ref(0x79) else
 	)
 )
-</pre>
+</pre></td></table>
 </div>
 <br>
 
