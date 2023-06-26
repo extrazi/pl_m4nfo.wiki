@@ -26,7 +26,7 @@
 
 <p>
 </p><ul>
-<li _msttexthash="208000" _msthash="5">Wprowadzenie </li><li><a href="#SpriteFunctions" _msttexthash="666185" _msthash="6">Definicja układu kafelków</a>
+<li _msttexthash="208000" _msthash="5">Wprowadzenie </li><li><a href="#SpriteFunctions" _msttexthash="666185" _msthash="6">Definicja układu kafli</a>
 <ul>
 <li><a href="#SpriteFunctions" _msttexthash="77389" _msthash="7">Format</a>
 </li><li><a href="#Description" _msttexthash="46072" _msthash="8">Opis</a>
@@ -36,14 +36,14 @@
 </li></ul>
 </li><li><a href="#Examples" _msttexthash="172861" _msthash="11">Przykłady</a>
 <ul>
-<li><a href="#Examples" _msttexthash="799370" _msthash="12">Prosta płytka stacji peronowej</a>
-</li><li><a href="#Example2" _msttexthash="5149092" _msthash="13">Prosty kafelek stacji peronowej wykorzystujący duszki podrzędne (przezroczystość)</a>
-</li><li><a href="#Example3" _msttexthash="986765" _msthash="14">Używanie wielu duszków naziemnych</a>
+<li><a href="#Examples" _msttexthash="799370" _msthash="12">Prosty kafel stacji peronowej</a>
+</li><li><a href="#Example2" _msttexthash="5149092" _msthash="13">Prosty kafel stacji peronowej wykorzystujący sprites podrzędne (przezroczystość)</a>
+</li><li><a href="#Example3" _msttexthash="986765" _msthash="14">Używanie wielu sprites naziemnych</a>
 </li><li><a href="#Example4" _msttexthash="1503606" _msthash="15">Korzystanie z niestandardowych fundamentów</a>
 </li><li><a href="#Example5" _msttexthash="916123" _msthash="16">Zaawansowany układ kształtów</a>
 </li></ul>
-</li><li><a href="#copylayout" _msttexthash="718289" _msthash="17">Kopiowanie układu kafelków</a>
-</li><li><a href="#patchlayout" _msttexthash="1385215" _msthash="18">Instalowanie poprawek do układu kafelków</a>
+</li><li><a href="#copylayout" _msttexthash="718289" _msthash="17">Kopiowanie układu kafli</a>
+</li><li><a href="#patchlayout" _msttexthash="1385215" _msthash="18">Instalowanie poprawek do układu kafli</a>
 </li></ul>
 
 </li><li><a href="#PerformanceFunctions" _msttexthash="635128" _msthash="19">Funkcje wydajności stacji</a>
@@ -59,19 +59,19 @@
 </p><div class="titlebar" _msttexthash="208000" _msthash="22">Wprowadzenie</div>
 
 <p _msttexthash="1873209" _msthash="23"> W m4nfo stacje wykorzystują cztery rodzaje funkcji: </p><ul>
-<li _msttexthash="4425096" _msthash="24">funkcje do definiowania <a href="#SpriteFunctions" _istranslated="1">układu płytek</a> z duszków, współrzędnych i informacji 3D, </li><li _msttexthash="53113970" _msthash="25">funkcje do uzyskiwania informacji o bieżących (lub sąsiednich) właściwościach kafelka, takich jak liczba lub długość platform, typ terenu, nachylenie terenu itp., A także funkcje uzyskujące dostęp do zmiennych wewnętrznych gry, takich jak bieżąca data, klimat itp.
+<li _msttexthash="4425096" _msthash="24">funkcje do definiowania <a href="#SpriteFunctions" _istranslated="1">układu kafli</a> z sprites, współrzędnych i informacji 3D, </li><li _msttexthash="53113970" _msthash="25">funkcje do uzyskiwania informacji o bieżących (lub sąsiednich) właściwościach kafla, takich jak liczba lub długość platform, typ terenu, nachylenie terenu itp., A także funkcje uzyskujące dostęp do zmiennych wewnętrznych gry, takich jak bieżąca data, klimat itp.
 Zobacz <a href="#PerformanceFunctions" _istranslated="1">funkcje wydajności stacji</a>,</li>
 <li _msttexthash="4379700" _msthash="26"><a href="#AuxiliaryFunctions" _istranslated="1">funkcje pomocnicze</a>, które są wykorzystywane przez te dwa pierwsze rodzaje funkcji,</li>
 <li _msttexthash="4147546" _msthash="27">Funkcje globalne, które są ważne nie tylko dla stacji, ale dla wszystkich funkcji.</li>
 </ul>
 
 <p>
-<a name="SpriteFunctions"></a></p><h2><a name="SpriteFunctions" _msttexthash="1189916" _msthash="28">Funkcje definiowania układu kafelków</a></h2>
+<a name="SpriteFunctions"></a></p><h2><a name="SpriteFunctions" _msttexthash="1189916" _msthash="28">Funkcje definiowania układu kafli</a></h2>
 <p>
 </p><div class="titlebar" _msttexthash="77389" _msthash="29">Format</div>
 
-<p _msttexthash="12760774" _msthash="30"> W przypadku kafelków stacji układ kafelków określa, jakie duszki powinny być wyświetlane, gdzie mają być wyświetlane i w jakiej kolejności. </p><p _msttexthash="101102391" _msthash="31"> Ponieważ w TTD układ kafelków dla stacji jest nieco inny niż dla budynków i obiektów, musi to być również odzwierciedlone przez m4nfo.
-Głównym powodem tej różnicy jest to, że dla stacji układ kafelków jest oddzielony od prawdziwych <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">sprite'ów zdefiniowanych w spriteblock()</a> i dostępnych za pomocą funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">spriteset(),</a> a w ten sposób układ może łatwo obsługiwać różne zestawy duszków o tej samej strukturze układu. </p><p>
+<p _msttexthash="12760774" _msthash="30"> W przypadku kafli stacji układ kafli określa, jakie sprites powinny być wyświetlane, gdzie mają być wyświetlane i w jakiej kolejności. </p><p _msttexthash="101102391" _msthash="31"> Ponieważ w TTD układ kafli dla stacji jest nieco inny niż dla budynków i obiektów, musi to być również odzwierciedlone przez m4nfo.
+Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzielony od prawdziwych <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">sprite'ów zdefiniowanych w spriteblock()</a> i dostępnych za pomocą funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations" _istranslated="1">spriteset(),</a> a w ten sposób układ może łatwo obsługiwać różne zestawy sprites o tej samej strukturze układu. </p><p>
 </p><div class="simplebox"><font _mstmutation="1" _msttexthash="17577209" _msthash="32"> layout(&lt;ID&gt;, {&lt;tile&gt;(<br _mstmutation="1" _istranslated="1"> [label,] &lt;groundsprite&gt; {&lt;buildingsprite&gt;(&lt;xoffset, yoffset, zoffset&gt; &lt;xextent, yextent, zextent&gt;) |<br _mstmutation="1" _istranslated="1"> &lt;buildingsprite&gt;(&lt;xpixeloffset,<br _mstmutation="1" _istranslated="1"> ypixeloffset&gt;)}</font><br>
 &nbsp;&nbsp;}<br>
 )
@@ -81,15 +81,15 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafelków jest od
 <a name="Description"></a>
 </p><div class="titlebar" _msttexthash="46072" _msthash="33">Opis</div>
 
-<p _msttexthash="98807332" _msthash="34"> W przypadku płytek stacji istnieją dwa rodzaje duszków. Pierwszy typ ustanawia nową <a href="http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates" class="nfospeclink" _istranslated="1">obwiednię 3D</a> do użycia przez sorter kształtów. Drugi typ współdzieli obwiednię 3D poprzedniego duszka. Nie może być większy od duszka, który ustanowił obwiednię, ani też żadna jego część nie może znajdować się poza tym polem. Dla uproszczenia może mieć dokładnie takie same wymiary jak ikonka, z którą dzieli obwiednię. </p><p _msttexthash="133545542" _msthash="35"> Obwiednia 3D jest używana przez sorter sprite'ów TTD do określenia kolejności rysowania duszków, a także do poinformowania go, które duszki mają zostać narysowane, ponieważ te, których obwiednia znajduje się poza aktualnie zaktualizowanym prostokątem ekranu, nie zostaną narysowane. Upewnij się, że obwiednia 3D jest wystarczająco duża, aby pomieścić całego duszka, ale nie tak duża, aby sorter kształtów nie mógł określić, które duszki powinny znajdować się z przodu. </p><p _msttexthash="28486822" _msthash="36"> Oznacza to, że kolejność, w jakiej duszki są określone, nie ma znaczenia. Sprite'y zawsze będą losowane od tyłu do przodu, w kolejności, którą sorter duszków uzna za poprawną, z ich obwiedni. Istnieją jednak dwa wyjątki: </p><ul>
-<li _msttexthash="4409587" _msthash="37"> Sprite'y dzielące tę samą obwiednię będą zawsze rysowane w podanej kolejności. </li><li _msttexthash="19523179" _msthash="38"> Okno budowy stacji nie korzysta z sortera kształtów. Kafelki, które mogą być wyświetlane w tym oknie, muszą być określone w odpowiedniej kolejności rysowania, od tyłu do przodu. </li></ul>
+<p _msttexthash="98807332" _msthash="34"> W przypadku kafli stacji istnieją dwa rodzaje sprites . Pierwszy typ ustanawia nową <a href="http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates" class="nfospeclink" _istranslated="1">obwiednię 3D</a> do użycia przez sorter kształtów. Drugi typ współdzieli obwiednię 3D poprzedniego sprite. Nie może być większy od sprite, który ustanowił obwiednię, ani też żadna jego część nie może znajdować się poza tym polem. Dla uproszczenia może mieć dokładnie takie same wymiary jak ikonka, z którą dzieli obwiednię. </p><p _msttexthash="133545542" _msthash="35"> Obwiednia 3D jest używana przez sorter sprite'ów TTD do określenia kolejności rysowania sprites, a także do poinformowania go, które sprites mają zostać narysowane, ponieważ te, których obwiednia znajduje się poza aktualnie zaktualizowanym prostokątem ekranu, nie zostaną narysowane. Upewnij się, że obwiednia 3D jest wystarczająco duża, aby pomieścić całego sprite, ale nie tak duża, aby sorter kształtów nie mógł określić, które sprites powinny znajdować się z przodu. </p><p _msttexthash="28486822" _msthash="36"> Oznacza to, że kolejność, w jakiej sprites są określone, nie ma znaczenia. Sprite'y zawsze będą losowane od tyłu do przodu, w kolejności, którą sorter sprites uzna za poprawną, z ich obwiedni. Istnieją jednak dwa wyjątki: </p><ul>
+<li _msttexthash="4409587" _msthash="37"> Sprite'y dzielące tę samą obwiednię będą zawsze rysowane w podanej kolejności. </li><li _msttexthash="19523179" _msthash="38"> Okno budowy stacji nie korzysta z sortera kształtów. Kafle, które mogą być wyświetlane w tym oknie, muszą być określone w odpowiedniej kolejności rysowania, od tyłu do przodu. </li></ul>
 
-<p _msttexthash="30712435" _msthash="39"> Podobnie jak w przypadku <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#spritelayout-functions" _istranslated="1">domów, płytek przemysłowych i obiektów</a>, m4nfo zapewnia te same funkcje pomocnicze, które mają być używane w definicjach układu płytek, ale z nieco inną składnią niż dla wyżej wymienionych funkcji: </p><p>
+<p _msttexthash="30712435" _msthash="39"> Podobnie jak w przypadku <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#spritelayout-functions" _istranslated="1">domów, kafli przemysłowych i obiektów</a>, m4nfo zapewnia te same funkcje pomocnicze, które mają być używane w definicjach układu kafli, ale z nieco inną składnią niż dla wyżej wymienionych funkcji: </p><p>
 <table class="wikitable">
 <tbody><tr>
 <td class="wikicell"><b _msttexthash="249522" _msthash="40">Termin układu</b></td>
 <td class="wikicell"><b _msttexthash="201682" _msthash="41">M4NFO, funkcja</b></td></tr>
-<tr><td class="wikicell" _msttexthash="131469" _msthash="42">&lt;płytka&gt;</td><td class="wikicell" _msttexthash="214656" _msthash="43"><a href="#tile">tile()</a> | xtile()</td></tr>
+<tr><td class="wikicell" _msttexthash="131469" _msthash="42">&lt;kafel&gt;</td><td class="wikicell" _msttexthash="214656" _msthash="43"><a href="#tile">tile()</a> | xtile()</td></tr>
 <tr><td class="wikicell" _msttexthash="249301" _msthash="44">&lt;Groundsprite&gt;</td><td class="wikicell" _msttexthash="275327" _msthash="45"><a href="#ground" _istranslated="1">ziemia()</a> | NOSPRITE</td></tr>
 <tr><td class="wikicell" _msttexthash="126087" _msthash="46">&lt;budynki&gt;</td><td class="wikicell" _msttexthash="2281292" _msthash="47"><a href="#normal" _istranslated="1">regular()</a> | <a href="#notransparency" _istranslated="1">notransparency()</a> | <a href="#glass" _istranslated="1">szkło()</a> | <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#recolour" _istranslated="1">recolour()</a> | NOSPRITE</td></tr>
 <tr><td class="wikicell" _msttexthash="620620" _msthash="48">&lt;xoffset, yoffset, zoffset&gt;</td><td class="wikicell"><a href="#xyz" _msttexthash="48841" _msthash="49">xyz()</a></td></tr>
@@ -101,9 +101,9 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafelków jest od
 
 </p><p>
 <a name="layout"></a></p><h3><a name="layout" _msttexthash="215215" _msthash="56">Layout(&lt;blok&gt;)</a></h3>
-<p _msttexthash="224266016" _msthash="57"> Ta funkcja konfiguruje układ kafelków dla określonego identyfikatora stacji. Potrzebuje co najmniej dwóch wywołań funkcji tile() (lub jednego z xtile()): jednego dla kafelka w x- i drugiego dla kierunku y. Wywołania tile()/xtile() są kolejno numerowane wewnętrznie, tzn. pierwszy kafelek stacji otrzymuje numery 0/1 (kierunek x/y), drugi otrzymuje 2/3 i tak dalej. Są to numery kafelków, do których odwołuje się CB_LAYOUT wywołania zwrotnego z funkcji makestation() podczas rysowania wszystkich kafelków stacji we właściwy sposób. (Oczywiście możliwe jest użycie "etykiet" zamiast liczb podanych pośrednio, patrz następny akapit.) </p><p _msttexthash="7941869" _msthash="58"> Struktury układu mogą być używane wielokrotnie, odwołując się do różnych zestawów sprite'ów graficznych. </p><p>
+<p _msttexthash="224266016" _msthash="57"> Ta funkcja konfiguruje układ kafli dla określonego identyfikatora stacji. Potrzebuje co najmniej dwóch wywołań funkcji tile() (lub jednego z xtile()): jednego dla kafla w x- i drugiego dla kierunku y. Wywołania tile()/xtile() są kolejno numerowane wewnętrznie, tzn. pierwszy kafel stacji otrzymuje numery 0/1 (kierunek x/y), drugi otrzymuje 2/3 i tak dalej. Są to numery kafli, do których odwołuje się CB_LAYOUT wywołania zwrotnego z funkcji makestation() podczas rysowania wszystkich kafli stacji we właściwy sposób. (Oczywiście możliwe jest użycie "etykiet" zamiast liczb podanych pośrednio, patrz następny akapit.) </p><p _msttexthash="7941869" _msthash="58"> Struktury układu mogą być używane wielokrotnie, odwołując się do różnych zestawów sprite'ów graficznych. </p><p>
 <a name="tile"></a></p><h3><a name="tile" _msttexthash="461266" _msthash="59">tile([&lt;label&gt;,] &lt;block&gt;)</a></h3>
-<p _msttexthash="28183298" _msthash="60"> Ta funkcja pobiera blok definicji sprite'ów, zarówno dla duszków naziemnych, jak i duszków budynków, patrz poniżej. Kafelek może być oznaczony etykietą, aby odwołać się do niego później, np. w łańcuchu CB_LAYOUT: </p><p>
+<p _msttexthash="28183298" _msthash="60"> Ta funkcja pobiera blok definicji sprite'ów, zarówno dla sprites naziemnych, jak i sprites budynków, patrz poniżej. Kafel może być oznaczony etykietą, aby odwołać się do niego później, np. w łańcuchu CB_LAYOUT: </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="160576" _msthash="61"> Przykład:</font><br>
 <pre>layout(_ROOFS,
 	...
@@ -129,31 +129,31 @@ def(3) plt_num(
 </div>
 <br>
 
-<p _msttexthash="349153350" _msthash="62"> Funkcja xtile() może być używana do automatycznego generowania definicji ikonek dla kafelka w kierunku y, pochodzących z kafelka w x-direction. Użycie tej metody wymaga wielu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): duszki budowlane muszą być uporządkowane w taki sposób, aby ich numery sprite'ów wynosiły +1 dla płytki w kierunku y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych duszków gruntowych. Współrzędne 3D zostaną odpowiednio zamienione. Sprite'y graficzne skojarzone z kierunkami x i y układu xtile() muszą być symetryczne, aby zapewnić poprawne obwiedni, a nie można użyć funkcji xyoff(), ponieważ współrzędne kształtów graficznych są całkowicie nieznane w układach kafelków. </p><p>
+<p _msttexthash="349153350" _msthash="62"> Funkcja xtile() może być używana do automatycznego generowania definicji ikonek dla kafla w kierunku y, pochodzących z kafla w x-direction. Użycie tej metody wymaga wielu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): sprites budowlane muszą być uporządkowane w taki sposób, aby ich numery sprite'ów wynosiły +1 dla kafla w kierunku y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych sprites gruntowych. Współrzędne 3D zostaną odpowiednio zamienione. Sprite'y graficzne skojarzone z kierunkami x i y układu xtile() muszą być symetryczne, aby zapewnić poprawne obwiedni, a nie można użyć funkcji xyoff(), ponieważ współrzędne kształtów graficznych są całkowicie nieznane w układach kafli. </p><p>
 <a name="ground"></a></p><h3><a name="ground" _msttexthash="518986" _msthash="63">ziemia(&lt;sprite&gt; [,CUSTOM])</a></h3>
-<p _msttexthash="55463941" _msthash="64"> Ta funkcja definiuje duszka ziemi, który ma być użyty dla danego kafelka. W bloku kafelka może istnieć tylko jeden duszek ziemi zdefiniowany przez metodę ground(). W przypadku wielu (ułożonych) płytek gruntowych muszą one być dostarczone za pomocą funkcji regular() przed zdefiniowaniem jakiejkolwiek obwiedni. </p><p _msttexthash="18644249" _msthash="65"> Można zdefiniować oryginalne duszki terenu TTD lub niestandardowe duszki gruntu zdefiniowane w spriteblock(). W takim przypadku potrzebny będzie drugi parametr ustawiony na CUSTOM. </p><p _msttexthash="24365341" _msthash="66"> Jeśli nie jest potrzebny sprite, należy użyć makro NOSPRITE zamiast wywoływania funkcji ground(). Może to być przydatne do wyświetlania grafiki ikon lub podczas rysowania niestandardowych fundamentów. </p><p>
+<p _msttexthash="55463941" _msthash="64"> Ta funkcja definiuje sprites ziemi, który ma być użyty dla danego kafla. W bloku kafla może istnieć tylko jeden sprite ziemi zdefiniowany przez metodę ground(). W przypadku wielu (ułożonych) płytek gruntowych muszą one być dostarczone za pomocą funkcji regular() przed zdefiniowaniem jakiejkolwiek obwiedni. </p><p _msttexthash="18644249" _msthash="65"> Można zdefiniować oryginalne sprites terenu TTD lub niestandardowe sprites gruntu zdefiniowane w spriteblock(). W takim przypadku potrzebny będzie drugi parametr ustawiony na CUSTOM. </p><p _msttexthash="24365341" _msthash="66"> Jeśli nie jest potrzebny sprite, należy użyć makro NOSPRITE zamiast wywoływania funkcji ground(). Może to być przydatne do wyświetlania grafiki ikon lub podczas rysowania niestandardowych fundamentów. </p><p>
 <a name="normal"></a></p><h3><a name="normal" _msttexthash="1950559" _msthash="67">regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
-<p _msttexthash="145523612" _msthash="68"> Ta funkcja definiuje "normalnego" duszka budynku (lub dodatkowego duszka gruntowego). Pierwszy parametr to indeks do spriteblock powiązany z bieżącym układem, pozostałe parametry są albo przesunięte od północnego rogu płytki i rozmiaru sprite'a, albo przesunięcia względem poprzedniego sprite'a (patrz zdjęcia poniżej). W tym drugim przypadku ten duszek będzie dzielił swoją obwiednię z bieżącą obwiednią. 
-Ustawienie opcjonalnego parametru "TTD" umożliwia dostęp do oryginalnych duszków TTD. </p><p>
+<p _msttexthash="145523612" _msthash="68"> Ta funkcja definiuje "normalnego" sprite budynku (lub dodatkowego sprite gruntowego). Pierwszy parametr to indeks do spriteblock powiązany z bieżącym układem, pozostałe parametry są albo przesunięte od północnego rogu kafla i rozmiaru sprite'a, albo przesunięcia względem poprzedniego sprite'a (patrz zdjęcia poniżej). W tym drugim przypadku ten sprite będzie dzielił swoją obwiednię z bieżącą obwiednią. 
+Ustawienie opcjonalnego parametru "TTD" umożliwia dostęp do oryginalnych sprites TTD. </p><p>
 <a name="notransparency"></a></p><h3><a name="notransparency" _msttexthash="2468596" _msthash="69">notransparency(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
-<p _msttexthash="10390419" _msthash="70"> Ta funkcja działa tak samo jak regular(), tylko gdy jej duszek jest wyświetlany normalnie nawet w trybie "przezroczystych budynków". </p><p>
-<a name="compcol"></a></p><h3><a name="compcol" _msttexthash="2791555" _msthash="71">compcol(&lt;identyfikator-kafelków&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
+<p _msttexthash="10390419" _msthash="70"> Ta funkcja działa tak samo jak regular(), tylko gdy jej sprite jest wyświetlany normalnie nawet w trybie "przezroczystych budynków". </p><p>
+<a name="compcol"></a></p><h3><a name="compcol" _msttexthash="2791555" _msthash="71">compcol(&lt;identyfikator-kafli&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
 <p _msttexthash="8319428" _msthash="72"> Ponownie to samo zachowanie co w przypadku regular(), ale tym razem przy użyciu domyślnej translacji kolorów firmy. </p><p>
 <a name="recolour"></a></p><h3><a name="recolour" _msttexthash="3148366" _msthash="73">recolour(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) |  &lt;xyoff()&gt;, &lt;recolour-sprite&gt;)</a></h3>
 <p _msttexthash="11709503" _msthash="74"> Znowu to samo zachowanie co regular(), ale tym razem z translacją kolorów zdefiniowaną przez <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html" _istranslated="1">tabelę recolor</a> podaną przez ostatni parametr. </p><p>
 <a name="glass"></a></p><h3><a name="glass" _msttexthash="3062657" _msthash="75">Glass(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,&lt;recolour-sprite&gt;])</a></h3>
 <p _msttexthash="67241954" _msthash="76"> To samo zachowanie co w przypadku metody regular(), ale sprite jest rysowany w trybie 'transparent', albo przy użyciu domyślnego trybu 'glass', albo przy użyciu niestandardowego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html" _istranslated="1">przezroczystego kolorowania</a>, gdy podano dodatkowy parametr. Ten parametr musi być adresem mapy ponownego kolorowania, która ma być użyta do uzyskania efektu szkła. </p><p>
 <a name="xyz"></a></p><h3><a name="xyz" _msttexthash="515307" _msthash="77">xyz(&lt;bajt&gt;, &lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
-<p _msttexthash="108258813" _msthash="78"> Ta funkcja definiuje przesunięcia x/y/z bieżącego duszka z północnego rogu kafelka.
-Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od prawego górnego rogu do lewego dolnego rogu i y biegnie od lewego górnego do prawego dolnego rogu (patrz rysunek poniżej), przy czym wymiary kafelków wynoszą 16x16 px dla x i y oraz 8 px dla jednego poziomu wysokości. Oznacza to, że wartości x i y powinny zawsze mieścić się w granicach 0 .. 15. </p><p>
+<p _msttexthash="108258813" _msthash="78"> Ta funkcja definiuje przesunięcia x/y/z bieżącego sprite z północnego rogu kafla.
+Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od prawego górnego rogu do lewego dolnego rogu i y biegnie od lewego górnego do prawego dolnego rogu (patrz rysunek poniżej), przy czym wymiary kafli wynoszą 16x16 px dla x i y oraz 8 px dla jednego poziomu wysokości. Oznacza to, że wartości x i y powinny zawsze mieścić się w granicach 0 .. 15. </p><p>
 <a name="dxdydz"></a></p><h3><a name="dxdydz" _msttexthash="629525" _msthash="79">dxdydz(&lt;bajt&gt;, &lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
-<p _msttexthash="10016747" _msthash="80"> Ta funkcja definiuje rozmiar bieżącego duszka w kierunku x/y/z. Podane współrzędne są równe powyższym współrzędnym. </p><p>
+<p _msttexthash="10016747" _msthash="80"> Ta funkcja definiuje rozmiar bieżącego sprite w kierunku x/y/z. Podane współrzędne są równe powyższym współrzędnym. </p><p>
 <a name="stat_dim"></a>
 <img src="./m4nfoStationFunctions_files/stat_dim.png">
 
 </p><p>
 <a name="xyoff"></a></p><h3><a name="xyoff" _msttexthash="362518" _msthash="81">xyoff(&lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
-<p _msttexthash="28771639" _msthash="82"> Ta funkcja definiuje przesunięcia x/y duszka podrzędnego w stosunku do poprzedniego ustawienia kształtu obwiedni. Współrzędne odnoszą się do lewego górnego rogu poprzedniego sprite'a, tj. nie jest to współrzędna 3D. </p><p>
+<p _msttexthash="28771639" _msthash="82"> Ta funkcja definiuje przesunięcia x/y sprite podrzędnego w stosunku do poprzedniego ustawienia kształtu obwiedni. Współrzędne odnoszą się do lewego górnego rogu poprzedniego sprite'a, tj. nie jest to współrzędna 3D. </p><p>
 <a name="stat_dim"></a>
 <img src="./m4nfoStationFunctions_files/stat_xyoff.png">
 
@@ -161,20 +161,20 @@ Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od p
 
 </p><p>
 <a name="advanced"></a></p><h3><a name="advanced" _msttexthash="916123" _msthash="83">Zaawansowany układ kształtów</a></h3>
-<p _msttexthash="17644276" _msthash="84"> W nowszych wersjach OpenTTD obsługiwany jest tak zwany "zaawansowany format układu duszków" (ASL), który umożliwia "dynamiczne" modyfikacje układu za pomocą rejestrów. </p><p _msttexthash="130398918" _msthash="85"> Formalna specyfikacja M4NFO dla tego formatu jest jak wyżej, z wyjątkiem dwóch dodatkowych parametrów w funkcjach M4NFO ground(), regular(), recolour() i glass(), a mianowicie &lt;flags&gt; (ustawiane przez funkcję aslflags()) i &lt;registers&gt; (ustawiane przez rejestry funkcji()). Np. ground(&lt;sprite&gt; [,CUSTOM]) otrzymuje ground(&lt;sprite&gt; [,CUSTOM], &lt;flags&gt;, &lt;registers&gt;) lub regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD]) otrzymuje regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | (&lt;xyoff()&gt; [,TTD]), &lt;flagi&gt;, &lt;rejestr&gt;.) </p><p _msttexthash="4385940" _msthash="86"> Funkcja <b _istranslated="1">aslflags</b>() przyjmuje jako parametr cytowaną listę następujących flag: </p><p>
+<p _msttexthash="17644276" _msthash="84"> W nowszych wersjach OpenTTD obsługiwany jest tak zwany "zaawansowany format układu sprites" (ASL), który umożliwia "dynamiczne" modyfikacje układu za pomocą rejestrów. </p><p _msttexthash="130398918" _msthash="85"> Formalna specyfikacja M4NFO dla tego formatu jest jak wyżej, z wyjątkiem dwóch dodatkowych parametrów w funkcjach M4NFO ground(), regular(), recolour() i glass(), a mianowicie &lt;flags&gt; (ustawiane przez funkcję aslflags()) i &lt;registers&gt; (ustawiane przez rejestry funkcji()). Np. ground(&lt;sprite&gt; [,CUSTOM]) otrzymuje ground(&lt;sprite&gt; [,CUSTOM], &lt;flags&gt;, &lt;registers&gt;) lub regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD]) otrzymuje regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | (&lt;xyoff()&gt; [,TTD]), &lt;flagi&gt;, &lt;rejestr&gt;.) </p><p _msttexthash="4385940" _msthash="86"> Funkcja <b _istranslated="1">aslflags</b>() przyjmuje jako parametr cytowaną listę następujących flag: </p><p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell" colspan="5"><b _msttexthash="1564966" _msthash="87">Flagi w zaawansowanych układach kształtów</b></td></tr>
 <tr>
 <td class="wikicell"><b _msttexthash="160875" _msthash="88">Wartość</b></td>
 <td class="wikicell"><b _msttexthash="114439" _msthash="89">Etykieta</b></td>
-<td class="wikicell"><b _msttexthash="370279" _msthash="90">duszek macierzysty</b></td>
-<td class="wikicell"><b _msttexthash="681278" _msthash="91">duszek naziemny/podrzędny</b>
+<td class="wikicell"><b _msttexthash="370279" _msthash="90">sprite macierzysty</b></td>
+<td class="wikicell"><b _msttexthash="681278" _msthash="91">sprite naziemny/podrzędny</b>
 </td><td class="wikicell"><b _msttexthash="150501" _msthash="92">rejestr(-y)</b></td>
 </tr>
 
-<tr><td class="wikicell" _msttexthash="4459" _msthash="93">1</td><td class="wikicell" _msttexthash="129987" _msthash="94">POMINĄĆ</td><td class="wikicell" _msttexthash="1234636" _msthash="95">Pomiń obwiednię w tym duszki podrzędne</td><td class="wikicell" _msttexthash="215345" _msthash="96">Pomiń duszka</td><td class="wikicell" _msttexthash="4459" _msthash="97">1</td></tr>
+<tr><td class="wikicell" _msttexthash="4459" _msthash="93">1</td><td class="wikicell" _msttexthash="129987" _msthash="94">POMINĄĆ</td><td class="wikicell" _msttexthash="1234636" _msthash="95">Pomiń obwiednię w tym sprites podrzędne</td><td class="wikicell" _msttexthash="215345" _msthash="96">Pomiń sprite</td><td class="wikicell" _msttexthash="4459" _msthash="97">1</td></tr>
 
-<tr><td class="wikicell" _msttexthash="4550" _msthash="98">2</td><td class="wikicell" _msttexthash="173069" _msthash="99">OFFSET_SPRITE</td><td class="wikicell" colspan="2" _msttexthash="6988553" _msthash="100">Dodaj przesunięcie do numeru duszka, wyłącz domyślne użycie etapu budowy lub przesunięcia typu szyny</td><td class="wikicell" rowspan="2" _msttexthash="4459" _msthash="101">1</td></tr>
+<tr><td class="wikicell" _msttexthash="4550" _msthash="98">2</td><td class="wikicell" _msttexthash="173069" _msthash="99">OFFSET_SPRITE</td><td class="wikicell" colspan="2" _msttexthash="6988553" _msthash="100">Dodaj przesunięcie do numeru sprite, wyłącz domyślne użycie etapu budowy lub przesunięcia typu szyny</td><td class="wikicell" rowspan="2" _msttexthash="4459" _msthash="101">1</td></tr>
 
 <tr><td class="wikicell" _msttexthash="4732" _msthash="102">4</td><td class="wikicell" _msttexthash="213304" _msthash="103">OFFSET_RCSPRITE</td><td class="wikicell" colspan="2" _msttexthash="2605629" _msthash="104">Dodaj przesunięcie, aby ponownie pokolorować liczbę ikonek</td></tr>
 
@@ -195,22 +195,22 @@ Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od p
 
 </tbody></table>
 
-</p><p _msttexthash="115818378" _msthash="129"> Potrzebne rejestry są ustawiane przez funkcję <b _istranslated="1">registers</b>(), również jako listę cytatów. Kolejność rejestrów musi być taka sama jak w przypadku podanych flag (patrz przykłady). W przypadku flag nieużywanych nie określono rejestru. Ponieważ przesunięcia dla &lt;x&gt; i &lt;y&gt; mogą być włączone tylko razem, potrzebne są dwa rejestry. Rejestr dla SKIP używa wartości "1" do narysowania duszka i "0" do pominięcia go. Flaga CUSTOM_RCSPRITE nie używa żadnego rejestru. </p><p _msttexthash="69357067" _msthash="130"> Dwie ostatnie flagi (RESOLVE_SPRITE, RESOLVE_RCSPRITE) są ważne tylko dla stacji.
-W przypadku stacji łańcuch sterowania jest rozwiązywany wiele razy, a sprite'y mogą być częścią różnych bloków duszków (duszki naziemne (0), sprite'y budynku (1), niestandardowe sprite'y fundamentowe (2)) już bez użycia formatu zaawansowanego układu sprite'ów. </p><p _msttexthash="46927348" _msthash="131"> W przeciwieństwie do pierwszych 6 flag, oba parametry flagi stacji w rejestrach funkcyjnych () nie są rejestrami, ale reprezentują wartość z zakresu 0 .. 7, do którego dostęp uzyskuje funkcja <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#spritetype" _istranslated="1">spritetype()</a> podczas przetwarzania łańcucha sterowania i rozpoznawania odpowiednich duszków. </p><p _msttexthash="55069534" _msthash="132"> Pamiętaj, że niektóre wartości mogą być już używane, np. "2" do rozwiązywania niestandardowych duszków fundamentowych. Nawet jeśli duszek nie pochodzi z bloku spriteblock, ale z oryginalnego duszka TTD, wartość nadal określa, który łańcuch kontroli definiuje wartości odniesienia dla funkcji registers(). </p><p _msttexthash="2486250" _msthash="133"> Aby uzyskać więcej informacji, zobacz <a href="#Example5" _istranslated="1">przykład 4</a> poniżej. </p><p>
+</p><p _msttexthash="115818378" _msthash="129"> Potrzebne rejestry są ustawiane przez funkcję <b _istranslated="1">registers</b>(), również jako listę cytatów. Kolejność rejestrów musi być taka sama jak w przypadku podanych flag (patrz przykłady). W przypadku flag nieużywanych nie określono rejestru. Ponieważ przesunięcia dla &lt;x&gt; i &lt;y&gt; mogą być włączone tylko razem, potrzebne są dwa rejestry. Rejestr dla SKIP używa wartości "1" do narysowania sprite i "0" do pominięcia go. Flaga CUSTOM_RCSPRITE nie używa żadnego rejestru. </p><p _msttexthash="69357067" _msthash="130"> Dwie ostatnie flagi (RESOLVE_SPRITE, RESOLVE_RCSPRITE) są ważne tylko dla stacji.
+W przypadku stacji łańcuch sterowania jest rozwiązywany wiele razy, a sprite'y mogą być częścią różnych bloków sprites (sprites naziemne (0), sprite'y budynku (1), niestandardowe sprite'y fundamentowe (2)) już bez użycia formatu zaawansowanego układu sprite'ów. </p><p _msttexthash="46927348" _msthash="131"> W przeciwieństwie do pierwszych 6 flag, oba parametry flagi stacji w rejestrach funkcyjnych () nie są rejestrami, ale reprezentują wartość z zakresu 0 .. 7, do którego dostęp uzyskuje funkcja <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#spritetype" _istranslated="1">spritetype()</a> podczas przetwarzania łańcucha sterowania i rozpoznawania odpowiednich sprites. </p><p _msttexthash="55069534" _msthash="132"> Pamiętaj, że niektóre wartości mogą być już używane, np. "2" do rozwiązywania niestandardowych sprites fundamentowych. Nawet jeśli sprite nie pochodzi z bloku spriteblock, ale z oryginalnego sprite TTD, wartość nadal określa, który łańcuch kontroli definiuje wartości odniesienia dla funkcji registers(). </p><p _msttexthash="2486250" _msthash="133"> Aby uzyskać więcej informacji, zobacz <a href="#Example5" _istranslated="1">przykład 4</a> poniżej. </p><p>
 <a name="Examples"></a>
 </p><div class="titlebar" _msttexthash="172861" _msthash="134">Przykłady</div>
 
-<p _msttexthash="116693837" _msthash="135"> W TTD "normalne" płytki stacji (mogą istnieć egzotyczne płytki składające się tylko z duszka naziemnego lub dodatkowego duszka z pojedynczej platformy) są zwykle składane z trzech duszków: podstawy toru (ground sprite), duszka "background" i "pierwszego planu".
-Te duszki są ułożone tak, aby zbudować płytkę stacji w taki sposób, że pociągi biegną po tle, a duszki naziemne, podczas gdy duszek pierwszego planu pokrywa wszystko. Zobacz zdjęcie poniżej. </p><p>
+<p _msttexthash="116693837" _msthash="135"> W TTD "normalne" kafle stacji (mogą istnieć egzotyczne kafle składające się tylko z sprite naziemnego lub dodatkowego sprite z pojedynczej platformy) są zwykle składane z trzech sprites: podstawy toru (ground sprite), sprite "background" i "pierwszego planu".
+Te sprites są ułożone tak, aby zbudować kafel stacji w taki sposób, że pociągi biegną po tle, a sprites naziemne, podczas gdy sprite pierwszego planu pokrywa wszystko. Zobacz zdjęcie poniżej. </p><p>
 <a name="stat_layout"></a>
 <img src="./m4nfoStationFunctions_files/stat_layout.png">
 
-</p><p _msttexthash="13316706" _msthash="136"> W przypadku dodatkowego dachu stacji lub wiaduktu, te duszki zostaną dodane jako ostatnie lub mogą zostać zintegrowane z duszkiem na pierwszym planie. </p><p _msttexthash="7523490" _msthash="137"> Ponadto kafelki stacji zawsze muszą być zdefiniowane dwukrotnie (nawet dla ikon menu budynku), tj. w kierunku x i y. </p><p>
+</p><p _msttexthash="13316706" _msthash="136"> W przypadku dodatkowego dachu stacji lub wiaduktu, te sprites zostaną dodane jako ostatnie lub mogą zostać zintegrowane z sprite na pierwszym planie. </p><p _msttexthash="7523490" _msthash="137"> Ponadto kafle stacji zawsze muszą być zdefiniowane dwukrotnie (nawet dla ikon menu budynku), tj. w kierunku x i y. </p><p>
 <a name="Example1"></a>
-</p><h4 _msttexthash="267345" _msthash="138">Układ duszków</h4>
+</p><h4 _msttexthash="267345" _msthash="138">Układ sprites</h4>
 
 <p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3444896" _msthash="139"> Przykład 1 (prosty kafelek stacji 2-peronowej, patrz <a href="#stat_layout" _mstmutation="1" _istranslated="1">zdjęcie powyżej</a>):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3444896" _msthash="139"> Przykład 1 (prosty kafel stacji 2-peronowej, patrz <a href="#stat_layout" _mstmutation="1" _istranslated="1">zdjęcie powyżej</a>):</font><br>
 <pre>layout(_ROOFS,
   tile(
     ground(1012) // track x
@@ -227,15 +227,15 @@ Te duszki są ułożone tak, aby zbudować płytkę stacji w taki sposób, że p
 </pre>
 </div>
 
-<p><font _mstmutation="1" _msttexthash="141289083" _msthash="140"> W m4nfo można uniknąć konieczności definiowania zarówno x-, jak i y-tile poprzez wymianę funkcji tile() z funkcją xtile(), która automatycznie wygeneruje płytki dla kierunku y, w przypadku, gdy płytki są lustrzanym odbiciem siebie nawzajem, pod względem graficznym.
-Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafelek, a za pomocą xtile() automatycznie zostanie dodany drugi kafelek ze sprite'em #1011 i normalnymi sprite'ami #2 i #4, wraz z odpowiednią zamianą ich współrzędnych. </font><br>
+<p><font _mstmutation="1" _msttexthash="141289083" _msthash="140"> W m4nfo można uniknąć konieczności definiowania zarówno x-, jak i y-tile poprzez wymianę funkcji tile() z funkcją xtile(), która automatycznie wygeneruje kafle dla kierunku y, w przypadku, gdy kafle są lustrzanym odbiciem siebie nawzajem, pod względem graficznym.
+Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafel , a za pomocą xtile() automatycznie zostanie dodany drugi kafel ze sprite'em #1011 i normalnymi sprite'ami #2 i #4, wraz z odpowiednią zamianą ich współrzędnych. </font><br>
 
 </p><p>
 <a name="Example2"></a>
 </p><h4 _msttexthash="412412" _msthash="141">przezroczystość</h4>
 
 <p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3281655" _msthash="142"> Przykład 2 (prosty kafelek stacji 2-peronowej z duszkami podrzędnymi):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="3281655" _msthash="142"> Przykład 2 (prosty kafel stacji 2-peronowej z sprites podrzędnymi):</font><br>
 <pre>layout(_GLASS,
 // modern glass 'tinted green'
   tile(
@@ -258,7 +258,7 @@ Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafelek,
 </pre>
 </div>
 
-<p _msttexthash="83705284" _msthash="143"> Przykład 2 pokazuje układ kafelków platformy "nowoczesnego szkła" z <i _istranslated="1">NewStations</i>. Składa się z pięciu duszków: duszka ziemnego, dwóch duszków platformowych rysowanych w "kolorze firmy", każdy z przezroczystym duszkiem "szklanym", które są zdefiniowane jako "duszki potomne", tj. duszki dzielące swoje pole ograniczające z poprzednimi duszkami za pomocą obwiedni (duszki platformowe). </p><p>
+<p _msttexthash="83705284" _msthash="143"> Przykład 2 pokazuje układ kafli platformy "nowoczesnego szkła" z <i _istranslated="1">NewStations</i>. Składa się z pięciu sprites: sprite ziemnego, dwóch sprites platformowych rysowanych w "kolorze firmy", każdy z przezroczystym sprite "szklanym", które są zdefiniowane jako "sprites potomne", tj. sprites dzielące swoje pole ograniczające z poprzednimi sprites za pomocą obwiedni (sprites platformowe). </p><p>
 <a name="stat_layout2"></a>
 <img src="./m4nfoStationFunctions_files/stat_layout2.png">
 
@@ -268,10 +268,10 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
 
 </p><p>
 <a name="Example3"></a>
-</p><h4 _msttexthash="572221" _msthash="145">Wiele duszków naziemnych</h4>
+</p><h4 _msttexthash="572221" _msthash="145">Wiele sprites naziemnych</h4>
 
-<p _msttexthash="70915000" _msthash="146"> Przykład 3 pokazuje, jak używać wielu sprite'ów ziemi dla płytki. Jest to przydatne, jeśli chcesz użyć zwykłego duszka z szyny/trawy/betonu, ale nadal musisz dodać do niego funkcje bez użycia nowej obwiedni. W tym celu używana jest składnia duszków współużytkujących poprzednią obwiednię, ale przed zdefiniowaniem pierwszej definicji obwiedni. </p><p _msttexthash="10492742" _msthash="147"> Przykład definiuje dwa typy punktów trasy, pierwszy składa się wyłącznie z duszków naziemnych, a drugi z dodaną duszką budynku. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1580462" _msthash="148"> Przykład 3 (użycie wielu duszków gruntowych):</font><br>
+<p _msttexthash="70915000" _msthash="146"> Przykład 3 pokazuje, jak używać wielu sprite'ów ziemi dla kafla. Jest to przydatne, jeśli chcesz użyć zwykłego sprite z szyny/trawy/betonu, ale nadal musisz dodać do niego funkcje bez użycia nowej obwiedni. W tym celu używana jest składnia sprites współużytkujących poprzednią obwiednię, ale przed zdefiniowaniem pierwszej definicji obwiedni. </p><p _msttexthash="10492742" _msthash="147"> Przykład definiuje dwa typy punktów trasy, pierwszy składa się wyłącznie z sprites naziemnych, a drugi z dodaną sprite budynku. </p><p>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1580462" _msthash="148"> Przykład 3 (użycie wielu sprites gruntowych):</font><br>
 <pre>layout(_WAYP2,
 // w/o building
   tile(
@@ -307,10 +307,10 @@ Wymaga to skonfigurowania niestandardowej <a href="http://www.ttdpatch.de/grfspe
 
 </p><p>
 <a name="Example5"></a>
-</p><h4 _msttexthash="741923" _msthash="154">Zaawansowany układ duszków</h4>
+</p><h4 _msttexthash="741923" _msthash="154">Zaawansowany układ sprites</h4>
 
-<p _msttexthash="144034488" _msthash="155"> Przykład 4 pokazuje, jak skorzystać z "zaawansowanego układu duszków" w przypadku powtarzających się układów stacji. Dobrym przykładem może być układ stacji z koniecznością powtarzania się, tylko dla różnych duszków ładunku, co można przedstawić poprzez ponowne zabarwienie przykładowego sprite'a ładunku. Zaawansowany układ sprite'ów dla stacji daje możliwość po prostu włączenia recolor sprite'ów do ich własnego bloku duszków i łatwego dostępu do nich za pomocą funkcji układu. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2674425" _msthash="156"> Przykład 4 (wykorzystanie rejestrów i zmiana koloru duszków):</font><br>
+<p _msttexthash="144034488" _msthash="155"> Przykład 4 pokazuje, jak skorzystać z "zaawansowanego układu sprites" w przypadku powtarzających się układów stacji. Dobrym przykładem może być układ stacji z koniecznością powtarzania się, tylko dla różnych sprites ładunku, co można przedstawić poprzez ponowne zabarwienie przykładowego sprite'a ładunku. Zaawansowany układ sprite'ów dla stacji daje możliwość po prostu włączenia recolor sprite'ów do ich własnego bloku sprites i łatwego dostępu do nich za pomocą funkcji układu. </p><p>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2674425" _msthash="156"> Przykład 4 (wykorzystanie rejestrów i zmiana koloru sprites):</font><br>
 <pre>asl_on()
 
 layout(ADVTEST,
@@ -365,15 +365,15 @@ makestation(ADVTEST,
 </pre>
 </div>
 
-<p _msttexthash="95575779" _msthash="157"> Należy pamiętać, że rejestry używane w zaawansowanym układzie kształtów muszą być ustawione wewnątrz łańcucha grafiki, a nie w łańcuchu wywołania zwrotnego. Odbywa się to w def(3), gdzie funkcja <a href="https://github.com/extrazi/pl_m4nfo/wiki/generalFunctions#setregister" _istranslated="1">setregisters()</a> ustawia rejestr '11' na wartość '1', tj. drugi wpis recolor sprrite. W def(2) łańcuch grafiki jest podzielony na łańcuch dla duszków budynku, def(0), i dodatkowy łańcuch dla duszków rekolorowych, def(1). </p><p _msttexthash="103597676" _msthash="158"> W układzie duszek jest definiowany do ponownego kolorowania za pomocą funkcji recolour(), przy czym pierwszy parametr ustawia duszka budynku, a 4. parametr ustawia duszkę recolor, oba w tym przypadku "0". Parametr 5 określa flagi OFFSET_RCSPRITE, CUSTOM_RCSPRITE i RESOLVE_RCSPRITE, a parametr 6 określa rejestr, który ma być użyty do zdefiniowania przesunięcia duszka recolor oraz łańcuch grafiki do rozpoznawania sprite'ów recolor (4). </p><p>
+<p _msttexthash="95575779" _msthash="157"> Należy pamiętać, że rejestry używane w zaawansowanym układzie kształtów muszą być ustawione wewnątrz łańcucha grafiki, a nie w łańcuchu wywołania zwrotnego. Odbywa się to w def(3), gdzie funkcja <a href="https://github.com/extrazi/pl_m4nfo/wiki/generalFunctions#setregister" _istranslated="1">setregisters()</a> ustawia rejestr '11' na wartość '1', tj. drugi wpis recolor sprrite. W def(2) łańcuch grafiki jest podzielony na łańcuch dla sprites budynku, def(0), i dodatkowy łańcuch dla sprites rekolorowych, def(1). </p><p _msttexthash="103597676" _msthash="158"> W układzie sprite jest definiowany do ponownego kolorowania za pomocą funkcji recolour(), przy czym pierwszy parametr ustawia sprite budynku, a 4. parametr ustawia sprite recolor, oba w tym przypadku "0". Parametr 5 określa flagi OFFSET_RCSPRITE, CUSTOM_RCSPRITE i RESOLVE_RCSPRITE, a parametr 6 określa rejestr, który ma być użyty do zdefiniowania przesunięcia sprite recolor oraz łańcuch grafiki do rozpoznawania sprite'ów recolor (4). </p><p>
 <a name="copylayout"></a></p><h3><a name="copylayout" _msttexthash="2335671" _msthash="159">copylayout(&lt;Station-ID&gt;, &lt;Station-ID&gt; | Zakres ::&lt;Station-ID&gt;)</a></h3>
-<p _msttexthash="57675683" _msthash="160"> Funkcja ta umożliwia skopiowanie definicji układu kafelków. Pierwszy argument to identyfikator stacji, dla którego zdefiniowano układ kafelków, pozostałe argumenty to identyfikatory stacji, do których należy skopiować układ kafelków. Te identyfikatory muszą być zakresem kolejnych identyfikatorów stacji. </p><p>
+<p _msttexthash="57675683" _msthash="160"> Funkcja ta umożliwia skopiowanie definicji układu kafli. Pierwszy argument to identyfikator stacji, dla którego zdefiniowano układ kafli, pozostałe argumenty to identyfikatory stacji, do których należy skopiować układ kafli. Te identyfikatory muszą być zakresem kolejnych identyfikatorów stacji. </p><p>
 <a name="copytilelayout"></a></p><h3><a name="copytilelayout" _msttexthash="2654717" _msthash="161">copytilelayout(&lt;Station-ID&gt;, &lt;Station-ID&gt; | Zakres ::&lt;Station-ID&gt;)</a></h3>
-<p _msttexthash="104212186" _msthash="162"> Tak samo jak powyżej, ale ta funkcja umożliwia skopiowanie niestandardowej definicji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">układu kafelka</a> TTD. Pierwszy argument to identyfikator stacji, dla którego zdefiniowano niestandardowy układ kafelków TTD, pozostałe argumenty to identyfikatory stacji, do których należy skopiować niestandardowy układ kafelków. Tak jak poprzednio, identyfikatory te muszą być zakresem następujących po sobie identyfikatorów stacji. </p><p>
+<p _msttexthash="104212186" _msthash="162"> Tak samo jak powyżej, ale ta funkcja umożliwia skopiowanie niestandardowej definicji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">układu kafla</a> TTD. Pierwszy argument to identyfikator stacji, dla którego zdefiniowano niestandardowy układ kafli TTD, pozostałe argumenty to identyfikatory stacji, do których należy skopiować niestandardowy układ kafli. Tak jak poprzednio, identyfikatory te muszą być zakresem następujących po sobie identyfikatorów stacji. </p><p>
 
 </p><p>
-<a name="patchlayout"></a></p><h3><a name="patchlayout" _msttexthash="2511678" _msthash="163">patchlayout(&lt;parametr&gt;, &lt;liczba-kafelków&gt;, &lt;liczba-sprite&gt;)</a></h3>
-<p _msttexthash="144215968" _msthash="164"> Ta funkcja może być używana do modyfikowania dużych układów w odniesieniu do ponownego kolorowania. Odnosi się do górnych 2 bajtów numeru duszka, który zawiera jego translację recolor, patrz przykłady. W ten sposób można zastosować różne niestandardowe zmiany koloryzacji, w zależności od dostarczonego parametru. Ponadto możliwe byłoby przekształcenie duszka używającego koloru firmowego w duszka, który zostanie ponownie pokolorowany przez niestandardowe ponowne kolorowanie lub odwrotnie. </p><p _msttexthash="55182842" _msthash="165"> Pierwszy parametr musi być parametrem grf definiującym liczbę duszków recolor, która ma być użyta, z liczbą płytek do przetworzenia podaną przez parametr 2 i liczbą duszków budynków na płytkę podaną przez parametr 3. Funkcja patchlayout() musi bezpośrednio poprzedzać skojarzoną z nią funkcję layout(). </p><p>
+<a name="patchlayout"></a></p><h3><a name="patchlayout" _msttexthash="2511678" _msthash="163">patchlayout(&lt;parametr&gt;, &lt;liczba-kafli&gt;, &lt;liczba-sprite&gt;)</a></h3>
+<p _msttexthash="144215968" _msthash="164"> Ta funkcja może być używana do modyfikowania dużych układów w odniesieniu do ponownego kolorowania. Odnosi się do górnych 2 bajtów numeru sprite, który zawiera jego translację recolor, patrz przykłady. W ten sposób można zastosować różne niestandardowe zmiany koloryzacji, w zależności od dostarczonego parametru. Ponadto możliwe byłoby przekształcenie sprite używającego koloru firmowego w sprite, który zostanie ponownie pokolorowany przez niestandardowe ponowne kolorowanie lub odwrotnie. </p><p _msttexthash="55182842" _msthash="165"> Pierwszy parametr musi być parametrem grf definiującym liczbę sprites recolor, która ma być użyta, z liczbą płytek do przetworzenia podaną przez parametr 2 i liczbą sprites budynków na kafel podaną przez parametr 3. Funkcja patchlayout() musi bezpośrednio poprzedzać skojarzoną z nią funkcję layout(). </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="170885" _msthash="166"> Przykład 1:</font><br>
 <pre>define(_COLOUR,4)
 
@@ -400,7 +400,7 @@ layout(LOW_BLOCK,
 </pre>
 </div>
 
-<p _msttexthash="4624620" _msthash="167"> Spowoduje to ustawienie numeru duszka recolor z parametru 4 dla 90 płytek tego układu. </p><p>
+<p _msttexthash="4624620" _msthash="167"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 90 płytek tego układu. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="171080" _msthash="168"> Przykład 2:</font><br>
 <pre>define(_COLOUR,4)
 
@@ -428,7 +428,7 @@ layout(OPASS_LOW,
 </pre>
 </div>
 
-<p _msttexthash="7582003" _msthash="169"> Spowoduje to ustawienie numeru duszka recolor z parametru 4 dla 2 płytek tego układu z 2 duszkami budynku każda. </p><p _msttexthash="30491773" _msthash="170"> Zauważ, że nie jest możliwe przekolorowanie ani duszków naziemnych, ani duszków "potomnych" (tj. tych, które dzielą obwiednię z poprzedzającym ją duszkiem z własną obwiednią). Zobacz opis funkcji <a href="#Description" _istranslated="1"> regular(), compcol() i recolour()</a>. </p><p>
+<p _msttexthash="7582003" _msthash="169"> Spowoduje to ustawienie numeru sprite recolor z parametru 4 dla 2 płytek tego układu z 2 sprites budynku każda. </p><p _msttexthash="30491773" _msthash="170"> Zauważ, że nie jest możliwe przekolorowanie ani sprites naziemnych, ani sprites "potomnych" (tj. tych, które dzielą obwiednię z poprzedzającym ją sprite z własną obwiednią). Zobacz opis funkcji <a href="#Description" _istranslated="1"> regular(), compcol() i recolour()</a>. </p><p>
 <a name="PerformanceFunctions"></a></p><h2><a name="PerformanceFunctions" _msttexthash="635128" _msthash="171">Funkcje wydajności stacji</a></h2>
 <p _msttexthash="41233660" _msthash="172"> Funkcje te służą do oceny zmiennych wewnętrznych gry i udostępniania ich <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">funkcji aktywacji</a> stacji. Typowa aplikacja wykorzystuje wiele tych funkcji połączonych ze sobą w "łańcuch", łącząc sprite'y graficzne stacji z jej funkcją aktywacji. Zobacz <a href="https://github.com/extrazi/pl_m4nfo/wiki/stations#makestation" _istranslated="1">tutaj przykład</a>. </p><p>
 <table class="wikitable">
@@ -458,18 +458,18 @@ layout(OPASS_LOW,
 
 
 <tr><td class="wikicell_OK"><a href="#plt" class="xyz" _msttexthash="205058698" _msthash="195">plt_axis([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_edges(&lt;blok&gt;) plt_even_length(&lt;blok&gt;) plt_even_num(&lt;blok&gt;) plt_even_numrev(&lt;blok&gt;) plt_even_pos(&lt;blok&gt;) plt_even_posrev&lt;blok&gt;) plt_index(&lt;blok&gt;) plt_indexrev(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> plt_length([&lt;maska-przesunięcia&gt;, ] &lt;blok&gt;) plt_midnum([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_midpos([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_num([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_numrev([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_pos([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_posrev([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) plt_size(&lt;blok&gt;) plt_tiletype(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> plt_total([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td>
-<td class="wikicell" _msttexthash="1453686" _msthash="196">Informacje o bieżących kafelkach platformy</td></tr>
+<td class="wikicell" _msttexthash="1453686" _msthash="196">Informacje o bieżących kaflach platformy</td></tr>
 
 <tr><td class="wikicell" _msttexthash="351546" _msthash="197">RandomBits(&lt;block&gt;)</td><td class="wikicell" _msttexthash="441493" _msthash="198">Losowe bity z CB_ACONTROL</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#servicedbytype" class="xyz" _msttexthash="503724" _msthash="199">servicedbytype(&lt;block&gt;)</a></td><td class="wikicell" _msttexthash="2124096" _msthash="200">Typ(-y) pojazdu(-ów) obsługującego(-ych) tę stację</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#spritetype" class="xyz" _msttexthash="348140" _msthash="201">SpriteType(&lt;Block&gt;)</a></td><td class="wikicell" _msttexthash="376207" _msthash="202">Sprawdź typ duszka</td></tr>
+<tr><td class="wikicell_OK"><a href="#spritetype" class="xyz" _msttexthash="348140" _msthash="201">SpriteType(&lt;Block&gt;)</a></td><td class="wikicell" _msttexthash="376207" _msthash="202">Sprawdź typ sprite</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#stationage" class="xyz" _msttexthash="520208" _msthash="203">Stacjonarność (&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="671502" _msthash="204">Wiek stacji w latach od 1920 roku</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#test_axis" class="xyz" _msttexthash="28486393" _msthash="205"> test_pos(&lt;blok&gt;) test_posrev(&lt;blok&gt;) test_num(&lt;blok&gt;) test_numrev(&lt;blok&gt;) test_length(&lt;blok&gt;) test_total(&lt;blok&gt;) test_axis(&lt;blok&gt;) test_position(&lt;blok&gt;) test_size(&lt;blok&gt;) test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"><br _istranslated="1"> </a></td>
-<td class="wikicell" _msttexthash="1062659" _msthash="206">Sprawdzanie typu kafelka dla CB_TILETYPE</td></tr>
+<td class="wikicell" _msttexthash="1062659" _msthash="206">Sprawdzanie typu kafla dla CB_TILETYPE</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#test_plt" class="xyz" _msttexthash="4733521" _msthash="207">test_pltlength(&lt;blok&gt;) test_plttotal(&lt;blok&gt;) test_pltnum(&lt;blok&gt;) test_pltpos(&lt;blok&gt;)<br _istranslated="1"><br _istranslated="1"><br _istranslated="1"></a></td>
 <td class="wikicell" _msttexthash="1177761" _msthash="208">Sprawdzanie platformy pod kątem CB_SLOPE</td></tr>
@@ -478,27 +478,27 @@ layout(OPASS_LOW,
 
 <tr><td class="wikicell" _msttexthash="1203137" _msthash="211">timesinceload/timesinceunload(&lt;block&gt;)</td><td class="wikicell" _msttexthash="7035795" _msthash="212">Czasy od ostatniej operacji załadunku ładunku miały miejsce na tej stacji, w 185 tickach (~ 2,5 dnia) jednostkach</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_flatwater" class="xyz" _msttexthash="1916785" _msthash="213">tinfo_flatwater(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2118129" _msthash="214">Sprawdź, czy płytka jest płaska/pełna płytka wodna</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_flatwater" class="xyz" _msttexthash="1916785" _msthash="213">tinfo_flatwater(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2118129" _msthash="214">Sprawdź, czy kafel jest płaski/pełny kafel wodny</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_grfid" class="xyz" _msttexthash="1625026" _msthash="215">tinfo_grfid(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1567696" _msthash="216">Uzyskaj wysokość najniższego rogu płytki</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_grfid" class="xyz" _msttexthash="1625026" _msthash="215">tinfo_grfid(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1567696" _msthash="216">Uzyskaj wysokość najniższego rogu kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_height" class="xyz" _msttexthash="2149303" _msthash="217">tinfo_height([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1259804" _msthash="218">Sprawdź identyfikator grf kafelka stacji</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_height" class="xyz" _msttexthash="2149303" _msthash="217">tinfo_height([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1259804" _msthash="218">Sprawdź identyfikator grf kafla stacji</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_lclass" class="xyz" _msttexthash="1697566" _msthash="219">tinfo_lclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1311674" _msthash="220">Informacje o kafelku: klasa pozioma kafelka</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_lclass" class="xyz" _msttexthash="1697566" _msthash="219">tinfo_lclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1311674" _msthash="220">Informacje o kafelku: klasa pozioma kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_slope" class="xyz" _msttexthash="3253055" _msthash="221">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1255943" _msthash="222">Informacje o kafelku: nachylenie płytki</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_slope" class="xyz" _msttexthash="3253055" _msthash="221">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1255943" _msthash="222">Informacje o kafelku: nachylenie kafla</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_statid" class="xyz" _msttexthash="3349242" _msthash="223">tinfo_statid(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2556385" _msthash="224">Informacje o kafelkach: identyfikator stacji i inne informacje</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_statid" class="xyz" _msttexthash="3349242" _msthash="223">tinfo_statid(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2556385" _msthash="224">Informacje o kaflach : identyfikator stacji i inne informacje</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#tinfo_terrain" class="xyz" _msttexthash="2230020" _msthash="225">tinfo_terrain([&lt;Współrzędna&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></td><td class="" _msttexthash="792129" _msthash="226">Informacje o kafelku: typ terenu</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_trackconnect" class="xyz" _msttexthash="1953419" _msthash="227">tinfo_trackconnect([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2707328" _msthash="228">Informacje o kafelkach: sprawdzanie połączonych ścieżek</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_trackconnect" class="xyz" _msttexthash="1953419" _msthash="227">tinfo_trackconnect([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2707328" _msthash="228">Informacje o kaflach: sprawdzanie połączonych ścieżek</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_trackexist" class="xyz" _msttexthash="1816022" _msthash="229">tinfo_trackexist([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2673151" _msthash="230">Informacje o kafelkach: sprawdzanie istniejących ścieżek</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_trackexist" class="xyz" _msttexthash="1816022" _msthash="229">tinfo_trackexist([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="2673151" _msthash="230">Informacje o kaflach: sprawdzanie istniejących ścieżek</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#tinfo_tracktype" class="xyz" _msttexthash="503685" _msthash="231">tinfo_tracktype(&lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1579162" _msthash="232">Informacje o kafelku: sprawdź typ ścieżki</td></tr>
 
-<tr><td class="wikicell_OK"><a href="#tinfo_water" class="xyz" _msttexthash="1629628" _msthash="233">tinfo_water(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1933334" _msthash="234">Sprawdź, czy kafelek jest kafelkiem wody/wybrzeża</td></tr>
+<tr><td class="wikicell_OK"><a href="#tinfo_water" class="xyz" _msttexthash="1629628" _msthash="233">tinfo_water(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="1933334" _msthash="234">Sprawdź, czy kafel jest kaflem wody/wybrzeża</td></tr>
 
 <tr><td class="wikicell_OK"><a href="#tinfo_waterclass" class="xyz" _msttexthash="1992445" _msthash="235">tinfo_waterclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></td><td class="wikicell" _msttexthash="367848" _msthash="236">Zwraca "klasę" wody</td></tr>
 
@@ -519,7 +519,7 @@ layout(OPASS_LOW,
 
 <p>
 <a name="anim_frame"></a></p><h3><a name="anim_frame" _msttexthash="1991795" _msthash="244">anim_frame([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="40271270" _msthash="245"> Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafelka, aby zdecydować, która klatka ma być wyświetlana. Wartość zwracana mieści się w przedziale od zera do liczby klatek animacji określonej we właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#anim_info" _istranslated="1">anim_info())</a> definicji stacji. </p><p _msttexthash="73452834" _msthash="246"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracana jest rzeczywista wartość licznika animacji danego kafelka. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
+<p _msttexthash="40271270" _msthash="245"> Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafla, aby zdecydować, która klatka ma być wyświetlana. Wartość zwracana mieści się w przedziale od zera do liczby klatek animacji określonej we właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#anim_info" _istranslated="1">anim_info())</a> definicji stacji. </p><p _msttexthash="73452834" _msthash="246"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracana jest rzeczywista wartość licznika animacji danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 W przypadku REGISTER jako pierwszego parametru, współrzędna nie jest wyraźnie podana, ale przyjmuje się jako wynik poprzedniego obliczenia. </p><p>
 <a name="anim_trigger"></a></p><h3><a name="anim_trigger" _msttexthash="390988" _msthash="247">anim_trigger(&lt;blok&gt;)</a></h3>
 <p _msttexthash="4654377" _msthash="248"> Ta funkcja zwraca bieżący <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#animationtriggers" _istranslated="1">wyzwalacz animacji</a> podczas wywołania zwrotnego <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_ACONTROL" _istranslated="1">CB_ACONTROL</a>. </p><p>
@@ -576,8 +576,8 @@ def(9)callback(
 
 </p><p>
 </p><ul>
-<li _msttexthash="7312032" _msthash="301"><b _istranslated="1">Funkcja plt_axis()</b> zwraca kierunek bieżącego kafelka platformy ("0" dla kafelka w kierunku x lub "1" dla kierunku y</li>
-<li _msttexthash="8792277" _msthash="302"><b _istranslated="1">plt_edges()</b> sprawdza położenie bieżącego kafelka wewnątrz stacji w odniesieniu do krawędzi stacji, <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt_edges" _istranslated="1">patrz poniżej</a>. </li><li _msttexthash="3778268" _msthash="303"><b _istranslated="1">plt_even_length()</b> zwraca wartość "0" przy parzystej długości platformy</li>
+<li _msttexthash="7312032" _msthash="301"><b _istranslated="1">Funkcja plt_axis()</b> zwraca kierunek bieżącego kafla platformy ("0" dla kafla w kierunku x lub "1" dla kierunku y</li>
+<li _msttexthash="8792277" _msthash="302"><b _istranslated="1">plt_edges()</b> sprawdza położenie bieżącego kafla wewnątrz stacji w odniesieniu do krawędzi stacji, <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#plt_edges" _istranslated="1">patrz poniżej</a>. </li><li _msttexthash="3778268" _msthash="303"><b _istranslated="1">plt_even_length()</b> zwraca wartość "0" przy parzystej długości platformy</li>
 <li _msttexthash="2945189" _msthash="304"><b _istranslated="1">plt_even_num()</b> zwraca wartość "0" na parzystych numerach platform</li>
 <li _msttexthash="13222742" _msthash="305"><b _istranslated="1">Funkcja plt_even_numrev()<br _istranslated="1"></b> zwraca wartość "0" na parzystych numerach peronów, zaczynając od najbardziej wysuniętej na południe krawędzi stacji</li>
 <li _msttexthash="3131739" _msthash="306"><b _istranslated="1">plt_even_pos()</b> zwraca wartość "0" na parzystej pozycji na platformie</li>
@@ -590,12 +590,12 @@ def(9)callback(
 <li _msttexthash="15141607" _msthash="314"><b _istranslated="1">Funkcja plt_numrev</b>() zwraca liczbę aktualnie wylosowanych peronów, zaczynając od najbardziej wysuniętej na południe krawędzi stacji (patrz prawy rysunek)</li>
 <li _msttexthash="3797911" _msthash="315"><b _istranslated="1">Funkcja plt_pos</b>() zwraca pozycję wzdłuż tej platformy (patrz lewy obrazek)</li>
 <li _msttexthash="13111670" _msthash="316"><b _istranslated="1">Funkcja plt_posrev</b>() zwraca pozycję wzdłuż tego peronu, zaczynając od najbardziej wysuniętej na południe krawędzi stacji (patrz prawy rysunek)</li>
-<li _msttexthash="5323799" _msthash="317"><b _istranslated="1">Funkcja plt_size</b>() zwraca rozmiar (numer peronu i długość peronu) całej stacji lub sekcji </li><li _msttexthash="3015441" _msthash="318"><b _istranslated="1">plt_tiletype()</b> zwraca <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">typ kafelka TTD</a> bieżącego kafelka platformy</li>
+<li _msttexthash="5323799" _msthash="317"><b _istranslated="1">Funkcja plt_size</b>() zwraca rozmiar (numer peronu i długość peronu) całej stacji lub sekcji </li><li _msttexthash="3015441" _msthash="318"><b _istranslated="1">plt_tiletype()</b> zwraca <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">typ kafla TTD</a> bieżącego kafla platformy</li>
 <li _msttexthash="2031757" _msthash="319"><b _istranslated="1">Funkcja plt_total()</b> zwraca łączną liczbę platform</li>
 </ul>
 
-<p _msttexthash="32723561" _msthash="320"> W zależności od rodzaju stacji, powyższe funkcje uwzględniają różne sekcje danej stacji. W przypadku stacji regularnych oceniana jest cała stacja; a dla stacji nieregularnych liczona jest cała długość i wszystkie przyległe perony. </p><p _msttexthash="76338483" _msthash="321"> Termin "liczenie" odnosi się tutaj do rozpoczęcia od danego kafelka i liczenia płytek we wszystkich czterech kierunkach. Dwa kierunki wyrównane z kierunkiem stacji będą długością stacji, a pozostałe dwa kierunki podają liczbę peronów, patrz rysunek.
-Dla wszystkich powyższych funkcji liczenie zatrzymuje się na krawędzi stacji, tj. pierwszym kafelku niestacji. </p><p _msttexthash="250249519" _msthash="322"> Jak pokazano na powyższym rysunku, funkcje liczą się albo od najbardziej wysuniętej na północ krawędzi stacji, albo od jej najbardziej wysuniętej na południe krawędzi (plt_numrev(), plt_posrev()). Dla funkcji plt_midpos() i plt_midnum() ich format zwracany to pozycje <b _istranslated="1">liczone od środka</b>, tj. środkowy kafelek ma "numer platformy" = 0 i "pozycja wzdłuż platformy" = 0. Dla parzystych długości i liczby peronów środkowa płytka znajduje się w pozycji długość/2 lub liczba peronów/2, np. dla długości = 6, jest to płytka 3 (tj. czwarta płytka). Liczenie preferuje dodatkową liczbę ujemną dla liczby parzystej (ponieważ dostępnych jest 8 liczb ujemnych, ale tylko 7 dodatnich): </p><p>
+<p _msttexthash="32723561" _msthash="320"> W zależności od rodzaju stacji, powyższe funkcje uwzględniają różne sekcje danej stacji. W przypadku stacji regularnych oceniana jest cała stacja; a dla stacji nieregularnych liczona jest cała długość i wszystkie przyległe perony. </p><p _msttexthash="76338483" _msthash="321"> Termin "liczenie" odnosi się tutaj do rozpoczęcia od danego kafla i liczenia płytek we wszystkich czterech kierunkach. Dwa kierunki wyrównane z kierunkiem stacji będą długością stacji, a pozostałe dwa kierunki podają liczbę peronów, patrz rysunek.
+Dla wszystkich powyższych funkcji liczenie zatrzymuje się na krawędzi stacji, tj. pierwszym kafelku niestacji. </p><p _msttexthash="250249519" _msthash="322"> Jak pokazano na powyższym rysunku, funkcje liczą się albo od najbardziej wysuniętej na północ krawędzi stacji, albo od jej najbardziej wysuniętej na południe krawędzi (plt_numrev(), plt_posrev()). Dla funkcji plt_midpos() i plt_midnum() ich format zwracany to pozycje <b _istranslated="1">liczone od środka</b>, tj. środkowy kafel ma "numer platformy" = 0 i "pozycja wzdłuż platformy" = 0. Dla parzystych długości i liczby peronów środkowa kafel znajduje się w pozycji długość/2 lub liczba peronów/2, np. dla długości = 6, jest to kafel 3 (tj. czwarta kafel ). Liczenie preferuje dodatkową liczbę ujemną dla liczby parzystej (ponieważ dostępnych jest 8 liczb ujemnych, ale tylko 7 dodatnich): </p><p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell" <b="" _msttexthash="72644" _msthash="323">Hrabia</td><td class="wikicell"><b _msttexthash="78169" _msthash="324">Liczby</b></td>
 </tr><tr><td class="wikicell" _msttexthash="4459" _msthash="325">1</td><td class="wikicell align=center"><pre>          0</pre></td>
@@ -606,7 +606,7 @@ Dla wszystkich powyższych funkcji liczenie zatrzymuje się na krawędzi stacji,
 </tr><tr><td class="wikicell" _msttexthash="4914" _msthash="330">6</td><td class="wikicell align=center"><pre>-3 -2 -1  0  1  2</pre></td>
 </tr></tbody></table>
 
-</p><p _msttexthash="6029738" _msthash="331"> Dostęp do liczb ujemnych uzyskuje się za pomocą funkcji aux signed() w funkcji if(). Zobacz przykład. </p><p _msttexthash="26768079" _msthash="332"> Aby odróżnić liczbę peronów od pozycji na peronach na całej stacji, lub tylko o odcinku kafelków stacji budowanych w połączeniu z bieżącym kafelkiem, m4nfo używa funkcji nawiasu self(). Zobacz przykład poniżej. </p><p _msttexthash="29030131" _msthash="333"> Niektóre z powyższych funkcji umożliwiają użycie funkcji shiftmask(). Ponieważ liczba i długość peronów stacji jest ograniczona do 15, parametr przesunięcia jest ograniczony do zakresu 0 .. 3, a parametr mask do zakresu 1 .. 15 (0x0F). </p><p>
+</p><p _msttexthash="6029738" _msthash="331"> Dostęp do liczb ujemnych uzyskuje się za pomocą funkcji aux signed() w funkcji if(). Zobacz przykład. </p><p _msttexthash="26768079" _msthash="332"> Aby odróżnić liczbę peronów od pozycji na peronach na całej stacji, lub tylko o odcinku kafli stacji budowanych w połączeniu z bieżącym kaflem, m4nfo używa funkcji nawiasu self(). Zobacz przykład poniżej. </p><p _msttexthash="29030131" _msthash="333"> Niektóre z powyższych funkcji umożliwiają użycie funkcji shiftmask(). Ponieważ liczba i długość peronów stacji jest ograniczona do 15, parametr przesunięcia jest ograniczony do zakresu 0 .. 3, a parametr mask do zakresu 1 .. 15 (0x0F). </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1673841" _msthash="334"> Przykład (sprawdź pozycję platformy i numery):</font><br>
 <pre>// single or multi tile?
 def(6) plt_total(
@@ -646,11 +646,11 @@ def(9) plt_midpos(
 <br>
 
 <p>
-<font _mstmutation="1" _msttexthash="63530402" _msthash="335"><a name="plt_edges" _mstmutation="1" _istranslated="1"><b _istranslated="1">plt_edges()</b></a> sprawdza położenie bieżącego kafelka wewnątrz stacji w odniesieniu do krawędzi stacji. Funkcja zwraca nibble z bitami ustawionymi dla każdej krawędzi stacji skojarzonej z bieżącym kafelkiem. Zliczanie bitów odbywa się zgodnie z ruchem wskazówek zegara, zaczynając od północno-wschodniej krawędzi, patrz rysunek: </font></p><p>
+<font _mstmutation="1" _msttexthash="63530402" _msthash="335"><a name="plt_edges" _mstmutation="1" _istranslated="1"><b _istranslated="1">plt_edges()</b></a> sprawdza położenie bieżącego kafla wewnątrz stacji w odniesieniu do krawędzi stacji. Funkcja zwraca nibble z bitami ustawionymi dla każdej krawędzi stacji skojarzonej z bieżącym kaflem. Zliczanie bitów odbywa się zgodnie z ruchem wskazówek zegara, zaczynając od północno-wschodniej krawędzi, patrz rysunek: </font></p><p>
 <img src="./m4nfoStationFunctions_files/plt_edges.png">
 
 </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2672813" _msthash="336"> Przykład (użycie plt_edges do lokalizowania kafelków stacji):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2672813" _msthash="336"> Przykład (użycie plt_edges do lokalizowania kafli stacji):</font><br>
 <pre>def(2) plt_edges(
 	cbr(0) if(0)
 	cbr(2) if(1)
@@ -690,7 +690,7 @@ def(9) plt_midpos(
 
 <p>
 <a name="spritetype"></a></p><h3><a name="spritetype" _msttexthash="348140" _msthash="340">SpriteType(&lt;Block&gt;)</a></h3>
-<p _msttexthash="42070600" _msthash="341"> Ta funkcja zwraca informacje o bieżącym typie duszka, tj. czy jest to duszek gruntu (GROUNDSPRITE), niestandardowy sprite fundamentu (FOUNDATION) czy duszek budynku (BUILDING). Aby to zadziałało, odpowiednie flagi muszą być ustawione w funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">właściwości flags()</a> stacji. </p><p>
+<p _msttexthash="42070600" _msthash="341"> Ta funkcja zwraca informacje o bieżącym typie sprite, tj. czy jest to sprite gruntu (GROUNDSPRITE), niestandardowy sprite fundamentu (FOUNDATION) czy sprite budynku (BUILDING). Aby to zadziałało, odpowiednie flagi muszą być ustawione w funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">właściwości flags()</a> stacji. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1213498" _msthash="342"> Przykład (sprawdź nachylenie budynku):</font><br>
 <pre>// ground sprite, foundation or building?
 def(8) spritetype(
@@ -733,18 +733,18 @@ test_size(&lt;blok&gt;),
 test_tiletype([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;) </a></h3>
 <p _msttexthash="59923175" _msthash="348"> Funkcje te zwracają informacje o poszczególnych budowanych sekcjach stacji podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_TILETYPE" _istranslated="1">wywołania</a> zwrotnego CB_TILETYPE. Ten sam format co <a href="#plt" _istranslated="1">funkcje plt_* powyżej</a>, ale ponieważ funkcje te dotyczą tylko sekcji stacji, która nie została jeszcze zbudowana, nie byłoby potrzebne wywołanie self() dla "indywidualnie budowanych sekcji". </p><p>
 </p><ul>
-<li _msttexthash="6752889" _msthash="349"><b _istranslated="1">test_pos/posrev()</b> zwraca położenie kafelków stacji do zbudowania, albo z kierunku NE na SW, albo odwrotnie</li>
-<li _msttexthash="7605312" _msthash="350"><b _istranslated="1">Funkcja test_num/liczba.rev()</b> zwraca numer peronu kafelków stacji do zbudowania, z kierunku NW na SE lub odwrotnie</li>
+<li _msttexthash="6752889" _msthash="349"><b _istranslated="1">test_pos/posrev()</b> zwraca położenie kafli stacji do zbudowania, albo z kierunku NE na SW, albo odwrotnie</li>
+<li _msttexthash="7605312" _msthash="350"><b _istranslated="1">Funkcja test_num/liczba.rev()</b> zwraca numer peronu kafli stacji do zbudowania, z kierunku NW na SE lub odwrotnie</li>
 <li _msttexthash="4227431" _msthash="351"><b _istranslated="1">Funkcja test_length()</b> zwraca długość peronów, które mają zostać zbudowane.</li>
 <li _msttexthash="3072524" _msthash="352"><b _istranslated="1">Funkcja test_total()</b> zwraca łączną liczbę platform do zbudowania</li>
-<li _msttexthash="6766721" _msthash="353"><b _istranslated="1">Funkcja test_axis()</b> zwraca kierunek kafelków platformy do zbudowania ("0" dla kierunku x lub "1" dla kierunku y</li>
-<li _msttexthash="7510438" _msthash="354"><b _istranslated="1">test_position(</b>) ocenia położenie płytki, która ma zostać zbudowana (numer platformy i pozycja na platformie)</li>
+<li _msttexthash="6766721" _msthash="353"><b _istranslated="1">Funkcja test_axis()</b> zwraca kierunek kafli platformy do zbudowania ("0" dla kierunku x lub "1" dla kierunku y</li>
+<li _msttexthash="7510438" _msthash="354"><b _istranslated="1">test_position(</b>) ocenia położenie kafla, która ma zostać zbudowana (numer platformy i pozycja na platformie)</li>
 <li _msttexthash="6620263" _msthash="355"><b _istranslated="1">Funkcja test_size</b>() zwraca rozmiar (numer platformy i długość peronu) sekcji przeznaczonej do budowy</li>
-<li _msttexthash="2605590" _msthash="356"><b _istranslated="1">test_tiletype([&lt;shiftmask&gt;])</b> zwraca <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">typ kafelka</a> do zbudowania</li>
+<li _msttexthash="2605590" _msthash="356"><b _istranslated="1">test_tiletype([&lt;shiftmask&gt;])</b> zwraca <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#tiletypelayout" _istranslated="1">typ kafla</a> do zbudowania</li>
 </ul>
 
 <p _msttexthash="10943036" _msthash="357"> Funkcje test_position() i test_size() wymagają funkcji <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#nibble" _istranslated="1">pomocniczej nibble()</a> w celu wyodrębnienia pojedynczych wartości zwracanych. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2575586" _msthash="358"> Przykład (kafelek uchwytu (0,0) jako kafelek nieścieżkowy):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2575586" _msthash="358"> Przykład (sprite uchwytu (0,0) jako kafel nieścieżkowy):</font><br>
 <pre>definestation(
 	...
 	nontrack(TTD_ROOFBOTH) // TTD tile types 4/5 and 6/7
@@ -771,15 +771,15 @@ def(13) callback(
 
 <p>
 <a name="test_plt"></a></p><h3><a name="test_plt" _msttexthash="287456" _msthash="359">test_plt*(&lt;blok&gt;)</a></h3>
-<p _msttexthash="37350872" _msthash="360"> Funkcje te umożliwiają dostęp do informacji o peronie podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_SLOPE" _istranslated="1">wywołania</a> zwrotnego w CB_SLOPE, tj. przed zbudowaniem kafelka stacji. Wszystkie funkcje liczą numery peronów i długości od najbardziej wysuniętego na północ rogu stacji, jak pokazano <a href="#plt" _istranslated="1">tutaj</a>. </p><p>
+<p _msttexthash="37350872" _msthash="360"> Funkcje te umożliwiają dostęp do informacji o peronie podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_SLOPE" _istranslated="1">wywołania</a> zwrotnego w CB_SLOPE, tj. przed zbudowaniem kafla stacji. Wszystkie funkcje liczą numery peronów i długości od najbardziej wysuniętego na północ rogu stacji, jak pokazano <a href="#plt" _istranslated="1">tutaj</a>. </p><p>
 </p><ul>
-<li _msttexthash="2277093" _msthash="361"><b _istranslated="1">test_pltlength()</b> całkowita długość budowanej stacji </li><li _msttexthash="1168843" _msthash="362"><b _istranslated="1">test_pltnum()</b> aktualny numer platformy </li><li _msttexthash="2640248" _msthash="363"><b _istranslated="1">test_pltpos()</b> przesunięcie bieżącego kafelka na platformie </li><li _msttexthash="2103504" _msthash="364"><b _istranslated="1">test_plttotal()</b> całkowita liczba budowanych peronów </li>
+<li _msttexthash="2277093" _msthash="361"><b _istranslated="1">test_pltlength()</b> całkowita długość budowanej stacji </li><li _msttexthash="1168843" _msthash="362"><b _istranslated="1">test_pltnum()</b> aktualny numer platformy </li><li _msttexthash="2640248" _msthash="363"><b _istranslated="1">test_pltpos()</b> przesunięcie bieżącego kafla na platformie </li><li _msttexthash="2103504" _msthash="364"><b _istranslated="1">test_plttotal()</b> całkowita liczba budowanych peronów </li>
 </ul>
 <br>
 
 <p>
 <a name="test_slope"></a></p><h3><a name="test_slope" _msttexthash="329823" _msthash="365">test_slope(&lt;blok&gt;)</a></h3>
-<p _msttexthash="28700425" _msthash="366"> Tak jak powyżej, ale ta funkcja ocenia nachylenie płytki, która ma zostać zbudowana, w połączeniu z wywołaniem zwrotnym "kontroli nachylenia terenu" (CB_SLOPE). Zwrócone wartości nachylenia są takie same jak w <a href="#tinfo_slope" _istranslated="1">tinfo_slope()</a>. </p><p>
+<p _msttexthash="28700425" _msthash="366"> Tak jak powyżej, ale ta funkcja ocenia nachylenie kafla, która ma zostać zbudowana, w połączeniu z wywołaniem zwrotnym "kontroli nachylenia terenu" (CB_SLOPE). Zwrócone wartości nachylenia są takie same jak w <a href="#tinfo_slope" _istranslated="1">tinfo_slope()</a>. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="966043" _msthash="367"> Przykład (stacja budowy na stokach):</font><br>
 <pre>def(45) test_slope(
 	ref(44) if(NORTH+WEST, NORTH+EAST) // in x: back + front
@@ -793,19 +793,19 @@ def(13) callback(
 
 <p>
 <a name="tinfo_flatwater"></a></p><h3><a name="tinfo_flatwater" _msttexthash="1916785" _msthash="368">tinfo_flatwater(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="22452612" _msthash="369"> Ta funkcja zwraca wartość "32", jeśli płytka podana przez &lt;współrzędna&gt; jest płytką płaską/pełną wodą, w przeciwnym razie wartość nachylenia dla tego kafelka jest zwracana w dolnych 5 bitach. </p><p _msttexthash="195443495" _msthash="370"> Parametr współrzędnych określa przesunięcie względem bieżącego kafelka. Oba skubnięcia są uważane za podpisane. Przesunięcia ujemne przesuwają się odpowiednio na północ/zachód, dodatnie na południe/wschód.
+<p _msttexthash="22452612" _msthash="369"> Ta funkcja zwraca wartość "32", jeśli kafel podany przez &lt;współrzędne&gt; jest kaflem płaskim/pełnym wody, w przeciwnym razie wartość nachylenia dla tego kafla jest zwracana w dolnych 5 bitach. </p><p _msttexthash="195443495" _msthash="370"> Parametr współrzędnych określa przesunięcie względem bieżącego kafla. Oba skubnięcia są uważane za podpisane. Przesunięcia ujemne przesuwają się odpowiednio na północ/zachód, dodatnie na południe/wschód.
 Parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 
 W przypadku REGISTER jako pierwszego parametru, współrzędne nie są jawnie podawane, ale brane jako wynik poprzedniego obliczenia, patrz <a href="https://github.com/extrazi/pl_m4nfo/wiki/globalFunctions#calculate" _istranslated="1">calculate()</a>.
 Oba wymagania wstępne dotyczą również funkcji tinfo_lclass(), tinfo_slope(), tinfo_statid(), tinfo_terrain(), tinfo_water() i tinfo_waterclass(). </p><p>
 <a name="tinfo_grfid"></a></p><h3><a name="tinfo_grfid" _msttexthash="1625026" _msthash="371">tinfo_grfid(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="56186845" _msthash="372"> Ta funkcja zwraca identyfikator grf kafelka stacji podany przez &lt;współrzędne&gt; lub "0", jeśli stacja kafelka jest stacją domyślną, lub "0xFFFFFFFF", jeśli wybrany kafelek nie jest kafelkiem stacji.
+<p _msttexthash="56186845" _msthash="372"> Ta funkcja zwraca identyfikator grf kafla stacji podany przez &lt;współrzędne&gt; lub "0", jeśli stacja kafla jest stacją domyślną, lub "0xFFFFFFFF", jeśli wybrany kafel nie jest kaflem stacji.
 
 Należy zauważyć, że wynik należy sprawdzić za pomocą funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/auxFunctions#label" _istranslated="1">pomocniczej label()</a> w funkcji if(). Zobacz przykład. </p><p>
 <a name="tinfo_height"></a></p><h3><a name="tinfo_height" _msttexthash="2149303" _msthash="373">tinfo_height([&lt;Współrzędne&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="16687099" _msthash="374"> Ta funkcja zwraca wysokość najniższego rogu płytki na danej współrzędnej. Jeśli parametr współrzędnych zostanie pominięty, zostanie przyjęty kafelek curent. </p><p>
+<p _msttexthash="16687099" _msthash="374"> Ta funkcja zwraca wysokość najniższego rogu kafla na danej współrzędnej. Jeśli parametr współrzędnych zostanie pominięty, zostanie przyjęty kafel curent. </p><p>
 <a name="tinfo_lclass"></a></p><h3><a name="tinfo_lclass" _msttexthash="1697566" _msthash="375">tinfo_lclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="3475771" _msthash="376"> Ta funkcja zwraca klasę poziomą kafelka na podanej współrzędnej (s.a.): </p><p>
+<p _msttexthash="3475771" _msthash="376"> Ta funkcja zwraca klasę poziomą kafla na podanej współrzędnej (s.a.): </p><p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell"><b _msttexthash="160875" _msthash="377">Wartość</b></td><td class="wikicell"><b _msttexthash="114439" _msthash="378">Etykieta</b></td><td class="wikicell"><b _msttexthash="46072" _msthash="379">Opis</b></td>
 </tr><tr><td class="wikicell" _msttexthash="4368" _msthash="380">0</td><td class="wikicell" _msttexthash="114725" _msthash="381">LC_TERRAIN</td><td class="wikicell" _msttexthash="798265" _msthash="382">goła ziemia, trawa, skały, pola</td></tr>
@@ -825,13 +825,13 @@ Należy zauważyć, że wynik należy sprawdzić za pomocą funkcji <a href="htt
 
 </p><p>
 <a name="tinfo_slope"></a></p><h3><a name="tinfo_slope" _msttexthash="3253055" _msthash="413">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="34148595" _msthash="414"> Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafelka danej stacji.
-Podana informacja jest w odniesieniu do najniższego rogu płytki, tj. ZACHÓD oznacza, że zachodni narożnik znajduje się powyżej najniższego rogu itp. </p><p _msttexthash="5732506" _msthash="415"> Ten rysunek ilustruje, jaki rodzaj nachylenia należy do których podniesionych narożników: </p><p>
+<p _msttexthash="34148595" _msthash="414"> Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafla danej stacji.
+Podana informacja jest w odniesieniu do najniższego rogu kafla, tj. ZACHÓD oznacza, że zachodni narożnik znajduje się powyżej najniższego rogu itp. </p><p _msttexthash="5732506" _msthash="415"> Ten rysunek ilustruje, jaki rodzaj nachylenia należy do których podniesionych narożników: </p><p>
 <img src="./m4nfoStationFunctions_files/slopes.png">
 
 </p><p _msttexthash="41393846" _msthash="416"> Równie dobrze możesz sprawdzić tak zwane "strome zbocza" (tj. narożnik przeciwny do najniższego jest o dwie jednostki wyższy), używając wartości STEEP wraz z dowolnymi trzema innymi narożnikami, ale pamiętaj, że stacje nie mogą być umieszczone na stromym zboczu. </p><p _msttexthash="85844421" _msthash="417"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia wyniku funkcji. Aby to zadziałało, pierwszy parametr funkcji <a href="#shiftmask" _istranslated="1">shiftmask()</a> (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia.
 Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania wyników. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1548677" _msthash="418"> Przykład (sprawdź nachylenie kafelka stacji):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1548677" _msthash="418"> Przykład (sprawdź nachylenie kafla stacji):</font><br>
 <pre>def(11) tinfo_slope(pos(0,0), shiftmask(0, NORTH+WEST+SOUTH+EAST),
 	cbr(10) if(0)	// flat: ticket machine left
 	cbr(12) if(NORTH+WEST, NORTH+WEST+EAST, NORTH+WEST+SOUTH) // ticket machine left
@@ -843,18 +843,18 @@ Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależn
 
 <p _msttexthash="18775354" _msthash="419"> W tym przykładzie zbocza do sprawdzenia są ograniczone do dowolnej kombinacji PÓŁNOC, ZACHÓD, POŁUDNIE i WSCHÓD, tj. STROME zbocza zostaną automatycznie wykluczone z gałęzi "inne". </p><p>
 <a name="tinfo_statid"></a></p><h3><a name="tinfo_statid" _msttexthash="3349242" _msthash="420">tinfo_statid(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="20669194" _msthash="421"> Ta funkcja zwraca identyfikator stacji na danej współrzędnej kafelka w stosunku do bieżącego kafelka stacji w jej dolnym Bajtie. Ponadto zwraca dodatkowe informacje w swoim wysokim Byte (s.a.): </p><p>
+<p _msttexthash="20669194" _msthash="421"> Ta funkcja zwraca identyfikator stacji na danej współrzędnej kafla w stosunku do bieżącego kafla stacji w jej dolnym Bajtie. Ponadto zwraca dodatkowe informacje w swoim wysokim Byte (s.a.): </p><p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell"><b _msttexthash="30498" _msthash="422">Bit</b></td><td class="wikicell" colspan="2" align="center"><b _msttexthash="160875" _msthash="423">Wartość</b></td><td class="wikicell"><b _msttexthash="134446" _msthash="424">Znaczenie</b></td></tr>
 
 <tr><td class="wikicell"><nobr _msttexthash="20904" _msthash="425">0 .. 1</nobr></td><td class="wikicell" _msttexthash="103311" _msthash="426">0x100 / 0x200</td><td class="wikicell" _msttexthash="275652" _msthash="427">_THISGRF / _OTHERGRF</td>
-<td class="wikicell" _msttexthash="6917534" _msthash="428">Członkostwo w kafelkach (0: oryginalny TTD, 1: zdefiniowany w bieżącym newGRF, 2: zdefiniowany w obcym newGRF)</td></tr>
+<td class="wikicell" _msttexthash="6917534" _msthash="428">Członkostwo w kaflach (0: oryginalny TTD, 1: zdefiniowany w bieżącym newGRF, 2: zdefiniowany w obcym newGRF)</td></tr>
 
 <tr><td class="wikicell" _msttexthash="4550" _msthash="429">2</td><td class="wikicell" _msttexthash="36036" _msthash="430">0x400</td><td class="wikicell" _msttexthash="102518" _msthash="431">_THISSTAT</td>
-<td class="wikicell" _msttexthash="2580370" _msthash="432">Kafelek należy do bieżącej stacji, jeśli jest ustawiony bit</td></tr>
+<td class="wikicell" _msttexthash="2580370" _msthash="432">Kafel należy do bieżącej stacji, jeśli jest ustawiony bit</td></tr>
 
 <tr><td class="wikicell" _msttexthash="4641" _msthash="433">3</td><td class="wikicell" _msttexthash="36504" _msthash="434">0x800</td><td class="wikicell" _msttexthash="208299" _msthash="435">_PROSTOPADŁY</td>
-<td class="wikicell" _msttexthash="3883867" _msthash="436">Kafelek jest równoległy (bit clear) lub prostopadły (bit set) do bieżącego</td></tr>
+<td class="wikicell" _msttexthash="3883867" _msthash="436">Kafel jest równoległy (bit clear) lub prostopadły (bit set) do bieżącego</td></tr>
 
 <tr><td class="wikicell"><nobr _msttexthash="21788" _msthash="437">4 .. 5</nobr></td><td class="wikicell"><nobr _msttexthash="249041" _msthash="438">0x1000 / 0x2000 / 0x3000</nobr></td>
 <td class="wikicell"><nobr _msttexthash="696761" _msthash="439">_TILETYPE2 / _TILETYPE4 / _TILETYPE6</nobr></td>
@@ -863,10 +863,10 @@ Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależn
 <td class="wikicell" _msttexthash="657033" _msthash="442">Zarezerwowane, nie używaj</td></tr>
 </tbody></table>
 
-</p><p _msttexthash="70006378" _msthash="443"> Należy użyć pomocniczej funkcji <a href="#shiftmask" _istranslated="1">shiftmask(),</a> aby uzyskać dostęp do potrzebnych bitów. Np. sprawdzając ID kafelka, należy zawsze sprawdzić, czy został on zdefiniowany w bieżącym newGRF, stąd trzeba by sprawdzić nie tylko sam identyfikator, ale także wartość <span class="blue" _istranslated="1">_THISGRF + ID.</span>
-Jeśli chcesz sprawdzić zagraniczny nowy GRF, powinieneś użyć <span class="blue" _istranslated="1">_OTHERGRF + ID.</span> </p><p _msttexthash="7345455" _msthash="444"> Jeśli kafelek w ogóle nie jest kafelkiem stacji, zwracana wartość będzie 0xFFFF, tj. wszystkie bity ustawione. </p><p><font _mstmutation="1" _msttexthash="7371754" _msthash="445"> Należy pamiętać, że pierwszy parametr tej funkcji musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;)</a></font>
+</p><p _msttexthash="70006378" _msthash="443"> Należy użyć pomocniczej funkcji <a href="#shiftmask" _istranslated="1">shiftmask(),</a> aby uzyskać dostęp do potrzebnych bitów. Np. sprawdzając ID kafla, należy zawsze sprawdzić, czy został on zdefiniowany w bieżącym newGRF, stąd trzeba by sprawdzić nie tylko sam identyfikator, ale także wartość <span class="blue" _istranslated="1">_THISGRF + ID.</span>
+Jeśli chcesz sprawdzić zagraniczny nowy GRF, powinieneś użyć <span class="blue" _istranslated="1">_OTHERGRF + ID.</span> </p><p _msttexthash="7345455" _msthash="444"> Jeśli kafel w ogóle nie jest kaflem stacji, zwracana wartość będzie 0xFFFF, tj. wszystkie bity ustawione. </p><p><font _mstmutation="1" _msttexthash="7371754" _msthash="445"> Należy pamiętać, że pierwszy parametr tej funkcji musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;)</a></font>
 </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1447303" _msthash="446"> Przykład (sprawdź płytki "dachowe" stacji):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1447303" _msthash="446"> Przykład (sprawdź kafle "dachowe" stacji):</font><br>
 <pre>define(ROOFS,0x0E)
 
 def(1) tinfo_statid(pos(0,-1), shiftmask(0,_THISGRF+ROOFS),
@@ -877,8 +877,8 @@ def(1) tinfo_statid(pos(0,-1), shiftmask(0,_THISGRF+ROOFS),
 </pre>
 </div>
 
-<p _msttexthash="13958854" _msthash="447"> Czasami konieczne jest również sprawdzenie "typu kafelka" kafelka stacji (ponieważ identyfikatory mogą być takie same). Można to również zrobić: </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1934101" _msthash="448"> Przykład (sprawdź również typy kafelków stacji):</font><br>
+<p _msttexthash="13958854" _msthash="447"> Czasami konieczne jest również sprawdzenie "typu kafla" kafla stacji (ponieważ identyfikatory mogą być takie same). Można to również zrobić: </p><p>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="1934101" _msthash="448"> Przykład (sprawdź również typy kafli stacji):</font><br>
 <pre>define(_THISGRF_TT, 0x3100) // mask "tiletype" and "defined in this GRF"
 
 def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
@@ -891,19 +891,19 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 
 <p>
 <a name="tinfo_terrain"></a></p><h3><a name="tinfo_terrain" _msttexthash="2230020" _msthash="449">tinfo_terrain([&lt;Współrzędna&gt; | ZAREJESTRUJ SIĘ,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="12339704" _msthash="450"> Ta funkcja zwraca typ terenu dla bieżącego kafelka stacji (s.a.). Zwracane wartości to NORMAL, DESERT, RAINFOREST i SNOW (na lub powyżej linii śniegu). </p><p><font _mstmutation="1" _msttexthash="21253050" _msthash="451"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracany jest typ terenu danego kafelka. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
+<p _msttexthash="12339704" _msthash="450"> Ta funkcja zwraca typ terenu dla bieżącego kafla stacji (s.a.). Zwracane wartości to NORMAL, DESERT, RAINFOREST i SNOW (na lub powyżej linii śniegu). </p><p><font _mstmutation="1" _msttexthash="21253050" _msthash="451"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracany jest typ terenu danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 
 
 </p><p>
 <a name="tinfo_trackconnect"></a></p><h3><a name="tinfo_trackconnect" _msttexthash="1953419" _msthash="452">tinfo_trackconnect([&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
-<p _msttexthash="10889502" _msthash="453"> Ta funkcja zwraca informacje kodowane bitowo, czy tory kolejowe są kontynuowane na ośmiu kafelkach sąsiadujących z kafelkiem stacji. </p><p>
+<p _msttexthash="10889502" _msthash="453"> Ta funkcja zwraca informacje kodowane bitowo, czy tory kolejowe są kontynuowane na ośmiu kaflach sąsiadujących z kaflem stacji. </p><p>
 <table class="wikitable"><tbody><tr><td class="wikicell"><b _msttexthash="30498" _msthash="454">Bit</b></td><td class="wikicell"><b _msttexthash="160875" _msthash="455">Wartość</b></td><td class="wikicell"><b _msttexthash="1362361" _msthash="456">Ustaw, jeśli szyna biegnie dalej w kierunku:</b>
 </td></tr><tr><td class="wikicell" _msttexthash="4368" _msthash="457">0</td><td class="wikicell" _msttexthash="28834" _msthash="458">0x01</td><td class="wikicell" _msttexthash="202423" _msthash="459">+Długość </td></tr><tr><td class="wikicell" _msttexthash="4459" _msthash="460">1</td><td class="wikicell" _msttexthash="28964" _msthash="461">0x02</td><td class="wikicell" _msttexthash="202605" _msthash="462">-Długość </td></tr><tr><td class="wikicell" _msttexthash="4550" _msthash="463">2</td><td class="wikicell" _msttexthash="29224" _msthash="464">0x04</td><td class="wikicell" _msttexthash="155909" _msthash="465">+Platformy </td></tr><tr><td class="wikicell" _msttexthash="4641" _msthash="466">3</td><td class="wikicell" _msttexthash="29744" _msthash="467">0x08</td><td class="wikicell" _msttexthash="156091" _msthash="468">-Platformy </td></tr><tr><td class="wikicell" _msttexthash="4732" _msthash="469">4</td><td class="wikicell" _msttexthash="28821" _msthash="470">0x10</td><td class="wikicell" _msttexthash="484029" _msthash="471">+Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4823" _msthash="472">5</td><td class="wikicell" _msttexthash="28938" _msthash="473">0x20</td><td class="wikicell" _msttexthash="484211" _msthash="474">-Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4914" _msthash="475">6</td><td class="wikicell" _msttexthash="29172" _msthash="476">0x40</td><td class="wikicell" _msttexthash="484445" _msthash="477">+Długość, -Platformy </td></tr><tr><td class="wikicell" _msttexthash="5005" _msthash="478">7</td><td class="wikicell" _msttexthash="29640" _msthash="479">0x80</td><td class="wikicell" _msttexthash="484627" _msthash="480">-Długość, -Platformy</td></tr></tbody></table>
 
-</p><p _msttexthash="7257029" _msthash="481"> Na poniższej ilustracji pokazano, które bity reprezentują kafelek dla dwóch możliwych orientacji stacji: </p><p>
+</p><p _msttexthash="7257029" _msthash="481"> Na poniższej ilustracji pokazano, które bity reprezentują kafel dla dwóch możliwych orientacji stacji: </p><p>
 <img src="./m4nfoStationFunctions_files/directions.png">
 
-</p><p _msttexthash="70348512" _msthash="482"> Bity od 0 do 3 są ustawiane, jeśli na danym kafelku znajduje się ścieżka i ma ona połączenie z kafelkiem stacji. Dla bitów 2, 3 stacja oczywiście nie ma połączenia z tymi płytkami, ale nie ma to znaczenia dla tej zmiennej. Bity od 4 do 7 sprawdzają połączenia z sąsiednim kafelkiem platformy, tj. bity 4 i 5 lub 6 i 7 wskazują połączenie z tego kafelka z kafelkiem 2 lub 3. </p><p _msttexthash="89443835" _msthash="483"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia bitów wynikowych funkcji. Aby to zadziałało, pierwszy parametr funkcji shiftmask() (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia. Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania bitów. </p><p>
+</p><p _msttexthash="70348512" _msthash="482"> Bity od 0 do 3 są ustawiane, jeśli na danym kafelku znajduje się ścieżka i ma ona połączenie z kaflem stacji. Dla bitów 2, 3 stacja oczywiście nie ma połączenia z tymi kaflami, ale nie ma to znaczenia dla tej zmiennej. Bity od 4 do 7 sprawdzają połączenia z sąsiednim kaflem platformy, tj. bity 4 i 5 lub 6 i 7 wskazują połączenie z tego kafla z kaflem 2 lub 3. </p><p _msttexthash="89443835" _msthash="483"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia bitów wynikowych funkcji. Aby to zadziałało, pierwszy parametr funkcji shiftmask() (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia. Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania bitów. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1195324" _msthash="484"> Przykład (określenie kierunku bufora):</font><br>
 <pre>def(24) tinfo_trackconnect(
 	ref(21) if(1)   // top
@@ -922,7 +922,7 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 <a name="tinfo_tracktype"></a></p><h3><a name="tinfo_tracktype" _msttexthash="503685" _msthash="487">tinfo_tracktype(&lt;blok&gt;)</a></h3>
 <p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = szyna regularna, 1 = szyna zelektryfikowana, 2 = szyna jednoszynowa, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p><p>
 <a name="tinfo_water"></a></p><h3><a name="tinfo_water" _msttexthash="1629628" _msthash="489">tinfo_water(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p><font _mstmutation="1" _msttexthash="38152179" _msthash="490"> Ta funkcja zwraca wartość "1", jeśli kafelek podany przez &lt;współrzędna&gt; jest kafelkiem pełnej wody lub wybrzeża, w przeciwnym razie zwracana jest wartość "0". Ponownie, parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
+<p><font _mstmutation="1" _msttexthash="38152179" _msthash="490"> Ta funkcja zwraca wartość "1", jeśli kafel podany przez &lt;współrzędna&gt; jest kaflem pełnej wody lub wybrzeża, w przeciwnym razie zwracana jest wartość "0". Ponownie, parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1448993" _msthash="491"> Przykład (sprawdź wodę w pobliżu stacji):</font><br>
 <pre>def(47) tinfo_water(pos(-1,0), // back
@@ -936,7 +936,7 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 
 <p>
 <a name="tinfo_waterclass"></a></p><h3><a name="tinfo_waterclass" _msttexthash="1992445" _msthash="492">tinfo_waterclass(&lt;Współrzędne&gt; | REJESTRACJA, &lt;blok&gt;)</a></h3>
-<p _msttexthash="7434583" _msthash="493"> Ta funkcja zwraca "klasę wody" płytki podaną przez &lt;współrzędne&gt;.
+<p _msttexthash="7434583" _msthash="493"> Ta funkcja zwraca "klasę wody" kafla podaną przez &lt;współrzędne&gt;.
 Wartości klasy wody są następujące: </p><p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell" colspan="2"><b _msttexthash="160875" _msthash="494">Wartość</b></td><td class="wikicell"><b _msttexthash="134446" _msthash="495">Znaczenie</b></td></tr>
@@ -1007,8 +1007,8 @@ Wartości klasy wody są następujące: </p><p>
 </tbody></table>
 
 </p><p _msttexthash="156955838" _msthash="535"> Należy również zauważyć, że żaden z powyższych wyzwalaczy nie zostanie faktycznie wywołany, chyba że funkcja właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#setcargotriggers" _istranslated="1">setcargotriggers()</a> ma co najmniej jeden zestaw wyzwalaczy. NEWCARGO zostanie uruchomiony dla dowolnego typu ładunku ustawionego w setcargotriggers(), ale NOCARGO zostanie uruchomiony tylko wtedy, gdy wszystkie te typy ładunków nie będą już oczekiwać. Wyzwalacze ARRIVE, LEAVE i PBSRESERVE są uruchamiane bez względu na rodzaj ładunku przewożonego przez pociąg, o ile ustawiono co najmniej jeden wyzwalacz. </p><p _msttexthash="12275978" _msthash="536"> Wyzwalacze ARRIVE, LEAVE, LOADING i PBSRESERVE wpływają tylko na peron, na którym występują, a także na losowe bity stacji, ale nie na inne perony. </p><p _msttexthash="23319751" _msthash="537"> Ponieważ już zaistniałe wyzwalacze są przechowywane tylko raz na stację (bez rozróżniania płytek lub typów ładunków), dodawanie ALLTRIGGERS do losowych wyzwalaczy nie ma większego sensu dla stacji. </p><h3 _msttexthash="109187" _msthash="538">&lt;bitowy&gt;</h3>
-<p _msttexthash="26029679" _msthash="539"> Stacje mają 16 losowych bitów (bity 0 .. 15) wspólnych dla całej stacji i 4 losowe bity (bity 16 .. 19) na kafelek stacji. TTDPatch faktycznie implementuje tylko 8 współdzielonych losowych bitów, tj. bity 8 .. 15 to zawsze zero. </p><p _msttexthash="83480293" _msthash="540"> Ustawienie randombit określa pierwszy bit do ponownego losowania, a także opiera losową grafikę. Tylko te bity, które faktycznie zostaną uruchomione, zostaną ponownie losowe. Umożliwi to posiadanie niezależnych zestawów bitów dla niezależnych wyzwalaczy.
-Całkowita liczba użytych bitów jest 2-logarytmem liczby użytych odwołań, np. dla 16 odwołań używane są 4 bity. </p><p _msttexthash="16221062" _msthash="541"> Aby uzyskać losowość opartą na kafelkach, należy użyć randombit = 16 i liczby odwołań nie większej niż 16 (ponieważ tylko 4 losowe bity są dostępne na płytkę). </p><h3 _msttexthash="318019" _msthash="542">&lt;list::reference&gt;</h3>
+<p _msttexthash="26029679" _msthash="539"> Stacje mają 16 losowych bitów (bity 0 .. 15) wspólnych dla całej stacji i 4 losowe bity (bity 16 .. 19) na kafel stacji. TTDPatch faktycznie implementuje tylko 8 współdzielonych losowych bitów, tj. bity 8 .. 15 to zawsze zero. </p><p _msttexthash="83480293" _msthash="540"> Ustawienie randombit określa pierwszy bit do ponownego losowania, a także opiera losową grafikę. Tylko te bity, które faktycznie zostaną uruchomione, zostaną ponownie losowe. Umożliwi to posiadanie niezależnych zestawów bitów dla niezależnych wyzwalaczy.
+Całkowita liczba użytych bitów jest 2-logarytmem liczby użytych odwołań, np. dla 16 odwołań używane są 4 bity. </p><p _msttexthash="16221062" _msthash="541"> Aby uzyskać losowość opartą na kaflach, należy użyć randombit = 16 i liczby odwołań nie większej niż 16 (ponieważ tylko 4 losowe bity są dostępne na kafel). </p><h3 _msttexthash="318019" _msthash="542">&lt;list::reference&gt;</h3>
 <p _msttexthash="1836978" _msthash="543"> Liczba zbiorów do wyboru musi wynosić 2, tj. 2, 4, 8, 16 itd. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="989664" _msthash="544"> Przykład (4 różne stany ładunku):</font><br>
 <pre>def(13) random(ARRIVE,16,ref(1),ref(2),ref(2),ref(3))
@@ -1084,13 +1084,13 @@ Pierwszy parametr definiuje wartość, którą należy dodać do wyniku, a drugi
 <a name="nibble"></a></p><h3><a name="nibble" _msttexthash="571753" _msthash="558">nibble(&lt;Współrzędne&gt;)</a></h3>
 <p _msttexthash="28950584" _msthash="559"> Ta funkcja służy do sprawdzania zwróconej wartości współrzędnych wypełnionych bajtami w zwykłej postaci (&lt;x&gt;, &lt;y&gt;). Zakres parametrów wynosi [-8 ... +7], zarówno dla przesunięć x, jak i y. Przykład można znaleźć <a href="stationFunctions.html#" _istranslated="1">tutaj</a>. </p><p>
 <a name="pos"></a></p><h3><a name="pos" _msttexthash="456118" _msthash="560">pos(&lt;Współrzędne&gt;)</a></h3>
-<p _msttexthash="43737577" _msthash="561"> Ta funkcja dostarcza podane współrzędne w postaci wypełnionej bajtami do innej funkcji. Zakres parametrów wynosi [-8 ... +7], zarówno dla współrzędnych x, jak i y. Należy pamiętać, że współrzędna (0,0) odnosi się do bieżącego kafelka. Przykład znajduje się poniżej. </p><p>
+<p _msttexthash="43737577" _msthash="561"> Ta funkcja dostarcza podane współrzędne w postaci wypełnionej bajtami do innej funkcji. Zakres parametrów wynosi [-8 ... +7], zarówno dla współrzędnych x, jak i y. Należy pamiętać, że współrzędna (0,0) odnosi się do bieżącego kafla. Przykład znajduje się poniżej. </p><p>
 <a name="self"></a></p><h3><a name="self" _msttexthash="183274" _msthash="562">self(&lt;Block&gt;)</a></h3>
-<p _msttexthash="29847727" _msthash="563"> Ta funkcja definiuje poziom hierarchii. Zamiast całej stacji, tylko sekcja kafelków stacji budowanych w powiązaniu z bieżącym kafelkiem jest adresowana przez odpowiednią funkcję wydajności, <a href="#plt" _istranslated="1">patrz tutaj</a> dla przykładów. </p><p>
+<p _msttexthash="29847727" _msthash="563"> Ta funkcja definiuje poziom hierarchii. Zamiast całej stacji, tylko sekcja kafli stacji budowanych w powiązaniu z bieżącym kaflem jest adresowana przez odpowiednią funkcję wydajności, <a href="#plt" _istranslated="1">patrz tutaj</a> dla przykładów. </p><p>
 <a name="shiftmask"></a></p><h3><a name="shiftmask" _msttexthash="585832" _msthash="564">shiftmask(&lt;shift&gt;,&lt;maska&gt;)</a></h3>
 <p _msttexthash="28880293" _msthash="565"> Ta funkcja dostosowuje wynik funkcji wydajności do bardziej użytecznego zakresu. 
 Pierwszy parametr definiuje wartość do przesunięcia w prawo wyniku, a drugi parametr podaje wartość, z którą AND wynik po przesunięciu. </p><p _msttexthash="4292600" _msthash="566"> Należy pamiętać, że parametr &lt;maska&gt; może mieć rozmiar WORD w danym kontekście. </p><p>
-</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2048293" _msthash="567"> Przykład (sprawdzanie własnego nachylenia płytki):</font><br>
+</p><div class="noteblock"><font _mstmutation="1" _msttexthash="2048293" _msthash="567"> Przykład (sprawdzanie własnego nachylenia kafla ):</font><br>
 <pre>//  (middle)
 def(8) tinfo_slope(pos(0,0),shiftmask(0,NORTH+SOUTH),
 	ref(5) if(NORTH)
