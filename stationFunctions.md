@@ -154,8 +154,9 @@ def(3) plt_num(
 </div>
 <br>
 
-<p _msttexthash="349153350" _msthash="62"> Funkcja xtile() może być używana do automatycznego generowania definicji ikonek dla kafla w kierunku y, pochodzących z kafla w x-direction. Użycie tej metody wymaga wielu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): sprites budowlane muszą być uporządkowane w taki sposób, aby ich numery sprite'ów wynosiły +1 dla kafla w kierunku y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych sprites gruntowych. Współrzędne 3D zostaną odpowiednio zamienione. Sprite'y graficzne skojarzone z kierunkami x i y układu xtile() muszą być symetryczne, aby zapewnić poprawne obwiedni, a nie można użyć funkcji xyoff(), ponieważ współrzędne kształtów graficznych są całkowicie nieznane w układach kafli. </p><p>
-<a name="ground"></a></p><h3><a name="ground" _msttexthash="518986" _msthash="63">ziemia(&lt;sprite&gt; [,CUSTOM])</a></h3>
+<p _msttexthash="349153350" _msthash="62"> Funkcja xtile() może być używana do automatycznego generowania definicji ikonek dla kafla w kierunku y, pochodzących z kafla w x-direction. Użycie tej metody wymaga wielu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): sprites budowlane muszą być uporządkowane w taki sposób, aby ich numery sprite'ów wynosiły +1 dla kafla w kierunku y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych sprites gruntowych. Współrzędne 3D zostaną odpowiednio zamienione. Sprite'y graficzne skojarzone z kierunkami x i y układu xtile() muszą być symetryczne, aby zapewnić poprawne obwiedni, a nie można użyć funkcji xyoff(), ponieważ współrzędne kształtów graficznych są całkowicie nieznane w układach kafli. </p>
+<p>
+<a name="ground"></a></p><h3><a name="ground" _msttexthash="518986" _msthash="63">ground(&lt;sprite&gt; [,CUSTOM])</a></h3>
 <p _msttexthash="55463941" _msthash="64"> Ta funkcja definiuje sprites ziemi, który ma być użyty dla danego kafla. W bloku kafla może istnieć tylko jeden sprite ziemi zdefiniowany przez metodę ground(). W przypadku wielu (ułożonych) płytek gruntowych muszą one być dostarczone za pomocą funkcji regular() przed zdefiniowaniem jakiejkolwiek obwiedni. </p><p _msttexthash="18644249" _msthash="65"> Można zdefiniować oryginalne sprites terenu TTD lub niestandardowe sprites gruntu zdefiniowane w spriteblock(). W takim przypadku potrzebny będzie drugi parametr ustawiony na CUSTOM. </p><p _msttexthash="24365341" _msthash="66"> Jeśli nie jest potrzebny sprite, należy użyć makro NOSPRITE zamiast wywoływania funkcji ground(). Może to być przydatne do wyświetlania grafiki ikon lub podczas rysowania niestandardowych fundamentów. </p><p>
 <a name="normal"></a></p><h3><a name="normal" _msttexthash="1950559" _msthash="67">regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
 <p _msttexthash="145523612" _msthash="68"> Ta funkcja definiuje "normalnego" sprite budynku (lub dodatkowego sprite gruntowego). Pierwszy parametr to indeks do spriteblock powiązany z bieżącym układem, pozostałe parametry są albo przesunięte od północnego rogu kafla i rozmiaru sprite'a, albo przesunięcia względem poprzedniego sprite'a (patrz zdjęcia poniżej). W tym drugim przypadku ten sprite będzie dzielił swoją obwiednię z bieżącą obwiednią. 
@@ -189,37 +190,37 @@ Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od p
 
 </p><p>
 <a name="advanced"></a></p><h3><a name="advanced" _msttexthash="916123" _msthash="83">Zaawansowany układ kształtów</a></h3>
-<p _msttexthash="17644276" _msthash="84"> W nowszych wersjach OpenTTD obsługiwany jest tak zwany "zaawansowany format układu sprites" (ASL), który umożliwia "dynamiczne" modyfikacje układu za pomocą rejestrów. </p><p _msttexthash="130398918" _msthash="85"> Formalna specyfikacja M4NFO dla tego formatu jest jak wyżej, z wyjątkiem dwóch dodatkowych parametrów w funkcjach M4NFO ground(), regular(), recolour() i glass(), a mianowicie &lt;flags&gt; (ustawiane przez funkcję aslflags()) i &lt;registers&gt; (ustawiane przez rejestry funkcji()). Np. ground(&lt;sprite&gt; [,CUSTOM]) otrzymuje ground(&lt;sprite&gt; [,CUSTOM], &lt;flags&gt;, &lt;registers&gt;) lub regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD]) otrzymuje regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | (&lt;xyoff()&gt; [,TTD]), &lt;flagi&gt;, &lt;rejestr&gt;.) </p><p _msttexthash="4385940" _msthash="86"> Funkcja <b _istranslated="1">aslflags</b>() przyjmuje jako parametr cytowaną listę następujących flag: </p><p>
+<p _msttexthash="17644276" _msthash="84"> W nowszych wersjach OpenTTD obsługiwany jest tak zwany "zaawansowany format układu sprites" (ASL), który umożliwia "dynamiczne" modyfikacje układu za pomocą rejestrów. </p><p _msttexthash="130398918" _msthash="85"> Formalna specyfikacja M4NFO dla tego formatu jest jak wyżej, z wyjątkiem dwóch dodatkowych parametrów w funkcjach M4NFO ground(), regular(), recolour() i glass(), a mianowicie &lt;flags&gt; (ustawiane przez funkcję aslflags()) i &lt;registers&gt; (ustawiane przez rejestry funkcji()). Np. ground(&lt;sprite&gt; [,CUSTOM]) otrzymuje ground(&lt;sprite&gt; [,CUSTOM], &lt;flags&gt;, &lt;registers&gt;) lub regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD]) otrzymuje regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | (&lt;xyoff()&gt; [,TTD]), &lt;flagi&gt;, &lt;rejestr&gt;.) </p><p _msttexthash="4385940" _msthash="86"> Funkcja <b _istranslated="1">aslflags</b>() przyjmuje jako parametr cytowaną listę następujących flag: </p>
+<p>
 <table class="wikitable">
-<tbody><tr><td class="wikicell" colspan="5"><b _msttexthash="1564966" _msthash="87">Flagi w zaawansowanych układach kształtów</b></td></tr>
+<tbody><tr><td class="wikicell" colspan="5"><b >Flagi w zaawansowanych układach kształtów</b></td></tr>
 <tr>
-<td class="wikicell"><b _msttexthash="160875" _msthash="88">Wartość</b></td>
-<td class="wikicell"><b _msttexthash="114439" _msthash="89">Etykieta</b></td>
-<td class="wikicell"><b _msttexthash="370279" _msthash="90">sprite macierzysty</b></td>
-<td class="wikicell"><b _msttexthash="681278" _msthash="91">sprite naziemny/podrzędny</b>
-</td><td class="wikicell"><b _msttexthash="150501" _msthash="92">rejestr(-y)</b></td>
+<td ><b >Wartość</b></td>
+<td >Etykieta</b></td>
+<td >sprite macierzysty</b></td>
+<td ><b >sprite naziemny/podrzędny</b>
+</td><td ><b >rejestr(-y)</b></td>
 </tr>
 
-<tr><td class="wikicell" _msttexthash="4459" _msthash="93">1</td><td class="wikicell" _msttexthash="129987" _msthash="94">POMINĄĆ</td><td class="wikicell" _msttexthash="1234636" _msthash="95">Pomiń obwiednię w tym sprites podrzędne</td><td class="wikicell" _msttexthash="215345" _msthash="96">Pomiń sprite</td><td class="wikicell" _msttexthash="4459" _msthash="97">1</td></tr>
+<tr><td >1</td><td >SKIP</td><td >Pomiń obwiednię w tym sprites podrzędne</td><td >Pomiń sprite</td><td >1</td></tr>
 
-<tr><td class="wikicell" _msttexthash="4550" _msthash="98">2</td><td class="wikicell" _msttexthash="173069" _msthash="99">OFFSET_SPRITE</td><td class="wikicell" colspan="2" _msttexthash="6988553" _msthash="100">Dodaj przesunięcie do numeru sprite, wyłącz domyślne użycie etapu budowy lub przesunięcia typu szyny</td><td class="wikicell" rowspan="2" _msttexthash="4459" _msthash="101">1</td></tr>
+<tr><td >2</td><td >OFFSET_SPRITE</td><td colspan="2" >Dodaj przesunięcie do numeru sprite, wyłącz domyślne użycie etapu budowy lub przesunięcia typu szyny</td><td rowspan="2" >1</td></tr>
 
-<tr><td class="wikicell" _msttexthash="4732" _msthash="102">4</td><td class="wikicell" _msttexthash="213304" _msthash="103">OFFSET_RCSPRITE</td><td class="wikicell" colspan="2" _msttexthash="2605629" _msthash="104">Dodaj przesunięcie, aby ponownie pokolorować liczbę ikonek</td></tr>
+<tr><td >4</td><td >OFFSET_RCSPRITE</td><td colspan="2" >Dodaj przesunięcie, aby ponownie pokolorować liczbę ikonek</td></tr>
 
-<tr><td class="wikicell" _msttexthash="5096" _msthash="105">8</td><td class="wikicell" _msttexthash="215761" _msthash="106">CUSTOM_RCSPRITE</td><td class="wikicell" colspan="2" _msttexthash="6337708" _msthash="107">Recolor sprite pochodzi z niestandardowego spriteblocka OFFSET_SPRITE może być również użyty</td><td class="wikicell" _msttexthash="23335" _msthash="108">N/a</td></tr>
+<tr><td >8</td><td >CUSTOM_RCSPRITE</td><td colspan="2" >Recolor sprite pochodzi z niestandardowego spriteblocka OFFSET_SPRITE może być również użyty</td><td class="wikicell" _msttexthash="23335" _msthash="108">n/a</td></tr>
 
-<tr><td class="wikicell" _msttexthash="10075" _msthash="109">16</td><td class="wikicell" _msttexthash="105846" _msthash="110">OFFSET_XY</td><td class="wikicell" _msttexthash="706017" _msthash="111">Dodaj przesunięcie 3D w &lt;x&gt; i &lt;y&gt;</td><td class="wikicell">&nbsp;</td><td class="wikicell" _msttexthash="4550" _msthash="112">2</td></tr>
+<tr><td >16</td><td >OFFSET_XY</td><td >Dodaj przesunięcie 3D w &lt;x&gt; i &lt;y&gt;</td><td >&nbsp;</td><td >2</td></tr>
 
-<tr><td class="wikicell" _msttexthash="9841" _msthash="113">32</td><td class="wikicell" _msttexthash="88855" _msthash="114">OFFSET_Z</td><td class="wikicell" _msttexthash="564681" _msthash="115">Dodaj przesunięcie 3D w &lt;z&gt;</td><td class="wikicell">&nbsp;</td><td class="wikicell" _msttexthash="4459" _msthash="116">1</td></tr>
+<tr><td >32</td><td >OFFSET_Z</td><td >Dodaj przesunięcie 3D w &lt;z&gt;</td><td >&nbsp;</td><td >1</td></tr>
 
-<tr><td class="wikicell" _msttexthash="10556" _msthash="117">48</td><td class="wikicell" _msttexthash="159367" _msthash="118">PIXOFFSET_XY</td><td class="wikicell">&nbsp;</td><td class="wikicell" _msttexthash="978120" _msthash="119">Dodaj przesunięcie pikseli w &lt;x&gt; i &lt;y&gt;</td><td class="wikicell" _msttexthash="4550" _msthash="120">2</td></tr>
-
+<tr><td >48</td><td >PIXOFFSET_XY</td><td >&nbsp;</td><td >Dodaj przesunięcie pikseli w &lt;x&gt; i &lt;y&gt;</td><td >2</td></tr>
 
 <tr><td></td></tr>
 
-<tr><td class="wikicell" _msttexthash="10322" _msthash="121">64</td><td class="wikicell" _msttexthash="194571" _msthash="122">RESOLVE_SPRITE</td><td class="wikicell" colspan="2" _msttexthash="4043481" _msthash="123">Rozpoznawanie sprite'a za pomocą metody spritetype() o określonej wartości</td><td class="wikicell" _msttexthash="4459" _msthash="124">1</td></tr>
+<tr><td >64</td><td >RESOLVE_SPRITE</td><td colspan="2" >Rozpoznawanie sprite'a za pomocą metody spritetype() o określonej wartości</td><td >1</td></tr>
 
-<tr><td class="wikicell" _msttexthash="16211" _msthash="125">128</td><td class="wikicell" _msttexthash="236743" _msthash="126">RESOLVE_RCSPRITE</td><td class="wikicell" colspan="2" _msttexthash="3971890" _msthash="127">Rozpoznawanie recolor sprite za pomocą spritetype() o określonej wartości</td><td class="wikicell" _msttexthash="4459" _msthash="128">1</td></tr>
+<tr><td >128</td><td >RESOLVE_RCSPRITE</td><td colspan="2" >Rozpoznawanie recolor sprite za pomocą spritetype() o określonej wartości</td><td >1</td></tr>
 
 </tbody></table>
 
