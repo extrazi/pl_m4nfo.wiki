@@ -604,49 +604,6 @@ randomcb(<nowiki><label>, <list::trigger>, <randombit>, <</nowiki>list::referenc
 
 Funkcja ta jest używana w łańcuchach Callback, podobnie jak normalna funkcja random() jest używana w łańcuchu graficznym, z wyjątkiem tego, że nigdy nie zmieni 'randomizy' określonego(nych) wyzwalacza(czy).Zamiast tego, jest to wykonywane przez funkcję
 
-<a id=rerandom>
-rerandom(<nowiki><label>, <</nowiki>block>)
-</a>
 
-który musi być umieszczony w łańcuchu graficznym. Poprzez określenie różnych etykiet, różne randomizacje mogą być stosowane równolegle. Patrz przykład.
-
-
- Przykład (2 różne re-randomizacje):
-
- // top platform
- def(6) randomcb(_TOP, ARRIVE, 16, ref(1), ref(2), ref(2), ref(3))
-
- // bottom platform
- def(7) randomcb(_BOTTOM, {ARRIVE, NOCARGO}, 16, ref(1), ref(2))
-
- def(8) plt_num(
-	self(
-		ref(6) if(0) // top platform
-		ref(7) else  // bottom
-	)
- )
-
- [...]
-
- def(9) rerandom(_TOP,
-	ref(0) // graphics
- )
-
- def(10) rerandom(_BOTTOM,
-	ref(0) // graphics
- )
-
- def(11) plt_num(
-	self(
-		ref(9) if(0) // top platform
-		ref(10) else // bottom
-	)
- )
-
- // check callbacks
- def(12) callback(
-	ref(8) if(CB_LAYOUT) // callback
-	ref(11) else	     // graphics/re-randomisation
- )
 
  ...
