@@ -107,17 +107,20 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzie
 <li _msttexthash="4409587" _msthash="37"> Sprite'y dzielące tę samą obwiednię będą zawsze rysowane w podanej kolejności. </li><li _msttexthash="19523179" _msthash="38"> Okno budowy stacji nie korzysta z sortera kształtów. Kafle, które mogą być wyświetlane w tym oknie, muszą być określone w odpowiedniej kolejności rysowania, od tyłu do przodu. </li></ul>
 
 <p _msttexthash="30712435" _msthash="39"> Podobnie jak w przypadku <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#spritelayout-functions" _istranslated="1">domów, kafli przemysłowych i obiektów</a>, m4nfo zapewnia te same funkcje pomocnicze, które mają być używane w definicjach układu kafli, ale z nieco inną składnią niż dla wyżej wymienionych funkcji: </p><p>
+
 <table class="wikitable">
 <tbody><tr>
-<td class="wikicell"><b _msttexthash="249522" _msthash="40">Termin układu</b></td>
-<td class="wikicell"><b _msttexthash="201682" _msthash="41">M4NFO, funkcja</b></td></tr>
-<tr><td class="wikicell" _msttexthash="131469" _msthash="42">&lt;kafel&gt;</td><td class="wikicell" _msttexthash="214656" _msthash="43"><a href="#tile">tile()</a> | xtile()</td></tr>
-<tr><td class="wikicell" _msttexthash="249301" _msthash="44">&lt;Groundsprite&gt;</td><td class="wikicell" _msttexthash="275327" _msthash="45"><a href="#ground" _istranslated="1">ziemia()</a> | NOSPRITE</td></tr>
-<tr><td class="wikicell" _msttexthash="126087" _msthash="46">&lt;budynki&gt;</td><td class="wikicell" _msttexthash="2281292" _msthash="47"><a href="#normal" _istranslated="1">regular()</a> | <a href="#notransparency" _istranslated="1">notransparency()</a> | <a href="#glass" _istranslated="1">szkło()</a> | <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#recolour" _istranslated="1">recolour()</a> | NOSPRITE</td></tr>
-<tr><td class="wikicell" _msttexthash="620620" _msthash="48">&lt;xoffset, yoffset, zoffset&gt;</td><td class="wikicell"><a href="#xyz" _msttexthash="48841" _msthash="49">xyz()</a></td></tr>
-<tr><td class="wikicell" _msttexthash="331422" _msthash="50">&lt;xoffset, yoffset&gt;</td><td class="wikicell" _msttexthash="33514" _msthash="51">xy()</td></tr>
-<tr><td class="wikicell" _msttexthash="633451" _msthash="52">&lt;xextent, yextent, zextent&gt;</td><td class="wikicell"><a href="#dxdydz" _msttexthash="96564" _msthash="53">dxdydz()</a></td></tr>
-<tr><td class="wikicell" _msttexthash="724490" _msthash="54">&lt;xpixeloffset, ypixeloffset&gt;</td><td class="wikicell"><a href="#xyoff" _msttexthash="77506" _msthash="55">xyoff()</a></td></tr>
+<td ><b >Termin układu</b></td>
+<td ><b >funkcja m4nfo</b></td></tr>
+<tr><td class="wikicell" >&lt;tile&gt;</td>
+
+<td ><a href="#tile">tile()</a> | xtile()</td></tr>
+<tr><td >&lt;groundsprite&gt;</td>	<td ><a href="#ground" _istranslated="1">ground()</a> | NOSPRITE</td></tr>
+<tr><td >&lt;buildingsprite&gt;</td>	<td ><a href="#normal" >regular()</a> | <a href="#notransparency" >notransparency()</a> | <a href="#glass" >glass()</a> | <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#recolour" >recolour()</a> | NOSPRITE</td></tr>
+<tr><td >&lt;xoffset, yoffset, zoffset&gt;</td>	<td ><a href="#xyz" >xyz()</a></td></tr>
+<tr><td >&lt;xoffset, yoffset&gt;</td><td >xy()</td></tr>
+<tr><td >&lt;xextent, yextent, zextent&gt;</td>	<td ><a href="#dxdydz" >dxdydz()</a></td></tr>
+<tr><td >&lt;xpixeloffset, ypixeloffset&gt;</td>	<td ><a href="#xyoff" >xyoff()</a></td></tr>
 </tbody></table>
 <br>
 
