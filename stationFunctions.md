@@ -1,6 +1,6 @@
 
 <!-- saved from url=(0065)http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title _msttexthash="489385" _msthash="0">m4nfoStationFunctions</title>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!--<title _msttexthash="489385" _msthash="0">m4nfoStationFunctions</title>-->
 <link rel="StyleSheet" href="./m4nfoStationFunctions_files/manual.css" type="text/css">
 
 </head>
