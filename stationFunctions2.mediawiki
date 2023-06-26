@@ -6,225 +6,365 @@
  font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
  clear: both; ">Manual użytkownika m4nfo i Raport Techniczny</H4><!--
---><span name='stationFunctions2' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
+--><span name='info version 32' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
 Korzystanie z funkcji dla stacji kolejowych
 
-<div style="text-align:justify;">... [[stationFunctions | stationFunctions ]] </div>
-----
+<!--<p --><!--size=4-->>
+<!--==--><!--<span id="introduction">--><!-- {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Content}} --><!--</span>--><!--==--><!--
+</p>-->
+<p><a id=introduction>
+{|
+| Content
+|}</a>-
 
-====<span id='Example5' title="advanced sprite layout">zaawansowany układ 'sprites'</span>====
-Przykład 4 pokazuje, jak skorzystać z 'zaawansowanego układu sprite' w przypadku powtarzających się układów stacji. Dobrym przykładem może być układ stacji z koniecznością powtarzania się, tylko dla różnych sprite'ów ładunkowych, co można by przedstawić poprzez zmianę koloru sprite'a próbki ładunku. Zaawansowany układ sprite'ów dla stacji daje możliwość prostego dodania zmienionych kolorów sprite'ów do ich własnego bloku sprite'ów i łatwy dostęp do nich za pomocą funkcji układu.
+*   Introduction 
+*   [[ #spritefunctions | Definicja układu kafli ]] 
+**  [[ #spritefunctions | Format ]] 
+**  [[ #description | Opis ]] 
+*** [[ #layout | funkcje m4nfo ]] 
+*** [[ #advanced | Zaawansowany układ 'sprites' ]] 
+**  [[ #examples | Przykłady ]] 
+*** [[ #examples | Prosty kafel stacji peronowej ]] 
+*** [[ #example2 | Prosty kafel stacji platformy z podrzędnymi 'sprites' (przezroczystość) ]] 
+*** [[ #example3 | Używanie wielu 'sprites' naziemnych ]] 
+*** [[ #example4 | Korzystanie z niestandardowych fundamentów ]] 
+*** [[ #example5 | Zaawansowany układ 'sprites' ]] 
+**  [[ #copylayout | Kopiowanie układu kafli ]] 
+*   [[ #performancefunctions | Funkcje wydajnościowe stacji ]] 
+**  [[ #description2 | Opis ]] 
+*   [[ #auxiliaryfunctions | Funkcje pomocnicze ]] 
 
- Przykład 4 (użycie rejestrów i zmiana koloru sprite'ów):
-
- asl_on()
-
- layout(ADVTEST,
-  tile(
-    ground(1012)
-    recolour(0, xyz(8,8,0), dxdydz(8,8,8), 0, aslflags({OFFSET_RCSPRITE,
- 	CUSTOM_RCSPRITE, RESOLVE_RCSPRITE}), registers({11,4}))
-  )
-  tile(
-    ...
-  )
- )
-
- // budowanie sprite'ów
- spriteblock(
-  set(
-    sprite(advtest.pcx 10 10 09 22 32 -14 -16)
-  )
- )
-
- def(0) spriteset(little(0))
-
- // <span title=odbarwienie>recolour</span> 'sprites' - pomarańczowe i niebieskie
- spriteblock(ALLOCATE,
-  set(
-    colourtable(DOSMAP,
-      62 .. 67, C0 .. C5,
-    )
-    colourtable(DOSMAP,
-      62 .. 67, 92 .. 97,
-    )
-  )
- )
-
- def(1) spriteset(little(0))
-
- def(2) spritetype(
- 	ref(1) if(4) // odświeża 'sprites'
- 	ref(0) else  // budowanie sprite'ów
- )
-
- def(3) setregisters(11,1,ref(2)) // 2. wpis zmiany koloru: niebieski
-
- def(4) callback(
- 	cbr(0) if(CB_LAYOUT)
- 	ref(3) else // grafika
- )
-
- makestation(ADVTEST,
- 	default(ref(4))
- )
-
-Należy odnotować, że rejestry używane w zaawansowanym układzie sprite'ów muszą być ustawione wewnątrz łańcucha grafiki, a nie w łańcuchu wywołań zwrotnych. Odbywa się to w def(3), gdzie funkcja [[generalFunctions#setregister | setregisters() ]] ustawia rejestr '11' na wartość '1', tj. Drugi wpis 'sprite' zmieniającego kolor. W def(2) łańcuch grafiki jest podzielony na łańcuch dla sprite'ów budynku, def(0) i dodatkowy łańcuch dla sprite'ów zmiany koloru, def(1).
-
-W layoucie 'sprite' jest definiowana do zmiany koloru za pomocą funkcji recolour(), przy czym pierwszy parametr ustawia 'sprite' budynku, a czwarty parametr ustawia 'sprite' recolour, w tym przypadku oba na '0' . Parametr 5 określa flagi OFFSET_RCSPRITE, CUSTOM_RCSPRITE i RESOLVE_RCSPRITE, a parametr 6 określa rejestr, który ma być użyty do zdefiniowania przesunięcia 'sprite' ponownego koloru, oraz łańcuch grafiki do rozpoznawania sprite'ów <span title=recolour>'ponownego kolorowania'</span> (4).
-
-
-<a id='copylayout' style=color:gray>
-=== copylayout(<nowiki><Station-ID>, <Station-ID> {,<</nowiki>Station-ID>}) ===
-</a>
-
-Ta funkcja umożliwia skopiowanie definicji układu kafli. Pierwszy argument to ID-stacji, dla której zdefiniowano układ kafli, pozostałe argumenty to <span title=identyfikatory>ID</span> stacji, do których należy skopiować układ kafli.
-
-<!--===<span id='copytilelayout' style=color:gray>copytilelayout(<Station-ID>, <Station-ID> {,<Station-ID>})</span>===-->
-<a id='copytilelayout' style=color:gray>
-=== copytilelayout(<nowiki><Station-ID>, <Station-ID> {,<</nowiki>Station-ID>}) ===
-</a>
-
-Tak samo jak powyżej, ale ta funkcja umożliwia skopiowanie niestandardowej definicji [[stationProperties#tiletypelayout | układu kafla ]] TTD . Pierwszy argument to ID-stacji, dla którego zdefiniowano niestandardowy układ kafli TTD, pozostałe argumenty to ID-stacji, do których mają zostać skopiowane niestandardowe układy kafli.
-
-==<span id='PerformanceFunctions' title="Functions for station performance" style=color:gray>'''Funkcje do działania stacji'''</span>==
-Funkcje te służą do oceny zmiennych związanych z grą i udostępniania ich [[stations#makestation | funkcji aktywacji ]] stacji . Typowa aplikacja wykorzystywałaby wiele tych funkcji połączonych ze sobą, tworząc <span title=chain>"łańcuch"</span>, łączący 'sprites' graficzne stacji z jej funkcją aktywacji. Zobacz tutaj [[stations#makestation | przykład ]] .
-
-{| border=1 align=left
-!Funkcja	!!Opis
-|-
-|style=background:lightgray | [[ #anim-frame | anim_frame ([<nowiki><Coordinate>,] <</nowiki>block>) ]]
-|Pobierz ramkę animacji
-|-
-|style=background:lightgray | [[ #anim-trigger | anim_trigger (<nowiki><</nowiki>block>) ]]
-|Pobierz aktualny wyzwalacz animacji
-|-
-|style=background:lightgray | [[ #callback | callback (<nowiki><</nowiki>block>) ]]
-|Sprawdź rodzaj oddzwonienia
-|-
-|style=background:lightgray | [[ #cargo-trigger | cargotrigger (<nowiki><</nowiki>block>) ]]
-|Pobierz typ ładunku dla wyzwalacza animacji
-|-
-|cargowaiting (<nowiki><Cargo-ID>, <</nowiki>block>)	||Ilość oczekującego ładunku
-|-
-|else	||To naprawdę próżne stwierdzenie
-|-
-|style=background:lightgray | [[ #exclusiverights | Exclusiveiverights (<nowiki><</nowiki>block>) ]]
-|Liczba miesięcy wyłączne prawa transportowe będą obowiązywać
-|-
-|iswaypoint (<nowiki><</nowiki>block>)	||Stacja waypoint nie odbierze żadnego ładunku
-|-
-|style=background:lightgray | [[ #pbsinfo | pbsinfo (<nowiki><</nowiki>block>) ]]
-|Informacje sygnalizacyjne oparte na ścieżce
-|-
-|style=background:lightgray | [[ #plt | plt_axis([<nowiki><shift-mask>,] <</nowiki>block>) <br>
-plt_edges(<nowiki><</nowiki>block>)			<br>
-plt_even([<nowiki><shift-mask>,] <</nowiki>block>)	<br>
-plt_index([<nowiki><shift-mask>,] <</nowiki>block>)	<br>
-plt_indexrev([<nowiki><shift-mask>,] <</nowiki>block>)	<br>
-plt_length([<nowiki><shift-mask>,] <</nowiki>block>)	<br>
-plt_midnum([<nowiki><shift-mask>,] <</nowiki>block>)	<br>
-plt_midpos([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_num([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_numrev([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_pos([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_posrev([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_size(<nowiki><</nowiki>block>) 			<br>
-plt_tiletype([<nowiki><shift-mask>,] <</nowiki>block>) 	<br>
-plt_total([<nowiki><shift-mask>,] <</nowiki>block>) ]]
-|valign=middle | Informacje o bieżących kaflach platform
-|-
-|randombits(<block>)	||Losowe bity z CB_ACONTROL
-|-
-|style=background:lightgray | [[ #servicedbytype | servicedbytype (<nowiki><</nowiki>block>) ]]
-|Typ(-y) pojazdów obsługujących tę stację
-|-
-|style=background:lightgray | [[ #spritetype | spritetype (<nowiki><</nowiki>block>) ]]
-|Sprawdź typ 'sprite'
-|-
-|style=background:lightgray | [[ #stationage | stationage(<nowiki><</nowiki>block>) ]]
-|Wiek stacji w latach od 1920 r
-|-
-|style=background:lightgray | [[ #test-axis | test_pos(<nowiki><</nowiki>block>) <br>
-test_posrev(<nowiki><</nowiki>block>)	<br>
-test_num(<nowiki><</nowiki>block>)	<br>
-test_numrev(<nowiki><</nowiki>block>)	<br>
-test_length(<nowiki><</nowiki>block>)	<br>
-test_total(<nowiki><</nowiki>block>)	<br>
-test_axis(<nowiki><</nowiki> lblock>)	<br>
-test_position(<nowiki><</nowiki>block>)	<br>
-test_size(<nowiki><</nowiki>block>)	<br>
-test_tiletype([<nowiki><shift-mask>,] <</nowiki>block>) ]]
-|valign=middle | Sprawdzenie typu kafla dla CB_TILETYPE
-|-
-|style=background:lightgray | [[ #test-plt | test_pltlength(<nowiki><block>)
-test_plttotal(<block>)
-test_pltnum(<block>)
-test_pltpos(<</nowiki>block>) ]]
-|valign=middle | Platforma sprawdza CB_SLOPE
-|-
-|style=background:lightgray | [[ #test-slope | test_slope(<nowiki><</nowiki>block>) ]]
-|Sprawdzenie nachylenia dla CB_SLOPE
-|-
-| valign=middle | timesinceload/timesinceunload (<nowiki><</nowiki>block>)	||Czasy od ostatniej operacji załadunku ładunku na tej stacji, w jednostkach 185 taktów (~2,5 dnia)
-|-
-|style=background:lightgray | [[ #tinfo-flatwater | tinfo_flatwater(<nowiki><Coordinate>, <</nowiki>block>) ]]
-|Sprawdź, czy kafel jest płaska/pełna
-|-
-|style=background:lightgray | [[ #tinfo-lclass  | tinfo_lclass(<nowiki><Coordinate>, <</nowiki>block>) ]]
-|Informacje o kaflu: klasa pozioma kafla
-|-
-|style=background:lightgray | [[ #tinfo-slope | tinfo_slope(<nowiki><Coordinate>, [<shift-mask>,] <</nowiki>block>) ]]
-|Informacje o kaflu: nachylenie kafla
-|-
-|style=background:lightgray | [[ #tinfo-statid | tinfo_statid(<nowiki><Coordinate>, <</nowiki>block>) ]]
-|Informacje o kaflu: ID stacji i inne informacje
-|-
-|style=background:lightgray | [[ #tinfo-terrain | tinfo_terrain([<nowiko><Coordinate>,] <</nowiki>block>) ]]
-|Informacje o kaflach: typ terenu
-|-
-|style=background:lightgray | [[ #tinfo-trackconnect | tinfo_trackconnect([<nowiki><maska- zmiany>,] <</nowiki>blok>) ]]
-|Informacje o kaflu: sprawdź podłączone ścieżki
-|-
-|style=background:lightgray | [[ #tinfo-trackexist | tinfo_trackexist([<nowiki><maska- zmiany>,] <</nowiki>blok>) ]]
-|Informacje o kaflu: sprawdź istniejące ścieżki
-|-
-|style=background:lightgray | [[ #tinfo-tracktype | tinfo_tracktype(<nowiki><</nowiki>block>) ]]
-|Informacje o kaflu: sprawdź typ ścieżki
-|-
-|style=background:lightgray | [[ #tinfo-water | tinfo_water(<nowiki><Coordinate>, <</nowiki>block>) ]]
-|Sprawdź, czy kafel jest kaflem wody/wybrzeża
-|-
-|style=background:lightgray | [[ #tinfo-waterclass | tinfo_waterclass(<nowiki><Coordinate>, <</nowiki>block>) ]]
-|Zwraca "klasę" wody
-|-
-|style=background:lightgray | [[ #yearbuilt | yearbuilt(<nowiki><</nowiki>block>) ]]
-|Rok budowy stacji
-|-
-| style=border:0|
-|-
-|style=background:lightgray | [[ #random | random(<nowiki><trigger>, <randombit> <</nowiki>list::ref()>) ]]
-|Uzyskaj losowe odniesienie
-|-
-|style=background:lightgray | [[ #re-randomisation | randomcb(<nowiki><label>, <triggers>, <randombit>,
-<list::reference>)
-rerandom(<label>, <</nowiki>block>) ]]
-|valign=middle | <span title=re-randomisation>ponowna randomizacja</span> w łańcuchach wywołań zwrotnych
+{|
+| Introduction
 |}
 
+W m4nfo stacje używają czterech typów funkcji:
 
-<a id='Description2' title=Description>
+* funkcje do definiowania [[ #spritefunctions | układu kafli ]] na podstawie sprite'ów, współrzędnych i informacji 3D,
+* funkcje, aby uzyskać informacje o właściwościach bieżącego (lub sąsiada) kafla, takich jak liczba lub długość platform, typ terenu, nachylenie terenu itp., a także funkcje dostępu do zmiennych związanych z grą, takich jak bieżąca data, klimat itp. Zobacz [[ #performancefunctions | funkcje dla wydajność stacji ]] ,
+* [[ #auxiliaryfunctions | funkcje pomocnicze ]] , które są używane przez te dwa poprzednie typy funkcji,
+* funkcje globalne, które są ważne nie tylko dla stacji, ale dla wszystkich funkcji.
+
+
+<a id=SpriteFunctions title="Functions for tile layout definition">
+== Funkcje do definiowania układu kafli ==
+{|
+| Format
+|}</a>
+
+W przypadku kafli stacji układ kafli określa, które 'sprites' powinny być wyświetlane, gdzie mają być wyświetlane i w jakiej kolejności.
+
+Ponieważ w TTD układ kafli stacji jest nieco inny niż w przypadku budynków i obiektów, musi to również zostać odzwierciedlone przez m4nfo. Główną przyczyną tej różnicy jest to, że w przypadku stacji układ kafli jest oddzielony od prawdziwych sprite'ów zdefiniowanych w [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteblock() ] i dostępnych przez funkcje [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] , w ten sposób układ może z łatwością obsługiwać różne zestawy 'sprites' za pomocą funkcji taka sama struktura układu.
+
+<small>
+ układ (<ID>, 
+  {<tile> ( 
+     [etykieta,] <groundsprite> {<buildingsprite> (<xoffset, yoffset, zoffset> <xextent, yextent, zextent>) | 
+     <buildingsprite> (<xpixeloffset, ypixeloffset>)} 
+  } 
+ )
+</small>
+
+<p><a id=Description title=Description>
 {|
 | Opis
 |}</a>
 
-<!--===<span id='anim_frame' style=color:gray>anim_frame([<Coordinate>,] <block>)</span>===-->
-<a id='anim_frame' style=color:gray>
-=== anim_frame([<nowiki><Coordinate>,] <</nowiki>block>) ===
+W przypadku kafli stacji istnieją dwa rodzaje 'sprites'. Pierwszy typ tworzy nową [http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates ramkę ograniczającą 3D ] do użycia przez <span title=sorter>sortownik</span> sprite. Drugi typ współdzieli obwiednię 3D poprzedniego 'sprite'. Nie może być większy niż 'sprite', który ustanowił ramkę ograniczającą, ani żadna jego część nie może znajdować się poza tym prostokątem. Dla uproszczenia może mieć dokładnie takie same wymiary jak 'sprite', z którym dzieli obwiednię.
+
+Obwiednia 3D jest używana przez sorter sprite'ów TTD do ustalenia kolejności rysowania 'sprites', a także do wskazania, które 'sprites' mają narysować, ponieważ te, których obwiednia wykracza poza aktualnie aktualizowany prostokąt ekranu, nie zostaną narysowane. Upewnij się, że obwiednia 3D jest wystarczająco duża, aby pomieścić cały 'sprite', ale nie tak duża, aby sortownik 'sprites' nie mógł określić, które 'sprite' powinny znajdować się z przodu.
+
+Oznacza to, że kolejność, w jakiej określane są 'sprites', jest nieistotna. Sprite zawsze będą rysowane od tyłu do przodu, w kolejności, którą sortownik 'sprite' uzna za poprawną, z ich obwiedni. Istnieją jednak dwa wyjątki:
+
+* Sprite'y współdzielące tę samą obwiednię będą zawsze rysowane w podanej kolejności.
+* W oknie konstrukcji stacji nie jest używany sortownik sprite. Kafle, które mogą być wyświetlane w tym oknie, należy określić we właściwej kolejności rysowania, od tyłu do przodu.
+
+Podobnie jak w przypadku [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#spritelayout-functions domów, kafli przemysłowych i obiektów ] , m4nfo zapewnia te same funkcje pomocnicze, które mają być używane w definicjach układu kafli , ale z nieco inną składnią niż w przypadku wyżej wymienionych funkcji:
+
+{|
+!<span title='Termin?'>'Term'</span> układu	!!Funkcja m4nfo
+|-
+|<tile>	|| [[ #tile | tile() ]] <nowiki>|</nowiki> xtile()
+|-
+|<groundsprite>	|| [[ #ground | ground() ]]  | NOSPRITE
+|-
+|<nowiki><</nowiki>buildingsprite>	|| [[ #normal | regular() ]]  | [[ #notransparency | notransparency() ]] | [[#glass | glass() ]] | [[ #recolour | recolour() ]] | NOSPRITE
+|-
+|<nowiki><</nowiki>xoffset, yoffset, zoffset>	|| [[ #xyz | xyz() ]]
+|-
+|<xoffset, yoffset>	|| xy()
+|-
+|<nowiki><</nowiki>xextent, yextent, zextent>	|| [[ #dxdydz | dxdydz() ]]
+|-
+|<nowiki><</nowiki>xpixeloffset, ypixeloffset>	|| [[ #xyoff | xyoff() ]]
+|}
+
+<a id=layout style=color:gray>
+=== layout(<nowiki><</nowiki>block>) ===
+</a>
+	
+Ta funkcja ustawia układ kafli dla określonego <span title=station-ID>ID-stacji</span>. Wymaga co najmniej dwóch wywołań funkcji tile() (lub jednego z xtile()): jednego dla kafla w kierunku-x, a drugiego dla kierunku-y. Wywołania tile()/xtile() są wewnętrznie numerowane kolejno, tzn. Pierwszy kafel stacji otrzymuje numery 0/1 (kierunek-x/y), druga 2/3 i tak dalej. Są to numery kafli, do których odwołuje się wywołanie zwrotne CB_LAYOUT z funkcji makestation() podczas rysowania wszystkich kafli stacji we właściwy sposób. (Oczywiście możliwe jest użycie 'etykiet' zamiast tych liczb podanych w sposób dorozumiany, patrz następny akapit).
+
+Struktury układów mogą być używane wielokrotnie, odwołując się do różnych zestawów ikonek graficznych.
+
+<a id=tile style=color:gray>
+=== tile([<nowiki><</nowiki>label>,] <nowiki><</nowiki>block>) === 
 </a>
 
-Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafla, aby zdecydować o wyświetleniu klatki. Wartość zwracana jest z zakresu od zera do liczby klatek animacji określonej we właściwości [[pl/m4nfo/Extrazi/database/stationProperties#anim-info |  anim_info() ]] definicji stacji roboczej .
+Ta funkcja przyjmuje blok definicji 'sprites' , zarówno dla 'sprites' naziemnych, jak i 'sprites' budujących, patrz poniżej. Kafel można opisać, aby odwołać się do niego później, np. W łańcuchu CB_LAYOUT:
 
-W przypadku podania dodatkowego parametru współrzędnej zwracana jest aktualna wartość licznika animacji danego kafla. Prośba odnotowania, że współrzędne muszą być podane przez funkcję pomocniczą [[#pos | pos(<x>, <y>,) ]]
+ Przykład:
+ 
+ layout(_ROOFS,
+ 	...
+ 	tile(__roofs,
+ 		ground(1011)
+ 		regular(21, xyz(0,0,0), dxdydz(5,16,12))
+ 		regular(24, xyz(0,0,0), dxdydz(16,16,35))
+   	)
+ 	...
+ )
+ 
+ ...
+ def(3) plt_num(
+ 	self(
+ 		reftile(__roofs) if(4)
+ 		reftile(__roofs+1) if(3)
+ 		reftile(__roofs+2) if(2)
+ 		reftile(__roofs+3) if(1)
+ 		reftile(0) else
+ 	)
+ )
+
+Funkcja xtile() może zostać użyta do automatycznego wygenerowania definicji sprite'ów dla kafla w kierunku-y, pochodzących z kafla w kierunku-x. Użycie tej metody wymaga szeregu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): 'sprites' budowania muszą być uporządkowane w taki sposób, aby ich numery 'sprites' wynosiły +1 dla kafla w kierunku-y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych sprite'ów naziemnych. Współrzędne 3D zostaną odpowiednio zamienione. Grafiki powiązane z kierunkiem x- i y- układu xtile() muszą być symetryczne, aby zapewnić prawidłowe obwiednie, i nie można używać funkcji xyoff(), ponieważ współrzędne ikonek grafiki są całkowicie nieznane w układach kafli.
+
+<a id=ground style=color:gray>
+=== ground(<nowiki><</nowiki>sprite> [,CUSTOM]) === 
+</a>
+	
+Ta funkcja definiuje 'sprite' ziemi, który ma być użyty dla danego pola. W bloku kafli może istnieć tylko jeden 'sprite' naziemny zdefiniowany przez ground(). W przypadku wielu (ułożonych w stos) kafli gruntu, należy je dostarczyć za pomocą funkcji regular() przed zdefiniowaniem dowolnego pola ograniczającego.
+
+Możesz zdefiniować oryginalne naziemne sprite'y TTD lub niestandardowe naziemne sprite'y zdefiniowane w spriteblock(). W takim przypadku będziesz potrzebować drugiego parametru ustawionego na CUSTOM.
+
+Jeśli nie jest potrzebny żaden 'sprite' ziemi, powinieneś użyć makra NOSPRITE zamiast wywoływania funkcji ground(). Może to być przydatne do wyświetlania grafiki ikon lub podczas rysowania niestandardowych fundamentów.
+
+<a id=normal style=color:gray>
+=== regular(<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <</nowiki>xyoff()> [,TTD]) ===
+</a>
+	
+Ta funkcja definiuje 'normalnego' sprite <span title=building>'budującego' (lub dodatkowego 'sprite' naziemnego). Pierwszy parametr to indeks do bloku sprite'ów powiązany z aktualnym układem, pozostałe parametry to albo przesunięcia od północnego rogu kafla i rozmiaru sprite'a, albo przesunięcia względem poprzedniego sprite'a (patrz zdjęcia poniżej). W tym drugim przypadku ten 'sprite' będzie współdzielił swoją ramkę ograniczającą z bieżącą ramką ograniczającą. Ustawienie opcjonalnego parametru "TTD" umożliwia dostęp do oryginalnych sprite'ów TTD.
+
+<a id=notransparency style=color:gray>
+=== notransparency(<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <</nowiki>xyoff()> [,TTD]) === 
+</a>
+	
+Ta funkcja działa tak samo jak regular(), z tą różnicą, że jej 'sprite' jest wyświetlany normalnie nawet w trybie <span title="transparent">"przezroczystych</span> budynków".
+
+<span id=compcol style=color:gray>
+=== compcol(<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <</nowiki>xyoff()>) ===
+</a>
+	
+Znowu to samo zachowanie co regular(), ale tym razem z domyślną  <span title=translation>'translacją'</span> kolorów firmy.
+
+<a id=recolour style=color:gray>
+=== recolour(<nowiki><<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()>, <</nowiki>recolour-sprite>) ===
+</a>
+	
+Znowu to samo zachowanie co regular(), ale tym razem z translacją kolorów zdefiniowaną przez [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html tabelę recolour ] podaną przez ostatni parametr.
+
+
+<span id=glass style=color:gray>
+=== glass(<nowiki><tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()> [,<</nowiki>recolour-sprite>]) ===
+</a>
+	
+To samo zachowanie co regular(), ale sprite jest rysowany w trybie <span title='transparent'>'przezroczystym'</span>, albo przy użyciu domyślnego trybu 'szkła', albo przy użyciu niestandardowego przezroczystego [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html <span title=recolouring>ponownego zabarwienia</span> ] po podaniu dodatkowego parametru. Ten parametr musi być adresem mapy 'recolour', która ma być użyta dla efektu szkła.
+
+
+<a id='xyz' style=color:gray>
+=== xyz(<nowiki><byte>, <byte>, <</nowiki>byte>) ===
+</a>	
+
+Ta funkcja definiuje przesunięcia-x/y/z aktualnego 'sprite' od północnego rogu kafla. Należy odnotować, że współrzędne to współrzędne 3D, gdzie x biegnie od prawego górnego rogu do lewego dolnego, a y biegnie od lewego górnego do prawego dolnego (patrz rysunek poniżej), przy czym wymiary kafla to 16x16 pikseli dla xiy i 8 pikseli dla jednej wysokości poziom. Oznacza to, że wartości x i y powinny zawsze zawierać się w przedziale 0 ... 15.
+
+
+<a id='dxdydz' style=color:gray>
+=== dxdydz(<nowiki><byte>, <byte>, <</nowiki>byte>) === 
+</a>
+	
+Ta funkcja definiuje rozmiar aktualnego 'sprite' w kierunku-x/y/z. Podane współrzędne są równe powyższym.
+
+{| <!--name-->id="stat_dim" title="obraz w linku"
+|- 
+| http://www.ttdpatch.de/grfspecs/m4nfoManual/img/stat_dim.png
+|}
+
+
+<a id='dxdydz' style=color:gray>
+=== xyoff(<nowiki><byte>, <</nowiki>byte>) ===
+</a>
+	
+Ta funkcja definiuje przesunięcia-x/y 'sprite' potomnego w stosunku do poprzedniego 'sprite' ustawiającego ramkę ograniczającą. Współrzędne odnoszą się do lewego górnego rogu poprzedniego 'sprite', tj. Nie jest to współrzędna 3D.
+
+{| name="stat_dim" title="obraz w linku"
+|-
+| http://www.ttdpatch.de/grfspecs/m4nfoManual/img/stat_xyoff.png  
+|}
+
+
+<a id='advanced' title="Advanced sprite layout" style=color:gray>
+=== Zaawansowany układ 'sprites' ===
+</a>
+
+W nowszych wersjach OpenTTD obsługiwany jest tak zwany 'zaawansowany format układu sprite' (ASL), który umożliwia 'dynamiczne' modyfikacje układu za pomocą rejestrów.
+
+Formalna specyfikacja m4nfo dla tego formatu jest taka sama, jak powyżej, z wyjątkiem dwóch dodatkowych parametrów w funkcjach ground(), regular(), recolour() i glass(), a mianowicie <nowiki><flags> i <registers>. Np. ground(<sprite> [,CUSTOM]) gets ground(<sprite> [,CUSTOM], <flags>, <registers>), or regular(<tile-id>, (<xyz()>, <dxdydz()>) | <xyoff()> [,TTD]) gets regular(<tile-id>, (<xyz()>, <dxdydz()>) | (<xyoff()> [,TTD]), <flags>, <</nowiki>register>.)
+
+Funkcja '''aslflags()''' przyjmuje jako parametr cytowaną listę następujących flag:
+
+{| class=wikitable <!--border=1--> 
+!colspan=5 align=left|Flagi w zaawansowanych układach sprite'ów
+|- 
+!Wartość	!! align=left |Etykieta	!!align=left|nadrzędny sprite	!!align=left|sprite <span title=ground>'grunt'</span>/<span title=child>'podrzędny'</span>	!!rejestr(y)
+|-
+|1	||SKIP	||Pomiń obwiednię, w tym 'sprites' podrzędne	||Pomiń sprite'a	||1
+|-
+|2	||OFFSET_SPRITE	||colspan=2|Dodaj przesunięcie do numeru sprite'a, wyłącz domyślne użycie etapu konstrukcji lub przesunięcia typu szyny	||rowspan=2 valign=middle|1
+|-
+|4	||OFFSET_RCSPRITE	||colspan=2|Dodaj przesunięcie, aby zmienić kolor numeru 'sprite'
+|-
+|8	||CUSTOM_RCSPRITE	||colspan=2|Recolour sprite pochodzi z niestandardowego bloku spriteblock, można również użyć OFFSET_SPRITE	||n/a
+|-
+|16	||OFFSET_XY	||Dodaj przesunięcie 3D w <nowiki><x> i <<nowiki>y>	 ||	||2
+|-
+|32	||OFFSET_Z	||Dodaj przesunięcie 3D w <nowiki><</nowiki>z>	 ||	||1
+|-
+|48	||PIXOFFSET_XY	 ||	||Dodaj przesunięcie pikseli w <nowiki><</nowiki>x> i <y>	||2
+|-
+| style=border:0;background:white |
+|-
+|64	||RESOLVE_SPRITE	||colspan=2|Rozwiąż sprite'a, używając spritetype() z określoną wartością	||1
+|-
+|128	||RESOLVE_RCSPRITE	||colspan=2|Rozwiąż zmianę koloru 'sprite' za pomocą spritetype() z określoną wartością	||1
+|}
+
+Potrzebne rejestry są ustawiane przez funkcję '''registers()''', również jako listę cytowaną. Kolejność rejestrów musi być taka sama, jak podane flagi (patrz przykłady). W przypadku nieużywanych flag nie określono żadnego rejestru. Ponieważ przesunięcia dla <nowiki><x> i <</nowiki>y> można włączyć tylko razem, potrzebne są dwa rejestry. Rejestr dla SKIP używa wartości "1" do narysowania 'sprite' i "0", aby go pominąć. Flaga CUSTOM_RCSPRITE w ogóle nie używa rejestru.
+
+Ostatnie dwie flagi dotyczą tylko stacji. W przypadku stacji, łańcuch kontroli jest rozwiązywany wiele razy, a sprite'y mogą być częścią różnych bloków sprite'ów ('sprites' naziemnych, niestandardowych sprite'ów <span title='foundation'>'fundamentów'</span>, zwykłych 'sprites') bez korzystania z zaawansowanego formatu układu sprite'ów. W przeciwieństwie do pierwszych 6 flag, dla obu flag dotyczących tylko stacji parametr w funkcji registers() nie jest rejestrem, ale wartością z zakresu 0 .. 7, do której dostęp uzyskuje się za pomocą funkcji [[ #spritetype | spritetype() ]] podczas rozpoznawania ikonek . Pamiętaj, że niektóre wartości mogą być już używane, np. '2' do rozwiązywania niestandardowych 'sprites' <span title=foundation>'fundamentu'</span> . Nawet jeśli sprite nie pochodzi z bloku sprite, ale z oryginalnego sprite'a, wartość nadal określa, który łańcuch kontroli definiuje wartości dla przywoływanych rejestrów.
+
+Aby uzyskać więcej informacji, zobacz [[ #example5 | Przykład 4 ]] poniżej.
+
+
+<a id=Examples title=Examples>
+{|
+| Przykłady
+|}</a>
+
+W TTD 'normalne' kafle stacji (mogą być egzotyczne kafle składające się tylko z naziemnego sprite'a lub dodatkowego pojedynczego 'sprite' platformowego) są zwykle składane z trzech sprite'ów: podstawy toru (sprite naziemny), sprite'a 'tła' i ' sprite 'pierwszego planu'. Te 'sprites' są ułożone tak, aby budować kafel stacji w taki sposób, że pociągi jeżdżą po tle i naziemnych 'sprites', podczas gdy pierwszy plan zakrywa wszystko. Zobacz zdjęcie poniżej.
+
+{| <!--name-->id="stat_layout" title="obraz w linku"
+|-
+| http://www.ttdpatch.de/grfspecs/m4nfoManual/img/stat_layout.png
+|}
+
+W przypadku dodatkowego <span title=roof>'dachu'</span> lub <span title= overpass>'wiaduktu'</span> stacji, 'sprites' te zostaną dodane jako ostatnie lub mogą zostać zintegrowane z 'sprite' <span title=foreground>na pierwszym planie</span>.
+
+Ponadto kafle stacji muszą być zawsze definiowane dwukrotnie (nawet dla ikon menu budynku), tj. w kierunku x- i y- .
+
+
+<a id='Example1' title="sprite arrangement">
+==== układ 'sprites' ====
+</a>
+
+ Przykład 1 (prosty kafel stacji dwupoziomowej, patrz [[ #stat-layout | zdjęcie powyżej ]] ):
+ 
+ layout(_ROOFS,
+  tile(
+    ground(1012) // track x
+    regular(1, xyz(0,0,0),dxdydz(16,5,8)) 
+    regular(3, xyz(0,11,0),dxdydz(16,5,8))
+  )
+  tile(
+    ground(1011) // track y
+    regular(2, xyz(0,0,0),dxdydz(5,16,8))
+    regular(4, xyz(11,0,0),dxdydz(5,16,8))
+  )
+  ...
+ )
+
+W m4nfo można uniknąć konieczności definiowania zarówno x-, jak i y-kafli poprzez zamianę funkcji tile() na funkcję xtile(), która automatycznie wygeneruje kafle dla kierunku-y, w przypadku gdy kafle są swoimi lustrzanymi odbiciami, graficznie. Oznacza to, że w powyższym przykładzie wystarczy podać tylko pierwszy kafel, a za pomocą xtile() drugi kafel ze sprite'em ziemnym #1011 i normalnymi 'sprites' #2 i #4 zostanie dodana automatycznie wraz z zamianą ich współrzędnych odpowiednio. 
+
+====<span id='Example2' title="transparency">przezroczystość</span>====
+
+ Przykład 2 (prosta 2-platformowa kafel stacji z podrzędnymi 'sprites'):
+ 
+ layout(_GLASS,
+ // nowoczesne szkło barwione na zielono
+  tile(
+    ground(1012)
+    compcol(502, xyz(0,0,0),dxdydz(16,5,11))
+    glass(538, xyoff(0,0), GREEN) 
+    compcol(504, xyz(0,11,0),dxdydz(16,5,11)) 
+    glass(540, xyoff(0,0), GREEN)
+  )
+  tile(
+    ground(1011)
+    compcol(503, xyz(0,0,0),dxdydz(5,16,11))
+    glass(539, xyoff(0,0), GREEN) 
+    compcol(505, xyz(11,0,0),dxdydz(5,16,11)) 
+    glass(541, xyoff(0,0), GREEN)
+  )
+ 
+  ...
+ )
+
+Przykład 2 przedstawia układ kafli 'nowoczesnej szklanej' platformy z ''NewStations'' . Składa się z pięciu 'sprites': 'sprite' naziemnego, dwóch sprite'ów platformy do narysowania w 'kolorze firmy', każdy z przezroczystym 'sprite' 'szklanym', które są zdefiniowane jako ' 'sprites' podrzędne' , tj. obwiednia (sprite'y platformy).
+
+{| <!--name-->id="stat_layout2" title="obraz w linku"
+|-
+| http://www.ttdpatch.de/grfspecs/m4nfoManual/img/stat_layout2.png
+|} 
+
+Detale, które mają być przedstawione w jednym z 8 dostępnych kolorów firmy, należy narysować specjalnym kolorem, spójrz na [http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html palety TTD ] . Jednak obszary reprezentujące efekt przezroczystego szkła mogą być rysowane w dowolnym kolorze (w tym przykładzie czerwonym). Ten przykład pokazuje również, jak zastosować 'niestandardowy efekt szkła' (barwione zielone szkło). Wymaga to ustawienia niestandardowej [http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html tabeli kolorystycznej ] , aby uzyskać pożądany efekt. 
+
+====<span id='Example3' title="multiple ground sprites">wiele 'sprites' naziemnych</span>====
+Przykład 3 pokazuje, jak użyć wielu sprite'ów naziemnych dla kafla. Jest to przydatne, jeśli chcesz użyć zwykłego 'sprite' <span title="rail/grass/concrete">szyna/trawa/podłoże~betonowe</span>, ale nadal musisz dodać do niego funkcje bez używania nowego pola ograniczającego. W tym celu używana jest składnia sprite'ów współdzielących poprzednią ramkę ograniczającą, ale przed zdefiniowaniem jej pierwszej definicji.
+
+Przykład definiuje dwa typy <span title="punktów trasy">'waypoints'</span>, pierwszy utworzony wyłącznie z naziemnych 'sprites', drugi z dodanym 'sprite' budynku.
+
+ Przykład 3 (przy użyciu wielu naziemnych 'sprites'):
+ 
+ layout(_WAYP2,
+ // bez budynku
+  tile(
+      ground(1012) // tor
+      regular(0, xyoff(0,0)) // nakładka 
+  )
+  tile(
+      ground(1011) // tor
+      regular(1, xyoff(0,0)) // nakładka 
+  )
+ 
+ // w budynku
+  tile(
+      ground(1012) // tor
+      regular(0, xyoff(0,0)) // nakładka 
+      regular(2, xyz(0,0,0),dxdydz(16,5,10)) // budynek
+  )
+  tile(
+      ground(1011) // tor
+      regular(1, xyoff(0,0)) // nakładka 
+      regular(3, xyz(0,0,0),dxdydz(5,16,10)) // budynek
+  )
+ )
+
+Należy odnotować, że <nowiki><xpixeloffset> i <</nowiki>ypixeloffset> w OpenTTD odnoszą się do zwykłego miejsca <span title=groundtiles>'kafli gruntu'</span>, ale są ignorowane w TTDPatch i ustawiane na zero. Tak więc, w przypadku tworzenia nowego GRF, który musi być kompatybilny z obydwoma programami, zawsze należy pozostawić wartości <xpixeloffset> i <ypixeloffset> zero, aby uzyskać ten sam efekt w obu.
+
+<span title=Note>Należy odnotować</span> jednak, że z powodu złej specyfikacji w zwykłym nfo, obie implementacje nie uwzględniają ustawienia GROUNDSPRITES we <!--[[pl/m4nfo/Extrazi/database/stationProperties#flags | flags() ]]-->[[stationProperties#flags | flags() ]] funkcji właściwości  stąd te 'wiele 'sprites' naziemnych' muszą zawsze być częścią zestawu ikonek budowania i nie mogą być częścią inny zestaw 'sprites' dla 'sprites' naziemnych. Dlatego nie możesz sprawdzić wielu sprite'ów naziemnych za pomocą funkcji [[ #spritetype | spritetype() ]] .
+
+====<span id='Example4' title="custom foundations">niestandardowe fundamenty</span>====
+W przeciwieństwie do niestandardowych fundamentów domów, kafli przemysłowych i obiektów, fundamenty stacji nie wymagają żadnej specjalnej obsługi w ramach definicji układu kafli .
+
+Zamiast tego potrzebne podstawowe sprite'y są definiowane w specjalnym bloku sprite i dostępne w łańcuchu graficznym za pomocą funkcji [[ #spritetype | spritetype() ]] . Prośba odnotowania, że wymaga to ustawienia flagi NOFOUNDATION we właściwościach funkcji [[stationProperties#flag| flags() ]] . 
+
 ----
-<div align=center>[[stationFunctions3 | ciąg dalszy ]] ...</div>
+<div align=center>[[stationFunctions3 | ciąg dalszy ]] . . . </div>
