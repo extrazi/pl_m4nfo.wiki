@@ -149,13 +149,16 @@ Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od p
 <a name="dxdydz"></a></p><h3><a name="dxdydz" _msttexthash="629525" _msthash="79">dxdydz(&lt;bajt&gt;, &lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
 <p _msttexthash="10016747" _msthash="80"> Ta funkcja definiuje rozmiar bieżącego sprite w kierunku x/y/z. Podane współrzędne są równe powyższym współrzędnym. </p><p>
 <a name="stat_dim"></a>
-<img src="./m4nfoStationFunctions_files/stat_dim.png">
+<!--<img src="./m4nfoStationFunctions_files/stat_dim.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_dim.png">
 
 </p><p>
 <a name="xyoff"></a></p><h3><a name="xyoff" _msttexthash="362518" _msthash="81">xyoff(&lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
 <p _msttexthash="28771639" _msthash="82"> Ta funkcja definiuje przesunięcia x/y sprite podrzędnego w stosunku do poprzedniego ustawienia kształtu obwiedni. Współrzędne odnoszą się do lewego górnego rogu poprzedniego sprite'a, tj. nie jest to współrzędna 3D. </p><p>
 <a name="stat_dim"></a>
-<img src="./m4nfoStationFunctions_files/stat_xyoff.png">
+<!--<img src="./m4nfoStationFunctions_files/stat_xyoff.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_xyoff.png">
+
 
 <br>
 
@@ -203,7 +206,9 @@ W przypadku stacji łańcuch sterowania jest rozwiązywany wiele razy, a sprite'
 <p _msttexthash="116693837" _msthash="135"> W TTD "normalne" kafle stacji (mogą istnieć egzotyczne kafle składające się tylko z sprite naziemnego lub dodatkowego sprite z pojedynczej platformy) są zwykle składane z trzech sprites: podstawy toru (ground sprite), sprite "background" i "pierwszego planu".
 Te sprites są ułożone tak, aby zbudować kafel stacji w taki sposób, że pociągi biegną po tle, a sprites naziemne, podczas gdy sprite pierwszego planu pokrywa wszystko. Zobacz zdjęcie poniżej. </p><p>
 <a name="stat_layout"></a>
-<img src="./m4nfoStationFunctions_files/stat_layout.png">
+<!--<img src="./m4nfoStationFunctions_files/stat_layout.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_layout.png">
+
 
 </p><p _msttexthash="13316706" _msthash="136"> W przypadku dodatkowego dachu stacji lub wiaduktu, te sprites zostaną dodane jako ostatnie lub mogą zostać zintegrowane z sprite na pierwszym planie. </p><p _msttexthash="7523490" _msthash="137"> Ponadto kafle stacji zawsze muszą być zdefiniowane dwukrotnie (nawet dla ikon menu budynku), tj. w kierunku x i y. </p><p>
 <a name="Example1"></a>
@@ -260,7 +265,9 @@ Oznacza to, że w powyższym przykładzie należy podać tylko pierwszy kafel , 
 
 <p _msttexthash="83705284" _msthash="143"> Przykład 2 pokazuje układ kafli platformy "nowoczesnego szkła" z <i _istranslated="1">NewStations</i>. Składa się z pięciu sprites: sprite ziemnego, dwóch sprites platformowych rysowanych w "kolorze firmy", każdy z przezroczystym sprite "szklanym", które są zdefiniowane jako "sprites potomne", tj. sprites dzielące swoje pole ograniczające z poprzednimi sprites za pomocą obwiedni (sprites platformowe). </p><p>
 <a name="stat_layout2"></a>
-<img src="./m4nfoStationFunctions_files/stat_layout2.png">
+<!--<img src="./m4nfoStationFunctions_files/stat_layout2.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_layout2.png">
+
 
 </p><p><font _mstmutation="1" _msttexthash="128408371" _msthash="144"> Detale, które mają być przedstawione w jednym z 8 dostępnych kolorów firmowych, muszą być narysowane specjalnym kolorem, spójrz <a href="http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html" class="nfospeclink" _mstmutation="1" _istranslated="1">na palety TTD</a>.
 Jednak obszary reprezentujące efekt przezroczystego szkła mogą być narysowane w dowolnym kolorze (w tym przykładzie czerwonym). W tym przykładzie pokazano również, jak użyć "efektu szkła niestandardowego" (przyciemniane zielone szkło).
@@ -572,7 +579,8 @@ def(9)callback(
 </p><p _msttexthash="77256218" _msthash="296"> Bity są zdefiniowane w ten sposób, aby umożliwić łatwy powrót do przypadków innych niż PBS. Jeśli potrzebujesz grafiki do pokazania stanu "bez rezerwacji" w przypadkach innych niż PBS, użyj bitu 0, ale jeśli potrzebujesz stanu "zarezerwowany" w przypadkach innych niż PBS, użyj bitu 1. Aby jawnie sprawdzić, czy Usługa książek telefonicznych jest aktywna, użyj bitu 2. </p><p _msttexthash="2616159" _msthash="297"> Wszystkie inne bity są zarezerwowane i nie wolno ich używać. </p><p _msttexthash="27713777" _msthash="298"> W tej chwili włączanie / wyłączanie PBS odnosi się do ustawienia przełącznika, w przyszłej wersji alfa będzie faktycznie odnosić się do tego, czy przełącznik jest włączony, a bieżący blok faktycznie używa PBS. </p><p>
 <a name="plt"></a></p><h3><a name="plt" _msttexthash="179998" _msthash="299">plt_*(&lt;blok&gt;)</a></h3>
 <p _msttexthash="21362991" _msthash="300"> Ten zestaw funkcji zwraca informacje o bieżącym kafelku, platformie, na której się znajduje i jak daleko na platformie. Współrzędne są zdefiniowane tak, jak pokazano na poniższym rysunku: </p><p>
-<img src="./m4nfoStationFunctions_files/stat_coord.png">
+<!--<img src="./m4nfoStationFunctions_files/stat_coord.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_coord.png">
 
 </p><p>
 </p><ul>
@@ -647,7 +655,8 @@ def(9) plt_midpos(
 
 <p>
 <font _mstmutation="1" _msttexthash="63530402" _msthash="335"><a name="plt_edges" _mstmutation="1" _istranslated="1"><b _istranslated="1">plt_edges()</b></a> sprawdza położenie bieżącego kafla wewnątrz stacji w odniesieniu do krawędzi stacji. Funkcja zwraca nibble z bitami ustawionymi dla każdej krawędzi stacji skojarzonej z bieżącym kaflem. Zliczanie bitów odbywa się zgodnie z ruchem wskazówek zegara, zaczynając od północno-wschodniej krawędzi, patrz rysunek: </font></p><p>
-<img src="./m4nfoStationFunctions_files/plt_edges.png">
+<!--<img src="./m4nfoStationFunctions_files/plt_edges.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/plt_edges.png">
 
 </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="2672813" _msthash="336"> Przykład (użycie plt_edges do lokalizowania kafli stacji):</font><br>
@@ -673,7 +682,8 @@ def(9) plt_midpos(
 </div>
 
 <p>
-<img src="./m4nfoStationFunctions_files/plt_edges_2.png">
+<!--<img src="./m4nfoStationFunctions_files/plt_edges_2.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/plt_edges_2.png">
 
 </p><p>
 <a name="servicedbytype"></a></p><h3><a name="servicedbytype" _msttexthash="503724" _msthash="337">servicedbytype(&lt;block&gt;)</a></h3>
@@ -827,7 +837,8 @@ Należy zauważyć, że wynik należy sprawdzić za pomocą funkcji <a href="htt
 <a name="tinfo_slope"></a></p><h3><a name="tinfo_slope" _msttexthash="3253055" _msthash="413">tinfo_slope(&lt;Współrzędne&gt; | REJESTR, [&lt;maska-przesunięcia&gt;,] &lt;blok&gt;)</a></h3>
 <p _msttexthash="34148595" _msthash="414"> Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafla danej stacji.
 Podana informacja jest w odniesieniu do najniższego rogu kafla, tj. ZACHÓD oznacza, że zachodni narożnik znajduje się powyżej najniższego rogu itp. </p><p _msttexthash="5732506" _msthash="415"> Ten rysunek ilustruje, jaki rodzaj nachylenia należy do których podniesionych narożników: </p><p>
-<img src="./m4nfoStationFunctions_files/slopes.png">
+<!--<img src="./m4nfoStationFunctions_files/slopes.png">-->
+<img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/slopes.png">
 
 </p><p _msttexthash="41393846" _msthash="416"> Równie dobrze możesz sprawdzić tak zwane "strome zbocza" (tj. narożnik przeciwny do najniższego jest o dwie jednostki wyższy), używając wartości STEEP wraz z dowolnymi trzema innymi narożnikami, ale pamiętaj, że stacje nie mogą być umieszczone na stromym zboczu. </p><p _msttexthash="85844421" _msthash="417"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia wyniku funkcji. Aby to zadziałało, pierwszy parametr funkcji <a href="#shiftmask" _istranslated="1">shiftmask()</a> (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia.
 Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania wyników. </p><p>
@@ -901,7 +912,8 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 </td></tr><tr><td class="wikicell" _msttexthash="4368" _msthash="457">0</td><td class="wikicell" _msttexthash="28834" _msthash="458">0x01</td><td class="wikicell" _msttexthash="202423" _msthash="459">+Długość </td></tr><tr><td class="wikicell" _msttexthash="4459" _msthash="460">1</td><td class="wikicell" _msttexthash="28964" _msthash="461">0x02</td><td class="wikicell" _msttexthash="202605" _msthash="462">-Długość </td></tr><tr><td class="wikicell" _msttexthash="4550" _msthash="463">2</td><td class="wikicell" _msttexthash="29224" _msthash="464">0x04</td><td class="wikicell" _msttexthash="155909" _msthash="465">+Platformy </td></tr><tr><td class="wikicell" _msttexthash="4641" _msthash="466">3</td><td class="wikicell" _msttexthash="29744" _msthash="467">0x08</td><td class="wikicell" _msttexthash="156091" _msthash="468">-Platformy </td></tr><tr><td class="wikicell" _msttexthash="4732" _msthash="469">4</td><td class="wikicell" _msttexthash="28821" _msthash="470">0x10</td><td class="wikicell" _msttexthash="484029" _msthash="471">+Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4823" _msthash="472">5</td><td class="wikicell" _msttexthash="28938" _msthash="473">0x20</td><td class="wikicell" _msttexthash="484211" _msthash="474">-Długość, +Platformy </td></tr><tr><td class="wikicell" _msttexthash="4914" _msthash="475">6</td><td class="wikicell" _msttexthash="29172" _msthash="476">0x40</td><td class="wikicell" _msttexthash="484445" _msthash="477">+Długość, -Platformy </td></tr><tr><td class="wikicell" _msttexthash="5005" _msthash="478">7</td><td class="wikicell" _msttexthash="29640" _msthash="479">0x80</td><td class="wikicell" _msttexthash="484627" _msthash="480">-Długość, -Platformy</td></tr></tbody></table>
 
 </p><p _msttexthash="7257029" _msthash="481"> Na poniższej ilustracji pokazano, które bity reprezentują kafel dla dwóch możliwych orientacji stacji: </p><p>
-<img src="./m4nfoStationFunctions_files/directions.png">
+<!--<img src="./m4nfoStationFunctions_files/directions.png">-->
+<img src="http://ttdpatch.de/grfspecs/img/directions.png">
 
 </p><p _msttexthash="70348512" _msthash="482"> Bity od 0 do 3 są ustawiane, jeśli na danym kafelku znajduje się ścieżka i ma ona połączenie z kaflem stacji. Dla bitów 2, 3 stacja oczywiście nie ma połączenia z tymi kaflami, ale nie ma to znaczenia dla tej zmiennej. Bity od 4 do 7 sprawdzają połączenia z sąsiednim kaflem platformy, tj. bity 4 i 5 lub 6 i 7 wskazują połączenie z tego kafla z kaflem 2 lub 3. </p><p _msttexthash="89443835" _msthash="483"> Dodatkowy parametr &lt;shift-mask&gt; może zostać zastosowany w celu dalszego udoskonalenia bitów wynikowych funkcji. Aby to zadziałało, pierwszy parametr funkcji shiftmask() (parametr &lt;shift&gt;) musi być ustawiony na zero (0), tj. w ogóle nie ma przesunięcia. Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależności od celu, jaki ma zostać osiągnięty za pomocą maskowania bitów. </p><p>
 </p><div class="noteblock"><font _mstmutation="1" _msttexthash="1195324" _msthash="484"> Przykład (określenie kierunku bufora):</font><br>
