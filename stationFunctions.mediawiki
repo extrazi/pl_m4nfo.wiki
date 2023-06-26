@@ -366,4 +366,7 @@ W przeciwieństwie do niestandardowych fundamentów domów, kafli przemysłowych
 
 Zamiast tego potrzebne podstawowe sprite'y są definiowane w specjalnym bloku sprite i dostępne w łańcuchu graficznym za pomocą funkcji [[ #spritetype | spritetype() ]] . Prośba odnotowania, że wymaga to ustawienia flagi NOFOUNDATION we właściwościach funkcji [[stationProperties#flag| flags() ]] . 
 
- ...
+----
+<div align=center>
+... [[stationFunctions2 | ciąg dalszy ]] ...
+</div>
