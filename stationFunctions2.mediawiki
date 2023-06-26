@@ -6,10 +6,11 @@
  font-size: 12px; font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; 
  margin: 1px 0; padding: 0px; border: 1px solid #8CBBAC; 
  clear: both; ">Manual użytkownika m4nfo i Raport Techniczny</H4><!--
---><span name='info version 32' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
+--><span name='stationFunctions2' ><H1 class='wikitext' style="font-size: 24px; color : #437669; margin: 6px 0 2px 0;"> '''Funkcje dla stacji ''' </H1></span>
 Korzystanie z funkcji dla stacji kolejowych
 
- . . .
+<div style="text-align:justify;">... [[stationFunctions | stationFunctions ]] </div>
+----
 
 ====<span id='Example5' title="advanced sprite layout">zaawansowany układ 'sprites'</span>====
 Przykład 4 pokazuje, jak skorzystać z 'zaawansowanego układu sprite' w przypadku powtarzających się układów stacji. Dobrym przykładem może być układ stacji z koniecznością powtarzania się, tylko dla różnych sprite'ów ładunkowych, co można by przedstawić poprzez zmianę koloru sprite'a próbki ładunku. Zaawansowany układ sprite'ów dla stacji daje możliwość prostego dodania zmienionych kolorów sprite'ów do ich własnego bloku sprite'ów i łatwy dostęp do nich za pomocą funkcji układu.
@@ -225,5 +226,5 @@ rerandom(<label>, <</nowiki>block>) ]]
 Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafla, aby zdecydować o wyświetleniu klatki. Wartość zwracana jest z zakresu od zera do liczby klatek animacji określonej we właściwości [[pl/m4nfo/Extrazi/database/stationProperties#anim-info |  anim_info() ]] definicji stacji roboczej .
 
 W przypadku podania dodatkowego parametru współrzędnej zwracana jest aktualna wartość licznika animacji danego kafla. Prośba odnotowania, że współrzędne muszą być podane przez funkcję pomocniczą [[#pos | pos(<x>, <y>,) ]]
-
- ...
+----
+<div align=center>[[stationFunctions3 | ciąg dalszy ]] ...</div>
