@@ -43,23 +43,23 @@ Stacje są istotną funkcją TTD, a od TTDPatch 2.0.1 a6 (10 listopada 2003) mo�
 
 Najważniejszą różnicą w porównaniu z kodowaniem pojazdów jest to, że stacje mają nie tylko grafikę i dostęp do szeregu zmiennych gry TTD w taki sam sposób, jak pojazdy, ale także wykorzystują sprite i układ kafli, wprowadzając w ten sposób informacje 3D. Daje to szereg możliwości 'recyklingu' układów sprite'ów lub kafli w kodzie, co może sprawić, że stacje kodujące będą całkiem wydajne.
 
-<p>
+<p></p>
 <div title="Examples"><!--{{sztaluga|pas|text=Przykłady}}-->
 {| width=100%
 | Przykłady
 |}</div>
-<p>
+<p></p>
 Pamiętaj, że poniższe przykłady nie zawsze prowadzą do 100% kompletnych newGRFów, ale zamiast tego koncentrują się na najważniejszych cechach kodu, zamiast implementować go we wszystkich szczegółach.  <!--
 
 -->
-<p><a name=example1 id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}--><!--
+<p></p><a name=example1 id="example1" title="Example 1: A simple station"><!--{{sztaluga|pas|text=Przykład 1: Prosta stacja}}--><!--
 <table width=100%>
 <tr >
 <th >Przykład 1: Prosta stacja</th>
 </tr>
 </table>-->{| width=100%
 |width=100%|Przykład 1: Prosta stacja &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp;  
-|}</a><p>
+|}</a><p></p>
 <a href="http://ttdpatch.de/grfspecs/m4nfoManual/img/shed1.png" title="obraz w linku"><img align=left border=0 hspace=8 vspace=3 src="http://ttdpatch.de/grfspecs/m4nfoManual/img/shed1.png" /></a>
 Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się tylko z jednego konkretnego kafla, ale z możliwością powielenia go w celu budowy większych sekcji stacji. Ten typ stacji bazuje na jednej ze stacji zajezdni w zestawie [http://www.tt-forums.net/viewtopic.php?f=67&t=63651 NewStations ] (patrz zdjęcie po lewej), a ponadto zademonstruje sposoby samoregulacji poprzez włączenie [http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html PBS ] i rozpoznawanie trasy. Ponadto pokaże, jak radzić sobie ze świadomością śniegu (a raczej terenu).
 <br clear="all">
@@ -69,30 +69,30 @@ Pierwszy przykład zademonstruje bardzo podstawowy typ stacji, składający się
 Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo odbywa się to za pomocą funkcji <!--[[pl///stations#definestation |definestation() ]]-->[[stations#definestation |definestation() ]] i oto ona:  
 
 <br clear="all">
-<p>
+<p></p>
 <div>
 <!--<pre>-->
 
 {| border=1
-|<br/> 
-definestation(ENGINESHED,"Engine sheds",  
- 	class(DEPOT)  
- 	callbacks(CB_LAYOUT)  
- 	exclude_widths(8)  
- 	exclude_lengths(8)  
- 	pylons(TTD_ALLTILES)  
- 	flags(FOUNDATIONS) 
- )    
+|<br/><!--<code>-->
+ definestation(ENGINESHED,"Engine shed",
+ 	class(DEPOT)
+ 	callbacks(CB_LAYOUT)                        
+ 	exclude_widths(8)
+ 	exclude_lengths(8)
+ 	pylons(TTD_ALLTILES)
+ 	flags(FOUNDATIONS)
+ )<!--</code>-->
 |}
 
-<br clear="all">
+<!--<br clear="all">-->
 <!--</pre>-->
 </div><br />
 
-<p>
+<p></p>
 Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to <span title=Parowozownie>"Engine sheds"</span>.
 
-<p>
+<p></p>
 Teraz w treści funkcji można znaleźć więcej funkcji właściwości, definiujących jeszcze więcej atrybutów tej stacji:
 
 * class(DEPOT) ustawia ID-klasy stacji na "DEPOT" , aby poprawnie umieścić go w odpowiedniej klasie wewnątrz menu budowania stacji,
@@ -141,11 +141,12 @@ Następną rzeczą do zrobienia byłoby podanie nazw klas i stacji. Nazwę klasy
 </th>
 </tr>
 </table>--><br clear="all">
+
 <span id='providinggraphics1' title"Providing the graphics" style=color:gray></span><a name=providinggraphics1></a>
 ===Zapewnienie grafiki===
 Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się to w m4nfo w następujący sposób:
 
-<p>
+<p></p>
 <div>
 <!--<blockquote>--><br clear="all">
 {| border=1
@@ -189,13 +190,13 @@ Teraz trzeba zdefiniować niektóre prawdziwe (graficzne) 'sprites', robi się t
 <p></p>
 Sprite'y 0 ... 5 stanowią budynek parowozowni. Zgodnie z [[stationFunctions#examples|przykładami układu kafli ]] , istnieją sprite'y dla kierunku x i y. W dalszej części będziemy mówić tylko o kierunku x od teraz.
 
-<p></p>
+<p> </p>
 Sprite'y #0 i #1 to grafika platformy, #0 to tylna platforma, a #1 to przednia platforma. Sprite #2 to dach szopy. Teraz TTD narysuje te sprite'y we właściwej kolejności, aby uniknąć błędów graficznych w grze. Osiąga się to poprzez uwzględnienie informacji 3D, które zostaną podane później w funkcji layout(). W każdym razie sprite #0 zostanie narysowany jako pierwszy, następnie zostaną narysowane pojazdy pociągów, potem sprite #1, z <span title=roof>'dachem'</span> (#2) na końcu.
 
-<p></p>
+<p> </p>
 Zwróć uwagę, że "nadmiernie niebieski" dla <span title=roof>'dachowych'</span> 'sprites' #2 i #3. Jest to potrzebne, aby móc ustawić drzwiczki podrzędne drzwi i ściany w taki sposób, aby całkowicie pasowały do ​​granic ich [[stationFunctions#xyoff |'nadrzędnego sprite']] (tego 'sprite' <span title=roof>'dachowego'</span>).
 
-<p></p>
+<p> </p>
 Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations spriteset() ] w def(1) zbiera wszystkie podane 'sprites' i udostępnia je w łańcuchu kontroli, który ma zostać ustawiony. Ponieważ nie ma stanów ładowania ładunku dla tego typu stacji, oba jej parametry są zerowane przez funkcje pomocnicze little() i lots().  
 
 <a name=tilelayout1 id='tilelayout1' title"Setting the tile layout" style=color:gray></a>
@@ -206,12 +207,14 @@ Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations 
 
 <!--<p></p>-->
 <div><!--<pre>--><br clear="all">
- 
- layout(ENGINESHED,
- 
-<br><br>
 {|
 |
+layout(ENGINESHED,
+<!--
+|}-->
+<br><br><!--
+{|
+|-->
 	// <nowiki>[0 .. 1]</nowiki> open  <br>
     tile(_open,
 	&nbsp; ground(1012)  <br>
@@ -258,7 +261,7 @@ Funkcja [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteLayout.html#stations 
 	&nbsp; regular(13, xyoff(43,23)) // door  <br>
     )
  
- // snow
+// snow
  
 	// <nowiki>[6 .. 7]</nowiki> open
     tile(_open_snow,
@@ -730,7 +733,7 @@ To wszystko! Ponieważ nowa stacja używa dokładnie tego samego kodu i tych sam
 <p>
 Jest więcej możliwości. Jednym z nich jest użycie tych samych układów zawierających nawet te same rzeczywiste liczby 'sprites', używając dwóch różnych bloków sprite'ów z prawdziwymi 'sprites'. W tym przypadku potrzebny jest tylko jeden układ kafli, który zostanie skopiowany przez funkcję [[stationFunctions#copylayout | copylayout() ]] dla innych ID-stacji. Zostanie to pokazane w następnym przykładzie.  </p>
 
-<p>
+<p></p>
 <a name=example3 id="example3" title="Example 3: Animation"><!--{{sztaluga|pas|text=Przykład 3: Animacja}}-->{|
 |Przykład 3: Animacja
 |}</a>
