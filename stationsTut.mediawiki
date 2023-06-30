@@ -90,7 +90,7 @@ definestation(ENGINESHED,"Engine sheds",
 </div><br />
 
 <p>
-Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to "Engine sheds".
+Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to <span title=Parowozownie>"Engine sheds"</span>.
 
 <p>
 Teraz w treści funkcji można znaleźć więcej funkcji właściwości, definiujących jeszcze więcej atrybutów tej stacji:
