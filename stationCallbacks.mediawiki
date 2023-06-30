@@ -103,11 +103,12 @@ Wywołane w każdej klatce animacji, to wywołanie zwrotne zwraca numer następn
 |254	||A_NEXT	||kontynuuj jak zwykle do następnej klatki. Możesz to zwrócić na etapach, na których nie chcesz robić nic specjalnego.
 |}
 Wartości wywołania zwrotnego muszą być określone jak zwykle przez cbr() lub za pomocą funkcji pomocniczej [[handlingCallbacks#callback-helper-functions | animframe() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/HandlingCallbacks.html#Callback+helper+functions animframe() ]--> .
+<br><br>
 
 Od TTDPatch 2.5 beta 2 możesz poprosić o losowe bity za pomocą funkcji [[stationFunctions#randombits |randombits() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#randombits randombits() ]--> . Aby to włączyć, ustaw RANDOMBITS we [[stationProperties#flags | flags() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/Stationproperties.html#flags flags() ]--> funkcji właściwości stacji .
 
-<!--===<span--><!--h3--><!-- id='CB_AISELECT' style=color:gray>CB_AISELECT - Wybór budowy/zakupu AI 	--></<!--h3--><!--span>===--><!--<br>-->
-<a id='cb-aiselect'><><a id='CB_AISELECT' style=color:gray>
+<!--===<span--><!--h3--><!-- id='CB_AISELECT' style=color:gray>CB_AISELECT - Wybór budowy/zakupu AI 	--><!--</--><!--h3--><!--span>===--><!--<br>-->
+<a id='cb-aiselect'><!--<>--><a id='CB_AISELECT' style=color:gray>
 === CB_AISELECT - Wybór budowy/zakupu AI ===	
 </a>
 Jest to tak zwana funkcja zwrotna "funkcji ogólnej" . Jest to wymagane do podejmowania różnych decyzji, gdy sztuczna inteligencja konstruuje nową trasę, a to wywołanie zwrotne może być wykorzystane do tego, aby wybór zależał między innymi od branży źródłowej i docelowej, a także odległości usługi.
