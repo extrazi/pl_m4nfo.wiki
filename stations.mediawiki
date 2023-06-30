@@ -182,6 +182,7 @@ Ta funkcja jest używana, jeśli żaden wpis z funkcji link() nie pasuje lub je�
 <a id=stationnames style=color:gray></a>	
 ==stationnames(<nowiki><Station-ID>, {<Language-ID>, {<String>}}</nowiki>)==
 Ta funkcja definiuje więcej nazw dla jednej lub więcej stacji niż domyślna podana przez  definestation() . Powinien być używany, jeśli stacja potrzebuje nazw w więcej niż jednym języku. Jego parametry to ID (pierwszej) stacji oraz blok składający się z ID języków i powiązanych nazw.
+<br><br>
 
 <p>
 Sposób użycia jest dokładnie taki sam, jak [[ stations#classnames | classnames() ]] . Zobacz przykłady powyżej.
