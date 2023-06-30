@@ -92,7 +92,7 @@ Pierwszą rzeczą do zrobienia byłoby w ogóle zdefiniowanie stacji. W m4nfo od
 <p></p>
 Jak widać na liście parametrów funkcji, ID tej stacji to "ENGINESHED" (pewna liczba zdefiniowana w innym miejscu), a jej (domyślna) nazwa to <span title=Parowozownie>"Engine sheds"</span>.
 
-<p></p>
+<p> </p>
 Teraz w treści funkcji można znaleźć więcej funkcji właściwości, definiujących jeszcze więcej atrybutów tej stacji:
 
 * class(DEPOT) ustawia ID-klasy stacji na "DEPOT" , aby poprawnie umieścić go w odpowiedniej klasie wewnątrz menu budowania stacji,
@@ -431,17 +431,16 @@ Funkcja pbsinfo() w def(6) kwestionuje stan PBS, a w przypadku PBSRESERVED (tj. 
 <p>
 I to wszystko w tym przykładzie. W następnym rozwiniemy ten, aby pokazać, jak wiele podobnych typów stacji może być obsługiwanych przy użyciu tej samej struktury, tylko przez wprowadzenie pewnych rozszerzeń w układzie kafli stacji.  
 </p>
-<br><br>
+<!--<br>--><br>
 
 <!--<p>-->
 <a name=example2><div id="example2" title="Example 2: Shared layouts and layout structures" style="border: 1px solid #8CBBAC;padding-left:1px;padding-right:1px;padding-top:1px;padding-bottom:1px;Martin:1px 1px;clear:both;"><!--{{sztaluga|pas|text=Przykład 2: Współdzielone układy i struktury układów}}--><tt>Przykład 2</tt>:<tt> Współdzielone układy i struktury układów</tt></div></a>
+<br>
 
 <!--<p>-->
 <a title="obraz w linku" href=http://ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed3.png]]</a>
 W przypadku stacji układ v jest oddzielony od prawdziwych sprite'ów zdefiniowanych w spriteblock() i dostępny za pomocą funkcji spriteset(). Otwiera to interesujące możliwości udostępniania układów v lub spriteów między stacjami. W tym drugim przykładzie chcemy rozszerzyć stację z przykładu 1 o inną podobną stację ("stary magazyn", patrz zdjęcie po lewej), w taki sposób, aby układy kafli dla obu różniły się tylko adresami sprite'ów. W ten sposób druga stacja nie potrzebuje własnego łańcucha sterowania, ale może używać tego z pierwszej stacji. 
-
 <br clear="all">
-
 <span id='defineobject2' title="Defining the stations" style=color:gray></span><a name=defineobject2></a>
 ===Definiowanie stacji===
 <!--
@@ -547,9 +546,9 @@ Ponownie, sprite'y graficzne muszą zostać zdefiniowane, tym razem dla obu stac
 |}
 <!--</pre>-->
 
-<a title="obraz w linku" href=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png]]</a>
+<a title="obraz w linku" href=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png>[[http://www.ttdpatch.de/grfspecs/m4nfoManual/img/shed4.png]]</a><!--
 
-Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych 'sprites' magazynu.
+-->&nbsp;&nbsp; Zestaw 'sprites' jest taki sam, jak w przykładzie 1, z dodawaniem tylko starych 'sprites' magazynu.
 <span id='tilelayout2' title="Setting the tile layout" style=color:gray></span><a name=tilelayout2></a>
 ===Ustawianie układu kafli===
 Ponownie, potrzebne sprite'y dla drugiej stacji zostały zdefiniowane w funkcji "spriteblock", należy zdefiniować nowy układ dla drugiej stacji:  
