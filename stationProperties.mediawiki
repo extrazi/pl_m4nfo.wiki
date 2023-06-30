@@ -338,7 +338,7 @@ Należy pamiętać, że TTDPatch/OpenTTD modyfikuje tylko kafle stacji pod wzgl�
 |-
 |n/a	||TTD_NONE	||wszystkie typy kafli	||default
 |-
-|0/1	||TTD_PLATFORM	||zwykła platforma	||rowspan=3 valign=middle <!--border=none-->|bez pylonów, przewodów
+|0/1	||TTD_PLATFORM	||zwykła platforma	||rowspan=3 valign=middle <!--border=none-->|<span title="no pylons, wires">bez pylonów, przewodów</span>
 |-
 |2/3	||TTD_BUILDING	||platforma z zabudową
 |-
