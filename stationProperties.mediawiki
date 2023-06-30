@@ -152,6 +152,7 @@ display: table;
 === anim_info(&lt;Byte&gt;, LOOP | NOLOOP) ===
 </a> 
 Ta funkcja definiuje sposób działania animacji dla kafli stacji. Jego parametr określa liczbę używanych klatek animacji. Maksymalna liczba klatek to 255, chociaż mogą wystąpić pewne problemy, jeśli animacja przekracza 253 klatki. Drugi parametr ustawia typ animacji, zapętlony lub niepętlowy.
+<br><br>
 
 Ponieważ nie można mieć właściwości dla poszczególnych kafli stacji, ta właściwość ma zastosowanie do każdego pola stacji. Jeśli nie chcesz animować niektórych kafli , powinieneś sprawdzić aktualną pozycję kafla podczas wywołania zwrotnego <!--[[pl/m4nfo/Extrazi/database/stationCallbacks#cb-acontrol |CB_ACONTROL]]-->[[stationCallbacks#cb-acontrol |CB_ACONTROL]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ACONTROL CB_ACONTROL ]--> i zwrócić wartość "A_NOP" (253), jeśli bieżący kafel nie musi być animowany. Jeśli potrzebujesz również animacji o różnej długości na kafel, będziesz musiał użyć do tego wywołania zwrotnego [[stationCallbacks#cb-aframe | CB_AFRAME ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_AFRAME CB_AFRAME ]--> .
 
@@ -188,6 +189,7 @@ Parametr to lista zdarzeń, które powinny wywołać callback [[stationCallbacks
 |}
 
 Kolumna <span title="happens on">"dzieje się"</span> informuje, które kafle [[stationCallbacks#cb-acontrol | CB_ACONTROL ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_ACONTROL CB_ACONTROL ]-->  zostaną wywołane.
+<br><br>
 
 W przypadku wyzwalaczy NEWCARGO i NOCARGO funkcja [[stationFunctions#cargo-trigger| cargo_trigger() ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#cargo_trigger cargo_trigger() ]-->  zwraca dany [http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html typ ładunku ] .
 
@@ -219,18 +221,20 @@ lub nie (callback zwraca zero)
 |[[stationCallbacks#cb-slope | CB_SLOPE ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/StationCallbacks.html#CB_SLOPE CB_SLOPE ]--> 	||<span title='Custom slope check'>'Niestandardowa kontrola nachylenia'</span>
 |}
 <!--<br>-->
-
+{|
+| 
  Przykład (set callbacks for layout and custom slope):
  
  callbacks(CB_LAYOUT, CB_SLOPE)
-
+|}
 <!--===<span--><!--<h3--><!-- id='classlabel' style=color:gray>class(<Label>)  	</--><!--h3--><!--span>===--><!--<br>-->
 <a id=classlabel style=color:gray>
 === class(<nowiki><</nowiki>Label>) === 	
 </a>
 TTDPatch/OpenTTD grupuje zestawy nowych grafik stacji w różne klasy. Klasy można wybrać z górnej listy rozwijanej w oknie konstrukcji, a poszczególne stacje w klasie z dolnej listy rozwijanej. Ponadto każda stacja może zmienić swój wygląd za pomocą funkcji wydajności i/lub funkcji losowych.
+<br><br>
 
-Etykiety klas to unikalne identyfikatory złożone z czterech bajtów (lub znaków). Wstępnie zdefiniowano tylko dwie etykiety [[dataTypes#structureddatatypes | klas ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html#StructuredDataTypes class ]--> :
+Etykiety klas to unikalne identyfikatory złożone z czterech bajtów (lub znaków). Wstępnie zdefiniowano tylko dwie etykiety [[dataTypes#structureddatatypes | klas ]]<!--[http://www.ttdpatch.de/grfspecs/m4nfoManual/DataTypes.html#StructuredDataTypes class ]-->:
 
 <!--<br>-->
 {|
@@ -243,6 +247,7 @@ Etykiety klas to unikalne identyfikatory złożone z czterech bajtów (lub znak�
 <!--<br>-->
 
 Możesz po prostu użyć innych klas niż powyższe, o ile w dowolnym momencie jest używanych nie więcej niż (w tej chwili) 16 klas spośród wszystkich aktywnych plików newGRF.
+<br><br>
 
 Kiedy zbudowana zostanie stacja WAYP, nie przyjmie ona ładunku ani nie pojawi się żaden ładunek z pobliskich gałęzi przemysłu lub miast. Pociągi nie zatrzymują się na stacjach WAYP, bez względu na kolejność non-stop i/lub przesiadkę 'nonstop' .
 
