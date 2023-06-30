@@ -733,7 +733,7 @@ To wszystko! Ponieważ nowa stacja używa dokładnie tego samego kodu i tych sam
 <p>
 Jest więcej możliwości. Jednym z nich jest użycie tych samych układów zawierających nawet te same rzeczywiste liczby 'sprites', używając dwóch różnych bloków sprite'ów z prawdziwymi 'sprites'. W tym przypadku potrzebny jest tylko jeden układ kafli, który zostanie skopiowany przez funkcję [[stationFunctions#copylayout | copylayout() ]] dla innych ID-stacji. Zostanie to pokazane w następnym przykładzie.  </p>
 
-<p></p>
+<p>
 <a name=example3 id="example3" title="Example 3: Animation"><!--{{sztaluga|pas|text=Przykład 3: Animacja}}-->{|
 |Przykład 3: Animacja
 |}</a>
