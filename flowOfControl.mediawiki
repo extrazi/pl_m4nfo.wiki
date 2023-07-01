@@ -39,7 +39,7 @@ Ten rozdział dotyczy "przepływu kontroli" w newGRF. Ogólnie rzecz biorąc, is
 |http://www.ttdpatch.de/grfspecs/m4nfoManual/img/flow.png 
 |}--><!--<span title=en.>[[File:pl/m4nfo/Flow.png|link=http://www.ttdpatch.de/grfspecs/m4nfoManual/img/flow.png|left|--><!--frame--><!--|--><!--ilustracja--><!--]]</span>-->[[http://ttdpatch.de/grfspecs/m4nfoManual/img/flow.png | link w obrazie ]]
 
-W m4nfo łańcuchy te składają się z "bloków" funkcyjnych, które w zwykłym nfo odpowiadają wartościowaniu tak zwanego "pseudosprite" . Takie łańcuchy mogą być dość długie i zawierać wiele decyzji pośrednich, opartych na danych lub generowanych losowo, a także mogą zawierać  <span title="callbacks">"wywołania zwrotne"</span>, specjalne funkcje, które są <span title="called">"wywoływane" w celu modyfikacji różnych właściwości, na przykład wpływ pojazdów kolejowych.
+W m4nfo łańcuchy te składają się z "bloków" funkcyjnych, które w zwykłym nfo odpowiadają wartościowaniu tak zwanego "pseudosprite" . Takie łańcuchy mogą być dość długie i zawierać wiele decyzji pośrednich, opartych na danych lub generowanych losowo, a także mogą zawierać  <span title="callbacks">"wywołania zwrotne"</span>, specjalne funkcje, które są <span title="called">"wywoływane" w celu modyfikacji różnych właściwości, na przykład wpływ pojazdów kolejowych. <br><br>
 
 Na przykład, rysunek po lewej stronie przedstawia łańcuch sterowania z jego różnorodnymi blokami funkcyjnymi (callback(), cargo(), getubits(), year(), yearbuilt() ) dla silnika wysokoprężnego DB Set V200. Jak widać, przepływ kontroli rozgałęzia się również wzdłuż łańcucha, wyświetlając <span title= "tree">"drzewo"</span> (<span title='upside down'>'do góry nogami'</span>), z każdym jego liściem kończącym się "wynikiem wywołania zwrotnego" (cbr) lub 'real sprite' (grafika). <!--<br><br><br><br><br><br>-->
 
@@ -99,7 +99,7 @@ Na przykład, rysunek po lewej stronie przedstawia łańcuch sterowania z jego r
 |}
 
 <span id="def"><h3 style="color:gray;">def(<nowiki><Byte> [,<Label>]) / ref(<Byte> | <Label></nowiki>)</h3> 	</span>
-Funkcje def ) i ref() są implementacją <span title='chaining'>'łańcuchowania'</span> zwykłego nfo w m4nfo. Funkcja def() definiuje odniesienie do funkcji m4nfo, która ma być połączona w  <span title='chained'>'łańcuch'</span>, a funkcja ref() odwołuje się do funkcji m4nfo. Obie funkcje są specjalnymi funkcjami m4nfo (nie zawierają bloku funkcyjnego), ale po prostu śledzą łańcuchowe odniesienia, stanowiące  <span title='flow of control'>'przepływ kontroli'</span> w nowym kodzie GRF. Zobacz tutaj, <!--[[pl/m4nfo/Extrazi/database/basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]]-->[[basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]] .
+Funkcje def ) i ref() są implementacją <span title='chaining'>'łańcuchowania'</span> zwykłego nfo w m4nfo. Funkcja def() definiuje odniesienie do funkcji m4nfo, która ma być połączona w  <span title='chained'>'łańcuch'</span>, a funkcja ref() odwołuje się do funkcji m4nfo. Obie funkcje są specjalnymi funkcjami m4nfo (nie zawierają bloku funkcyjnego), ale po prostu śledzą łańcuchowe odniesienia, stanowiące  <span title='flow of control'>'przepływ kontroli'</span> w nowym kodzie GRF. Zobacz tutaj, <!--[[pl/m4nfo/Extrazi/database/basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]]-->[[basiConcepts#m4nfo-language-structure | aby uzyskać dogłębną dyskusję ]] . <br><br>
 
 Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowane'</span>, a nawet  [http://www.ttdpatch.de/grfspecs/m4nfoManual/Templating.html#IterativeTemplating <span title='templated'>'szablonowane'</span> ] przez funkcje makr m4nfo.
 
@@ -127,11 +127,11 @@ Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowa
 Należy pamiętać, że nadmierne etykietowanie może spowodować, że źródło będzie nieczytelne i nie będzie działać poza granicami plików. Ponadto ze względów bezpieczeństwa etykiety są <span title='write-once'>'jednorazowe'</span>, a w rzadkich przypadkach, gdy zachodzi potrzeba przedefiniowania etykiety, należy ją cytować w zwykłych nawiasach klamrowych.
 
 <span id='deflabel'><h3 style="color:gray;">deflabel(<String>)</h3> 	</span>
-Ta funkcja definiuje rozgałęzioną etykietę w newGRF, tj. Normalny przepływ sterowania jest modyfikowany przez funkcję [[flowOfControl#reflabel | reflabel() ]] wewnątrz funkcji [[flowOfControl#skipif | skipif() ]], aby kontynuować w miejscu, w którym ta sama etykieta zostanie [[flowOfControl#placelabel | <span title=placed>umieszczona</span> ]] . Zobacz [[flowOfControl#example | przykład ]] poniżej.
+Ta funkcja definiuje rozgałęzioną etykietę w newGRF, tj. Normalny przepływ sterowania jest modyfikowany przez funkcję [[flowOfControl#reflabel | reflabel() ]] wewnątrz funkcji [[flowOfControl#skipif | skipif() ]], aby kontynuować w miejscu, w którym ta sama etykieta zostanie [[flowOfControl#placelabel | <span title=placed>umieszczona</span> ]] . Zobacz [[flowOfControl#example | przykład ]] poniżej. <br><br>
 
-Parametr tej funkcji, a także parametrów placelabel() i reflabel() jest ciągiem tekstowym, który można dowolnie wybrać. Jest wewnętrznie tłumaczony na unikalny identyfikator o rozmiarze bajtu, stąd tylko 255 różnych etykiet jest dozwolonych w nowym pliku GRF.
+Parametr tej funkcji, a także parametrów placelabel() i reflabel() jest ciągiem tekstowym, który można dowolnie wybrać. Jest wewnętrznie tłumaczony na unikalny identyfikator o rozmiarze bajtu, stąd tylko 255 różnych etykiet jest dozwolonych w nowym pliku GRF. <br><br>
 
-Używanie etykiet skoku to jedyny sposób na pominięcie więcej niż 255 'sprites' naraz. Parametr <nowiki><num-skip></nowiki> skipif() pozwala tylko na ustawienie 255 elementów.
+Używanie etykiet skoku to jedyny sposób na pominięcie więcej niż 255 'sprites' naraz. Parametr <nowiki><num-skip></nowiki> skipif() pozwala tylko na ustawienie 255 elementów. <br><br>
 
 W rzadkich przypadkach, gdy chcesz użyć etykiet skoku w rozproszonych plikach źródłowych, jest to możliwe w ograniczony sposób. Zobacz przykład w sekcji dotyczącej <!--[[pl///textHandling#deftxt|obsługi tekstu ]]-->[[ textHandling#deftxt | obsługi tekstu ]].
 
@@ -156,10 +156,12 @@ Funkcja ta pozwala na ustawienie wartości parametrów newGRF (tj. Tych zwykle u
 {|
 |Format
 |}
-<small>
+{|
+|<small>
  pcalc(<nowiki><target> := <source1> [<operator> <source2>]</nowiki>)
 </small>
-Dane wyglądają następująco:
+|}
+Dane wyglądają następująco:<br>
 
 <nowiki><target></nowiki> - parametr docelowy 	<br>
 <nowiki><operator></nowiki> - obliczenia do wykonania 	<br>
@@ -218,7 +220,7 @@ Ta funkcja pomocnicza jest potrzebna do zdefiniowania parametrów, które mają 
 {|
 |Notes
 |}
-Parametr jest traktowany jako zdefiniowany, jeśli zachodzi którakolwiek z poniższych sytuacji: nadano mu dowolną wartość w liście parametrów newgrf(w).cfg; lub parametr o wyższym numerze został ustawiony na dowolną wartość przez wcześniejsze wywołanie funkcji pcalc().
+Parametr jest traktowany jako zdefiniowany, jeśli zachodzi którakolwiek z poniższych sytuacji: nadano mu dowolną wartość w liście parametrów newgrf(w).cfg; lub parametr o wyższym numerze został ustawiony na dowolną wartość przez wcześniejsze wywołanie funkcji pcalc(). <br><br>
 
 Jeśli na przykład parametr(0) i parametr(1) są ustawione w pliku newgrf(w).cfg, a pcalc() ustawia parametr(4), to parametr(2) i parametr(3) zostaną automatycznie zdefiniowane i uzyskać wartość zero.
 <br><br />
@@ -241,59 +243,62 @@ Jeśli na przykład parametr(0) i parametr(1) są ustawione w pliku newgrf(w).cf
   margin: 1px 1px;
 display: table;
   clear: both; ">
- <span title='Example: setting parameters to be used in snowline calculation'>Przykład: ustawienie parametrów, które mają być używane w obliczeniach linii śniegu:</span><!--<pre> -->
+{|
+|<span title='Example: setting parameters to be used in snowline calculation'>Przykład: ustawienie parametrów, które mają być używane w obliczeniach linii śniegu:</span><!--<pre> -->
+
  
  define(SLOW,2) // min snowline
  define(SHI,8)  // max snowline 
- 
- // define named parameters
- define(max_height, param(0))
- define(min_height, param(1)) 
+
+&nbsp; &nbsp; // define named parameters <br>
+<code>  define(max_height, param(0))
+   define(min_height, param(1))</code> 
  define(diff, param(2))
  define(step, param(3))
+
+&nbsp; &nbsp; pcalc(min_height := eval(SLOW * 8)) // snowline is multiple of 8<br>
+&nbsp; &nbsp; pcalc(max_height := eval(SHI * 8))  &nbsp;&nbsp; // ditto
  
- pcalc(min_height := eval(SLOW * 8)) // snowline is multiple of 8
- pcalc(max_height := eval(SHI * 8))  // ditto
- 
- pcalc(diff := max_height - min_height)
- pcalc(step := diff / 12)
+&nbsp; &nbsp; pcalc(diff := max_height - min_height)<br>
+&nbsp; &nbsp; pcalc(step := diff / 12)<br>
  ...
-<!--</pre>--></div>
+|}<!--</pre>--></div>
 
 <span id='setparameter'><h3 style="color:gray;">setparameter(<nowiki><Byte>, <Dword>) / setparameterbits(<Byte>, <Dword></nowiki>)</h3> 	</span>
 Ta funkcja ustawia dany parametr newGRF na wartość odpowiednio do wzorca bitowego podanego przez drugi parametr. Jest najbardziej przydatny do zarządzania <!--[[pl/m4nfo/Extrazi/database/initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]]-->[[initialisation#grfparameter | parametrami zdefiniowanymi-przez-użytkownika ]] , ale także do sprawdzania dostępności określonego nowego GRF, lub innych rzeczy związanych z parametrami:
 
-<span name=example></span>
- Przykład: ustawianie i odczytywanie bitów parametrów:
+{|
+|<span name=example></span>
+Przykład: ustawianie i odczytywanie bitów parametrów: <br><br>
+
+skipif(6,CLIMATE,==,TEMPERATE) // skip if temperate <br><br>
+
+// not temp, now check for AlpineClimate active? <br>
+skipif(2,GRFACTIVE,+,GRF_ALPINESET)
  
- skipif(6,CLIMATE,==,TEMPERATE) // skip if temperate
+// not temp, check for AlpineClimate inactive but will be activated? <br>
+skipif(1,GRFACTIVE,-+,GRF_ALPINESET)
  
- // not temp, now check for AlpineClimate active?
- skipif(2,GRFACTIVE,+,GRF_ALPINESET)
+skip(EXIT) // neither temp nor alpineclimate 
  
- // not temp, check for AlpineClimate inactive but will be activated?
- skipif(1,GRFACTIVE,-+,GRF_ALPINESET)
- 
- skip(EXIT) // neither temp nor alpineclimate 
-       
- setparameterbits(2,_ALPINE) // mark it
- 
- skipif(1,getowngrfparameter(2),BITSET,_ALPINE)
- skip(EXIT) // Parameter not set
- 
- ...
+setparameterbits(2,_ALPINE) // mark it
  
  skipif(1,getowngrfparameter(2),BITSET,_ALPINE)
- definevehicle(_SELF2, {""},
+skip(EXIT) // Parameter not set
+ 
+...
+ 
+ skipif(1,getowngrfparameter(2),BITSET,_ALPINE)
+definevehicle(_SELF2, {""},
  	cargotype(COAL)
  ) 
-
+|}
 Odnotacja , że funkcja setparameterbits() ustawia tylko określone bity w parametrze docelowym. Nie modyfikuje nieokreślonych bitów. W takich przypadkach będziesz musiał użyć funkcji setparameter() , tj. Ustawić parametr z wartością/liczbą.
 
 <!--<span id='skipif'><h3 style="color:gray;">skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>)</h3> 	</span>-->
 <a id=skipif> </a>
 === skipif(<nowiki><Byte>, <variable>, <condition>, <Word> [, <Word>]</nowiki>) === 	
-Ta funkcja pozwala na pominięcie określonej liczby elementów w łańcuchu kontroli (zwykle funkcji) w pliku newGRF. Można to wykorzystać na przykład do wyświetlania grafiki specyficznej dla klimatu, sprawdzania wersji TTDPatch i komunikatów o błędach lub dezaktywacji w obecności innych aktywnych plików newGRF.
+Ta funkcja pozwala na pominięcie określonej liczby elementów w łańcuchu kontroli (zwykle funkcji) w pliku newGRF. Można to wykorzystać na przykład do wyświetlania grafiki specyficznej dla klimatu, sprawdzania wersji TTDPatch i komunikatów o błędach lub dezaktywacji w obecności innych aktywnych plików newGRF. <br><br>
 
 Parametry są następujące:
 
@@ -302,21 +307,21 @@ Parametry są następujące:
 |-
 |<nowiki><num-skip></nowiki>	||Liczba elementów do pominięcia
 |-
-| <variable>	||Na której zmiennej należy podjąć decyzję
+| <nowiki><</nowiki>variable>	||Na której zmiennej należy podjąć decyzję
 |-
-| <condition>	||Jaki stan sprawdzić
+| <nowiki><</nowiki>condition>	||Jaki stan sprawdzić
 |-
-| <value>	||Wartość do porównania
+| <nowiki><</nowiki>value>	||Wartość do porównania
 |-
-| <mask>	||Maska bitowa używana podczas porównywania wartości
+| <nowiki><</nowiki>mask>	||Maska bitowa używana podczas porównywania wartości
 |}
 
 <span id='num-skip'><h4 style="color:gray;">num-skip</h4> 	</span>
-Ten parametr określa, ile elementów zostanie pominiętych, jeśli <span title="<nowiki><</nowiki>warunek<nowiki>></nowiki>"><nowiki><condition></nowiki></span> jest prawdziwy. Jeśli <nowiki><num-skip></nowiki> jest ustawione na EXIT, cała reszta pliku newGRF zostanie pominięta, w przeciwnym razie dokładnie tyle elementów zostanie pominiętych. Jeśli to spowoduje pominięcie <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() ]]-->[[initialisation#grfinit | grf_init() ]] , plik newGRF zostanie uznany za nieaktywny.
+Ten parametr określa, ile elementów zostanie pominiętych, jeśli <span title="<nowiki><</nowiki>warunek<nowiki>></nowiki>"><nowiki><condition></nowiki></span> jest prawdziwy. Jeśli <nowiki><num-skip></nowiki> jest ustawione na EXIT, cała reszta pliku newGRF zostanie pominięta, w przeciwnym razie dokładnie tyle elementów zostanie pominiętych. Jeśli to spowoduje pominięcie <!--[[pl/m4nfo/Extrazi/database/initialisation#grfinit | grf_init() ]]-->[[initialisation#grfinit | grf_init() ]] , plik newGRF zostanie uznany za nieaktywny. <br><br>
 
-Jeśli <nowiki><condition></nowiki> ma wartość false, przetwarzanie jest kontynuowane w następnym elemencie.
+Jeśli <nowiki><condition></nowiki> ma wartość false, przetwarzanie jest kontynuowane w następnym elemencie. <br><br>
 
-Począwszy od TTDPatch 2.0.1 alpha 49, można przeskoczyć do określonej pozycji w pliku newGRF poprzez zdefiniowanie  <span title="labels">"etykiet"</span> za pomocą funkcji [[flowOfControl#deflabel | deflabel() ]] . Jeśli parametr <nowiki><num-skip></nowiki> jest ustawiony na etykietę przez funkcję [[flowOfControl#reflabel | reflabel() ]] , znajdującą się gdzieś w pliku newGRF, to przetwarzanie pliku newGRF zostaje wznowione z elementem następującym po tej etykiecie, zamiast pomijania tylu elementów. Tylko w ten sposób można pominąć więcej niż 255 elementów naraz.
+Począwszy od TTDPatch 2.0.1 alpha 49, można przeskoczyć do określonej pozycji w pliku newGRF poprzez zdefiniowanie  <span title="labels">"etykiet"</span> za pomocą funkcji [[flowOfControl#deflabel | deflabel() ]] . Jeśli parametr <nowiki><num-skip></nowiki> jest ustawiony na etykietę przez funkcję [[flowOfControl#reflabel | reflabel() ]] , znajdującą się gdzieś w pliku newGRF, to przetwarzanie pliku newGRF zostaje wznowione z elementem następującym po tej etykiecie, zamiast pomijania tylu elementów. Tylko w ten sposób można pominąć więcej niż 255 elementów naraz. <br><br>
 
 Od wersji 2.0.1 alfa 70 zduplikowane etykiety są w pełni obsługiwane. Skok będzie zawsze do pierwszej pasującej etykiety, która następuje. Jeśli nie nastąpi żadna pasująca etykieta, zamiast niej zostanie użyta pierwsza pasująca etykieta w pliku newGRF.
 
@@ -330,9 +335,12 @@ Od wersji 2.0.1 alfa 70 zduplikowane etykiety są w pełni obsługiwane. Skok b�
   margin: 1px 1px;
   display: table;
   clear: both;">
-Note:
- 
- Zwykle nie jest bezpieczne przeskakiwanie do tyłu, tj. Do wcześniejszej pozycji w pliku newGRF. Chociaż TTDPatch z radością to zrobi, otrzymasz dziwne wyniki, jeśli pewne funkcje zostaną powtórzone przez taki skok. </div>
+{|
+|Note:<br><br>
+
+Zwykle nie jest bezpieczne przeskakiwanie do tyłu, tj. Do wcześniejszej pozycji w pliku newGRF. Chociaż TTDPatch z radością to zrobi, otrzymasz dziwne wyniki, jeśli pewne funkcje zostaną powtórzone przez taki skok. 
+|}
+</div>
 
 <span id='variable'><h4 style="color:gray;">zmienna</h4> 	</span>
 Ten parametr ustawia zmienną, na której będzie opierać się decyzja. Może to być jeden z parametrów newGRF, za pomocą funkcji [[flowOfControl#getowngrfparameter | getowngrfparameter() ]] lub wbudowanej zmiennej TTDPatch, patrz tabela poniżej. Jeśli jest to parametr newGRF, który nie został określony w pliku newgrf(w).cfg, lub zmienna GRFACTIVE z nowymGRF-ID, który nie istnieje, skok jest ignorowany i żadne elementy nie są pomijane, jedynym wyjątkiem jest typ warunku "--" , który pominie elementy, jeśli newGRF-ID również nie istnieje.
@@ -449,13 +457,13 @@ Ten parametr definiuje warunek, który ma być używany do oceny skipif() . Do w
 * Dostępne tylko w OpenTTD
 
 <span id='num-skip'><h4 style=color:gray;>value</h4> 	</span>
-Z tym parametrem porównuje się zmienną. Jego rozmiar zależy od typu <variable>:
+Z tym parametrem porównuje się zmienną. Jego rozmiar zależy od typu <nowiki><</nowiki>variable>: <br><br>
 
-W przypadku testów bitowych (BITSET, BITCLR) zawsze musi to być pojedynczy bajt z zakresu  0 .. 7, określający bit do przetestowania.
+W przypadku testów bitowych (BITSET, BITCLR) zawsze musi to być pojedynczy bajt z zakresu  0 .. 7, określający bit do przetestowania. <br><br>
 
-Na potrzeby testowania dostępności typów ładunku i kolei wartość musi określać etykietę ładunku / rodzaju kolei. Aby to zadziałało, etykieta musi być <span title="quoted">"zacytowana"</span> w ten sposób: {WATER} , w przeciwnym razie byłaby traktowana jako indeks tabeli tłumaczeń.
+Na potrzeby testowania dostępności typów ładunku i kolei wartość musi określać etykietę ładunku / rodzaju kolei. Aby to zadziałało, etykieta musi być <span title="quoted">"zacytowana"</span> w ten sposób: {WATER} , w przeciwnym razie byłaby traktowana jako indeks tabeli tłumaczeń. <br><br>
 
-Jeśli w przypadku warunku "+" nie jest zdefiniowany ładunek ani typ szyny z tą etykietą, podana liczba elementów jest pomijana. Dla warunku "-", elementy są pomijane, jeśli została zdefiniowana etykieta typu ładunku lub szyny. Oba testy działają niezależnie od kolejności plików newGRF w newgrf(w).cfg; ładunek jest uważany za dostępny, nawet jeśli jest zdefiniowany w późniejszym pliku newGRF. Aby to działało poprawnie, nie wolno pomijać definicji ładunku z warunkami  "+" lub "-". To samo dotyczy typów szyn.
+Jeśli w przypadku warunku "+" nie jest zdefiniowany ładunek ani typ szyny z tą etykietą, podana liczba elementów jest pomijana. Dla warunku "-", elementy są pomijane, jeśli została zdefiniowana etykieta typu ładunku lub szyny. Oba testy działają niezależnie od kolejności plików newGRF w newgrf(w).cfg; ładunek jest uważany za dostępny, nawet jeśli jest zdefiniowany w późniejszym pliku newGRF. Aby to działało poprawnie, nie wolno pomijać definicji ładunku z warunkami  "+" lub "-". To samo dotyczy typów szyn. <br><br>
 
 Od TTDPatch r1384 możliwe jest użycie maski bitowej, nadanej przez dodatkowy parametr, podczas dostępu do zmiennej. Jest to przydatne podczas sprawdzania szeregu nowych identyfikatorów GRF. Należy pamiętać, że parametr podany jako maska ​​musi być uporządkowany w taki sam sposób, jak podana wartość, patrz przykłady.
 
