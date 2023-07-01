@@ -126,7 +126,7 @@ Prośba odnotowania, że referencje mogą być <span title='labeled'>'etykietowa
 
 Należy pamiętać, że nadmierne etykietowanie może spowodować, że źródło będzie nieczytelne i nie będzie działać poza granicami plików. Ponadto ze względów bezpieczeństwa etykiety są <span title='write-once'>'jednorazowe'</span>, a w rzadkich przypadkach, gdy zachodzi potrzeba przedefiniowania etykiety, należy ją cytować w zwykłych nawiasach klamrowych.
 
-<span id='deflabel'><h3 style="color:gray;">deflabel(<String>)</h3> 	</span>
+<span id='deflabel'><h3 style="color:gray;">deflabel(<nowiki><</nowiki>String>)</h3> 	</span>
 Ta funkcja definiuje rozgałęzioną etykietę w newGRF, tj. Normalny przepływ sterowania jest modyfikowany przez funkcję [[flowOfControl#reflabel | reflabel() ]] wewnątrz funkcji [[flowOfControl#skipif | skipif() ]], aby kontynuować w miejscu, w którym ta sama etykieta zostanie [[flowOfControl#placelabel | <span title=placed>umieszczona</span> ]] . Zobacz [[flowOfControl#example | przykład ]] poniżej. <br><br>
 
 Parametr tej funkcji, a także parametrów placelabel() i reflabel() jest ciągiem tekstowym, który można dowolnie wybrać. Jest wewnętrznie tłumaczony na unikalny identyfikator o rozmiarze bajtu, stąd tylko 255 różnych etykiet jest dozwolonych w nowym pliku GRF. <br><br>
