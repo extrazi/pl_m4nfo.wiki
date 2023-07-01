@@ -81,9 +81,9 @@ Określa nazwę pliku graficznego zawierającego sprite'y. Dołączenie nazwy pl
 
 === xpos+ypos+ysize+xsize === 
 <p><div id='xpos+ypos+ysize+xsize' title="xpos+ypos+ysize+xsize" style=color:gray><font size=3>''' <nowiki><xpos, ypos, ysize, and xsize></nowiki> '''</font></div>
-Są dość łatwe do ustawienia, o ile pamiętasz, że kolejność to X, Y, Y, X, a nie X, Y, X, Y.
+Są dość łatwe do ustawienia, o ile pamiętasz, że kolejność to X, Y, Y, X, a nie X, Y, X, Y. <br><br>
 
-Żaden sprite nie może również zawierać zerowych pikseli; ysize i xsize muszą mieć co najmniej 1.
+Żaden sprite nie może również zawierać zerowych pikseli; ysize i xsize muszą mieć co najmniej 1. <br><br>
 
 W grfcodec 0.9.7 i wcześniejszych wersjach jest błąd, który uniemożliwia im prawidłowe zakodowanie 'sprite' z mniejszą wartością ypos niż jakikolwiek wcześniejszy sprite. Najlepszym sposobem na obejście tego błędu jest aktualizacja do najnowszej wersji.
 
@@ -112,9 +112,9 @@ Najczęstsze wartości flag to "01" i "09". "03" jest przydatna w przypadku duż
 === xrel+and+yrel === 
 <!-- #xrel.2Band.2Byrel -->
 <p><div id='xrel+and+yrel' title="xrel+and+yrel" style=color:gray;><font size=3>''' <nowiki><xrel and yrel></nowiki> '''</font></div><!--<br/>--><!--===--><!--</p>-->
-Te dwie liczby prawdopodobnie staną się zmorą twojego życia.
+Te dwie liczby prawdopodobnie staną się zmorą twojego życia. <br><br>
 
-TTD przechowuje jeden punkt dla każdego 'sprite' . xrel i yrel określają, jak daleko w prawo i w dół (odpowiednio) ma przejść od punktu TTD do lewego górnego rogu 'sprite' . Zobacz [http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates wpis o współrzędnych ] w Tutorial`u TTDPatch.
+TTD przechowuje jeden punkt dla każdego 'sprite' . xrel i yrel określają, jak daleko w prawo i w dół (odpowiednio) ma przejść od punktu TTD do lewego górnego rogu 'sprite' . Zobacz [http://www.ttdpatch.de/grfspecs/PalettesAndCoordinates.html#Coordinates wpis o współrzędnych ] w Tutorial`u TTDPatch. <br><br>
 
 Zmniejszenie rozmiaru xsize i ysize o połowę oraz zanegowanie wyników daje przyzwoity punkt wyjścia dla tych wartości, a dalsze korekty można wykonać manualnie, za pomocą NFOEditor lub (w TTDPatch 2.0.1 alpha 69 i nowszych) za pomocą [http://www.ttdpatch.de/grfspecs/PatchManual/GRFAuthorHelperWindow.html GRFAuthorHelperWindow ] .
 
