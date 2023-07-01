@@ -182,15 +182,15 @@ Operacja do wykonania na argumentach źródłowych. Wynik tego obliczenia zostan
 {|
 !Operator	!!Operacja	!!Wynik
 |-
-| :=	||Przypisanie	||target := source1
+| <nowiki>:</nowiki>=	||Przypisanie	||target := source1
 |-
 | +	||Dodanie	||target := source1 + source2
 |-
 | -	||Odejmowanie	||target := source1 - source2
 |-
-| *	||Mnożenie bez znaku	||rowspan=2 valign=middle|target := source1 * source2
+| <nowiki>*</nowiki>	||Mnożenie bez znaku	||rowspan=2 valign=middle|target := source1 * source2
 |-
-| S*	||Mnożenie <span title=Signed >'ze znakiem'<span>
+| S*	||Mnożenie <span title=Signed >'ze znakiem'</span>
 |-
 | <<	||Przesunięcie bitu <span title=Unsigned>'bez znaku'</span>	||target := source1 << source2 if source2>0, or target = source1 >>  abs(source2) if source2 < 0. source1 jest uważane za bez znaku 
 |-
