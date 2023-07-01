@@ -42,8 +42,9 @@ W zasadzie funkcja callback() może obsługiwać każdy typ wywołania zwrotnego
 
 Tak więc, jeśli potrzebujesz obsługiwać więcej niż jeden typ wywołania zwrotnego, musisz obsługiwać każdy typ osobno, dołączając odpowiednie odwołania do ich łańcuchów obsługi wywołań zwrotnych w bloku funkcji callback(). Zobacz przykład poniżej.
 
+<!--Przykład (obsługa wielu typów <span title='wywołań zwrotnych'>'callback'</span>):-->
  
- Przykład (obsługa wielu typów <span title='wywołań zwrotnych'>'callback'</span>):
+ Przykład (obsługa wielu typów callback):
  
  def(10) callback(
  	cbr(5) if(CB_LOAD)	   // set loading amount = 5
