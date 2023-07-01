@@ -4,7 +4,7 @@
 |}</div><!--
 
 --><!--Określanie właściwości i obchodzenie się z typami szyn -->
-==== <tt>Manuał M4nfo </tt> ====
+==== <tt>Manual M4nfo </tt> ====
 <!--
 
 --><!--
@@ -28,13 +28,13 @@ Kod typów szyn składa się z trzech części:
 * <span title='chain'>'łańcuch' ''funkcji'' wydajnościowych dla typu szyny, z uwzględnieniem zmiennych związanych z grą, w tym grafiki
 * ''aktywacja'' typu szyny
 
-[[ railTypes#definerailtype |''Definicja'' ]] określa [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html właściwości] 'features' typu szyny, takie jak etykieta, powiązane teksty, ograniczenie prędkości itp. Należy pamiętać, że definicja typu szyny może wystąpić tylko po wcześniejszym wywołaniu <!--[[pl///initialisation#grfinit|funkcji grfinit()]]-->[[initialisation#grfinit|funkcji grfinit()]] dla pliku newGRF.
+[[ railTypes#definerailtype |''Definicja'' ]] określa [http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html właściwości] 'features' typu szyny, takie jak etykieta, powiązane teksty, ograniczenie prędkości itp. Należy pamiętać, że definicja typu szyny może wystąpić tylko po wcześniejszym wywołaniu <!--[[pl///initialisation#grfinit|funkcji grfinit()]]-->[[initialisation#grfinit|funkcji grfinit()]] dla pliku newGRF.<BR><BR>
 
-[[railTypeFunctions |Funkcje]] wydajności typu szyny są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji typu szyny.
+[[railTypeFunctions |Funkcje]] wydajności typu szyny są używane do grupowania zestawów sprite'ów graficznych z poprzedniego [http://www.ttdpatch.de/grfspecs/m4nfoManual/SpriteGrouping.html#SpriteBlock spriteblock() ] lub do oceny zmiennych związanych z grą i udostępniania ich obu funkcji aktywacji typu szyny.<BR><BR>
 
 [[railTypes#makerailtype |Aktywacja ]] typu szyny tworzy instancję typu szyny poprzez ostateczne przypisanie zestawów graficznych do określonego elementu typu szyny (ikona, podkład toru, tunel, sieć trakcyjna, ...). Odbywa się to poprzez dostarczenie <!--[[pl/m4nfo/Extrazi/database/railTypes| bloku ]]-->[[railTypes| bloku ]] funkcji specjalnych obsługujących [[railTypes|odniesienia]] i [[railTypes#railtypeelements|elementy ]] typu szyna do aktywacji typu szyny. Zobacz poniżej.
 
-<p><!--
+<p> </p><!--
 <span title=Functions> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje}} </span>
 </p>--><span title=Functions> 
 {|
