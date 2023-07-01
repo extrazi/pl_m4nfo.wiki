@@ -30,7 +30,7 @@ Istnieją różne klasy funkcji:
 <!--==<span--><!--h2--><!-- id='PropertyFunctions' title="Property functions"> {{pl/m4nfo/ExtraZi/sztaluga|pas|text=Funkcje właściwości}} </--><!--h2--><!--span>==--><a id='PropertyFunctions' title="Property functions"> </a>
 ==Funkcje właściwości==	
 Funkcje właściwości są używane wyłącznie wewnątrz "definicji" cechy. Służą one do obsługi właściwości danej funkcji, takich jak data wprowadzenia, maksymalna prędkość czy pojemność wagonu w przypadku pojazdu, liczba lub długość peronów w przypadku stacji, liczba mieszkańców czy miejska strefa budowy w przypadku koszt budowy, utrzymania lub ograniczenia prędkości w przypadku typu kolei, etc.
-
+ 
  Example (property functions inside a feature's definition:
  
  definehouse(_HOUSE1,
@@ -62,6 +62,7 @@ Format układu sprite jest taki sam dla domów, kafelków branżowych i obiektó
 
 * prosty wariant definiujący tylko jeden 'sprite' budynku,
 * rozszerzony wariant, pozwalający na zdefiniowanie więcej niż jednego 'sprite' na kafel , jako niezależnych 'sprites' z własnymi obwiedniami 3D lub jako jeden 'sprite'-<span title=parent>'nadrzędny'</span>  z ramką ograniczającą i pewną liczbą <span title=child>"podrzędnych"</span>  'sprites', współdzielących ramkę ograniczającą rodzica.
+ 
  Example 4 (multiple sprites plus child sprite):
  
  def(51) spriteset(
