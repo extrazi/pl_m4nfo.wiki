@@ -70,7 +70,7 @@ Format układu sprite jest taki sam dla domów, kafelków branżowych i obiektó
  	set(normal(LIGREEN5), xyz(1,5,6), dxdydz(8,8,16))
  	set(normal(ANIMGREEN), xyoff(4,2))
  )
-Powyższy przykład definiuje zestaw 'sprites' dla jednej płytki, składający się z 'sprite' naziemnego ("WODA") wraz z 'sprite' budynku ("2", kawałek kreta), innego 'sprite' budynku ("LIGREEN5", światełko kreta ) i 'sprite' dziecięcego bez informacji 3D ("ANIMGREEN", animowane światło kreta).
+Powyższy przykład definiuje zestaw 'sprites' dla jednej płytki, składający się z 'sprite' naziemnego ("WODA") wraz z 'sprite' budynku ("2", kawałek <span title=mole>kreta</span>), innego 'sprite' budynku ("LIGREEN5", światełko kreta ) i 'sprite' dziecięcego bez informacji 3D ("ANIMGREEN", animowane światło kreta).
 
 m4nfo dostarcza zestaw funkcji do obsługi tych układów sprite'ów, do definiowania sprite'ów gruntu lub budowania (w trybie normalnym, przezroczystym lub zmieniającym kolor) oraz do definiowania przesunięć i zakresów współrzędnych. Zostały one szczegółowo wyjaśnione w odpowiednich wpisach w niniejszej instrukcji, np. [http://www.ttdpatch.de/grfspecs/m4nfoManual/HouseFunctions.html#SpriteFunctions tutaj], <!--[[pl///stationFunctions#spritefunctions | tutaj ]]-->[[stationFunctions#spritefunctions | tutaj ]] lub [http://www.ttdpatch.de/grfspecs/m4nfoManual/ObjectFunctions.html#SpriteFunctions tutaj] .
 
