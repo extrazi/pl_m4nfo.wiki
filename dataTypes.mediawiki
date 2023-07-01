@@ -15,7 +15,7 @@
 {|
 | Introduction 
 |}
-'''m4nfo''' używa wielu różnych typów danych dla swoich różnych właściwości i funkcji. Używanie typów danych pomaga użytkownikowi zastosować abstrakcję i zignorować szczegóły reprezentacji.
+'''m4nfo''' używa wielu różnych typów danych dla swoich różnych właściwości i funkcji. Używanie typów danych pomaga użytkownikowi zastosować abstrakcję i zignorować szczegóły reprezentacji. <br><br>
 
 Każdy typ danych definiuje zbiór wartości, które może przyjąć zmienna (lub funkcja poprzez użycie jej parametrów). Istnieją albo nieustrukturyzowane ("proste") typy danych, jak i typy danych strukturalnych. Te ostatnie mają składać się z pierwszego typu.
 
