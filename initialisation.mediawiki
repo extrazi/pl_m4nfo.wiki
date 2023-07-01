@@ -239,7 +239,7 @@ Ta funkcja ustawia domyślną wartość aktualnego ustawienia. W ten sposób zmi
 <a id=menuvalue> </a>
 === menuvalue({<nowiki><Dword>,<language-ID>,<String></nowiki>}) ===
 
-Ta funkcja definiuje tekst (y) do wyświetlenia zamiast wartości całkowitych/wyliczeniowych ustawionych przez funkcje settype() i setlimits(). Możliwe jest określenie tekstu (ów) tylko dla niektórych poprawnych wartości. Na przykład, jeśli ustawienie dopuszcza wartości z zakresu 0 .. 8, możesz wyświetlić "brak" zamiast tylko "0" , ale inne wartości będą obsługiwane bez zmian.
+Ta funkcja definiuje tekst(y) do wyświetlenia zamiast wartości całkowitych/wyliczeniowych ustawionych przez funkcje settype() i setlimits(). Możliwe jest określenie tekstu(ów) tylko dla niektórych poprawnych wartości. Na przykład, jeśli ustawienie dopuszcza wartości z zakresu 0 .. 8, możesz wyświetlić "brak" zamiast tylko "0" , ale inne wartości będą obsługiwane bez zmian.
 
  
  Przykład (określające tekst do wyświetlenia zamiast surowych wartości menu):
