@@ -428,7 +428,7 @@ Ten parametr definiuje warunek, który ma być używany do oceny skipif() . Do w
 |-
 |BITCLR	||Sprawdź, czy bit podany przez wartość jest czysty
 |-
-| ==	||Parametr jest równy wartości
+| <nowiki>==</nowiki>	||Parametr jest równy wartości
 |-
 | !=	||Parametr nie jest równy wartości
 |-
