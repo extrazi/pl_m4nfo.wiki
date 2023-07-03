@@ -115,7 +115,7 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzie
 <tr><td class="wikicell" >&lt;tile&gt;</td>
 
 <td ><a href="#tile">tile()</a> | xtile()</td></tr>
-<tr><td >&lt;groundsprite&gt;</td>	<td ><a href="#ground" _istranslated="1">ground()</a> | NOSPRITE</td></tr>
+<tr><td >&lt;groundsprite&gt;</td>	<td ><a href="#ground">ground()</a> | NOSPRITE</td></tr>
 <tr><td >&lt;buildingsprite&gt;</td>	<td ><a href="#normal" >regular()</a> | <a href="#notransparency" >notransparency()</a> | <a href="#glass" >glass()</a> | <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#recolour" >recolour()</a> | NOSPRITE</td></tr>
 <tr><td >&lt;xoffset, yoffset, zoffset&gt;</td>	<td ><a href="#xyz" >xyz()</a></td></tr>
 <tr><td >&lt;xoffset, yoffset&gt;</td><td >xy()</td></tr>
@@ -125,7 +125,7 @@ Głównym powodem tej różnicy jest to, że dla stacji układ kafli jest oddzie
 <br>
 
 </p><p>
-<a name="layout"></a></p><h3><a name="layout" _msttexthash="215215" _msthash="56">Layout(&lt;blok&gt;)</a></h3>
+<a name="layout"></a></p><h3><a name="layout" >Layout(&lt;block&gt;)</a></h3>
 <p _msttexthash="224266016" _msthash="57"> Ta funkcja konfiguruje układ kafli dla określonego identyfikatora stacji. Potrzebuje co najmniej dwóch wywołań funkcji tile() (lub jednego z xtile()): jednego dla kafla w x- i drugiego dla kierunku y. Wywołania tile()/xtile() są kolejno numerowane wewnętrznie, tzn. pierwszy kafel stacji otrzymuje numery 0/1 (kierunek x/y), drugi otrzymuje 2/3 i tak dalej. Są to numery kafli, do których odwołuje się CB_LAYOUT wywołania zwrotnego z funkcji makestation() podczas rysowania wszystkich kafli stacji we właściwy sposób. (Oczywiście możliwe jest użycie "etykiet" zamiast liczb podanych pośrednio, patrz następny akapit.) </p><p _msttexthash="7941869" _msthash="58"> Struktury układu mogą być używane wielokrotnie, odwołując się do różnych zestawów sprite'ów graficznych. </p><p>
 <a name="tile"></a></p><h3><a name="tile" _msttexthash="461266" _msthash="59">tile([&lt;label&gt;,] &lt;block&gt;)</a></h3>
 <p _msttexthash="28183298" _msthash="60"> Ta funkcja pobiera blok definicji sprite'ów, zarówno dla sprites naziemnych, jak i sprites budynków, patrz poniżej. Kafel może być oznaczony etykietą, aby odwołać się do niego później, np. w łańcuchu CB_LAYOUT: </p><p>
@@ -156,36 +156,36 @@ def(3) plt_num(
 
 <p _msttexthash="349153350" _msthash="62"> Funkcja xtile() może być używana do automatycznego generowania definicji ikonek dla kafla w kierunku y, pochodzących z kafla w x-direction. Użycie tej metody wymaga wielu dodatkowych wymagań i jest bardziej ograniczone niż użycie tile(): sprites budowlane muszą być uporządkowane w taki sposób, aby ich numery sprite'ów wynosiły +1 dla kafla w kierunku y, a dla sprite'ów naziemnych różnica musi wynosić -1 dla oryginalnych sprite'ów TTD i +1 dla niestandardowych sprites gruntowych. Współrzędne 3D zostaną odpowiednio zamienione. Sprite'y graficzne skojarzone z kierunkami x i y układu xtile() muszą być symetryczne, aby zapewnić poprawne obwiedni, a nie można użyć funkcji xyoff(), ponieważ współrzędne kształtów graficznych są całkowicie nieznane w układach kafli. </p>
 <p>
-<a name="ground"></a></p><h3><a name="ground" _msttexthash="518986" _msthash="63">ground(&lt;sprite&gt; [,CUSTOM])</a></h3>
+<a name="ground"></a></p><h3><a name="ground">ground(&lt;sprite&gt; [,CUSTOM])</a></h3>
 <p > 
 Ta funkcja definiuje sprites ziemi, który ma być użyty dla danego kafla. W bloku kafla może istnieć tylko jeden sprite ziemi zdefiniowany przez metodę ground(). W przypadku wielu (ułożonych) płytek gruntowych muszą one być dostarczone za pomocą funkcji regular() przed zdefiniowaniem jakiejkolwiek obwiedni. </p><p _msttexthash="18644249" _msthash="65"> Można zdefiniować oryginalne sprites terenu TTD lub niestandardowe sprites gruntu zdefiniowane w spriteblock(). W takim przypadku potrzebny będzie drugi parametr ustawiony na CUSTOM. </p><p _msttexthash="24365341" _msthash="66"> Jeśli nie jest potrzebny sprite, należy użyć makro NOSPRITE zamiast wywoływania funkcji ground(). Może to być przydatne do wyświetlania grafiki ikon lub podczas rysowania niestandardowych fundamentów. </p><p>
-<a name="normal"></a></p><h3><a name="normal" _msttexthash="1950559" _msthash="67">regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
+<a name="normal"></a></p><h3><a name="normal">regular(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
 <p > 
 Ta funkcja definiuje "normalnego" sprite budynku (lub dodatkowego sprite gruntowego). Pierwszy parametr to indeks do spriteblock powiązany z bieżącym układem, pozostałe parametry są albo przesunięte od północnego rogu kafla i rozmiaru sprite'a, albo przesunięcia względem poprzedniego sprite'a (patrz zdjęcia poniżej). W tym drugim przypadku ten sprite będzie dzielił swoją obwiednię z bieżącą obwiednią. 
 Ustawienie opcjonalnego parametru "TTD" umożliwia dostęp do oryginalnych sprites TTD. </p>
 <p>
-<a name="notransparency"></a></p><h3><a name="notransparency" _msttexthash="2468596" _msthash="69">notransparency(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
+<a name="notransparency"></a></p><h3><a name="notransparency">notransparency(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,TTD])</a></h3>
 <p > 
 Ta funkcja działa tak samo jak regular(), tylko gdy jej sprite jest wyświetlany normalnie nawet w trybie "przezroczystych budynków". </p>
 <p>
-<a name="compcol"></a></p><h3><a name="compcol" _msttexthash="2791555" _msthash="71">compcol(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
+<a name="compcol"></a></p><h3><a name="compcol">compcol(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt;)</a></h3>
 <p > 
 Ponownie to samo zachowanie co w przypadku regular(), ale tym razem przy użyciu domyślnej translacji kolorów firmy. </p>
 <p>
-<a name="recolour"></a></p><h3><a name="recolour" _msttexthash="3148366" _msthash="73">recolour(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) |  &lt;xyoff()&gt;, &lt;recolour-sprite&gt;)</a></h3>
+<a name="recolour"></a></p><h3><a name="recolour">recolour(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) |  &lt;xyoff()&gt;, &lt;recolour-sprite&gt;)</a></h3>
 <p > 
 Znowu to samo zachowanie co regular(), ale tym razem z translacją kolorów zdefiniowaną przez <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html" _istranslated="1">tabelę recolor</a> podaną przez ostatni parametr. </p>
 <p>
-<a name="glass"></a></p><h3><a name="glass" _msttexthash="3062657" _msthash="75">glass(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,&lt;recolour-sprite&gt;])</a></h3>
+<a name="glass"></a></p><h3><a name="glass">glass(&lt;tile-id&gt;, (&lt;xyz()&gt;, &lt;dxdydz()&gt;) | &lt;xyoff()&gt; [,&lt;recolour-sprite&gt;])</a></h3>
 <p > 
 To samo zachowanie co w przypadku metody regular(), ale sprite jest rysowany w trybie 'transparent', albo przy użyciu domyślnego trybu 'glass', albo przy użyciu niestandardowego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RecolourSprites.html" _istranslated="1">przezroczystego kolorowania</a>, gdy podano dodatkowy parametr. Ten parametr musi być adresem mapy ponownego kolorowania, która ma być użyta do uzyskania efektu szkła. </p>
 <p>
-<a name="xyz"></a></p><h3><a name="xyz" _msttexthash="515307" _msthash="77">xyz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
+<a name="xyz"></a></p><h3><a name="xyz">xyz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
 <p > 
 Ta funkcja definiuje przesunięcia x/y/z bieżącego sprite z północnego rogu kafla.
 Zwróć uwagę, że współrzędne są współrzędnymi 3D, gdzie x biegnie od prawego górnego rogu do lewego dolnego rogu i y biegnie od lewego górnego do prawego dolnego rogu (patrz rysunek poniżej), przy czym wymiary kafli wynoszą 16x16 px dla x i y oraz 8 px dla jednego poziomu wysokości. Oznacza to, że wartości x i y powinny zawsze mieścić się w granicach 0 .. 15. </p>
 <p>
-<a name="dxdydz"></a></p><h3><a name="dxdydz" _msttexthash="629525" _msthash="79">dxdydz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
+<a name="dxdydz"></a></p><h3><a name="dxdydz">dxdydz(&lt;byte&gt;, &lt;byte&gt;, &lt;byte&gt;)</a></h3>
 <p > 
 Ta funkcja definiuje rozmiar bieżącego sprite w kierunku x/y/z. Podane współrzędne są równe powyższym współrzędnym. </p><p>
 <a name="stat_dim"></a>
@@ -193,7 +193,7 @@ Ta funkcja definiuje rozmiar bieżącego sprite w kierunku x/y/z. Podane współ
 <img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_dim.png">
 
 </p><p>
-<a name="xyoff"></a></p><h3><a name="xyoff" _msttexthash="362518" _msthash="81">xyoff(&lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
+<a name="xyoff"></a></p><h3><a name="xyoff">xyoff(&lt;bajt&gt;, &lt;bajt&gt;)</a></h3>
 <p > 
 Ta funkcja definiuje przesunięcia x/y sprite podrzędnego w stosunku do poprzedniego ustawienia kształtu obwiedni. Współrzędne odnoszą się do lewego górnego rogu poprzedniego sprite'a, tj. nie jest to współrzędna 3D. </p><p>
 <a name="stat_dim"></a>
@@ -493,17 +493,17 @@ layout(OPASS_LOW,
 <td class="wikicell"><b >Funkcja</b></td>
 <td ><b >Opis</b></td></tr>
 
-<tr><td class="wikicell_OK"><a href="#anim_frame" class="xyz" >anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td >Pobieranie klatki animacji</td></tr>
+<tr><td class="wikicell_OK"><a href="#anim_frame" class="xyz" >anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></td><td >Pobieranie klatki animacji</td></tr>
 
-<tr><td ><a href="#anim_trigger" >anim_trigger(&lt;blok&gt;)</a></td><td >Pobierz bieżący wyzwalacz animacji</td></tr>
+<tr><td ><a href="#anim_trigger" >anim_trigger(&lt;block&gt;)</a></td><td >Pobierz bieżący wyzwalacz animacji</td></tr>
 
-<tr><td ><a href="#callback" >callback(&lt;blok&gt;)</a></td><td >Sprawdź typ oddzwaniania</td></tr>
+<tr><td ><a href="#callback" >callback(&lt;block&gt;)</a></td><td >Sprawdź typ oddzwaniania</td></tr>
 
-<tr><td ><a href="#cargo_hist" >cargohist(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Pobierz historię ładunku</td></tr>
+<tr><td ><a href="#cargo_hist" >cargohist(&lt;CargoType&gt; | REGISTER, &lt;block&gt;)</a></td><td >Pobierz historię ładunku</td></tr>
 
-<tr><td ><a href="#cargo_trigger" >cargotrigger(&lt;blok&gt;)</a></td><td >Uzyskaj typ ładunku dla wyzwalacza animacji</td></tr>
+<tr><td ><a href="#cargo_trigger" >cargotrigger(&lt;block&gt;)</a></td><td >Uzyskaj typ ładunku dla wyzwalacza animacji</td></tr>
 
-<tr><td >cargowaiting(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</td><td >Ilość ładunku oczekującego</td></tr>
+<tr><td >cargowaiting(&lt;CargoType&gt; | REGISTER, &lt;block&gt;)</td><td >Ilość ładunku oczekującego</td></tr>
 
 <tr><td >else</td><td >To naprawdę puste stwierdzenie</td></tr>
 
@@ -511,28 +511,28 @@ layout(OPASS_LOW,
 
 <tr><td >iswaypoint(&lt;block&gt;)</td><td >Stacja punktu trasy nie otrzyma żadnego ładunku</td></tr>
 
-<tr><td ><a href="#pbsinfo" >pbsinfo(&lt;blok&gt;)</a></td><td >Informacje o sygnalizacji opartej na ścieżce</td></tr>
+<tr><td ><a href="#pbsinfo" >pbsinfo(&lt;block&gt;)</a></td><td >Informacje o sygnalizacji opartej na ścieżce</td></tr>
 
 <tr><td ><a href="#plt" >
-plt_axis([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_edges(&lt;blok&gt;) <br>
-plt_even_length(&lt;blok&gt;) <br>
-plt_even_num(&lt;blok&gt;) <br>
-plt_even_numrev(&lt;blok&gt;) <br>
-plt_even_pos(&lt;blok&gt;) <br>
-plt_even_posrev&lt;blok&gt;) <br>
-plt_index(&lt;blok&gt;) <br>
-plt_indexrev(&lt;blok&gt;)<br > 
-plt_length([&lt;shift-mask&gt;, ] &lt;blok&gt;) <br>
-plt_midnum([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_midpos([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_num([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_numrev([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_pos([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_posrev([&lt;shift-mask&gt;,] &lt;blok&gt;) <br>
-plt_size(&lt;blok&gt;) <br>
-plt_tiletype(&lt;blok&gt;)<br >
-plt_total([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td>
+plt_axis([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_edges(&lt;block&gt;) <br>
+plt_even_length(&lt;block&gt;) <br>
+plt_even_num(&lt;block&gt;) <br>
+plt_even_numrev(&lt;block&gt;) <br>
+plt_even_pos(&lt;block&gt;) <br>
+plt_even_posrev&lt;block&gt;) <br>
+plt_index(&lt;block&gt;) <br>
+plt_indexrev(&lt;block&gt;)<br > 
+plt_length([&lt;shift-mask&gt;, ] &lt;block&gt;) <br>
+plt_midnum([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_midpos([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_num([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_numrev([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_pos([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_posrev([&lt;shift-mask&gt;,] &lt;block&gt;) <br>
+plt_size(&lt;block&gt;) <br>
+plt_tiletype(&lt;block&gt;)<br >
+plt_total([&lt;shift-mask&gt;,] &lt;block&gt;)</a></td>
 <td >Informacje o bieżących kaflach platformy</td></tr>
 
 <tr><td >RandomBits(&lt;block&gt;)</td><td >Losowe bity z CB_ACONTROL</td></tr>
@@ -541,57 +541,57 @@ plt_total([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td>
 
 <tr><td ><a href="#spritetype" >spriteType(&lt;Block&gt;)</a></td><td >Sprawdź typ sprite</td></tr>
 
-<tr><td ><a href="#stationage" >stationage(&lt;blok&gt;)</a></td><td >Wiek stacji w latach od 1920 roku</td></tr>
+<tr><td ><a href="#stationage" >stationage(&lt;block&gt;)</a></td><td >Wiek stacji w latach od 1920 roku</td></tr>
 
 <tr><td ><a href="#test_axis" >
-test_pos(&lt;blok&gt;) <br>
-test_posrev(&lt;blok&gt;) <br>
-test_num(&lt;blok&gt;) <br>
-test_numrev(&lt;blok&gt;) <br>
-test_length(&lt;blok&gt;) <br>
-test_total(&lt;blok&gt;) <br>
-test_axis(&lt;blok&gt;) <br>
-test_position(&lt;blok&gt;) <br>
-test_size(&lt;blok&gt;) <br>
-test_tiletype([&lt;shift-mask&gt;,] &lt;blok&gt;)<br > </a></td>
+test_pos(&lt;block&gt;) <br>
+test_posrev(&lt;block&gt;) <br>
+test_num(&lt;block&gt;) <br>
+test_numrev(&lt;block&gt;) <br>
+test_length(&lt;block&gt;) <br>
+test_total(&lt;block&gt;) <br>
+test_axis(&lt;block&gt;) <br>
+test_position(&lt;block&gt;) <br>
+test_size(&lt;block&gt;) <br>
+test_tiletype([&lt;shift-mask&gt;,] &lt;block&gt;)<br > </a></td>
 <td >Sprawdzanie typu kafla dla CB_TILETYPE</td></tr>
 
 <tr><td ><a href="#test_plt" >
-test_pltlength(&lt;blok&gt;) <br>
-test_plttotal(&lt;blok&gt;) <br>
-test_pltnum(&lt;blok&gt;) <br>
-test_pltpos(&lt;blok&gt;)<br ></a></td>
+test_pltlength(&lt;block&gt;) <br>
+test_plttotal(&lt;block&gt;) <br>
+test_pltnum(&lt;block&gt;) <br>
+test_pltpos(&lt;block&gt;)<br ></a></td>
 <td >Sprawdzanie platformy pod kątem CB_SLOPE</td></tr>
 
-<tr><td ><a href="#test_slope" >test_slope(&lt;blok&gt;)</a></td><td >Kontrola nachylenia CB_SLOPE</td></tr>
+<tr><td ><a href="#test_slope" >test_slope(&lt;block&gt;)</a></td><td >Kontrola nachylenia CB_SLOPE</td></tr>
 
 <tr><td >timesinceload/timesinceunload(&lt;block&gt;)</td><td >Czasy od ostatniej operacji załadunku ładunku miały miejsce na tej stacji, w 185 tickach (~ 2,5 dnia) jednostkach</td></tr>
 
-<tr><td ><a href="#tinfo_flatwater" >tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Sprawdź, czy kafel jest płaski/pełny kafel wodny</td></tr>
+<tr><td ><a href="#tinfo_flatwater" >tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></td><td >Sprawdź, czy kafel jest płaski/pełny kafel wodny</td></tr>
 
-<tr><td ><a href="#tinfo_grfid" >tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Uzyskaj wysokość najniższego rogu kafla</td></tr>
+<tr><td ><a href="#tinfo_grfid" >tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></td><td >Uzyskaj wysokość najniższego rogu kafla</td></tr>
 
-<tr><td ><a href="#tinfo_height" >tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td >Sprawdź identyfikator grf kafla stacji</td></tr>
+<tr><td ><a href="#tinfo_height" >tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></td><td >Sprawdź identyfikator grf kafla stacji</td></tr>
 
-<tr><td ><a href="#tinfo_lclass" >tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Informacje o kafelku: klasa pozioma kafla</td></tr>
+<tr><td ><a href="#tinfo_lclass" >tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></td><td >Informacje o kafelku: klasa pozioma kafla</td></tr>
 
-<tr><td ><a href="#tinfo_slope" >tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kafelku: nachylenie kafla</td></tr>
+<tr><td ><a href="#tinfo_slope" >tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;block&gt;)</a></td><td >Informacje o kafelku: nachylenie kafla</td></tr>
 
-<tr><td ><a href="#tinfo_statid" >tinfo_statid(&lt;Coordinate&gt; | REJREGISTERESTR, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach : identyfikator stacji i inne informacje</td></tr>
+<tr><td ><a href="#tinfo_statid" >tinfo_statid(&lt;Coordinate&gt; | REJREGISTERESTR, [&lt;shift-mask&gt;,] &lt;block&gt;)</a></td><td >Informacje o kaflach : identyfikator stacji i inne informacje</td></tr>
 
-<tr><td ><a href="#tinfo_terrain" >tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></td><td class="" >Informacje o kafelku: typ terenu</td></tr>
+<tr><td ><a href="#tinfo_terrain" >tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></td><td class="" >Informacje o kafelku: typ terenu</td></tr>
 
-<tr><td ><a href="#tinfo_trackconnect" >tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach: sprawdzanie połączonych ścieżek</td></tr>
+<tr><td ><a href="#tinfo_trackconnect" >tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;block&gt;)</a></td><td >Informacje o kaflach: sprawdzanie połączonych ścieżek</td></tr>
 
-<tr><td ><a href="#tinfo_trackexist" >tinfo_trackexist([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></td><td >Informacje o kaflach: sprawdzanie istniejących ścieżek</td></tr>
+<tr><td ><a href="#tinfo_trackexist" >tinfo_trackexist([&lt;shift-mask&gt;,] &lt;block&gt;)</a></td><td >Informacje o kaflach: sprawdzanie istniejących ścieżek</td></tr>
 
-<tr><td ><a href="#tinfo_tracktype" >tinfo_tracktype(&lt;blok&gt;)</a></td><td >Informacje o kafelku: sprawdź typ ścieżki</td></tr>
+<tr><td ><a href="#tinfo_tracktype" >tinfo_tracktype(&lt;block&gt;)</a></td><td >Informacje o kafelku: sprawdź typ ścieżki</td></tr>
 
-<tr><td ><a href="#tinfo_water" >tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Sprawdź, czy kafel jest kaflem wody/wybrzeża</td></tr>
+<tr><td ><a href="#tinfo_water" >tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></td><td >Sprawdź, czy kafel jest kaflem wody/wybrzeża</td></tr>
 
-<tr><td ><a href="#tinfo_waterclass" >tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></td><td >Zwraca "klasę" wody</td></tr>
+<tr><td ><a href="#tinfo_waterclass" >tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></td><td >Zwraca "klasę" wody</td></tr>
 
-<tr><td ><a href="#yearbuilt" >Rok budowy(&lt;blok&gt;)</a></td><td >Rok budowy stacji</td></tr>
+<tr><td ><a href="#yearbuilt" >Rok budowy(&lt;block&gt;)</a></td><td >Rok budowy stacji</td></tr>
 
 <tr><td></td></tr>
 
@@ -607,10 +607,10 @@ test_pltpos(&lt;blok&gt;)<br ></a></td>
 </p><div class="titlebar" _msttexthash="46072" _msthash="243">Opis</div>
 
 <p>
-<a name="anim_frame"></a></p><h3><a name="anim_frame" _msttexthash="1991795" _msthash="244">anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
+<a name="anim_frame"></a></p><h3><a name="anim_frame">anim_frame([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></h3>
 <p _msttexthash="40271270" _msthash="245"> Ta funkcja zwraca rzeczywistą wartość licznika animacji bieżącego kafla, aby zdecydować, która klatka ma być wyświetlana. Wartość zwracana mieści się w przedziale od zera do liczby klatek animacji określonej we właściwości <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#anim_info" _istranslated="1">anim_info())</a> definicji stacji. </p><p _msttexthash="73452834" _msthash="246"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracana jest rzeczywista wartość licznika animacji danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 W przypadku REGISTER jako pierwszego parametru, współrzędna nie jest wyraźnie podana, ale przyjmuje się jako wynik poprzedniego obliczenia. </p><p>
-<a name="anim_trigger"></a></p><h3><a name="anim_trigger" _msttexthash="390988" _msthash="247">anim_trigger(&lt;blok&gt;)</a></h3>
+<a name="anim_trigger"></a></p><h3><a name="anim_trigger">anim_trigger(&lt;block&gt;)</a></h3>
 <p _msttexthash="4654377" _msthash="248"> Ta funkcja zwraca bieżący <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#animationtriggers" _istranslated="1">wyzwalacz animacji</a> podczas wywołania zwrotnego <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_ACONTROL" _istranslated="1">CB_ACONTROL</a>. </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="973128" _msthash="249"> Przykład (animacja stacji uchwytu):</font><br>
 <pre>def(8) anim_trigger(
@@ -629,9 +629,9 @@ def(9)callback(
 <br>
 
 <p>
-<a name="callback"></a></p><h3><a name="callback" >callback(&lt;blok&gt;)</a></h3>
+<a name="callback"></a></p><h3><a name="callback" >callback(&lt;block&gt;)</a></h3>
 <p > Ta funkcja sprawdza <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#callbacks" _istranslated="1">występowanie wywołania</a> zwrotnego, a jeśli tak, zwraca typ wywołania zwrotnego. Zobacz przykład powyżej. </p><p>
-<a name="cargo_hist"></a></p><h3><a name="cargo_hist" _msttexthash="1526226" _msthash="252">cargohist(&lt;CargoType&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="cargo_hist"></a></p><h3><a name="cargo_hist">cargohist(&lt;CargoType&gt; | REGISTER, &lt;block&gt;)</a></h3>
 <p _msttexthash="9500725" _msthash="253"> Ta funkcja zwraca 4-bitową wartość o historii danego <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html" _istranslated="1">typu ładunku</a>, który został zaakceptowany na stacji w przeszłości: </p>
 <p>
 <table class="wikitable">
@@ -646,13 +646,13 @@ def(9)callback(
 
 
 </p><p>
-<a name="cargo_trigger"></a></p><h3><a name="cargo_trigger" _msttexthash="425178" _msthash="272">cargo_trigger(&lt;blok&gt;)</a></h3>
+<a name="cargo_trigger"></a></p><h3><a name="cargo_trigger">cargo_trigger(&lt;block&gt;)</a></h3>
 <p _msttexthash="4373590" _msthash="273"> Ta funkcja zwraca <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html" _istranslated="1">typ ładunku</a> dla <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#anim_triggers" _istranslated="1">wyzwalaczy animacji</a> NEWCARGO lub NOCARGO w ustawieniu. </p><p _msttexthash="42996109" _msthash="274"> Jeśli newGRF zainstalował <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/TrainFunctions.html#cargotranslationtable" _istranslated="1">tabelę przeliczenia ładunku</a>, typ ładunku będzie indeksem do tej tabeli lub "255" (0xFF), jeśli ładunek nie jest uwzględniony w tabeli. Jeśli nie ma tabeli przeliczenia ładunku, typ ładunku będzie po prostu <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/CargoTypes.html" _istranslated="1">rodzajem ładunku</a> zależnym od klimatu. </p><p>
-<a name="exclusiverights"></a></p><h3><a name="exclusiverights" _msttexthash="544778" _msthash="275">exclusiverights(&lt;block&gt;)</a></h3>
+<a name="exclusiverights"></a></p><h3><a name="exclusiverights">exclusiverights(&lt;block&gt;)</a></h3>
 <p _msttexthash="24415924" _msthash="276"> Ta funkcja zwraca liczbę miesięcy, w których wyłączne prawa transportowe, które zostały zakupione w okolicy, będą nadal obowiązywać. Jeśli jest różny od zera, stacja nie otrzyma żadnego ładunku. </p><p>
-<a name="pbsinfo"></a></p><h3><a name="pbsinfo" _msttexthash="240838" _msthash="277">pbsinfo(&lt;blok&gt;)</a></h3>
+<a name="pbsinfo"></a></p><h3><a name="pbsinfo">pbsinfo(&lt;block&gt;)</a></h3>
 <p>
-<font _mstmutation="1" _msttexthash="28310204" _msthash="278"><a href="http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html" class="patchlink" title="Allow multiple trains to share a junction" _mstmutation="1" _istranslated="1">Sygnalizacja oparta na trasie (PBS)</a> to funkcja, która umożliwia wielu pociągom współdzielenie bloku sygnałowego, o ile ich trasy nie kolidują. To znacznie poprawia wejścia i wyjścia ze stacji, a także skrzyżowań. </font></p><p _msttexthash="31258201" _msthash="279"> Gdy pociąg zbliża się do skrzyżowania opartego na trasie, zarezerwuje przez nie trasę. Jeśli pożądana trasa innego pociągu przecina trasę tego pociągu, czeka on na sygnał, aby zarezerwować trasę przed wjazdem na skrzyżowanie. </p><p _msttexthash="1476306" _msthash="280"> Ta funkcja zwraca następującą wartość: </p>
+<font _mstmutation="1" _msttexthash="28310204" _msthash="278"><a href="http://www.ttdpatch.de/grfspecs/PatchManual/PathBasedSignalling.html" class="patchlink" title="Allow multiple trains to share a junction" _mstmutation="1" _istranslated="1">Sygnalizacja oparta na trasie (PBS)</a> to funkcja, która umożliwia wielu pociągom współdzielenie blocku sygnałowego, o ile ich trasy nie kolidują. To znacznie poprawia wejścia i wyjścia ze stacji, a także skrzyżowań. </font></p><p _msttexthash="31258201" _msthash="279"> Gdy pociąg zbliża się do skrzyżowania opartego na trasie, zarezerwuje przez nie trasę. Jeśli pożądana trasa innego pociągu przecina trasę tego pociągu, czeka on na sygnał, aby zarezerwować trasę przed wjazdem na skrzyżowanie. </p><p _msttexthash="1476306" _msthash="280"> Ta funkcja zwraca następującą wartość: </p>
 <p>
 <table class="wikitable">
 <tbody><tr><td class="wikicell" colspan="2"><b >Wartość</b></td><td ><b >Etykieta</b></td><td ><b >Opis</b></td>
@@ -663,7 +663,7 @@ def(9)callback(
 </tbody></table>
 
 </p><p _msttexthash="77256218" _msthash="296"> Bity są zdefiniowane w ten sposób, aby umożliwić łatwy powrót do przypadków innych niż PBS. Jeśli potrzebujesz grafiki do pokazania stanu "bez rezerwacji" w przypadkach innych niż PBS, użyj bitu 0, ale jeśli potrzebujesz stanu "zarezerwowany" w przypadkach innych niż PBS, użyj bitu 1. Aby jawnie sprawdzić, czy Usługa książek telefonicznych jest aktywna, użyj bitu 2. </p><p _msttexthash="2616159" _msthash="297"> Wszystkie inne bity są zarezerwowane i nie wolno ich używać. </p><p _msttexthash="27713777" _msthash="298"> W tej chwili włączanie / wyłączanie PBS odnosi się do ustawienia przełącznika, w przyszłej wersji alfa będzie faktycznie odnosić się do tego, czy przełącznik jest włączony, a bieżący blok faktycznie używa PBS. </p><p>
-<a name="plt"></a></p><h3><a name="plt" _msttexthash="179998" _msthash="299">plt_*(&lt;blok&gt;)</a></h3>
+<a name="plt"></a></p><h3><a name="plt">plt_*(&lt;block&gt;)</a></h3>
 <p _msttexthash="21362991" _msthash="300"> Ten zestaw funkcji zwraca informacje o bieżącym kafelku, platformie, na której się znajduje i jak daleko na platformie. Współrzędne są zdefiniowane tak, jak pokazano na poniższym rysunku: </p><p>
 <!--<img src="./m4nfoStationFunctions_files/stat_coord.png">-->
 <img src="http://ttdpatch.de/grfspecs/m4nfoManual/img/stat_coord.png">
@@ -789,7 +789,7 @@ def(9) plt_midpos(
  
 
 <p>
-<a name="spritetype"></a></p><h3><a name="spritetype" _msttexthash="348140" _msthash="340">SpriteType(&lt;Block&gt;)</a></h3>
+<a name="spritetype"></a></p><h3><a name="spritetype">SpriteType(&lt;Block&gt;)</a></h3>
 <p _msttexthash="42070600" _msthash="341"> Ta funkcja zwraca informacje o bieżącym typie sprite, tj. czy jest to sprite gruntu (GROUNDSPRITE), niestandardowy sprite fundamentu (FOUNDATION) czy sprite budynku (BUILDING). Aby to zadziałało, odpowiednie flagi muszą być ustawione w funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationProperties#flags" _istranslated="1">właściwości flags()</a> stacji. </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1213498" _msthash="342"> Przykład (sprawdź nachylenie budynku):</font><br>
 <pre>// ground sprite, foundation or building?
@@ -808,7 +808,7 @@ def(9) callback(
 
 <p _msttexthash="7681310" _msthash="343"> Podczas korzystania z funkcji <a href="#advanced" _istranslated="1">Advanced Sprite Layer</a> oprogramowania OpenTTD dozwolony zakres wartości wynosi 0. 7. </p>
 <p>
-<a name="stationage"></a></p><h3><a name="stationage" _msttexthash="520208" _msthash="344">stationage(&lt;blok&gt;)</a></h3>
+<a name="stationage"></a></p><h3><a name="stationage" _msttexthash="520208" _msthash="344">stationage(&lt;block&gt;)</a></h3>
 <p > 
 Ta funkcja zwraca wiek stacji w latach od 1920 roku. Wynik jest zwracany jako WORD: </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="847444" _msthash="346"> Przykład (sprawdź wiek stacji):</font><br>
@@ -823,16 +823,16 @@ Ta funkcja zwraca wiek stacji w latach od 1920 roku. Wynik jest zwracany jako WO
 <br>
 
 <p>
-<a name="test_axis"></a></p><h3><a name="test_axis" _msttexthash="30341272" _msthash="347"> test_pos(&lt;blok&gt;),
-test_posrev(&lt;blok&gt;),
-test_num(&lt;blok&gt;),
-test_numrev(&lt;blok&gt;),
-test_length(&lt;blok&gt;),
-test_total(&lt;blok&gt;),
-test_axis(&lt;blok&gt;),
-test_position(&lt;blok&gt;),
-test_size(&lt;blok&gt;),
-test_tiletype([&lt;shift-mask&gt;,] &lt;blok&gt;) </a></h3>
+<a name="test_axis"></a></p><h3><a name="test_axis"> test_pos(&lt;block&gt;),
+test_posrev(&lt;block&gt;),
+test_num(&lt;block&gt;),
+test_numrev(&lt;block&gt;),
+test_length(&lt;block&gt;),
+test_total(&lt;block&gt;),
+test_axis(&lt;block&gt;),
+test_position(&lt;block&gt;),
+test_size(&lt;block&gt;),
+test_tiletype([&lt;shift-mask&gt;,] &lt;block&gt;) </a></h3>
 <p > 
 Funkcje te zwracają informacje o poszczególnych budowanych sekcjach stacji podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_TILETYPE" _istranslated="1">wywołania</a> zwrotnego CB_TILETYPE. Ten sam format co <a href="#plt" _istranslated="1">funkcje plt_* powyżej</a>, ale ponieważ funkcje te dotyczą tylko sekcji stacji, która nie została jeszcze zbudowana, nie byłoby potrzebne wywołanie self() dla "indywidualnie budowanych sekcji". </p><p>
 </p><ul>
@@ -873,7 +873,7 @@ def(13) callback(
 
 
 <p>
-<a name="test_plt"></a></p><h3><a name="test_plt" _msttexthash="287456" _msthash="359">test_plt*(&lt;blok&gt;)</a></h3>
+<a name="test_plt"></a></p><h3><a name="test_plt" _msttexthash="287456" _msthash="359">test_plt*(&lt;block&gt;)</a></h3>
 <p _msttexthash="37350872" _msthash="360"> Funkcje te umożliwiają dostęp do informacji o peronie podczas <a href="https://github.com/extrazi/pl_m4nfo/wiki/stationCallbacks#CB_SLOPE" _istranslated="1">wywołania</a> zwrotnego w CB_SLOPE, tj. przed zbudowaniem kafla stacji. Wszystkie funkcje liczą numery peronów i długości od najbardziej wysuniętego na północ rogu stacji, jak pokazano <a href="#plt" _istranslated="1">tutaj</a>. </p><p>
 </p><ul>
 <li _msttexthash="2277093" _msthash="361"><b _istranslated="1">test_pltlength()</b> całkowita długość budowanej stacji </li><li _msttexthash="1168843" _msthash="362"><b _istranslated="1">test_pltnum()</b> aktualny numer platformy </li><li _msttexthash="2640248" _msthash="363"><b _istranslated="1">test_pltpos()</b> przesunięcie bieżącego kafla na platformie </li><li _msttexthash="2103504" _msthash="364"><b _istranslated="1">test_plttotal()</b> całkowita liczba budowanych peronów </li>
@@ -881,7 +881,7 @@ def(13) callback(
 <br>
 
 <p>
-<a name="test_slope"></a></p><h3><a name="test_slope" _msttexthash="329823" _msthash="365">test_slope(&lt;blok&gt;)</a></h3>
+<a name="test_slope"></a></p><h3><a name="test_slope" _msttexthash="329823" _msthash="365">test_slope(&lt;block&gt;)</a></h3>
 <p _msttexthash="28700425" _msthash="366"> Tak jak powyżej, ale ta funkcja ocenia nachylenie kafla, która ma zostać zbudowana, w połączeniu z wywołaniem zwrotnym "kontroli nachylenia terenu" (CB_SLOPE). Zwrócone wartości nachylenia są takie same jak w <a href="#tinfo_slope" _istranslated="1">tinfo_slope()</a>. </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="966043" _msthash="367"> Przykład (stacja budowy na stokach):</font><br>
 <pre>def(45) test_slope(
@@ -895,22 +895,22 @@ def(13) callback(
 
 
 <p>
-<a name="tinfo_flatwater"></a></p><h3><a name="tinfo_flatwater" _msttexthash="1916785" _msthash="368">tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="tinfo_flatwater"></a></p><h3><a name="tinfo_flatwater">tinfo_flatwater(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></h3>
 <p _msttexthash="22452612" _msthash="369"> Ta funkcja zwraca wartość "32", jeśli kafel podany przez &lt;współrzędne&gt; jest kaflem płaskim/pełnym wody, w przeciwnym razie wartość nachylenia dla tego kafla jest zwracana w dolnych 5 bitach. </p><p _msttexthash="195443495" _msthash="370"> Parametr współrzędnych określa przesunięcie względem bieżącego kafla. Oba skubnięcia są uważane za podpisane. Przesunięcia ujemne przesuwają się odpowiednio na północ/zachód, dodatnie na południe/wschód.
 Parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a>.
 
 W przypadku REGISTER jako pierwszego parametru, współrzędne nie są jawnie podawane, ale brane jako wynik poprzedniego obliczenia, patrz <a href="https://github.com/extrazi/pl_m4nfo/wiki/globalFunctions#calculate" _istranslated="1">calculate()</a>.
 Oba wymagania wstępne dotyczą również funkcji tinfo_lclass(), tinfo_slope(), tinfo_statid(), tinfo_terrain(), tinfo_water() i tinfo_waterclass(). </p>
 <p>
-<a name="tinfo_grfid"></a></p><h3><a name="tinfo_grfid" _msttexthash="1625026" _msthash="371">tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="tinfo_grfid"></a></p><h3><a name="tinfo_grfid">tinfo_grfid(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></h3>
 <p > 
 Ta funkcja zwraca identyfikator grf kafla stacji podany przez &lt;współrzędne&gt; lub "0", jeśli stacja kafla jest stacją domyślną, lub "0xFFFFFFFF", jeśli wybrany kafel nie jest kaflem stacji.
 
 Należy zauważyć, że wynik należy sprawdzić za pomocą funkcji <a href="https://github.com/extrazi/pl_m4nfo/wiki/auxFunctions#label" _istranslated="1">pomocniczej label()</a> w funkcji if(). Zobacz przykład. </p><p>
-<a name="tinfo_height"></a></p><h3><a name="tinfo_height" _msttexthash="2149303" _msthash="373">tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_height"></a></p><h3><a name="tinfo_height">tinfo_height([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></h3>
 <p > 
 Ta funkcja zwraca wysokość najniższego rogu kafla na danej współrzędnej. Jeśli parametr współrzędnych zostanie pominięty, zostanie przyjęty kafel curent. </p><p>
-<a name="tinfo_lclass"></a></p><h3><a name="tinfo_lclass" _msttexthash="1697566" _msthash="375">tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="tinfo_lclass"></a></p><h3><a name="tinfo_lclass">tinfo_lclass(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></h3>
 <p > 
 Ta funkcja zwraca klasę poziomą kafla na podanej współrzędnej (s.a.): </p>
 <p>
@@ -931,7 +931,7 @@ Ta funkcja zwraca klasę poziomą kafla na podanej współrzędnej (s.a.): </p>
 <br>
 
 </p><p>
-<a name="tinfo_slope"></a></p><h3><a name="tinfo_slope" _msttexthash="3253055" _msthash="413">tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_slope"></a></p><h3><a name="tinfo_slope">tinfo_slope(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;block&gt;)</a></h3>
 <p > 
 Ta funkcja zwraca informacje o nachyleniu wypełnionym bajtami dla kafla danej stacji.
 Podana informacja jest w odniesieniu do najniższego rogu kafla, tj. ZACHÓD oznacza, że zachodni narożnik znajduje się powyżej najniższego rogu itp. </p><p _msttexthash="5732506" _msthash="415"> Ten rysunek ilustruje, jaki rodzaj nachylenia należy do których podniesionych narożników: </p><p>
@@ -954,7 +954,7 @@ Parametr &lt;mask&gt; powinien być ustawiony na rozsądną wartość, w zależn
 
 <p _msttexthash="18775354" _msthash="419"> W tym przykładzie zbocza do sprawdzenia są ograniczone do dowolnej kombinacji PÓŁNOC, ZACHÓD, POŁUDNIE i WSCHÓD, tj. STROME zbocza zostaną automatycznie wykluczone z gałęzi "inne". </p>
 <p>
-<a name="tinfo_statid"></a></p><h3><a name="tinfo_statid" _msttexthash="3349242" _msthash="420">tinfo_statid(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_statid"></a></p><h3><a name="tinfo_statid">tinfo_statid(&lt;Coordinate&gt; | REGISTER, [&lt;shift-mask&gt;,] &lt;block&gt;)</a></h3>
 
 <p _msttexthash="20669194" _msthash="421"> Ta funkcja zwraca identyfikator stacji na danej współrzędnej kafla w stosunku do bieżącego kafla stacji w jej dolnym Bajtie. Ponadto zwraca dodatkowe informacje w swoim wysokim Byte (s.a.): </p>
 <p>
@@ -1004,13 +1004,13 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 </div>
 
 <p>
-<a name="tinfo_terrain"></a></p><h3><a name="tinfo_terrain" _msttexthash="2230020" _msthash="449">tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_terrain"></a></p><h3><a name="tinfo_terrain">tinfo_terrain([&lt;Coordinate&gt; | REGISTER,] &lt;block&gt;)</a></h3>
 
 <p _msttexthash="12339704" _msthash="450"> Ta funkcja zwraca typ terenu dla bieżącego kafla stacji (s.a.). Zwracane wartości to NORMAL, DESERT, RAINFOREST i SNOW (na lub powyżej linii śniegu). </p><p><font _mstmutation="1" _msttexthash="21253050" _msthash="451"> Jeśli podany jest dodatkowy parametr współrzędnych, zwracany jest typ terenu danego kafla. Należy pamiętać, że współrzędne muszą być podane przez funkcję pomocniczą <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/StationFunctions.html#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 
 
 </p><p>
-<a name="tinfo_trackconnect"></a></p><h3><a name="tinfo_trackconnect" _msttexthash="1953419" _msthash="452">tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_trackconnect"></a></p><h3><a name="tinfo_trackconnect">tinfo_trackconnect([&lt;shift-mask&gt;,] &lt;block&gt;)</a></h3>
 
 <p _msttexthash="10889502" _msthash="453"> Ta funkcja zwraca informacje kodowane bitowo, czy tory kolejowe są kontynuowane na ośmiu kaflach sąsiadujących z kaflem stacji. </p><p>
 <table class="wikitable"><tbody><tr><td class="wikicell"><b >Bit</b></td><td ><b >Wartość</b></td><td ><b >Ustaw, jeśli szyna biegnie dalej w kierunku:</b>
@@ -1034,15 +1034,15 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 
 
 <p>
-<a name="tinfo_trackexist"></a></p><h3><a name="tinfo_trackexist" _msttexthash="1816022" _msthash="485">tinfo_trackexist([&lt;shift-mask&gt;,] &lt;blok&gt;)</a></h3>
+<a name="tinfo_trackexist"></a></p><h3><a name="tinfo_trackexist">tinfo_trackexist([&lt;shift-mask&gt;,] &lt;block&gt;)</a></h3>
 
 <p _msttexthash="35847045" _msthash="486"> Ta funkcja zwraca bitowo zakodowaną informację, czy na kafelku znajdują się tory szynowe, i pomija to, czy tor jest podłączony do stacji, czy nie całkowicie. Wyniki kodowane bitowo są obsługiwane w taki sam sposób, jak w przypadku tinfo_trackconnect(). </p>
 <p>
-<a name="tinfo_tracktype"></a></p><h3><a name="tinfo_tracktype" _msttexthash="503685" _msthash="487">tinfo_tracktype(&lt;blok&gt;)</a></h3>
+<a name="tinfo_tracktype"></a></p><h3><a name="tinfo_tracktype">tinfo_tracktype(&lt;block&gt;)</a></h3>
 
 <p _msttexthash="17382326" _msthash="488"> Ta funkcja zwraca typ toru kolejowego, gdzie 0 = kolej regularna, 1 = kolej zelektryfikowana, 2 = tor jednoszynowy, 3 = maglev i każda dodatkowa szyna zgodnie z <a href="http://www.ttdpatch.de/grfspecs/m4nfoManual/RailtypeProperties.html" _istranslated="1">numerem szczeliny</a>. </p>
 <p>
-<a name="tinfo_water"></a></p><h3><a name="tinfo_water" _msttexthash="1629628" _msthash="489">tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="tinfo_water"></a></p><h3><a name="tinfo_water">tinfo_water(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></h3>
 
 <p><font _mstmutation="1" _msttexthash="38152179" _msthash="490"> Ta funkcja zwraca wartość "1", jeśli kafel podany przez &lt;współrzędna&gt; jest kaflem pełnej wody lub wybrzeża, w przeciwnym razie zwracana jest wartość "0". Ponownie, parametr współrzędnych musi być określony przez funkcję pomocniczą <a href="#pos" _mstmutation="1" _istranslated="1">pos(&lt;x&gt;, &lt;y&gt;,)</a></font>
 </p><p>
@@ -1057,7 +1057,7 @@ def(17) tinfo_statid(pos(1,0), shiftmask(0,_THISGRF_TT+0xFF),
 
 
 <p>
-<a name="tinfo_waterclass"></a></p><h3><a name="tinfo_waterclass" _msttexthash="1992445" _msthash="492">tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;blok&gt;)</a></h3>
+<a name="tinfo_waterclass"></a></p><h3><a name="tinfo_waterclass">tinfo_waterclass(&lt;Coordinate&gt; | REGISTER, &lt;block&gt;)</a></h3>
 
 <p _msttexthash="7434583" _msthash="493"> Ta funkcja zwraca "klasę wody" kafla podaną przez &lt;współrzędne&gt;.
 Wartości klasy wody są następujące: </p><p>
@@ -1075,7 +1075,7 @@ Wartości klasy wody są następujące: </p><p>
 
 </p>
 <p>
-<a name="yearbuilt"></a></p><h3><a name="yearbuilt" _msttexthash="299858" _msthash="510">yearbuilt(&lt;blok&gt;)</a></h3>
+<a name="yearbuilt"></a></p><h3><a name="yearbuilt">yearbuilt(&lt;block&gt;)</a></h3>
 
 <p _msttexthash="2208869" _msthash="511"> Ta funkcja zwraca rok budowy stacji. Rokiem bazowym jest 1920. </p><p>
 </p><div class="noteblock"><table><td><font _mstmutation="1" _msttexthash="1614301" _msthash="512"> Przykład (sprawdź lata budowy punktów trasy):</font><br>
@@ -1093,12 +1093,12 @@ Wartości klasy wody są następujące: </p><p>
 
 
 <p>
-<a name="random"></a></p><h3><a name="random" _msttexthash="2101294" _msthash="513">random(&lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)</a></h3>
+<a name="random"></a></p><h3><a name="random">random(&lt;list::trigger&gt;, &lt;randombit&gt;, &lt;list::reference&gt;)</a></h3>
 <p > 
 W przeciwieństwie do powyższych funkcji wydajnościowych, których wyniki są zawsze określane przez przewidywalną decyzję, można również użyć funkcji losowych, aby wybrać jeden z kilku zestawów graficznych lub wyników wywołania zwrotnego. </p><div class="titlebar" _msttexthash="46072" _msthash="515">Opis</div>
 <p>
 
-</p><h3 _msttexthash="262925" _msthash="516">&lt;list::trigger&gt;</h3>
+</p><h3>&lt;list::trigger&gt;</h3>
 <p>
 
 <table class="wikitable">
